@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+venv/
+.venv/
+env/
+
+# Local SQLite databases & runtime logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+runtime/
+logs/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+~$*.docx
+~$*.xlsx
+
+# Temporary build outputs
+tmp/
+dist/
+build/
