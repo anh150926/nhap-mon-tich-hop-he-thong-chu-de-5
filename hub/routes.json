@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "routes": {
+    "COURSE_REGISTERED": [
+      {
+        "target": "lms",
+        "endpoint": "/enrollments",
+        "mapper": "map_lms_payload",
+        "enabled": true
+      },
+      {
+        "target": "finance",
+        "endpoint": "/invoices",
+        "mapper": "map_finance_payload",
+        "enabled": true
+      }
+    ]
+  }
+}

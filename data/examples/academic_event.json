@@ -1,0 +1,14 @@
+{
+  "event_id": "b8d781a7-1000-4000-8000-000000000001",
+  "event_type": "COURSE_REGISTERED",
+  "registration_id": "b8d781a7-2000-4000-8000-000000000001",
+  "occurred_at": "2026-12-03T09:00:00+07:00",
+  "payload": {
+    "student_id": "SV001",
+    "student_name": "Sinh viên giả lập 01",
+    "course_code": "THHT01",
+    "credits": 3,
+    "semester": "2026-1",
+    "notification_recipient": "sv01@demo.example"
+  }
+}
