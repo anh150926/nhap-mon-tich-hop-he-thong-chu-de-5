@@ -1,70 +1,86 @@
-# Phân Tích Yêu Cầu Bài Tập Lớn — Chủ Đề 05
+# Phân tích yêu cầu — Chủ đề 05
 
-**Học phần:** Nhập môn Tích hợp Hệ thống (`RIPT1305`)  
-**Giảng viên hướng dẫn:** TS. Nguyễn Huy Trung  
-**Chủ đề 05:** *So sánh kiến trúc Point-to-Point và Hub-and-Spoke trong EAI*
+**Học phần:** Nhập môn Tích hợp Hệ thống (RIPT1305).
 
----
+**Chủ đề:** So sánh Point-to-Point và Hub-and-Spoke trong EAI.
 
-## 1. Yêu cầu chung bắt buộc (từ Hướng dẫn thực hiện)
-1. **Mục đích & Phạm vi:**
-   - Vận dụng kiến thức tích hợp dữ liệu, tích hợp ứng dụng, middleware, kiến trúc hệ thống và quy trình nghiệp vụ.
-   - Ưu tiên **mô hình thử nghiệm nhỏ**, chạy lại được và chứng minh đúng nguyên lý (không yêu cầu hệ thống thương mại hoàn chỉnh).
-   - Công nghệ gợi ý phù hợp: **Python (FastAPI/Flask) + SQLite/MySQL + Postman** (kèm script kiểm thử tự động `pytest`).
-2. **Yêu cầu thực thi:**
-   - Phải có **trao đổi dữ liệu / thông điệp thực tế** giữa các thành phần độc lập (chạy tiến trình riêng/cổng riêng, DB riêng), không chỉ là ảnh giao diện.
-   - Phải kiểm thử **ít nhất 1 tình huống lỗi hoặc ngoại lệ**.
-   - Dùng **100% dữ liệu giả lập** (không dùng thông tin sinh viên thật).
-3. **Tổ chức & Liêm chính học thuật:**
-   - **Từng thành viên** đều phải hiểu rõ sơ đồ kiến trúc, luồng dữ liệu và cơ chế tích hợp của toàn bộ demo.
-   - Được phép dùng AI tham khảo lý thuyết, viết mã và gỡ lỗi, nhưng phải tự kiểm chứng, giải thích được giải pháp và **nêu ngắn gọn các công cụ AI đã sử dụng** trong báo cáo.
-4. **4 sản phẩm nộp bắt buộc:**
-   - `(1)` **Báo cáo** (mô tả bài toán, lý thuyết, kiến trúc & luồng dữ liệu, phân tích kết nối & nhận xét).
-   - `(2)` **Mã nguồn / tệp cấu hình và dữ liệu giả lập**.
-   - `(3)` **Hướng dẫn cài đặt, chạy lại demo** (`README.md`).
-   - `(4)` **Bằng chứng kiểm thử và nhận xét kết quả**.
+**Cơ sở:** hai ảnh đề/hướng dẫn ngày 25/11/2026 do người dùng cung cấp. Phần “nhóm lựa chọn” dưới đây là thiết kế đề xuất, không phải nguyên văn yêu cầu giảng viên.
 
----
+## 1. Yêu cầu từ đề
 
-## 2. Yêu cầu đặc thù của Chủ đề 05
+1. Vận dụng tích hợp dữ liệu, tích hợp ứng dụng, middleware, kiến trúc và quy trình nghiệp vụ; ưu tiên mô hình nhỏ, chạy lại được, chứng minh đúng nguyên lý.
+2. Giả lập Academic, LMS và Finance với một luồng đăng ký học phần. Chạy cùng luồng qua kết nối trực tiếp và qua Integration Hub đơn giản; không cần nền tảng EAI đầy đủ.
+3. Mô phỏng thêm Notification và xác định thành phần thay đổi ở từng cách.
+4. Trình bày EAI, hai kiến trúc, coupling, mở rộng, chi phí tích hợp, quản trị tập trung và điểm lỗi tập trung.
+5. Có hai sơ đồ, demo trao đổi dữ liệu/thông điệp thực tế, bảng kết nối thực tế và phân tích số kết nối tăng theo số hệ thống; kiểm tra tác động khi Hub tạm ngừng.
+6. Có ít nhất một tình huống lỗi/ngoại lệ được kiểm thử. Dữ liệu giả lập; mọi thành viên hiểu sơ đồ, luồng và cơ chế tích hợp của toàn bộ demo.
+7. Nộp bốn nhóm sản phẩm: báo cáo; mã/config/dữ liệu giả lập; hướng dẫn cài/chạy lại; bằng chứng kiểm thử và nhận xét.
+8. Được tham khảo AI nhưng nhóm tự kiểm tra, giải thích và điều chỉnh được giải pháp. Hướng dẫn khuyến khích nêu ngắn gọn công cụ hỗ trợ đã dùng.
 
-### 2.1 Kiến thức lý thuyết cần trình bày
-- **Enterprise Application Integration (EAI):** Bản chất, động lực (giải quyết Data Silos & kết nối ứng dụng không đồng nhất).
-- **Point-to-Point (P2P):** Cơ chế kết nối trực tiếp giữa các cặp ứng dụng.
-- **Hub-and-Spoke:** Cơ chế kết nối tập trung qua Integration Hub (Message Router, Data Transformer, Centralized Logging).
-- **5 tiêu chí so sánh bắt buộc:**
-  1. **Mức độ phụ thuộc (Coupling):** Tight coupling (P2P) vs Loose coupling (Hub-and-Spoke).
-  2. **Khả năng mở rộng (Scalability):** Số kết nối tăng theo cấp số nhân/bậc hai ở P2P vs tuyến tính ở Hub.
-  3. **Chi phí tích hợp & bảo trì:** Chi phí ban đầu vs chi phí khi thêm/sửa hệ thống.
-  4. **Quản trị tập trung (Centralized Governance & Monitoring):** Phân tán khó kiểm soát ở P2P vs log/route tập trung tại Hub.
-  5. **Điểm lỗi tập trung (Single Point of Failure — SPOF):** Hub sập làm tê liệt toàn luồng tích hợp; cách khắc phục thực tế (HA Cluster, Load Balancer, Message Broker bất đồng bộ như RabbitMQ).
+Hai ảnh không xác nhận hạn nộp 08/12/2026, không bắt buộc FastAPI/SQLite/pytest, số sinh viên giả lập, GitHub PR hay benchmark latency. Các nội dung này phải tách khỏi yêu cầu gốc.
 
-### 2.2 Bài toán & Dữ liệu giả lập 4 ứng dụng
-Cùng chạy trên **1 luồng nghiệp vụ Đăng ký học phần**, cố ý thiết kế **schema đầu vào khác nhau** ở mỗi ứng dụng để làm nổi bật vai trò chuyển đổi dữ liệu (Data Transformation) của Hub:
+## 2. Nhóm lựa chọn
 
-| Dịch vụ | Port | Vai trò | Schema đầu vào đặc trưng | Endpoint chính |
-|---|---|---|---|---|
-| **Academic** | `:8001` | Khởi phát đăng ký học phần | `student_id`, `course_code`, `credits`, `semester` | `POST /registrations` |
-| **LMS** | `:8002` | Ghi danh sinh viên vào lớp học | `learner_code`, `class_id`, `student_name` | `POST /enrollments` |
-| **Finance** | `:8003` | Tính học phí & tạo hóa đơn | `payer_id`, `course_ref`, `amount = credits * unit_price` | `POST /invoices` |
-| **Notification** *(mở rộng)* | `:8004` | Gửi thông báo xác nhận | `recipient`, `channel`, `message` | `POST /notify` |
-| **Integration Hub** *(Cách 2)* | `:8000` | Định tuyến, chuyển đổi schema, ghi log tập trung | `event_type`, `payload` chuẩn từ Academic | `POST /events/register`, `GET /logs` |
+- Python 3.12 + FastAPI, HTTP/JSON đồng bộ, SQLite riêng cho từng tiến trình, Postman/pytest. Việc tách tiến trình/cổng/DB giúp chứng minh độc lập; không phải bộ công nghệ duy nhất được đề cho phép.
+- Academic là nguồn duy nhất. P2P gọi LMS/Finance trực tiếp; Hub gọi các đích thay Academic. Không thêm kết nối Finance → LMS khi nghiệp vụ không cần.
+- Finance sở hữu đơn giá và công thức học phí. Hub chỉ chuyển đổi payload, định tuyến và ghi nhật ký điều phối.
+- Event ban đầu có đủ tên người học, người nhận thông báo và kỳ học để việc thêm Notification không bắt nguồn bổ sung dữ liệu chỉ vì đã thiếu từ đầu.
+- Notification mô phỏng bằng DB/log, trạng thái `SIMULATED`; thông báo đã ghi nhận yêu cầu, không khẳng định mọi bước đã hoàn tất.
+- Dữ liệu nhỏ: dự kiến 5 sinh viên/3 học phần và đơn giá giả lập. Không dùng dữ liệu cá nhân thật.
+- Timeout 2 giây/đích, không tự retry POST, không replay tự động, không rollback phân tán. Mỗi đích được thử độc lập; ghi rõ giới hạn khôi phục trong báo cáo.
+- Ngoài lỗi Hub theo đề, nhóm kiểm tra Finance dừng, dữ liệu sai và nhận lặp. Benchmark độ trễ là tùy chọn; không là điều kiện đạt đề.
 
-### 2.3 Hai kiến trúc & Kịch bản kiểm thử bắt buộc
+Chi tiết payload và HTTP: [API_CONTRACT.md](API_CONTRACT.md). Chi tiết test: [TEST_MATRIX.md](TEST_MATRIX.md).
 
-| STT | Kịch bản kiểm thử | Kết quả kỳ vọng cần ghi nhận |
+## 3. Thành phần dự kiến
+
+| Thành phần | Cổng | API chính | Vai trò |
+|---|---|---|---|
+| Academic | 8001 | `POST /registrations`, `GET /registrations`, `GET /health` | Kiểm tra/lưu đăng ký, tạo event, tổng hợp trạng thái tích hợp |
+| LMS | 8002 | `POST /enrollments`, `GET /enrollments`, `GET /health` | Nhận `learner_code`, `class_id`, `full_name`, `semester` |
+| Finance | 8003 | `POST /invoices`, `GET /invoices`, `GET /health` | Nhận `payer_id`, `course_ref`, `credits`, `semester`; tự tính `amount` |
+| Notification | 8004 | `POST /notify`, `GET /notifications`, `GET /health` | Nhận `recipient`, `channel`, `content`; lưu thông báo giả lập |
+| Hub | 8000 | `POST /events/register`, `GET /logs`, `GET /health` | Nhận event chuẩn; mapper theo đích; kết quả/log theo `event_id` |
+
+Tên khác nhau giữa các ứng dụng thể hiện schema không đồng nhất. Tên trường trong cùng một API phải thống nhất giữa contract, code, test và Postman. LMS dùng `full_name`; Notification dùng `content`.
+
+## 4. Diễn giải lý thuyết có điều kiện
+
+- **Coupling:** Hub giảm việc Academic phải biết endpoint/schema từng đích. Academic vẫn phụ thuộc contract và khả năng phản hồi của Hub; HTTP đồng bộ vẫn có phụ thuộc về thời điểm. P2P cũng có thể dùng adapter và hợp đồng ổn định để giảm phụ thuộc.
+- **Mở rộng:** phân biệt số quan hệ tích hợp và năng lực xử lý. Hub tập trung quản lý nhưng cũng có thể là nút thắt tải.
+- **Chi phí:** demo ghi nhận tệp/module/cấu hình phải thay và số giờ nhóm ước lượng; không suy ra chi phí thương mại bằng tiền từ vài dòng code.
+- **Quản trị:** demo có nhật ký Hub tập trung. P2P vẫn có thể tổng hợp trạng thái ở Academic; không khẳng định chỉ Hub mới quan sát được lỗi.
+- **SPOF:** Hub đơn lẻ dừng làm gián đoạn luồng đi qua Hub. Các ứng dụng đích có thể vẫn sống và tiếp tục chức năng độc lập. HA/redundancy hay broker là hướng cải tiến cần thiết kế riêng; thêm một broker đơn lẻ không mặc nhiên loại bỏ SPOF.
+
+Tài liệu tham khảo để nhóm đối chiếu khi viết báo cáo: [Enterprise Integration Patterns — Message Routing](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageRoutingIntro.html), [IBM — Application Integration](https://www.ibm.com/think/topics/application-integration), [Microsoft — Retry pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/retry). Các nguồn này hỗ trợ lý thuyết, không thay bằng chứng demo của nhóm.
+
+## 5. Đếm kết nối đúng phạm vi
+
+`N` là số **ứng dụng nghiệp vụ**, không gồm Hub, Postman hoặc script kiểm tra. Bảng thực tế đếm quan hệ gọi có hướng đã triển khai; một lời gọi HTTP và phản hồi không đếm thành hai quan hệ.
+
+| Demo | P2P: các quan hệ gọi | Hub: các quan hệ gọi |
 |---|---|---|
-| `TC-01` | **P2P (3 hệ thống):** Academic gọi trực tiếp LMS và Finance | Cả 3 DB đều có dữ liệu; Academic phải tự map schema của LMS và Finance; log rải rác. |
-| `TC-02` | **Hub-and-Spoke (3 hệ thống):** Academic gửi 1 event lên Hub `:8000` | Hub chuyển đổi schema & định tuyến sang LMS + Finance; ghi log tập trung tại `hub_logs.db`. |
-| `TC-03a` | **Mở rộng Notification trên P2P:** Bắt buộc sửa mã nguồn Academic (và/hoặc Finance) | Ghi nhận rõ file, hàm và số dòng code phải sửa ở Academic/Finance để nối tới `:8004/notify`. |
-| `TC-03b` | **Mở rộng Notification trên Hub:** Chỉ sửa cấu hình/mapper trong Hub | **0 dòng code bị sửa** ở Academic, LMS, Finance; chỉ thêm route + transformer tại Hub. |
-| `TC-04` | **Lỗi bắt buộc (SPOF):** Tạm ngừng Integration Hub `:8000` khi 4 app vẫn chạy | Academic báo lỗi kết nối Hub (`ConnectionRefused`/`503`), LMS/Finance/Notification không nhận được tin dù vẫn sống -> chứng minh SPOF. |
-| `TC-05` | **Lỗi bổ sung (Tắt Finance `:8003`):** So sánh P2P vs Hub | Ở Hub, mở 1 endpoint/log duy nhất của Hub thấy ngay LMS thành công & Finance lỗi; ở P2P phải kiểm tra log từng ứng dụng. |
+| 3 app | Academic → LMS, Academic → Finance: **2** | Academic → Hub, Hub → LMS, Hub → Finance: **3** |
+| 4 app | Thêm Academic → Notification: **3** | Thêm Hub → Notification: **4** |
+| Một nguồn đến N−1 đích | **N−1**, tăng tuyến tính | **N**, tăng tuyến tính |
 
-### 2.4 Bảng phân tích số kết nối (Thực tế vs Lý thuyết tổng quát)
+Với **mô hình lý thuyết đủ mọi cặp**, P2P có `N(N−1)/2` kênh không hướng, hoặc `N(N−1)` cung nếu đếm hai chiều riêng. Hub có `N` kênh ứng dụng–Hub, hoặc `2N` cung nếu cũng đếm hai chiều riêng. P2P đủ cặp tăng bậc hai, **không phải cấp số nhân**. Chỉ so các số dùng cùng quy ước đếm và ghi rõ khi chuyển từ demo có hướng sang mô hình kênh lý thuyết.
 
-| Quy mô hệ thống | P2P (Luồng 1 chiều từ Academic) | P2P (Lý thuyết đủ cặp $N(N-1)$ kết nối có hướng / $\frac{N(N-1)}{2}$ kênh) | Hub-and-Spoke (Kết nối tới Hub) | Thành phần phải sửa khi thêm hệ thống |
-|---|---|---|---|---|
-| **3 hệ thống** (Academic, LMS, Finance) | 2 kết nối (hoặc 3 nếu Finance -> LMS) | 3 kênh (6 kết nối có hướng) | **3 kết nối** (1 vào Hub, 2 từ Hub ra) | — |
-| **4 hệ thống** (+ Notification) | 3 kết nối (hoặc 4–5 nếu đa nguồn) | 6 kênh (12 kết nối có hướng) | **4 kết nối** (+1 từ Hub ra Notification) | **P2P:** Sửa code Academic/Finance<br>**Hub:** Chỉ sửa cấu hình/adapter tại Hub |
-| **Tổng quát $N$ hệ thống** | $N - 1$ (nếu 1 nguồn phát) | $O(N^2)$ | **$O(N)$** ($N$ kết nối) | **P2P:** Phân tán nhiều app<br>**Hub:** Tập trung 1 điểm |
+Kết luận demo: P2P một nguồn có ít quan hệ hơn Hub. Lợi ích Hub quan sát được nằm ở vị trí mapping/routing, quản trị và phạm vi thay đổi; demo này không chứng minh mọi P2P đều tăng bậc hai hoặc Hub luôn nhanh hơn.
+
+Một đăng ký bình thường không retry có 2/3 request liên dịch vụ ở P2P ba/bốn app, 3/4 ở Hub. Không tính request Postman → Academic, health check, GET đối soát hay phản hồi. Nếu bổ sung retry thì đếm riêng số lần gửi; không gọi request là số kết nối TCP.
+
+## 6. Trạng thái và lỗi một phần
+
+Academic lưu đăng ký ở `PENDING` trước khi gửi. Tất cả đích bật thành công: `SUCCESS`; một phần thành công: `PARTIAL`; không đích nào thành công hoặc không tới được Hub: `FAILED`. Trạng thái này mô tả **tích hợp**, không tự xác nhận hoàn tất đăng ký/học phí theo quy trình thương mại.
+
+Khi Finance lỗi, LMS và Notification vẫn được thử gọi trong cả hai kiến trúc. Dữ liệu đã lưu không tự rollback; response/log phản ánh đúng phần thành công. Khi Hub dừng, Academic vẫn có thể lưu yêu cầu rồi trả lỗi tích hợp; các đích không nhận sự kiện mới. Chỉ bật lại dịch vụ chưa có nghĩa đã gửi lại dữ liệu thiếu.
+
+Mỗi đích chống lặp bằng mã định danh và ràng buộc unique. Cùng event/cùng payload trả bản ghi cũ; cùng event/khác payload trả xung đột. Không diễn giải là bảo đảm exactly-once cho toàn hệ thống.
+
+## 7. Bằng chứng và điều kiện đạt
+
+- Mỗi ca có cấu hình, dữ liệu đầu vào, response, log và dữ liệu trước/sau liên kết cùng ID; ảnh chỉ là một phần bằng chứng.
+- Lưu baseline ba app **trước khi** viết thêm adapter Notification. Đối chiếu cả mã/cấu hình của phiên bản trước và sau; có thể dùng snapshot nếu chưa có commit phù hợp. Không tự tạo commit/tag trong lần chỉnh kế hoạch này.
+- Nếu mở rộng Hub thực tế phải sửa Academic thì ghi đúng và giải thích nguyên nhân; không ép kết quả 0 dòng. Tách mã của dịch vụ Notification mới khỏi mã tích hợp phải sửa.
+- Nghiệm thu cuối khi đủ yêu cầu đề và bốn nhóm sản phẩm; các đường dẫn/phiên bản/số liệu khớp nhau, người khác chạy lại được. Sản phẩm dự kiến không được ghi thành sản phẩm đã chạy đạt.
