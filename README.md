@@ -4,7 +4,9 @@
 
 Nhóm 3 người xây dựng mô hình đăng ký học phần với Academic, LMS và Finance; chạy cùng một nghiệp vụ qua hai kiến trúc, sau đó bổ sung Notification và kiểm tra lỗi Hub.
 
-**Tình trạng:** đã có khung thư mục và tài liệu thiết kế/kế hoạch. Các đường dẫn service, script và test dưới đây là sản phẩm sẽ triển khai; chưa được coi là mã chạy được. Việc cập nhật tài liệu không đồng nghĩa đã nghiệm thu code.
+**Tình trạng:** đã dựng cây thư mục, module Python/TODO, JSON/Postman mẫu, khung test/evidence/báo cáo và hướng dẫn theo thành viên. Backend chưa triển khai; các hàm/script demo chủ động báo chưa cài đặt. Công cụ phân tích lịch và kiểm tra cấu trúc dùng được; không thay bằng chứng chạy demo.
+
+**Bắt đầu tại:** [bản đồ cấu trúc](docs/CAU_TRUC_DU_AN.md) và [hướng dẫn TV1/TV2/TV3](docs/HUONG_DAN_BAT_DAU.md).
 
 - Lịch ban đầu: 28/11–08/12/2026; kế hoạch điều chỉnh ngày 29/11/2026.
 - 08/12 là mốc nội bộ kế thừa từ kế hoạch trước. Hai ảnh đề chưa xác nhận hạn nộp chính thức; TV1 xác minh ở M01 và điều chỉnh lịch nếu cần.
@@ -47,31 +49,31 @@ Chế độ cấu hình dự kiến thống nhất: `ARCH=P2P` hoặc `ARCH=HUB`
 
 ## 4. Kế hoạch và cách theo dõi
 
-- [Excel theo dõi chính](plan/IMPLEMENTATION_PLAN.xlsx): hai sheet `KeHoachChiTiet` và `TongHopPhanCong`; có mã việc, chủ trì, review, ưu tiên, trạng thái, lịch, giờ ước tính, phụ thuộc, nghiệm thu và bằng chứng.
+- [Excel theo dõi chính](plan/IMPLEMENTATION_PLAN.xlsx): ba sheet `KeHoachChiTiet`, `TongHopPhanCong`, `DieuPhoiTienDo`; có ưu tiên từng việc, giờ chủ trì/review/chuẩn bị, đầu vào bắt đầu/nghiệm thu, công việc song song, cách xử lý trễ và ngày thực tế.
 - [CSV UTF-8 BOM](plan/IMPLEMENTATION_PLAN.csv): cùng các dòng công việc, dùng để nhập Sheets/Excel.
 - [Markdown](plan/IMPLEMENTATION_PLAN.md): cùng dữ liệu công việc, thêm mốc và hướng dẫn đọc.
 - [Phân tích yêu cầu](docs/PHAN_TICH_YEU_CAU_CHU_DE_5.md), [phân công](docs/PHAN_CONG_CONG_BANG.md), [ma trận test](docs/TEST_MATRIX.md), [đề cương báo cáo](report/DE_CUONG_BAO_CAO.md).
 
-P0 là công việc trực tiếp phục vụ yêu cầu/mốc nghiệm thu; P1 là công việc hỗ trợ nhóm đã chọn cho bản demo; P2 là tùy chọn. P0/P1 đều nằm trong kế hoạch cơ sở. Ưu tiên không phải mức độ khó và không thay thế việc ước lượng giờ.
+P0 là đầu việc mở đường hoặc bảo vệ mốc đang cần; P1 vẫn cần hoàn thành nhưng có thể xếp lại theo đầu vào/khả dụng; P2 là tùy chọn. P0/P1 đều thuộc cơ sở. Ưu tiên không phân loại độ khó hay yêu cầu đề. P1 đang chặn mốc có thể tạm nâng P0 kèm lý do; từng việc có giải thích riêng.
 
-Giờ là công sức dự kiến cho từng người, gồm code, kiểm tra và sửa lỗi thông thường. Giờ ở dòng ALL tính cho **mỗi** thành viên; tổng công sức nhóm phải nhân phần ALL với 3. Không kết luận công bằng dựa vào số dòng bằng nhau. Rà soát lại giờ ở M03.
+Công sức gồm giờ chủ trì, review chéo và việc chung. Giờ chuẩn bị nằm trong giờ chủ trì, không cộng thêm; giờ review tính cho reviewer. Dòng ALL tính giờ cho mỗi thành viên, tổng nhóm tính đủ ba người. Rà tải mỗi ngày và ở M03; không chỉ so số dòng công việc. OPT01 nếu làm chia 0,5 giờ/người, tách khỏi cơ sở.
 
-Excel là bản theo dõi chính; khi đổi chủ trì, lịch, trạng thái hoặc nội dung, cập nhật CSV/Markdown trong cùng lần bàn giao. Không sửa tay các công thức tổng hợp. Ô ngày rà soát ở `TongHopPhanCong!B2` điều khiển số việc quá hạn; cập nhật khi họp tiến độ. Chỉ đánh dấu hoàn thành khi có bằng chứng và người review xác nhận.
+Excel là bản theo dõi chính; khi đổi chủ trì, lịch, trạng thái hoặc nội dung, cập nhật CSV/Markdown trong cùng lần bàn giao. Không sửa tay các công thức tổng hợp. Ô ngày rà soát ở `TongHopPhanCong!B2` điều khiển số việc quá hạn; cập nhật khi họp tiến độ. Chỉ đánh dấu hoàn thành khi có bằng chứng và người review xác nhận; điền ngày thực tế, giữ ngày mục tiêu để đối chiếu. Cột giai đoạn không phải rào chắn tuần tự. Chi tiết [điều phối](docs/DIEU_PHOI_CONG_VIEC.md) và [sáu kịch bản giả định](plan/SCHEDULE_ANALYSIS.md).
 
 ## 5. Mốc nghiệm thu nội bộ
 
 | Mốc | Ngày dự kiến | Bàn giao |
 |---|---|---|
 | M01 | 29/11 | Chốt phạm vi, contract dự thảo, interface và xác minh hạn nộp |
-| M02 | 01/12 | Bốn ứng dụng chạy độc lập và test nghiệp vụ cơ bản |
-| M03 | 03/12 | P2P/Hub ba ứng dụng; lưu phiên bản trước mở rộng |
-| M04 | 04/12 | Cả hai cách thêm Notification; đủ diff và đối soát |
+| M02 | 01/12 | Mục tiêu tổng hợp bốn app độc lập; không chặn viết Hub/client theo contract |
+| M03 | 03/12 | Mục tiêu tổng hợp hai baseline; mỗi nhánh đã nghiệm thu/lưu snapshot được mở rộng độc lập |
+| M04 | 04/12 | Tổng hợp mở rộng/diff/đối soát; ca lỗi mỗi nhánh không cần đợi mốc chung |
 | — | 05/12 | Kiểm thử lỗi, môi trường cài đặt và README dùng được |
 | M05 | 06/12 | Cài sạch, chạy chéo và ghi nhận lỗi thực tế |
 | M06 | 07/12 | Báo cáo/gói nộp đã kiểm tra và tập bảo vệ |
 | — | 08/12 | Dự phòng và nộp theo hạn/kênh đã xác nhận |
 
-## 6. Cấu trúc dự kiến
+## 6. Cấu trúc thư mục đã dựng
 
 ```text
 plan/         # Excel, CSV và Markdown của cùng một kế hoạch
@@ -84,17 +86,34 @@ scripts/      # Chạy/dừng/reset, E2E và đối soát
 tests/        # Test service, mapper, logger và E2E theo kiến trúc
 postman/      # Collection P2P/Hub và environment
 evidence/     # Request/response, log, snapshot và bằng chứng theo TC
-report/       # Đề cương, nội dung báo cáo và PDF cuối
+report/       # Đề cương, chapter riêng, phần bàn giao và bản tổng khung
+runtime/      # README; dữ liệu chạy được sinh và ignore khi triển khai
 ```
 
 ## 7. Hướng dẫn chạy sẽ hoàn thiện ở GUIDE01
 
 README phải có lệnh đã thử thực tế cho: tạo venv/cài dependencies; nạp/reset dữ liệu; khởi chạy cả bốn cấu hình; gửi đăng ký mẫu; xem dữ liệu/log; dừng riêng Hub/Finance; chạy pytest; dừng cụm và xử lý cổng bận. Mỗi lệnh kèm kết quả kỳ vọng và môi trường đã kiểm tra.
 
-Hiện chưa có service/script để kiểm chứng các lệnh này. Không dùng tài liệu kế hoạch thay cho hướng dẫn demo đã chạy được. GUIDE01 hoàn thành ngày 05/12, trước buổi cài sạch M05.
+Đã có file khung cho service/script nhưng chưa có backend hoạt động để kiểm chứng lệnh demo. `scripts/analyze_plan.py` chỉ mô phỏng lịch; `scripts/check_structure.py` chỉ kiểm tra cấu trúc/cú pháp. Khung runner chỉ dùng được `--help`, chạy demo sẽ báo NotImplementedError. Không dùng tài liệu kế hoạch thay cho hướng dẫn demo đã chạy được. GUIDE01 hoàn thành ngày 05/12, trước buổi cài sạch M05.
 
 ## 8. Làm việc nhóm
 
 Mỗi module có một người chủ trì sửa tệp. Review chéo bằng diff và chạy thử; đổi API phải cập nhật contract, test và các bên gọi. Mỗi người viết unit/E2E cho phần mình, TV3 chỉ ghép khung chạy. TV3 tổng hợp báo cáo từ nội dung từng người để tránh cùng sửa một tệp.
 
 Có thể dùng nhánh `feat/`, `test/`, `docs/` theo quy ước nhóm; việc tạo commit, tag, push hoặc nộp được thực hiện khi người dùng/nhóm chủ động yêu cầu. **Lần chỉnh sửa kế hoạch này chỉ thay đổi tệp cục bộ, không tự commit hoặc push.**
+
+## 9. Điều phối khi xong sớm hoặc bị chậm
+
+Ngày mục tiêu không cấm làm sớm. FS đủ thì kéo việc lên khi người nhận rảnh; với đầu vào nghiệm thu chưa đủ, chỉ làm phần Giờ chuẩn bị đã ghi. Client/mapper có thể dùng stub để phát triển, E2E vẫn phải chạy thật. EXTP chỉ chờ baseline E2EP và Notification; EXTH chỉ chờ baseline E2EH và Notification. M03/M04 không khóa các nhánh độc lập.
+
+Mô phỏng dùng giả định 4 giờ/người/ngày, gồm review/họp và tính cả cuối tuần; cần chốt theo lịch học. Readiness trong Excel cập nhật theo trạng thái, nhưng ngày dự báo/kịch bản là snapshot, không tự xếp lại khi sửa ô. Đồng bộ CSV rồi chạy `python scripts/analyze_plan.py` để có báo cáo mới; script không sửa Excel/target/trạng thái hay Git. Khi có nguy cơ chậm, cập nhật dự báo/phần còn lại, tiếp tục việc độc lập, nâng ưu tiên phần đang chặn và bỏ OPT01 trước. Không tự dời hạn giảng viên.
+
+## 10. Kiểm tra cấu trúc hiện tại
+
+```powershell
+python scripts/check_structure.py
+python -m unittest discover -s tests -p test_plan_schedule.py -v
+python scripts/run_cluster.py --help
+```
+
+Các lệnh trên không chạy nghiệp vụ. File test mới chỉ là TODO, seed/collection còn trống và case evidence Chưa chạy; không ghi chúng thành kết quả đã đạt. Danh mục file theo chủ trì/mã việc ở docs/PROJECT_STRUCTURE.json.

@@ -13,7 +13,8 @@ env/
 *.sqlite
 *.sqlite3
 *.log
-runtime/
+runtime/*
+!runtime/README.md
 logs/
 
 # OS & Editors
@@ -28,3 +29,8 @@ Thumbs.db
 tmp/
 dist/
 build/
+
+# Local environment configuration
+.env
+.env.*
+!.env.example

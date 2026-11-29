@@ -1,0 +1,35 @@
+{
+  "info": {
+    "name": "Chủ đề 05 — P2P — KHUNG",
+    "description": "TV1: chưa có request/assertion. Bổ sung khi service và contract được chốt; không phải collection đã chạy đạt.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [],
+  "variable": [
+    {
+      "key": "academic_url",
+      "value": "http://127.0.0.1:8001",
+      "type": "string"
+    },
+    {
+      "key": "lms_url",
+      "value": "http://127.0.0.1:8002",
+      "type": "string"
+    },
+    {
+      "key": "finance_url",
+      "value": "http://127.0.0.1:8003",
+      "type": "string"
+    },
+    {
+      "key": "notification_url",
+      "value": "http://127.0.0.1:8004",
+      "type": "string"
+    },
+    {
+      "key": "hub_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    }
+  ]
+}

@@ -84,3 +84,9 @@ Mỗi đích chống lặp bằng mã định danh và ràng buộc unique. Cùn
 - Lưu baseline ba app **trước khi** viết thêm adapter Notification. Đối chiếu cả mã/cấu hình của phiên bản trước và sau; có thể dùng snapshot nếu chưa có commit phù hợp. Không tự tạo commit/tag trong lần chỉnh kế hoạch này.
 - Nếu mở rộng Hub thực tế phải sửa Academic thì ghi đúng và giải thích nguyên nhân; không ép kết quả 0 dòng. Tách mã của dịch vụ Notification mới khỏi mã tích hợp phải sửa.
 - Nghiệm thu cuối khi đủ yêu cầu đề và bốn nhóm sản phẩm; các đường dẫn/phiên bản/số liệu khớp nhau, người khác chạy lại được. Sản phẩm dự kiến không được ghi thành sản phẩm đã chạy đạt.
+
+## 8. Tổ chức thực hiện không ép thứ tự giai đoạn
+
+Ưu tiên P0/P1 là quyết định điều phối của nhóm, không thay phân loại yêu cầu đề. Các ứng dụng/client/mapper/logger có thể phát triển theo contract ở những nhánh độc lập; nghiệm thu E2E cần dịch vụ thật. Baseline được lưu riêng trong E2EP/E2EH trước khi mở rộng từng nhánh; M03 chỉ tổng hợp hai baseline. Mỗi nhánh có thể tiếp tục test lỗi khi đã sẵn sàng, không chờ mốc M04.
+
+Kế hoạch tách đầu vào để bắt đầu, đầu vào để nghiệm thu và phần chuẩn bị được phép làm sớm. Giờ review tính riêng để cân tải. Các kịch bản xong sớm/tăng giờ/chờ bàn giao là mô phỏng kế hoạch; không được dùng như kết quả thực nghiệm của hệ thống. Xem [điều phối](DIEU_PHOI_CONG_VIEC.md) và [phân tích lịch](../plan/SCHEDULE_ANALYSIS.md).
