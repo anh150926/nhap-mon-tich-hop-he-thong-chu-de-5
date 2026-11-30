@@ -2,6 +2,12 @@
 
 **Chủ trì:** TV1. **Mã việc:** CFG01.
 
-`config.py`: môi trường/cổng/runtime; `http_client.py`: timeout và lỗi; `logger.py`: log cục bộ. Chốt interface sớm để TV2/TV3 dùng. Không đặt schema LMS/Finance hoặc công thức học phí vào common. `.env.example` chưa tự nạp; không xem việc có tệp là đã hỗ trợ cấu hình.
+`config.py`: kiểm tra ARCH/cờ Notification, URL, timeout và runtime; `http_client.py`: gửi đúng một POST, không tự retry/chuyển hướng, chuẩn hóa lỗi; `logger.py`: JSON log stderr có event_id/timestamp. Không đặt schema LMS/Finance hoặc công thức học phí vào common.
 
-Các tệp khung không chứng minh đầu việc đã hoàn thành. Contract chính nằm ở [API_CONTRACT.md](../docs/API_CONTRACT.md).
+`load_settings()` đọc biến môi trường, không tự nạp `.env`. Đường dẫn tương đối tính từ gốc dự án; không tạo DB/thư mục lúc import. `*_BASE_URL` tương thích code TV2, là alias của `*_URL`; đặt cả hai khác nhau sẽ báo lỗi cho URL được nạp. Ở ARCH=HUB chỉ nạp URL Academic/Hub, không đọc hay kiểm tra URL đích. `DEMO_DATA_DIR` ưu tiên hơn `RUNTIME_DIR`; nếu không đặt thì suy ra profile từ ARCH/cờ Notification. Hub chờ mặc định 8 giây; từng đích chờ 2 giây. Đây là connect/read timeout của thư viện HTTP, không phải giới hạn tuyệt đối cho toàn giao dịch.
+
+`post_json(url, payload, timeout_seconds)` trả `status`, `http_status`, `error`, `duration_ms`, `body`. Không có HTTP response thì http_status=null; lỗi TIMEOUT/CONNECTION_ERROR/REQUEST_ERROR. HTTP lỗi giữ mã thật và đọc error.code nếu có. Response 2xx không phải JSON object bị đánh dấu INVALID_RESPONSE; client nghiệp vụ kiểm tra ID/trạng thái tiếp. Hub TV2 dùng `HUB_TARGET_TIMEOUT`; khi đổi timeout, đặt biến này bằng `TARGET_TIMEOUT_SECONDS` và tăng `HUB_TIMEOUT_SECONDS` theo ngân sách ba đích cộng dự phòng.
+
+Kiểm tra: `python -m pytest tests/test_common.py -q`. Bàn giao và giới hạn: [TV1 ngày 01/12](../docs/BAN_GIAO_TV1_20261201.md). Contract chính: [API_CONTRACT.md](../docs/API_CONTRACT.md).
+
+Để tránh mỗi service ghi một thư mục mặc định khác nhau, dot-source `Set-DemoProfile.ps1 -Profile p2p_3app` (hoặc hub_3app) trong từng terminal. Script đặt URL và cả alias, đường dẫn runtime/DB tuyệt đối, seed và timeout; hỗ trợ BasePort cho cụm kiểm thử tách cổng. Không start/reset/kill dịch vụ. Bốn profile đã kiểm tra cấu hình, nhưng profile 4app chưa có nghĩa code mở rộng đã cài. Xem [hướng dẫn ghép nối](../docs/HUONG_DAN_GHEP_NOI.md).
