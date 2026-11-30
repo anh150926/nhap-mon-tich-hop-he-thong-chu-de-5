@@ -1,13 +1,30 @@
-# services/academic
+# Academic — TV1
 
-**Chủ trì:** TV1. **Mã việc:** ACA01.
+Đã cài `ACA01`, baseline client `P2P01` và `CLI01`; cần reviewer xác nhận trước nghiệm thu. DB riêng, tự sinh UUID, không tính học phí và không đọc DB các dịch vụ khác.
 
-- `app.py`: tạo FastAPI, nhận/trả HTTP và health trên cổng 8001.
-- `schemas.py`: DTO/validation riêng.
-- `repository.py`: lưu/truy vấn SQLite, ràng buộc chống trùng.
+- `GET /health`: trạng thái dịch vụ và ARCH.
+- `POST /registrations`: chỉ nhận student_id/course_code/semester. Kiểm tra danh mục, lưu PENDING rồi gửi tích hợp; 201/SUCCESS, 200/PARTIAL, 502/FAILED; Hub không kết nối được/hết thời gian chờ trả 503/FAILED.
+- `GET /registrations?event_id=...&registration_id=...`: trả items, có event gốc và kết quả từng đích.
+- Đăng ký trùng cùng SV/môn/kỳ trả 409/REGISTRATION_EXISTS kèm ID cũ, không gửi lại. Sai dữ liệu trả 422/VALIDATION_ERROR, không tạo đăng ký hay gọi đích.
 
-Academic sở hữu hai client; tách validate/lưu đăng ký khỏi gọi tích hợp. P2P map trong p2p_client; chế độ Hub chỉ biết URL/contract Hub.
+Startup nhập trường students/courses của seed vào catalog Academic. Danh mục kỳ học độc lập qua ACADEMIC_SEMESTERS, mặc định 2026-1 và 2026-2. Baseline cho phép mọi học phần trong danh mục ở mỗi kỳ này; không xử lý lịch mở lớp. Bảng tuition_rates không được Academic đọc để quyết định kỳ/tính tiền. Event đã lưu giữ snapshot tên/tín chỉ/người nhận tại lúc đăng ký, không đổi theo seed sau này.
 
-Bắt đầu bằng contract và unit test theo ca đã ghi. Hàm `create_app()` hiện chủ động báo chưa cài đặt, không có endpoint trả thành công giả. DB/log được sinh khi triển khai runner/repository, không tạo DB rỗng để coi là đã hoàn thành.
+Chạy từ thư mục dự án trong PowerShell:
 
-Các tệp khung không chứng minh đầu việc đã hoàn thành. Contract chính nằm ở [API_CONTRACT.md](../../docs/API_CONTRACT.md).
+```powershell
+$env:ARCH = 'P2P'
+$env:ENABLE_NOTIFICATION = '0'
+./.venv/Scripts/python.exe -m uvicorn services.academic.app:app --host 127.0.0.1 --port 8001
+```
+
+Đổi ARCH sang HUB và khởi động Hub ở terminal riêng để dùng đường Hub. Cấu hình đọc lúc tạo app; đổi môi trường thì khởi động lại app. Các biến và alias xem common/README.md. Đây là app thật; nếu đích chưa chạy thì trả kết quả lỗi thực tế, không giả SUCCESS. Chạy test API bằng TestClient cần dùng `with TestClient(create_app(...))` để startup nạp catalog.
+
+Ở ARCH=HUB, app chỉ nạp Hub client khi dispatch và không đọc URL đích. Client Hub chỉ kiểm tra envelope/deliveries và tổng hợp trạng thái, không giữ danh sách route/cờ bật Notification. Điều kiện đủ các đích nghiệp vụ được kiểm tra phía Hub/E2E; thay route ở Hub không yêu cầu sửa danh sách target tại Academic.
+
+Kiểm tra:
+
+```powershell
+./.venv/Scripts/python.exe -m pytest tests/test_academic.py tests/test_p2p_client.py tests/test_hub_client.py tests/test_academic_http.py -q
+```
+
+Chưa có adapter Notification trong P2P; bật ENABLE_NOTIFICATION=1 ở P2P sẽ báo cấu hình chưa hỗ trợ, giữ EXTP cho sau baseline. HTTP smoke hiện chỉ có Academic/LMS/Hub thật và Finance không chạy; chưa thay baseline E2EP/E2EH có đủ ba ứng dụng. Khi Finance/Hub ngừng rồi chạy lại không có tự động gửi bù. Crash giữa lưu PENDING và lưu kết quả có thể để lại PENDING; không có replay tự động.

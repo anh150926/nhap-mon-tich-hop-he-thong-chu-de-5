@@ -1,1 +1,1 @@
-"""Academic — TV1; khung ứng dụng độc lập."""
+"""Academic — TV1; registration API and baseline P2P/Hub clients."""
