@@ -8,7 +8,7 @@ Cây thư mục đã được tạo; các hàm backend mới chỉ báo NotImple
 
 ## 2. TV1
 
-1. Chốt common/config.py, http_client.py, logger.py và cấu hình mẫu; bàn giao interface cho TV2/TV3.
+1. Chủ trì API01: chốt request/response, ID, trạng thái lỗi, interface logger và ví dụ JSON; TV2 xác nhận phía Hub/LMS ở M01, TV3 review chính. Sau đó chốt common/config.py, http_client.py, logger.py và cấu hình mẫu để bàn giao TV2/TV3.
 2. Làm services/academic: schemas/repository/app, kiểm tra đăng ký và tạo event đủ dữ liệu.
 3. Viết p2p_client/hub_client theo contract; TV2/TV3 có thể làm nhánh riêng song song. Không đặt công thức tiền trong Academic.
 4. Tự viết test Academic/P2P; E2EP chạy thật và lưu baseline P2P trước EXTP. Thêm adapter Notification sau baseline, không dựng sẵn code rồi chỉ bật cờ làm bằng chứng.
@@ -16,11 +16,11 @@ Cây thư mục đã được tạo; các hàm backend mới chỉ báo NotImple
 
 ## 3. TV2
 
-1. Chủ trì API01, chốt interface Hub logger với TV3.
+1. Xác nhận contract phía Hub/LMS và interface logger với TV1/TV3 ở M01; TV1 chủ trì ghi/chốt API01, TV3 review chính.
 2. Làm services/lms và hub/app/router/transformers/routes. Mapper chỉ cần contract; không đợi router xong. Một người vẫn phải xếp thời gian riêng.
 3. Ghép logger TV3, Academic client TV1 và dịch vụ thật trước E2EH.
 4. Lưu baseline Hub rồi mới thêm route/mapper Notification ở EXTH; tự viết test Hub/mở rộng/lỗi Hub/Finance.
-5. Viết chương 3–4, nhận phần P2P TV1; chốt môi trường và câu hỏi bảo vệ.
+5. Viết chương 3–4, nhận phần P2P TV1; chốt môi trường và câu hỏi bảo vệ. Review chính ACA01, CLI01 và REP03 theo kế hoạch; tập trung nghiệp vụ/ID, timeout/trạng thái và sequence khớp evidence.
 
 ## 4. TV3
 

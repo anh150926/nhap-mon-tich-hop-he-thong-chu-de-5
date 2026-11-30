@@ -1,6 +1,6 @@
 # API contract — dự thảo để nhóm chốt ở API01
 
-Ngày soạn: 29/11/2026. Đây là thiết kế dự kiến, chưa xác nhận service đã được triển khai. TV2 chủ trì; reviewer chính theo cột Kiểm tra chéo của kế hoạch. Các bên dùng xác nhận phần liên quan trước khi đổi contract; phải cập nhật các client, mapper, test và Postman tương ứng.
+Ngày soạn: 29/11/2026. Đây là thiết kế dự kiến, chưa xác nhận service đã được triển khai. Phân công cập nhật 30/11/2026: TV1 (nhóm trưởng) chủ trì; TV3 review chính theo kế hoạch, TV2 xác nhận phía Hub/LMS ở M01. Các bên dùng xác nhận phần liên quan trước khi đổi contract; phải cập nhật các client, mapper, test và Postman tương ứng.
 
 ## 1. Quy ước chung
 

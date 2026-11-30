@@ -175,8 +175,8 @@ Bài tập lơn nhập môn tích hợp hệ thống/
 
 | Thành viên | Nơi sửa chính | Phần test/tài liệu |
 |---|---|---|
-| TV1 | common/, services/academic/ | test_academic, test_e2e_p2p, Postman P2P, chương 1–2, phần P2P gửi chương 4 |
-| TV2 | services/lms/, hub/app.py, router.py, transformers.py, routes.json | test_lms, test_transformers, test_e2e_hub, Postman Hub, chương 3–4 |
+| TV1 | docs/API_CONTRACT.md, data/examples/, common/, services/academic/ | test_academic, test_e2e_p2p, Postman P2P, chương 1–2, phần P2P gửi chương 4 |
+| TV2 | services/lms/, hub/app.py, router.py, transformers.py, routes.json | test_lms, test_transformers, test_e2e_hub, Postman Hub, chương 3–4; review ACA01/CLI01/REP03 |
 | TV3 | services/finance/, services/notification/, hub/logger.py, scripts/ và fixture | test_finance/notification/hub_logger/idempotency, seed, README, chương 5–6, báo cáo tổng |
 
 Reviewer và ưu tiên theo Implementation Plan. Mỗi tệp có chủ trì; hỗ trợ qua phần việc được bàn giao rõ. Hướng dẫn từng bước: [HUONG_DAN_BAT_DAU.md](HUONG_DAN_BAT_DAU.md).

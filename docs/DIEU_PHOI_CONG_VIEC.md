@@ -55,11 +55,11 @@ Song song là nhiều người làm các việc độc lập, hoặc chuyển sa
 
 ## 6. Công sức và sức chứa
 
-Tổng hợp Excel tính giờ chủ trì + review chéo + giờ công việc chung; mỗi thành viên đều tham gia code, tích hợp, test, review và tài liệu. Một dòng có reviewer chính; các góp ý thêm có thể làm trong checklist nhóm. Giờ review đã được dự trù, không coi là công việc miễn phí.
+Tổng hợp Excel tính giờ chủ trì + review chéo + giờ công việc chung; mỗi thành viên đều tham gia code, tích hợp, test, review và tài liệu. Một dòng có reviewer chính; các góp ý thêm có thể làm trong checklist nhóm. Giờ review đã được dự trù, không coi là công việc miễn phí. TV1 (nhóm trưởng) chủ trì thêm API01 để chịu trách nhiệm contract và thiết kế tích hợp chung. TV2 nhận review ACA01 (0,75 giờ), CLI01 (0,25 giờ) và REP03 (0,5 giờ). ACA01 thêm 0,25 giờ review để đối chiếu contract do TV1 thiết kế với validation, ID và trạng thái Academic. Tổng TV1 là 31,25 giờ, TV2 và TV3 cùng 29,75 giờ; nhóm trưởng nhỉnh khoảng 5,04% so với từng bạn. Tổng nhóm là 90,75 người-giờ, tăng 0,25 giờ review; phạm vi tính năng giữ nguyên.
 
 Mô phỏng mặc định **4 giờ/người/ngày**, có cả review/họp, tính tất cả ngày lịch trong giai đoạn. Đây là giả định chưa có lịch học/nghỉ riêng; phải chốt ở M01, không phải yêu cầu mỗi người luôn làm đủ bốn giờ. Nếu khả dụng chỉ 3–3,5 giờ, chạy lại mô phỏng và xử lý rủi ro sớm, không cố nén các việc cùng người vào một thời điểm.
 
-Giờ hiện tại là ước lượng nền, chưa phải giờ đã làm. Khi đã triển khai một phần, cần ước lượng phần còn lại và ghi rõ thay đổi; không lấy “Đang xử lý” mặc định là đã xong 50%. Rà tải mỗi ngày ngắn và tại M03; người đang rảnh hỗ trợ đầu việc đang chặn để ba người duy trì đóng góp tương đương.
+Giờ hiện tại là ước lượng nền, chưa phải giờ đã làm. Khi đã triển khai một phần, cần ước lượng phần còn lại và ghi rõ thay đổi; không lấy “Đang xử lý” mặc định là đã xong 50%. Rà tải mỗi ngày ngắn và tại M03; người đang rảnh hỗ trợ đầu việc đang chặn để giữ tải phù hợp; TV1 dự kiến nhỉnh hơn mỗi bạn khoảng 5,04%, không dồn mọi lỗi phát sinh cho nhóm trưởng.
 
 ## 7. Dùng Excel và báo cáo mô phỏng
 

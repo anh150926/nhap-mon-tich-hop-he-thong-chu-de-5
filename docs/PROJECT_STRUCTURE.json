@@ -71,7 +71,7 @@
     },
     {
       "path": "data/examples/academic_event.json",
-      "owner": "ALL",
+      "owner": "TV1",
       "tasks": [
         "API01"
       ],
@@ -79,7 +79,7 @@
     },
     {
       "path": "data/examples/registration_request.json",
-      "owner": "ALL",
+      "owner": "TV1",
       "tasks": [
         "API01"
       ],
@@ -103,9 +103,11 @@
     },
     {
       "path": "docs/API_CONTRACT.md",
-      "owner": "Theo tài liệu/kế hoạch hiện có",
-      "tasks": [],
-      "kind": "đã có, giữ nguyên"
+      "owner": "TV1",
+      "tasks": [
+        "API01"
+      ],
+      "kind": "tài liệu contract chung"
     },
     {
       "path": "docs/CAU_TRUC_DU_AN.md",

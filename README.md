@@ -10,7 +10,7 @@ Nhóm 3 người xây dựng mô hình đăng ký học phần với Academic, L
 
 - Lịch ban đầu: 28/11–08/12/2026; kế hoạch điều chỉnh ngày 29/11/2026.
 - 08/12 là mốc nội bộ kế thừa từ kế hoạch trước. Hai ảnh đề chưa xác nhận hạn nộp chính thức; TV1 xác minh ở M01 và điều chỉnh lịch nếu cần.
-- TV1 là nhóm trưởng; TV2 và TV3 là ký hiệu chờ thay tên thật của thành viên.
+- TV1 là nhóm trưởng; TV2 và TV3 là ký hiệu chờ thay tên thật của thành viên. TV1 chủ trì thêm API contract; tổng công sức dự kiến 31,25 giờ, nhỉnh khoảng 5,04% so với TV2 và TV3 (cùng 29,75 giờ). Xem [phân công chi tiết](docs/PHAN_CONG_CONG_BANG.md).
 - Form đăng ký được giữ để nhóm tự kiểm tra: https://forms.gle/dAgbeoGXz3dBVdDK7. Tài liệu này không xác nhận Form đã được gửi.
 
 ## 1. Phạm vi và lựa chọn của nhóm
