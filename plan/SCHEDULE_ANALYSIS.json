@@ -1,0 +1,3231 @@
+{
+  "assumptions": {
+    "start_date": "2026-11-29",
+    "hours_per_person_per_day": 4,
+    "work_slot_hours": 0.25,
+    "calendar": "Mọi ngày lịch trong giai đoạn; chưa trừ lịch học/nghỉ riêng",
+    "status": "Giả định khối lượng chưa nghiệm thu còn nguyên; không phải kết quả thực tế",
+    "method": "Heuristic list scheduling; phần việc cá nhân được ngắt để review/họp; không phải nghiệm tối ưu/CPM"
+  },
+  "baseline": {
+    "tasks": [
+      {
+        "id": "ADM01",
+        "owner": "TV1",
+        "reviewer": "TV2",
+        "start": "2026-11-29",
+        "finish": "2026-11-29",
+        "start_slot": 0,
+        "finish_slot": 3,
+        "target": "2026-11-28",
+        "margin_to_own_target_hours": -0.75,
+        "delta_calendar_days": 1
+      },
+      {
+        "id": "M01",
+        "owner": "ALL",
+        "reviewer": "ALL",
+        "start": "2026-11-29",
+        "finish": "2026-11-29",
+        "start_slot": 3,
+        "finish_slot": 5,
+        "target": "2026-11-29",
+        "margin_to_own_target_hours": 2.75,
+        "delta_calendar_days": 0
+      },
+      {
+        "id": "API01",
+        "owner": "TV1",
+        "reviewer": "TV3",
+        "start": "2026-11-29",
+        "finish": "2026-11-29",
+        "start_slot": 5,
+        "finish_slot": 14,
+        "target": "2026-11-29",
+        "margin_to_own_target_hours": 0.5,
+        "delta_calendar_days": 0
+      },
+      {
+        "id": "CFG01",
+        "owner": "TV1",
+        "reviewer": "TV2",
+        "start": "2026-11-29",
+        "finish": "2026-11-30",
+        "start_slot": 14,
+        "finish_slot": 23,
+        "target": "2026-11-29",
+        "margin_to_own_target_hours": -1.75,
+        "delta_calendar_days": 1
+      },
+      {
+        "id": "DAT01",
+        "owner": "TV3",
+        "reviewer": "TV2",
+        "start": "2026-11-29",
+        "finish": "2026-11-30",
+        "start_slot": 14,
+        "finish_slot": 19,
+        "target": "2026-11-30",
+        "margin_to_own_target_hours": 3.25,
+        "delta_calendar_days": 0
+      },
+      {
+        "id": "DOC01",
+        "owner": "TV3",
+        "reviewer": "TV1",
+        "start": "2026-11-29",
+        "finish": "2026-11-30",
+        "start_slot": 5,
+        "finish_slot": 23,
+        "target": "2026-11-30",
+        "margin_to_own_target_hours": 2.25,
+        "delta_calendar_days": 0
+      },
+      {
+        "id": "ACA01",
+        "owner": "TV1",
+        "reviewer": "TV2",
+        "start": "2026-11-30",
+        "finish": "2026-12-01",
+        "start_slot": 23,
+        "finish_slot": 42,
+        "target": "2026-12-01",
+        "margin_to_own_target_hours": 1.5,
+        "delta_calendar_days": 0
+      },
+      {
+        "id": "LMS01",
+        "owner": "TV2",
+        "reviewer": "TV1",
+        "start": "2026-11-30",
+        "finish": "2026-12-01",
+        "start_slot": 23,
+        "finish_slot": 41,
+        "target": "2026-12-01",
+        "margin_to_own_target_hours": 1.75,
+        "delta_calendar_days": 0
+      },
+      {
+        "id": "FIN01",
+        "owner": "TV3",
+        "reviewer": "TV2",
+        "start": "2026-11-30",
+        "finish": "2026-12-01",
+        "start_slot": 23,
+        "finish_slot": 37,
+        "target": "2026-12-01",
+        "margin_to_own_target_hours": 2.75,
+        "delta_calendar_days": 0
+      },
+      {
+        "id": "NOT01",
+        "owner": "TV3",
+        "reviewer": "TV1",
+        "start": "2026-12-02",
+        "finish": "2026-12-03",
+        "start_slot": 53,
+        "finish_slot": 71,
+        "target": "2026-12-01",
+        "margin_to_own_target_hours": -5.75,
+        "delta_calendar_days": 2
+      },
+      {
+        "id": "RUN01",
+        "owner": "TV3",
+        "reviewer": "TV2",
+        "start": "2026-12-01",
+        "finish": "2026-12-01",
+        "start_slot": 35,
+        "finish_slot": 43,
+        "target": "2026-12-01",
+        "margin_to_own_target_hours": 1.25,
+        "delta_calendar_days": 0
+      },
+      {
+        "id": "M02",
+        "owner": "ALL",
+        "reviewer": "ALL",
+        "start": "2026-12-03",
+        "finish": "2026-12-04",
+        "start_slot": 71,
+        "finish_slot": 81,
+        "target": "2026-12-01",
+        "margin_to_own_target_hours": -8.25,
+        "delta_calendar_days": 3
+      },
+      {
+        "id": "LOG01",
+        "owner": "TV3",
+        "reviewer": "TV2",
+        "start": "2026-12-02",
+        "finish": "2026-12-03",
+        "start_slot": 60,
+        "finish_slot": 69,
+        "target": "2026-12-02",
+        "margin_to_own_target_hours": -1.25,
+        "delta_calendar_days": 1
+      },
+      {
+        "id": "E2E00",
+        "owner": "TV3",
+        "reviewer": "TV1",
+        "start": "2026-12-01",
+        "finish": "2026-12-02",
+        "start_slot": 41,
+        "finish_slot": 50,
+        "target": "2026-12-02",
+        "margin_to_own_target_hours": 3.5,
+        "delta_calendar_days": 0
+      },
+      {
+        "id": "P2P01",
+        "owner": "TV1",
+        "reviewer": "TV2",
+        "start": "2026-12-01",
+        "finish": "2026-12-02",
+        "start_slot": 41,
+        "finish_slot": 58,
+        "target": "2026-12-02",
+        "margin_to_own_target_hours": 1.5,
+        "delta_calendar_days": 0
+      },
+      {
+        "id": "HUB01",
+        "owner": "TV2",
+        "reviewer": "TV1",
+        "start": "2026-12-01",
+        "finish": "2026-12-02",
+        "start_slot": 37,
+        "finish_slot": 55,
+        "target": "2026-12-02",
+        "margin_to_own_target_hours": 2.25,
+        "delta_calendar_days": 0
+      },
+      {
+        "id": "MAP01",
+        "owner": "TV2",
+        "reviewer": "TV3",
+        "start": "2026-11-29",
+        "finish": "2026-12-02",
+        "start_slot": 14,
+        "finish_slot": 55,
+        "target": "2026-12-03",
+        "margin_to_own_target_hours": 6.25,
+        "delta_calendar_days": -1
+      },
+      {
+        "id": "CLI01",
+        "owner": "TV1",
+        "reviewer": "TV2",
+        "start": "2026-12-02",
+        "finish": "2026-12-02",
+        "start_slot": 56,
+        "finish_slot": 63,
+        "target": "2026-12-03",
+        "margin_to_own_target_hours": 4.25,
+        "delta_calendar_days": -1
+      },
+      {
+        "id": "DUP01",
+        "owner": "TV3",
+        "reviewer": "TV2",
+        "start": "2026-12-03",
+        "finish": "2026-12-04",
+        "start_slot": 66,
+        "finish_slot": 86,
+        "target": "2026-12-03",
+        "margin_to_own_target_hours": -1.5,
+        "delta_calendar_days": 1
+      },
+      {
+        "id": "E2EP",
+        "owner": "TV1",
+        "reviewer": "TV3",
+        "start": "2026-12-02",
+        "finish": "2026-12-03",
+        "start_slot": 62,
+        "finish_slot": 71,
+        "target": "2026-12-03",
+        "margin_to_own_target_hours": 2.25,
+        "delta_calendar_days": 0
+      },
+      {
+        "id": "E2EH",
+        "owner": "TV2",
+        "reviewer": "TV3",
+        "start": "2026-12-02",
+        "finish": "2026-12-03",
+        "start_slot": 63,
+        "finish_slot": 75,
+        "target": "2026-12-03",
+        "margin_to_own_target_hours": 1.25,
+        "delta_calendar_days": 0
+      },
+      {
+        "id": "M03",
+        "owner": "ALL",
+        "reviewer": "ALL",
+        "start": "2026-12-03",
+        "finish": "2026-12-04",
+        "start_slot": 75,
+        "finish_slot": 83,
+        "target": "2026-12-03",
+        "margin_to_own_target_hours": -0.75,
+        "delta_calendar_days": 1
+      },
+      {
+        "id": "EXTP",
+        "owner": "TV1",
+        "reviewer": "TV3",
+        "start": "2026-12-03",
+        "finish": "2026-12-03",
+        "start_slot": 71,
+        "finish_slot": 80,
+        "target": "2026-12-04",
+        "margin_to_own_target_hours": 4.0,
+        "delta_calendar_days": -1
+      },
+      {
+        "id": "EXTH",
+        "owner": "TV2",
+        "reviewer": "TV1",
+        "start": "2026-12-03",
+        "finish": "2026-12-04",
+        "start_slot": 77,
+        "finish_slot": 86,
+        "target": "2026-12-04",
+        "margin_to_own_target_hours": 2.5,
+        "delta_calendar_days": 0
+      },
+      {
+        "id": "CMP01",
+        "owner": "TV3",
+        "reviewer": "TV1",
+        "start": "2026-11-30",
+        "finish": "2026-12-04",
+        "start_slot": 21,
+        "finish_slot": 90,
+        "target": "2026-12-04",
+        "margin_to_own_target_hours": 1.5,
+        "delta_calendar_days": 0
+      },
+      {
+        "id": "M04",
+        "owner": "ALL",
+        "reviewer": "ALL",
+        "start": "2026-12-04",
+        "finish": "2026-12-05",
+        "start_slot": 90,
+        "finish_slot": 98,
+        "target": "2026-12-04",
+        "margin_to_own_target_hours": -0.5,
+        "delta_calendar_days": 1
+      },
+      {
+        "id": "FAILP",
+        "owner": "TV1",
+        "reviewer": "TV3",
+        "start": "2026-12-04",
+        "finish": "2026-12-04",
+        "start_slot": 83,
+        "finish_slot": 96,
+        "target": "2026-12-05",
+        "margin_to_own_target_hours": 4.0,
+        "delta_calendar_days": -1
+      },
+      {
+        "id": "FAILH",
+        "owner": "TV2",
+        "reviewer": "TV3",
+        "start": "2026-12-04",
+        "finish": "2026-12-05",
+        "start_slot": 86,
+        "finish_slot": 98,
+        "target": "2026-12-05",
+        "margin_to_own_target_hours": 3.5,
+        "delta_calendar_days": 0
+      },
+      {
+        "id": "ENV01",
+        "owner": "TV2",
+        "reviewer": "TV3",
+        "start": "2026-12-02",
+        "finish": "2026-12-05",
+        "start_slot": 54,
+        "finish_slot": 100,
+        "target": "2026-12-05",
+        "margin_to_own_target_hours": 3.0,
+        "delta_calendar_days": 0
+      },
+      {
+        "id": "GUIDE01",
+        "owner": "TV3",
+        "reviewer": "TV2",
+        "start": "2026-12-04",
+        "finish": "2026-12-05",
+        "start_slot": 84,
+        "finish_slot": 104,
+        "target": "2026-12-05",
+        "margin_to_own_target_hours": 2.0,
+        "delta_calendar_days": 0
+      },
+      {
+        "id": "REP01",
+        "owner": "TV1",
+        "reviewer": "TV2",
+        "start": "2026-11-29",
+        "finish": "2026-12-05",
+        "start_slot": 13,
+        "finish_slot": 112,
+        "target": "2026-12-06",
+        "margin_to_own_target_hours": 4.0,
+        "delta_calendar_days": -1
+      },
+      {
+        "id": "REP02",
+        "owner": "TV2",
+        "reviewer": "TV3",
+        "start": "2026-12-02",
+        "finish": "2026-12-06",
+        "start_slot": 59,
+        "finish_slot": 116,
+        "target": "2026-12-06",
+        "margin_to_own_target_hours": 3.0,
+        "delta_calendar_days": 0
+      },
+      {
+        "id": "REP03",
+        "owner": "TV3",
+        "reviewer": "TV2",
+        "start": "2026-12-04",
+        "finish": "2026-12-06",
+        "start_slot": 94,
+        "finish_slot": 121,
+        "target": "2026-12-06",
+        "margin_to_own_target_hours": 1.75,
+        "delta_calendar_days": 0
+      },
+      {
+        "id": "M05",
+        "owner": "ALL",
+        "reviewer": "ALL",
+        "start": "2026-12-05",
+        "finish": "2026-12-05",
+        "start_slot": 104,
+        "finish_slot": 108,
+        "target": "2026-12-06",
+        "margin_to_own_target_hours": 5.0,
+        "delta_calendar_days": -1
+      },
+      {
+        "id": "FINAL01",
+        "owner": "TV3",
+        "reviewer": "TV1",
+        "start": "2026-12-02",
+        "finish": "2026-12-06",
+        "start_slot": 49,
+        "finish_slot": 126,
+        "target": "2026-12-07",
+        "margin_to_own_target_hours": 4.5,
+        "delta_calendar_days": -1
+      },
+      {
+        "id": "QA01",
+        "owner": "TV2",
+        "reviewer": "TV1",
+        "start": "2026-11-29",
+        "finish": "2026-12-06",
+        "start_slot": 5,
+        "finish_slot": 125,
+        "target": "2026-12-07",
+        "margin_to_own_target_hours": 4.75,
+        "delta_calendar_days": -1
+      },
+      {
+        "id": "PACK01",
+        "owner": "TV1",
+        "reviewer": "TV2",
+        "start": "2026-12-06",
+        "finish": "2026-12-07",
+        "start_slot": 126,
+        "finish_slot": 135,
+        "target": "2026-12-07",
+        "margin_to_own_target_hours": 2.25,
+        "delta_calendar_days": 0
+      },
+      {
+        "id": "M06",
+        "owner": "ALL",
+        "reviewer": "ALL",
+        "start": "2026-12-07",
+        "finish": "2026-12-07",
+        "start_slot": 135,
+        "finish_slot": 138,
+        "target": "2026-12-07",
+        "margin_to_own_target_hours": 1.5,
+        "delta_calendar_days": 0
+      },
+      {
+        "id": "SUB01",
+        "owner": "TV1",
+        "reviewer": "TV3",
+        "start": "2026-12-07",
+        "finish": "2026-12-07",
+        "start_slot": 138,
+        "finish_slot": 141,
+        "target": "2026-12-08",
+        "margin_to_own_target_hours": 4.75,
+        "delta_calendar_days": -1
+      }
+    ],
+    "daily_load": [
+      {
+        "date": "2026-11-29",
+        "member": "TV1",
+        "hours": 3.75
+      },
+      {
+        "date": "2026-11-29",
+        "member": "TV2",
+        "hours": 3.25
+      },
+      {
+        "date": "2026-11-29",
+        "member": "TV3",
+        "hours": 2.0
+      },
+      {
+        "date": "2026-11-30",
+        "member": "TV1",
+        "hours": 4.0
+      },
+      {
+        "date": "2026-11-30",
+        "member": "TV2",
+        "hours": 4.0
+      },
+      {
+        "date": "2026-11-30",
+        "member": "TV3",
+        "hours": 4.0
+      },
+      {
+        "date": "2026-12-01",
+        "member": "TV1",
+        "hours": 4.0
+      },
+      {
+        "date": "2026-12-01",
+        "member": "TV2",
+        "hours": 4.0
+      },
+      {
+        "date": "2026-12-01",
+        "member": "TV3",
+        "hours": 4.0
+      },
+      {
+        "date": "2026-12-02",
+        "member": "TV1",
+        "hours": 4.0
+      },
+      {
+        "date": "2026-12-02",
+        "member": "TV2",
+        "hours": 4.0
+      },
+      {
+        "date": "2026-12-02",
+        "member": "TV3",
+        "hours": 4.0
+      },
+      {
+        "date": "2026-12-03",
+        "member": "TV1",
+        "hours": 4.0
+      },
+      {
+        "date": "2026-12-03",
+        "member": "TV2",
+        "hours": 4.0
+      },
+      {
+        "date": "2026-12-03",
+        "member": "TV3",
+        "hours": 4.0
+      },
+      {
+        "date": "2026-12-04",
+        "member": "TV1",
+        "hours": 4.0
+      },
+      {
+        "date": "2026-12-04",
+        "member": "TV2",
+        "hours": 4.0
+      },
+      {
+        "date": "2026-12-04",
+        "member": "TV3",
+        "hours": 4.0
+      },
+      {
+        "date": "2026-12-05",
+        "member": "TV1",
+        "hours": 3.5
+      },
+      {
+        "date": "2026-12-05",
+        "member": "TV2",
+        "hours": 4.0
+      },
+      {
+        "date": "2026-12-05",
+        "member": "TV3",
+        "hours": 4.0
+      },
+      {
+        "date": "2026-12-06",
+        "member": "TV1",
+        "hours": 1.25
+      },
+      {
+        "date": "2026-12-06",
+        "member": "TV2",
+        "hours": 1.5
+      },
+      {
+        "date": "2026-12-06",
+        "member": "TV3",
+        "hours": 2.75
+      },
+      {
+        "date": "2026-12-07",
+        "member": "TV1",
+        "hours": 2.75
+      },
+      {
+        "date": "2026-12-07",
+        "member": "TV2",
+        "hours": 1.0
+      },
+      {
+        "date": "2026-12-07",
+        "member": "TV3",
+        "hours": 1.0
+      }
+    ],
+    "activities": [
+      {
+        "key": "ADM01:prepare",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 0.5,
+        "start_slot": 0,
+        "finish_slot": 2,
+        "work_slots": [
+          0,
+          1
+        ]
+      },
+      {
+        "key": "ADM01:finish",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 0.0,
+        "start_slot": 2,
+        "finish_slot": 2,
+        "work_slots": []
+      },
+      {
+        "key": "ADM01:review",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 0.25,
+        "start_slot": 2,
+        "finish_slot": 3,
+        "work_slots": [
+          2
+        ]
+      },
+      {
+        "key": "M01:prepare",
+        "resources": [
+          "TV1",
+          "TV2",
+          "TV3"
+        ],
+        "hours": 0.5,
+        "start_slot": 3,
+        "finish_slot": 5,
+        "work_slots": [
+          3,
+          4
+        ]
+      },
+      {
+        "key": "M01:finish",
+        "resources": [
+          "TV1",
+          "TV2",
+          "TV3"
+        ],
+        "hours": 0.0,
+        "start_slot": 5,
+        "finish_slot": 5,
+        "work_slots": []
+      },
+      {
+        "key": "M01:review",
+        "resources": [],
+        "hours": 0.0,
+        "start_slot": 5,
+        "finish_slot": 5,
+        "work_slots": []
+      },
+      {
+        "key": "API01:prepare",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 2.0,
+        "start_slot": 5,
+        "finish_slot": 13,
+        "work_slots": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      {
+        "key": "API01:finish",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 0.0,
+        "start_slot": 13,
+        "finish_slot": 13,
+        "work_slots": []
+      },
+      {
+        "key": "API01:review",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 0.25,
+        "start_slot": 13,
+        "finish_slot": 14,
+        "work_slots": [
+          13
+        ]
+      },
+      {
+        "key": "CFG01:prepare",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 2.0,
+        "start_slot": 14,
+        "finish_slot": 22,
+        "work_slots": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ]
+      },
+      {
+        "key": "CFG01:finish",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 0.0,
+        "start_slot": 22,
+        "finish_slot": 22,
+        "work_slots": []
+      },
+      {
+        "key": "CFG01:review",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 0.25,
+        "start_slot": 22,
+        "finish_slot": 23,
+        "work_slots": [
+          22
+        ]
+      },
+      {
+        "key": "DAT01:prepare",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 1.0,
+        "start_slot": 14,
+        "finish_slot": 18,
+        "work_slots": [
+          14,
+          15,
+          16,
+          17
+        ]
+      },
+      {
+        "key": "DAT01:finish",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 0.0,
+        "start_slot": 18,
+        "finish_slot": 18,
+        "work_slots": []
+      },
+      {
+        "key": "DAT01:review",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 0.25,
+        "start_slot": 18,
+        "finish_slot": 19,
+        "work_slots": [
+          18
+        ]
+      },
+      {
+        "key": "ACA01:prepare",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 2.0,
+        "start_slot": 23,
+        "finish_slot": 31,
+        "work_slots": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      {
+        "key": "ACA01:finish",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 2.0,
+        "start_slot": 31,
+        "finish_slot": 39,
+        "work_slots": [
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ]
+      },
+      {
+        "key": "ACA01:review",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 0.75,
+        "start_slot": 39,
+        "finish_slot": 42,
+        "work_slots": [
+          39,
+          40,
+          41
+        ]
+      },
+      {
+        "key": "FIN01:prepare",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 1.5,
+        "start_slot": 23,
+        "finish_slot": 29,
+        "work_slots": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ]
+      },
+      {
+        "key": "FIN01:finish",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 1.5,
+        "start_slot": 29,
+        "finish_slot": 35,
+        "work_slots": [
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ]
+      },
+      {
+        "key": "FIN01:review",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 0.5,
+        "start_slot": 35,
+        "finish_slot": 37,
+        "work_slots": [
+          35,
+          36
+        ]
+      },
+      {
+        "key": "LMS01:prepare",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 3.0,
+        "start_slot": 23,
+        "finish_slot": 35,
+        "work_slots": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ]
+      },
+      {
+        "key": "LMS01:finish",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 0.0,
+        "start_slot": 35,
+        "finish_slot": 35,
+        "work_slots": []
+      },
+      {
+        "key": "LMS01:review",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 0.5,
+        "start_slot": 39,
+        "finish_slot": 41,
+        "work_slots": [
+          39,
+          40
+        ]
+      },
+      {
+        "key": "RUN01:prepare",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 1.25,
+        "start_slot": 35,
+        "finish_slot": 40,
+        "work_slots": [
+          35,
+          36,
+          37,
+          38,
+          39
+        ]
+      },
+      {
+        "key": "RUN01:finish",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 0.25,
+        "start_slot": 40,
+        "finish_slot": 41,
+        "work_slots": [
+          40
+        ]
+      },
+      {
+        "key": "RUN01:review",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 0.25,
+        "start_slot": 42,
+        "finish_slot": 43,
+        "work_slots": [
+          42
+        ]
+      },
+      {
+        "key": "E2E00:prepare",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 1.5,
+        "start_slot": 41,
+        "finish_slot": 47,
+        "work_slots": [
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      },
+      {
+        "key": "E2E00:finish",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 0.5,
+        "start_slot": 47,
+        "finish_slot": 49,
+        "work_slots": [
+          47,
+          48
+        ]
+      },
+      {
+        "key": "E2E00:review",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 0.25,
+        "start_slot": 49,
+        "finish_slot": 50,
+        "work_slots": [
+          49
+        ]
+      },
+      {
+        "key": "HUB01:prepare",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 3.0,
+        "start_slot": 37,
+        "finish_slot": 53,
+        "work_slots": [
+          37,
+          38,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52
+        ]
+      },
+      {
+        "key": "HUB01:finish",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 0.0,
+        "start_slot": 53,
+        "finish_slot": 53,
+        "work_slots": []
+      },
+      {
+        "key": "HUB01:review",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 0.5,
+        "start_slot": 53,
+        "finish_slot": 55,
+        "work_slots": [
+          53,
+          54
+        ]
+      },
+      {
+        "key": "P2P01:prepare",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 3.0,
+        "start_slot": 41,
+        "finish_slot": 56,
+        "work_slots": [
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          50,
+          51,
+          52,
+          55
+        ]
+      },
+      {
+        "key": "P2P01:finish",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 0.0,
+        "start_slot": 56,
+        "finish_slot": 56,
+        "work_slots": []
+      },
+      {
+        "key": "P2P01:review",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 0.5,
+        "start_slot": 56,
+        "finish_slot": 58,
+        "work_slots": [
+          56,
+          57
+        ]
+      },
+      {
+        "key": "CLI01:prepare",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 1.5,
+        "start_slot": 56,
+        "finish_slot": 62,
+        "work_slots": [
+          56,
+          57,
+          58,
+          59,
+          60,
+          61
+        ]
+      },
+      {
+        "key": "CLI01:finish",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 0.0,
+        "start_slot": 62,
+        "finish_slot": 62,
+        "work_slots": []
+      },
+      {
+        "key": "CLI01:review",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 0.25,
+        "start_slot": 62,
+        "finish_slot": 63,
+        "work_slots": [
+          62
+        ]
+      },
+      {
+        "key": "E2EP:prepare",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 1.25,
+        "start_slot": 62,
+        "finish_slot": 67,
+        "work_slots": [
+          62,
+          63,
+          64,
+          65,
+          66
+        ]
+      },
+      {
+        "key": "E2EP:finish",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 0.75,
+        "start_slot": 67,
+        "finish_slot": 70,
+        "work_slots": [
+          67,
+          68,
+          69
+        ]
+      },
+      {
+        "key": "E2EP:review",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 0.25,
+        "start_slot": 70,
+        "finish_slot": 71,
+        "work_slots": [
+          70
+        ]
+      },
+      {
+        "key": "MAP01:prepare",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 2.0,
+        "start_slot": 14,
+        "finish_slot": 54,
+        "work_slots": [
+          14,
+          15,
+          16,
+          17,
+          19,
+          20,
+          21,
+          53
+        ]
+      },
+      {
+        "key": "MAP01:finish",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 0.0,
+        "start_slot": 54,
+        "finish_slot": 54,
+        "work_slots": []
+      },
+      {
+        "key": "MAP01:review",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 0.25,
+        "start_slot": 54,
+        "finish_slot": 55,
+        "work_slots": [
+          54
+        ]
+      },
+      {
+        "key": "E2EH:prepare",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 1.25,
+        "start_slot": 63,
+        "finish_slot": 68,
+        "work_slots": [
+          63,
+          64,
+          65,
+          66,
+          67
+        ]
+      },
+      {
+        "key": "DOC01:prepare",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 0.75,
+        "start_slot": 5,
+        "finish_slot": 8,
+        "work_slots": [
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "key": "DOC01:finish",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 0.75,
+        "start_slot": 18,
+        "finish_slot": 21,
+        "work_slots": [
+          18,
+          19,
+          20
+        ]
+      },
+      {
+        "key": "DOC01:review",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 0.25,
+        "start_slot": 22,
+        "finish_slot": 23,
+        "work_slots": [
+          22
+        ]
+      },
+      {
+        "key": "FINAL01:prepare",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 1.0,
+        "start_slot": 49,
+        "finish_slot": 53,
+        "work_slots": [
+          49,
+          50,
+          51,
+          52
+        ]
+      },
+      {
+        "key": "NOT01:prepare",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 1.5,
+        "start_slot": 53,
+        "finish_slot": 60,
+        "work_slots": [
+          53,
+          55,
+          56,
+          57,
+          58,
+          59
+        ]
+      },
+      {
+        "key": "NOT01:finish",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 0.0,
+        "start_slot": 60,
+        "finish_slot": 60,
+        "work_slots": []
+      },
+      {
+        "key": "NOT01:review",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 0.25,
+        "start_slot": 70,
+        "finish_slot": 71,
+        "work_slots": [
+          70
+        ]
+      },
+      {
+        "key": "EXTP:prepare",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 2.0,
+        "start_slot": 71,
+        "finish_slot": 79,
+        "work_slots": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78
+        ]
+      },
+      {
+        "key": "EXTP:finish",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 0.0,
+        "start_slot": 79,
+        "finish_slot": 79,
+        "work_slots": []
+      },
+      {
+        "key": "EXTP:review",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 0.25,
+        "start_slot": 79,
+        "finish_slot": 80,
+        "work_slots": [
+          79
+        ]
+      },
+      {
+        "key": "M02:member:TV1",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 0.5,
+        "start_slot": 79,
+        "finish_slot": 81,
+        "work_slots": [
+          79,
+          80
+        ]
+      },
+      {
+        "key": "M02:member:TV2",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 0.5,
+        "start_slot": 71,
+        "finish_slot": 73,
+        "work_slots": [
+          71,
+          72
+        ]
+      },
+      {
+        "key": "M02:member:TV3",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 0.5,
+        "start_slot": 71,
+        "finish_slot": 73,
+        "work_slots": [
+          71,
+          72
+        ]
+      },
+      {
+        "key": "M02:prepare",
+        "resources": [],
+        "hours": 0.0,
+        "start_slot": 81,
+        "finish_slot": 81,
+        "work_slots": []
+      },
+      {
+        "key": "M02:finish",
+        "resources": [],
+        "hours": 0.0,
+        "start_slot": 81,
+        "finish_slot": 81,
+        "work_slots": []
+      },
+      {
+        "key": "M02:review",
+        "resources": [],
+        "hours": 0.0,
+        "start_slot": 81,
+        "finish_slot": 81,
+        "work_slots": []
+      },
+      {
+        "key": "LOG01:prepare",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 1.5,
+        "start_slot": 60,
+        "finish_slot": 66,
+        "work_slots": [
+          60,
+          61,
+          62,
+          63,
+          64,
+          65
+        ]
+      },
+      {
+        "key": "LOG01:finish",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 0.0,
+        "start_slot": 66,
+        "finish_slot": 66,
+        "work_slots": []
+      },
+      {
+        "key": "LOG01:review",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 0.25,
+        "start_slot": 68,
+        "finish_slot": 69,
+        "work_slots": [
+          68
+        ]
+      },
+      {
+        "key": "E2EH:finish",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 0.75,
+        "start_slot": 69,
+        "finish_slot": 74,
+        "work_slots": [
+          69,
+          70,
+          73
+        ]
+      },
+      {
+        "key": "E2EH:review",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 0.25,
+        "start_slot": 74,
+        "finish_slot": 75,
+        "work_slots": [
+          74
+        ]
+      },
+      {
+        "key": "M03:member:TV1",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 0.5,
+        "start_slot": 81,
+        "finish_slot": 83,
+        "work_slots": [
+          81,
+          82
+        ]
+      },
+      {
+        "key": "M03:member:TV2",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 0.5,
+        "start_slot": 75,
+        "finish_slot": 77,
+        "work_slots": [
+          75,
+          76
+        ]
+      },
+      {
+        "key": "M03:member:TV3",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 0.5,
+        "start_slot": 75,
+        "finish_slot": 77,
+        "work_slots": [
+          75,
+          76
+        ]
+      },
+      {
+        "key": "M03:prepare",
+        "resources": [],
+        "hours": 0.0,
+        "start_slot": 83,
+        "finish_slot": 83,
+        "work_slots": []
+      },
+      {
+        "key": "M03:finish",
+        "resources": [],
+        "hours": 0.0,
+        "start_slot": 83,
+        "finish_slot": 83,
+        "work_slots": []
+      },
+      {
+        "key": "M03:review",
+        "resources": [],
+        "hours": 0.0,
+        "start_slot": 83,
+        "finish_slot": 83,
+        "work_slots": []
+      },
+      {
+        "key": "EXTH:prepare",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 2.0,
+        "start_slot": 77,
+        "finish_slot": 85,
+        "work_slots": [
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84
+        ]
+      },
+      {
+        "key": "EXTH:finish",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 0.0,
+        "start_slot": 85,
+        "finish_slot": 85,
+        "work_slots": []
+      },
+      {
+        "key": "EXTH:review",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 0.25,
+        "start_slot": 85,
+        "finish_slot": 86,
+        "work_slots": [
+          85
+        ]
+      },
+      {
+        "key": "FAILH:prepare",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 2.5,
+        "start_slot": 86,
+        "finish_slot": 96,
+        "work_slots": [
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ]
+      },
+      {
+        "key": "FAILH:finish",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 0.0,
+        "start_slot": 96,
+        "finish_slot": 96,
+        "work_slots": []
+      },
+      {
+        "key": "FAILH:review",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 0.5,
+        "start_slot": 96,
+        "finish_slot": 98,
+        "work_slots": [
+          96,
+          97
+        ]
+      },
+      {
+        "key": "DUP01:prepare",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 0.5,
+        "start_slot": 66,
+        "finish_slot": 68,
+        "work_slots": [
+          66,
+          67
+        ]
+      },
+      {
+        "key": "DUP01:finish",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 1.5,
+        "start_slot": 73,
+        "finish_slot": 83,
+        "work_slots": [
+          73,
+          77,
+          78,
+          80,
+          81,
+          82
+        ]
+      },
+      {
+        "key": "DUP01:review",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 0.25,
+        "start_slot": 85,
+        "finish_slot": 86,
+        "work_slots": [
+          85
+        ]
+      },
+      {
+        "key": "CMP01:prepare",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 1.25,
+        "start_slot": 21,
+        "finish_slot": 84,
+        "work_slots": [
+          21,
+          22,
+          68,
+          69,
+          83
+        ]
+      },
+      {
+        "key": "CMP01:finish",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 0.75,
+        "start_slot": 86,
+        "finish_slot": 89,
+        "work_slots": [
+          86,
+          87,
+          88
+        ]
+      },
+      {
+        "key": "CMP01:review",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 0.25,
+        "start_slot": 89,
+        "finish_slot": 90,
+        "work_slots": [
+          89
+        ]
+      },
+      {
+        "key": "M04:member:TV1",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 0.5,
+        "start_slot": 90,
+        "finish_slot": 92,
+        "work_slots": [
+          90,
+          91
+        ]
+      },
+      {
+        "key": "M04:member:TV2",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 0.5,
+        "start_slot": 96,
+        "finish_slot": 98,
+        "work_slots": [
+          96,
+          97
+        ]
+      },
+      {
+        "key": "M04:member:TV3",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 0.5,
+        "start_slot": 90,
+        "finish_slot": 92,
+        "work_slots": [
+          90,
+          91
+        ]
+      },
+      {
+        "key": "M04:prepare",
+        "resources": [],
+        "hours": 0.0,
+        "start_slot": 98,
+        "finish_slot": 98,
+        "work_slots": []
+      },
+      {
+        "key": "M04:finish",
+        "resources": [],
+        "hours": 0.0,
+        "start_slot": 98,
+        "finish_slot": 98,
+        "work_slots": []
+      },
+      {
+        "key": "M04:review",
+        "resources": [],
+        "hours": 0.0,
+        "start_slot": 98,
+        "finish_slot": 98,
+        "work_slots": []
+      },
+      {
+        "key": "ENV01:prepare",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 0.75,
+        "start_slot": 54,
+        "finish_slot": 59,
+        "work_slots": [
+          54,
+          55,
+          58
+        ]
+      },
+      {
+        "key": "ENV01:finish",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 0.25,
+        "start_slot": 98,
+        "finish_slot": 99,
+        "work_slots": [
+          98
+        ]
+      },
+      {
+        "key": "ENV01:review",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 0.25,
+        "start_slot": 99,
+        "finish_slot": 100,
+        "work_slots": [
+          99
+        ]
+      },
+      {
+        "key": "FAILP:prepare",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 2.0,
+        "start_slot": 83,
+        "finish_slot": 95,
+        "work_slots": [
+          83,
+          84,
+          86,
+          87,
+          88,
+          92,
+          93,
+          94
+        ]
+      },
+      {
+        "key": "FAILP:finish",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 0.0,
+        "start_slot": 95,
+        "finish_slot": 95,
+        "work_slots": []
+      },
+      {
+        "key": "FAILP:review",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 0.25,
+        "start_slot": 95,
+        "finish_slot": 96,
+        "work_slots": [
+          95
+        ]
+      },
+      {
+        "key": "GUIDE01:prepare",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 1.25,
+        "start_slot": 84,
+        "finish_slot": 94,
+        "work_slots": [
+          84,
+          85,
+          89,
+          92,
+          93
+        ]
+      },
+      {
+        "key": "GUIDE01:finish",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 0.75,
+        "start_slot": 100,
+        "finish_slot": 103,
+        "work_slots": [
+          100,
+          101,
+          102
+        ]
+      },
+      {
+        "key": "GUIDE01:review",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 0.25,
+        "start_slot": 103,
+        "finish_slot": 104,
+        "work_slots": [
+          103
+        ]
+      },
+      {
+        "key": "M05:member:TV1",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 1.0,
+        "start_slot": 104,
+        "finish_slot": 108,
+        "work_slots": [
+          104,
+          105,
+          106,
+          107
+        ]
+      },
+      {
+        "key": "M05:member:TV2",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 1.0,
+        "start_slot": 104,
+        "finish_slot": 108,
+        "work_slots": [
+          104,
+          105,
+          106,
+          107
+        ]
+      },
+      {
+        "key": "M05:member:TV3",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 1.0,
+        "start_slot": 104,
+        "finish_slot": 108,
+        "work_slots": [
+          104,
+          105,
+          106,
+          107
+        ]
+      },
+      {
+        "key": "M05:prepare",
+        "resources": [],
+        "hours": 0.0,
+        "start_slot": 108,
+        "finish_slot": 108,
+        "work_slots": []
+      },
+      {
+        "key": "M05:finish",
+        "resources": [],
+        "hours": 0.0,
+        "start_slot": 108,
+        "finish_slot": 108,
+        "work_slots": []
+      },
+      {
+        "key": "M05:review",
+        "resources": [],
+        "hours": 0.0,
+        "start_slot": 108,
+        "finish_slot": 108,
+        "work_slots": []
+      },
+      {
+        "key": "REP01:prepare",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 2.5,
+        "start_slot": 13,
+        "finish_slot": 104,
+        "work_slots": [
+          13,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103
+        ]
+      },
+      {
+        "key": "REP01:finish",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 0.5,
+        "start_slot": 108,
+        "finish_slot": 110,
+        "work_slots": [
+          108,
+          109
+        ]
+      },
+      {
+        "key": "REP01:review",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 0.5,
+        "start_slot": 110,
+        "finish_slot": 112,
+        "work_slots": [
+          110,
+          111
+        ]
+      },
+      {
+        "key": "REP02:prepare",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 2.0,
+        "start_slot": 59,
+        "finish_slot": 103,
+        "work_slots": [
+          59,
+          60,
+          61,
+          74,
+          99,
+          100,
+          101,
+          102
+        ]
+      },
+      {
+        "key": "REP02:finish",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 1.0,
+        "start_slot": 108,
+        "finish_slot": 114,
+        "work_slots": [
+          108,
+          109,
+          112,
+          113
+        ]
+      },
+      {
+        "key": "REP02:review",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 0.5,
+        "start_slot": 114,
+        "finish_slot": 116,
+        "work_slots": [
+          114,
+          115
+        ]
+      },
+      {
+        "key": "REP03:prepare",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 1.5,
+        "start_slot": 94,
+        "finish_slot": 111,
+        "work_slots": [
+          94,
+          98,
+          103,
+          108,
+          109,
+          110
+        ]
+      },
+      {
+        "key": "REP03:finish",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 1.5,
+        "start_slot": 111,
+        "finish_slot": 119,
+        "work_slots": [
+          111,
+          112,
+          113,
+          116,
+          117,
+          118
+        ]
+      },
+      {
+        "key": "REP03:review",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 0.5,
+        "start_slot": 119,
+        "finish_slot": 121,
+        "work_slots": [
+          119,
+          120
+        ]
+      },
+      {
+        "key": "FINAL01:finish",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 1.0,
+        "start_slot": 121,
+        "finish_slot": 125,
+        "work_slots": [
+          121,
+          122,
+          123,
+          124
+        ]
+      },
+      {
+        "key": "FINAL01:review",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 0.25,
+        "start_slot": 125,
+        "finish_slot": 126,
+        "work_slots": [
+          125
+        ]
+      },
+      {
+        "key": "PACK01:prepare",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 2.0,
+        "start_slot": 126,
+        "finish_slot": 134,
+        "work_slots": [
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133
+        ]
+      },
+      {
+        "key": "PACK01:finish",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 0.0,
+        "start_slot": 134,
+        "finish_slot": 134,
+        "work_slots": []
+      },
+      {
+        "key": "PACK01:review",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 0.25,
+        "start_slot": 134,
+        "finish_slot": 135,
+        "work_slots": [
+          134
+        ]
+      },
+      {
+        "key": "QA01:prepare",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 2.0,
+        "start_slot": 5,
+        "finish_slot": 13,
+        "work_slots": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      {
+        "key": "QA01:finish",
+        "resources": [
+          "TV2"
+        ],
+        "hours": 0.5,
+        "start_slot": 121,
+        "finish_slot": 123,
+        "work_slots": [
+          121,
+          122
+        ]
+      },
+      {
+        "key": "QA01:review",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 0.5,
+        "start_slot": 123,
+        "finish_slot": 125,
+        "work_slots": [
+          123,
+          124
+        ]
+      },
+      {
+        "key": "M06:prepare",
+        "resources": [
+          "TV1",
+          "TV2",
+          "TV3"
+        ],
+        "hours": 0.75,
+        "start_slot": 135,
+        "finish_slot": 138,
+        "work_slots": [
+          135,
+          136,
+          137
+        ]
+      },
+      {
+        "key": "M06:finish",
+        "resources": [
+          "TV1",
+          "TV2",
+          "TV3"
+        ],
+        "hours": 0.0,
+        "start_slot": 138,
+        "finish_slot": 138,
+        "work_slots": []
+      },
+      {
+        "key": "M06:review",
+        "resources": [],
+        "hours": 0.0,
+        "start_slot": 138,
+        "finish_slot": 138,
+        "work_slots": []
+      },
+      {
+        "key": "SUB01:prepare",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 0.5,
+        "start_slot": 138,
+        "finish_slot": 140,
+        "work_slots": [
+          138,
+          139
+        ]
+      },
+      {
+        "key": "SUB01:finish",
+        "resources": [
+          "TV1"
+        ],
+        "hours": 0.0,
+        "start_slot": 140,
+        "finish_slot": 140,
+        "work_slots": []
+      },
+      {
+        "key": "SUB01:review",
+        "resources": [
+          "TV3"
+        ],
+        "hours": 0.25,
+        "start_slot": 140,
+        "finish_slot": 141,
+        "work_slots": [
+          140
+        ]
+      }
+    ],
+    "finish_slot": 141,
+    "finish": "2026-12-07",
+    "daily_hours": 4
+  },
+  "scenarios": [
+    {
+      "label": "Hoàn thành Notification sớm hơn 0,5 giờ",
+      "adjustments": {
+        "NOT01": -0.5
+      },
+      "handoff_lags_days": {},
+      "finish": "2026-12-07",
+      "project_delta_work_hours": -0.5,
+      "changed_tasks": [
+        {
+          "id": "REP03",
+          "baseline": "2026-12-06",
+          "forecast": "2026-12-06",
+          "delta_work_hours": -0.5
+        },
+        {
+          "id": "FINAL01",
+          "baseline": "2026-12-06",
+          "forecast": "2026-12-06",
+          "delta_work_hours": -0.5
+        },
+        {
+          "id": "QA01",
+          "baseline": "2026-12-06",
+          "forecast": "2026-12-06",
+          "delta_work_hours": -0.5
+        },
+        {
+          "id": "PACK01",
+          "baseline": "2026-12-07",
+          "forecast": "2026-12-07",
+          "delta_work_hours": -0.5
+        },
+        {
+          "id": "M06",
+          "baseline": "2026-12-07",
+          "forecast": "2026-12-07",
+          "delta_work_hours": -0.5
+        },
+        {
+          "id": "SUB01",
+          "baseline": "2026-12-07",
+          "forecast": "2026-12-07",
+          "delta_work_hours": -0.5
+        }
+      ],
+      "milestone_finishes": {
+        "M03": "2026-12-04",
+        "M04": "2026-12-05",
+        "M05": "2026-12-05",
+        "M06": "2026-12-07",
+        "SUB01": "2026-12-07"
+      }
+    },
+    {
+      "label": "Hub Core tăng 2 giờ công",
+      "adjustments": {
+        "HUB01": 2
+      },
+      "handoff_lags_days": {},
+      "finish": "2026-12-07",
+      "project_delta_work_hours": 0.75,
+      "changed_tasks": [
+        {
+          "id": "NOT01",
+          "baseline": "2026-12-03",
+          "forecast": "2026-12-02",
+          "delta_work_hours": -2.5
+        },
+        {
+          "id": "LOG01",
+          "baseline": "2026-12-03",
+          "forecast": "2026-12-03",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "P2P01",
+          "baseline": "2026-12-02",
+          "forecast": "2026-12-02",
+          "delta_work_hours": 1.25
+        },
+        {
+          "id": "HUB01",
+          "baseline": "2026-12-02",
+          "forecast": "2026-12-02",
+          "delta_work_hours": 2.0
+        },
+        {
+          "id": "MAP01",
+          "baseline": "2026-12-02",
+          "forecast": "2026-12-03",
+          "delta_work_hours": 2.75
+        },
+        {
+          "id": "CLI01",
+          "baseline": "2026-12-02",
+          "forecast": "2026-12-02",
+          "delta_work_hours": 0.25
+        },
+        {
+          "id": "DUP01",
+          "baseline": "2026-12-04",
+          "forecast": "2026-12-04",
+          "delta_work_hours": 0.5
+        },
+        {
+          "id": "E2EP",
+          "baseline": "2026-12-03",
+          "forecast": "2026-12-03",
+          "delta_work_hours": 0.25
+        },
+        {
+          "id": "E2EH",
+          "baseline": "2026-12-03",
+          "forecast": "2026-12-03",
+          "delta_work_hours": 0.5
+        },
+        {
+          "id": "EXTP",
+          "baseline": "2026-12-03",
+          "forecast": "2026-12-04",
+          "delta_work_hours": 0.25
+        },
+        {
+          "id": "EXTH",
+          "baseline": "2026-12-04",
+          "forecast": "2026-12-04",
+          "delta_work_hours": 0.5
+        },
+        {
+          "id": "CMP01",
+          "baseline": "2026-12-04",
+          "forecast": "2026-12-04",
+          "delta_work_hours": 0.5
+        },
+        {
+          "id": "M04",
+          "baseline": "2026-12-05",
+          "forecast": "2026-12-05",
+          "delta_work_hours": 0.5
+        },
+        {
+          "id": "FAILH",
+          "baseline": "2026-12-05",
+          "forecast": "2026-12-05",
+          "delta_work_hours": 0.5
+        },
+        {
+          "id": "ENV01",
+          "baseline": "2026-12-05",
+          "forecast": "2026-12-05",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "GUIDE01",
+          "baseline": "2026-12-05",
+          "forecast": "2026-12-05",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "REP01",
+          "baseline": "2026-12-05",
+          "forecast": "2026-12-06",
+          "delta_work_hours": 0.5
+        },
+        {
+          "id": "REP02",
+          "baseline": "2026-12-06",
+          "forecast": "2026-12-06",
+          "delta_work_hours": 2.0
+        },
+        {
+          "id": "REP03",
+          "baseline": "2026-12-06",
+          "forecast": "2026-12-06",
+          "delta_work_hours": 0.75
+        },
+        {
+          "id": "M05",
+          "baseline": "2026-12-05",
+          "forecast": "2026-12-05",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "FINAL01",
+          "baseline": "2026-12-06",
+          "forecast": "2026-12-07",
+          "delta_work_hours": 0.75
+        },
+        {
+          "id": "QA01",
+          "baseline": "2026-12-06",
+          "forecast": "2026-12-06",
+          "delta_work_hours": 0.75
+        },
+        {
+          "id": "PACK01",
+          "baseline": "2026-12-07",
+          "forecast": "2026-12-07",
+          "delta_work_hours": 0.75
+        },
+        {
+          "id": "M06",
+          "baseline": "2026-12-07",
+          "forecast": "2026-12-07",
+          "delta_work_hours": 0.75
+        },
+        {
+          "id": "SUB01",
+          "baseline": "2026-12-07",
+          "forecast": "2026-12-07",
+          "delta_work_hours": 0.75
+        }
+      ],
+      "milestone_finishes": {
+        "M03": "2026-12-04",
+        "M04": "2026-12-05",
+        "M05": "2026-12-05",
+        "M06": "2026-12-07",
+        "SUB01": "2026-12-07"
+      }
+    },
+    {
+      "label": "Finance tăng 1 giờ công",
+      "adjustments": {
+        "FIN01": 1
+      },
+      "handoff_lags_days": {},
+      "finish": "2026-12-08",
+      "project_delta_work_hours": 1.0,
+      "changed_tasks": [
+        {
+          "id": "FIN01",
+          "baseline": "2026-12-01",
+          "forecast": "2026-12-01",
+          "delta_work_hours": 1.75
+        },
+        {
+          "id": "RUN01",
+          "baseline": "2026-12-01",
+          "forecast": "2026-12-01",
+          "delta_work_hours": 0.75
+        },
+        {
+          "id": "LOG01",
+          "baseline": "2026-12-03",
+          "forecast": "2026-12-03",
+          "delta_work_hours": 0.5
+        },
+        {
+          "id": "E2E00",
+          "baseline": "2026-12-02",
+          "forecast": "2026-12-02",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "P2P01",
+          "baseline": "2026-12-02",
+          "forecast": "2026-12-02",
+          "delta_work_hours": -0.75
+        },
+        {
+          "id": "HUB01",
+          "baseline": "2026-12-02",
+          "forecast": "2026-12-02",
+          "delta_work_hours": 0.25
+        },
+        {
+          "id": "MAP01",
+          "baseline": "2026-12-02",
+          "forecast": "2026-12-02",
+          "delta_work_hours": 0.5
+        },
+        {
+          "id": "DUP01",
+          "baseline": "2026-12-04",
+          "forecast": "2026-12-04",
+          "delta_work_hours": 0.5
+        },
+        {
+          "id": "E2EH",
+          "baseline": "2026-12-03",
+          "forecast": "2026-12-03",
+          "delta_work_hours": 0.5
+        },
+        {
+          "id": "EXTH",
+          "baseline": "2026-12-04",
+          "forecast": "2026-12-04",
+          "delta_work_hours": 0.5
+        },
+        {
+          "id": "CMP01",
+          "baseline": "2026-12-04",
+          "forecast": "2026-12-04",
+          "delta_work_hours": 0.5
+        },
+        {
+          "id": "M04",
+          "baseline": "2026-12-05",
+          "forecast": "2026-12-05",
+          "delta_work_hours": 0.5
+        },
+        {
+          "id": "FAILH",
+          "baseline": "2026-12-05",
+          "forecast": "2026-12-05",
+          "delta_work_hours": 0.5
+        },
+        {
+          "id": "ENV01",
+          "baseline": "2026-12-05",
+          "forecast": "2026-12-05",
+          "delta_work_hours": 0.5
+        },
+        {
+          "id": "GUIDE01",
+          "baseline": "2026-12-05",
+          "forecast": "2026-12-05",
+          "delta_work_hours": 0.5
+        },
+        {
+          "id": "REP03",
+          "baseline": "2026-12-06",
+          "forecast": "2026-12-06",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "M05",
+          "baseline": "2026-12-05",
+          "forecast": "2026-12-05",
+          "delta_work_hours": 0.5
+        },
+        {
+          "id": "FINAL01",
+          "baseline": "2026-12-06",
+          "forecast": "2026-12-07",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "QA01",
+          "baseline": "2026-12-06",
+          "forecast": "2026-12-07",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "PACK01",
+          "baseline": "2026-12-07",
+          "forecast": "2026-12-07",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "M06",
+          "baseline": "2026-12-07",
+          "forecast": "2026-12-07",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "SUB01",
+          "baseline": "2026-12-07",
+          "forecast": "2026-12-08",
+          "delta_work_hours": 1.0
+        }
+      ],
+      "milestone_finishes": {
+        "M03": "2026-12-04",
+        "M04": "2026-12-05",
+        "M05": "2026-12-05",
+        "M06": "2026-12-07",
+        "SUB01": "2026-12-08"
+      }
+    },
+    {
+      "label": "Fixture E2E tăng 1 giờ công",
+      "adjustments": {
+        "E2E00": 1
+      },
+      "handoff_lags_days": {},
+      "finish": "2026-12-08",
+      "project_delta_work_hours": 1.0,
+      "changed_tasks": [
+        {
+          "id": "LOG01",
+          "baseline": "2026-12-03",
+          "forecast": "2026-12-03",
+          "delta_work_hours": 0.5
+        },
+        {
+          "id": "E2E00",
+          "baseline": "2026-12-02",
+          "forecast": "2026-12-02",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "P2P01",
+          "baseline": "2026-12-02",
+          "forecast": "2026-12-02",
+          "delta_work_hours": -0.75
+        },
+        {
+          "id": "HUB01",
+          "baseline": "2026-12-02",
+          "forecast": "2026-12-02",
+          "delta_work_hours": 0.25
+        },
+        {
+          "id": "MAP01",
+          "baseline": "2026-12-02",
+          "forecast": "2026-12-02",
+          "delta_work_hours": 0.5
+        },
+        {
+          "id": "DUP01",
+          "baseline": "2026-12-04",
+          "forecast": "2026-12-04",
+          "delta_work_hours": 0.5
+        },
+        {
+          "id": "E2EH",
+          "baseline": "2026-12-03",
+          "forecast": "2026-12-03",
+          "delta_work_hours": 0.5
+        },
+        {
+          "id": "EXTH",
+          "baseline": "2026-12-04",
+          "forecast": "2026-12-04",
+          "delta_work_hours": 0.5
+        },
+        {
+          "id": "CMP01",
+          "baseline": "2026-12-04",
+          "forecast": "2026-12-04",
+          "delta_work_hours": 0.5
+        },
+        {
+          "id": "M04",
+          "baseline": "2026-12-05",
+          "forecast": "2026-12-05",
+          "delta_work_hours": 0.5
+        },
+        {
+          "id": "FAILH",
+          "baseline": "2026-12-05",
+          "forecast": "2026-12-05",
+          "delta_work_hours": 0.5
+        },
+        {
+          "id": "ENV01",
+          "baseline": "2026-12-05",
+          "forecast": "2026-12-05",
+          "delta_work_hours": 0.5
+        },
+        {
+          "id": "GUIDE01",
+          "baseline": "2026-12-05",
+          "forecast": "2026-12-05",
+          "delta_work_hours": 0.5
+        },
+        {
+          "id": "REP03",
+          "baseline": "2026-12-06",
+          "forecast": "2026-12-06",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "M05",
+          "baseline": "2026-12-05",
+          "forecast": "2026-12-05",
+          "delta_work_hours": 0.5
+        },
+        {
+          "id": "FINAL01",
+          "baseline": "2026-12-06",
+          "forecast": "2026-12-07",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "QA01",
+          "baseline": "2026-12-06",
+          "forecast": "2026-12-07",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "PACK01",
+          "baseline": "2026-12-07",
+          "forecast": "2026-12-07",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "M06",
+          "baseline": "2026-12-07",
+          "forecast": "2026-12-07",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "SUB01",
+          "baseline": "2026-12-07",
+          "forecast": "2026-12-08",
+          "delta_work_hours": 1.0
+        }
+      ],
+      "milestone_finishes": {
+        "M03": "2026-12-04",
+        "M04": "2026-12-05",
+        "M05": "2026-12-05",
+        "M06": "2026-12-07",
+        "SUB01": "2026-12-08"
+      }
+    },
+    {
+      "label": "Contract tăng 1 giờ công",
+      "adjustments": {
+        "API01": 1
+      },
+      "handoff_lags_days": {},
+      "finish": "2026-12-08",
+      "project_delta_work_hours": 1.0,
+      "changed_tasks": [
+        {
+          "id": "API01",
+          "baseline": "2026-11-29",
+          "forecast": "2026-11-30",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "CFG01",
+          "baseline": "2026-11-30",
+          "forecast": "2026-11-30",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "DAT01",
+          "baseline": "2026-11-30",
+          "forecast": "2026-11-30",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "DOC01",
+          "baseline": "2026-11-30",
+          "forecast": "2026-11-30",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "ACA01",
+          "baseline": "2026-12-01",
+          "forecast": "2026-12-01",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "LMS01",
+          "baseline": "2026-12-01",
+          "forecast": "2026-12-01",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "FIN01",
+          "baseline": "2026-12-01",
+          "forecast": "2026-12-01",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "NOT01",
+          "baseline": "2026-12-03",
+          "forecast": "2026-12-03",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "RUN01",
+          "baseline": "2026-12-01",
+          "forecast": "2026-12-01",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "M02",
+          "baseline": "2026-12-04",
+          "forecast": "2026-12-04",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "LOG01",
+          "baseline": "2026-12-03",
+          "forecast": "2026-12-03",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "E2E00",
+          "baseline": "2026-12-02",
+          "forecast": "2026-12-02",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "P2P01",
+          "baseline": "2026-12-02",
+          "forecast": "2026-12-02",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "HUB01",
+          "baseline": "2026-12-02",
+          "forecast": "2026-12-02",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "MAP01",
+          "baseline": "2026-12-02",
+          "forecast": "2026-12-02",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "CLI01",
+          "baseline": "2026-12-02",
+          "forecast": "2026-12-03",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "DUP01",
+          "baseline": "2026-12-04",
+          "forecast": "2026-12-04",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "E2EP",
+          "baseline": "2026-12-03",
+          "forecast": "2026-12-03",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "E2EH",
+          "baseline": "2026-12-03",
+          "forecast": "2026-12-03",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "M03",
+          "baseline": "2026-12-04",
+          "forecast": "2026-12-04",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "EXTP",
+          "baseline": "2026-12-03",
+          "forecast": "2026-12-04",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "EXTH",
+          "baseline": "2026-12-04",
+          "forecast": "2026-12-04",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "CMP01",
+          "baseline": "2026-12-04",
+          "forecast": "2026-12-04",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "M04",
+          "baseline": "2026-12-05",
+          "forecast": "2026-12-05",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "FAILP",
+          "baseline": "2026-12-04",
+          "forecast": "2026-12-05",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "FAILH",
+          "baseline": "2026-12-05",
+          "forecast": "2026-12-05",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "ENV01",
+          "baseline": "2026-12-05",
+          "forecast": "2026-12-05",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "GUIDE01",
+          "baseline": "2026-12-05",
+          "forecast": "2026-12-05",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "REP01",
+          "baseline": "2026-12-05",
+          "forecast": "2026-12-06",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "REP02",
+          "baseline": "2026-12-06",
+          "forecast": "2026-12-06",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "REP03",
+          "baseline": "2026-12-06",
+          "forecast": "2026-12-06",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "M05",
+          "baseline": "2026-12-05",
+          "forecast": "2026-12-05",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "FINAL01",
+          "baseline": "2026-12-06",
+          "forecast": "2026-12-07",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "QA01",
+          "baseline": "2026-12-06",
+          "forecast": "2026-12-07",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "PACK01",
+          "baseline": "2026-12-07",
+          "forecast": "2026-12-07",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "M06",
+          "baseline": "2026-12-07",
+          "forecast": "2026-12-07",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "SUB01",
+          "baseline": "2026-12-07",
+          "forecast": "2026-12-08",
+          "delta_work_hours": 1.0
+        }
+      ],
+      "milestone_finishes": {
+        "M03": "2026-12-04",
+        "M04": "2026-12-05",
+        "M05": "2026-12-05",
+        "M06": "2026-12-07",
+        "SUB01": "2026-12-08"
+      }
+    },
+    {
+      "label": "Hub bàn giao chậm thêm 1 ngày",
+      "adjustments": {},
+      "handoff_lags_days": {
+        "HUB01": 1
+      },
+      "finish": "2026-12-07",
+      "project_delta_work_hours": 0.0,
+      "changed_tasks": [
+        {
+          "id": "NOT01",
+          "baseline": "2026-12-03",
+          "forecast": "2026-12-03",
+          "delta_work_hours": -0.5
+        },
+        {
+          "id": "LOG01",
+          "baseline": "2026-12-03",
+          "forecast": "2026-12-03",
+          "delta_work_hours": -0.5
+        },
+        {
+          "id": "P2P01",
+          "baseline": "2026-12-02",
+          "forecast": "2026-12-02",
+          "delta_work_hours": -0.5
+        },
+        {
+          "id": "HUB01",
+          "baseline": "2026-12-02",
+          "forecast": "2026-12-03",
+          "delta_work_hours": 4.0
+        },
+        {
+          "id": "CLI01",
+          "baseline": "2026-12-02",
+          "forecast": "2026-12-02",
+          "delta_work_hours": -0.5
+        },
+        {
+          "id": "DUP01",
+          "baseline": "2026-12-04",
+          "forecast": "2026-12-03",
+          "delta_work_hours": -1.5
+        },
+        {
+          "id": "E2EP",
+          "baseline": "2026-12-03",
+          "forecast": "2026-12-03",
+          "delta_work_hours": -0.5
+        },
+        {
+          "id": "E2EH",
+          "baseline": "2026-12-03",
+          "forecast": "2026-12-04",
+          "delta_work_hours": 1.5
+        },
+        {
+          "id": "EXTH",
+          "baseline": "2026-12-04",
+          "forecast": "2026-12-04",
+          "delta_work_hours": 1.5
+        },
+        {
+          "id": "CMP01",
+          "baseline": "2026-12-04",
+          "forecast": "2026-12-04",
+          "delta_work_hours": 1.5
+        },
+        {
+          "id": "M04",
+          "baseline": "2026-12-05",
+          "forecast": "2026-12-05",
+          "delta_work_hours": 1.5
+        },
+        {
+          "id": "FAILP",
+          "baseline": "2026-12-04",
+          "forecast": "2026-12-04",
+          "delta_work_hours": -1.0
+        },
+        {
+          "id": "FAILH",
+          "baseline": "2026-12-05",
+          "forecast": "2026-12-05",
+          "delta_work_hours": 1.5
+        },
+        {
+          "id": "ENV01",
+          "baseline": "2026-12-05",
+          "forecast": "2026-12-04",
+          "delta_work_hours": -1.0
+        },
+        {
+          "id": "GUIDE01",
+          "baseline": "2026-12-05",
+          "forecast": "2026-12-05",
+          "delta_work_hours": 1.0
+        },
+        {
+          "id": "REP01",
+          "baseline": "2026-12-05",
+          "forecast": "2026-12-06",
+          "delta_work_hours": 0.5
+        },
+        {
+          "id": "REP02",
+          "baseline": "2026-12-06",
+          "forecast": "2026-12-06",
+          "delta_work_hours": 0.25
+        },
+        {
+          "id": "M05",
+          "baseline": "2026-12-05",
+          "forecast": "2026-12-05",
+          "delta_work_hours": 1.0
+        }
+      ],
+      "milestone_finishes": {
+        "M03": "2026-12-04",
+        "M04": "2026-12-05",
+        "M05": "2026-12-05",
+        "M06": "2026-12-07",
+        "SUB01": "2026-12-07"
+      }
+    }
+  ],
+  "capacity_checks": [
+    {
+      "daily_hours": 3.5,
+      "finish": "2026-12-09"
+    },
+    {
+      "daily_hours": 4.0,
+      "finish": "2026-12-07"
+    }
+  ]
+}

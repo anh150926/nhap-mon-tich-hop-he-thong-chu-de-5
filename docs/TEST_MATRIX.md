@@ -49,3 +49,15 @@ Lưu baseline trước EXTP/EXTH. Nếu không có commit thích hợp, dùng sn
 ## 5. Điều kiện nghiệm thu cuối
 
 Các ca cốt lõi TC-01–05 và sản phẩm đề yêu cầu phải có bằng chứng. Các ca bổ sung đã cam kết trong kế hoạch cần thực hiện hoặc ghi rõ điều chỉnh phạm vi được nhóm xác nhận. Không còn lỗi chặn luồng chính/cài đặt; sơ đồ, code, README, báo cáo và số liệu khớp nhau. OPT01 đo latency không chặn nghiệm thu và không thay bất kỳ ca bắt buộc nào.
+
+## 6. Thứ tự phụ thuộc và kiểm thử song song
+
+TV1 có thể viết E2EP và TV2 viết E2EH khi contract/khung fixture đủ; phần chạy/chốt phải đợi dịch vụ thật như các đầu vào nghiệm thu trong kế hoạch. Mỗi baseline lưu ở nhánh tương ứng ngay khi ca cơ bản đã được reviewer xác nhận. TC-03 chỉ chờ baseline P2P và Notification; TC-04 chỉ chờ baseline Hub và Notification, không chờ mốc tổng hợp M03.
+
+TC-06 được chạy khi P2P bốn app đạt; TC-05/07 khi Hub bốn app đạt, không chờ M04. Nếu các ca tắt service chạy đồng thời, phải dùng cụm/cổng/DB tách biệt; dùng chung cụm thì chạy lần lượt. Một người không được tính đồng thời vào hai ca. Khi trễ, chuyển sang viết assertion/chuẩn bị evidence nhưng không ghi Đạt khi chưa có kết quả thật.
+
+Các test trong `tests/test_plan_schedule.py` chỉ xác minh mô hình lịch/giới hạn nguồn lực, không thay unit/E2E của demo. Báo cáo `plan/SCHEDULE_ANALYSIS.md` là giả định quản lý tiến độ, không phải bằng chứng TC-01–10 đã chạy.
+
+## 7. Tệp khung hiện tại
+
+Đã tạo các test nghiệp vụ và conftest theo tên trong kế hoạch; chúng mới có TODO, chưa có assertion/fixture. Chỉ test_plan_schedule.py hiện có 7 ca cho mô hình lịch. Các case.md dưới evidence đều Chưa chạy; TC-09 chia p2p/hub, TC-10 chia TV1/TV2/TV3. check_structure.py chỉ xác minh tồn tại/cú pháp, không xác nhận TC-01–10 đã đạt.

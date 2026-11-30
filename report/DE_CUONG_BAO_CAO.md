@@ -50,3 +50,13 @@
 - Phân công và đóng góp thực tế, tài liệu tham khảo.
 - Đủ bốn nhóm sản phẩm; ngày/hạn nộp đúng xác nhận giảng viên; PDF không cắt hình/bảng; các ID, cổng, payload, số liệu thống nhất.
 - Không ghi trạng thái/ảnh/đường dẫn dự kiến như kết quả đã kiểm chứng. Nhóm tự xem lại toàn bộ giải pháp và trả lời được phần của nhau.
+
+## Tiến độ viết và điều kiện chốt nội dung
+
+Có thể viết phạm vi/lý thuyết/thiết kế, khung sequence và bảng mẫu song song với code, trong phạm vi Giờ chuẩn bị của từng việc. Chỉ hoàn thiện số liệu, nhận xét, sơ đồ cuối sau đầu vào nghiệm thu tương ứng. Chủ chương gửi phần đã kiểm chứng để TV3 ghép dần; không chờ mọi việc hoàn tất mới mở báo cáo.
+
+Nếu trình bày cách tổ chức nhóm, dẫn kế hoạch ưu tiên/phụ thuộc và nêu rõ giả định khả dụng; không trộn kết quả mô phỏng lịch với số liệu thực nghiệm API/DB. Các ngày mục tiêu được giữ để đối chiếu xong sớm/trễ, không sửa lùi để che sai khác.
+
+## Tệp nhận nội dung
+
+Đã tạo sáu file khung trong chapters/ theo người phụ trách; TV1 gửi phần triển khai P2P qua contributions/p2p_implementation.md để TV2 ghép chương 4. TV3 tổng hợp BAO_CAO_CHU_DE_5.md sau review. Đây là khung, không phải báo cáo đã có kết quả; chỉ xuất PDF/DOCX khi có nội dung và kiểm tra trình bày.

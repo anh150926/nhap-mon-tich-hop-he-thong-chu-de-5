@@ -1,0 +1,970 @@
+{
+  "description": "Danh mục tệp và nơi phụ trách; không thay trạng thái nghiệm thu trong Implementation Plan.",
+  "files": [
+    {
+      "path": ".env.example",
+      "owner": "TV1",
+      "tasks": [
+        "CFG01"
+      ],
+      "kind": "cấu hình mẫu"
+    },
+    {
+      "path": ".gitignore",
+      "owner": "ALL",
+      "tasks": [],
+      "kind": "tai lieu/cau hinh da cap nhat"
+    },
+    {
+      "path": "README.md",
+      "owner": "ALL",
+      "tasks": [],
+      "kind": "tai lieu/cau hinh da cap nhat"
+    },
+    {
+      "path": "common/README.md",
+      "owner": "TV1",
+      "tasks": [
+        "CFG01"
+      ],
+      "kind": "hướng dẫn"
+    },
+    {
+      "path": "common/__init__.py",
+      "owner": "TV1",
+      "tasks": [
+        "CFG01"
+      ],
+      "kind": "Python khung"
+    },
+    {
+      "path": "common/config.py",
+      "owner": "TV1",
+      "tasks": [
+        "CFG01"
+      ],
+      "kind": "Python khung"
+    },
+    {
+      "path": "common/http_client.py",
+      "owner": "TV1",
+      "tasks": [
+        "CFG01"
+      ],
+      "kind": "Python khung"
+    },
+    {
+      "path": "common/logger.py",
+      "owner": "TV1",
+      "tasks": [
+        "CFG01"
+      ],
+      "kind": "Python khung"
+    },
+    {
+      "path": "data/README.md",
+      "owner": "TV3",
+      "tasks": [
+        "DAT01"
+      ],
+      "kind": "hướng dẫn"
+    },
+    {
+      "path": "data/examples/academic_event.json",
+      "owner": "TV1",
+      "tasks": [
+        "API01"
+      ],
+      "kind": "ví dụ giả lập"
+    },
+    {
+      "path": "data/examples/registration_request.json",
+      "owner": "TV1",
+      "tasks": [
+        "API01"
+      ],
+      "kind": "ví dụ giả lập"
+    },
+    {
+      "path": "data/seed_data.json",
+      "owner": "TV3",
+      "tasks": [
+        "DAT01"
+      ],
+      "kind": "JSON khung trống"
+    },
+    {
+      "path": "data/test_cases.json",
+      "owner": "TV3",
+      "tasks": [
+        "DAT01"
+      ],
+      "kind": "JSON khung trống"
+    },
+    {
+      "path": "docs/API_CONTRACT.md",
+      "owner": "TV1",
+      "tasks": [
+        "API01"
+      ],
+      "kind": "tài liệu contract chung"
+    },
+    {
+      "path": "docs/CAU_TRUC_DU_AN.md",
+      "owner": "ALL",
+      "tasks": [],
+      "kind": "hướng dẫn"
+    },
+    {
+      "path": "docs/DIEU_PHOI_CONG_VIEC.md",
+      "owner": "Theo tài liệu/kế hoạch hiện có",
+      "tasks": [],
+      "kind": "đã có, giữ nguyên"
+    },
+    {
+      "path": "docs/HUONG_DAN_BAT_DAU.md",
+      "owner": "ALL",
+      "tasks": [],
+      "kind": "hướng dẫn"
+    },
+    {
+      "path": "docs/P2P_VS_HUB_CHANGE_DIFF.md",
+      "owner": "TV1/TV2; TV3 review",
+      "tasks": [
+        "EXTP",
+        "EXTH",
+        "CMP01"
+      ],
+      "kind": "khung tài liệu"
+    },
+    {
+      "path": "docs/PHAN_CONG_CONG_BANG.md",
+      "owner": "ALL",
+      "tasks": [],
+      "kind": "tai lieu/cau hinh da cap nhat"
+    },
+    {
+      "path": "docs/PHAN_TICH_YEU_CAU_CHU_DE_5.md",
+      "owner": "Theo tài liệu/kế hoạch hiện có",
+      "tasks": [],
+      "kind": "đã có, giữ nguyên"
+    },
+    {
+      "path": "docs/PROJECT_STRUCTURE.json",
+      "owner": "ALL",
+      "tasks": [],
+      "kind": "danh mục cấu trúc"
+    },
+    {
+      "path": "docs/QA_BAO_VE.md",
+      "owner": "TV2",
+      "tasks": [
+        "QA01",
+        "M06"
+      ],
+      "kind": "khung tài liệu"
+    },
+    {
+      "path": "docs/TEST_MATRIX.md",
+      "owner": "ALL",
+      "tasks": [],
+      "kind": "tai lieu/cau hinh da cap nhat"
+    },
+    {
+      "path": "docs/diagrams/README.md",
+      "owner": "TV1: P2P; TV2: Hub; TV3: sequence",
+      "tasks": [
+        "REP01",
+        "REP02",
+        "REP03"
+      ],
+      "kind": "hướng dẫn"
+    },
+    {
+      "path": "evidence/README.md",
+      "owner": "Từng chủ trì ca theo TEST_MATRIX",
+      "tasks": [
+        "E2EP",
+        "E2EH",
+        "EXTP",
+        "EXTH",
+        "FAILP",
+        "FAILH",
+        "DUP01",
+        "M05"
+      ],
+      "kind": "hướng dẫn"
+    },
+    {
+      "path": "evidence/TC-01/case.md",
+      "owner": "TV1",
+      "tasks": [
+        "E2EP"
+      ],
+      "kind": "khung bằng chứng chưa chạy"
+    },
+    {
+      "path": "evidence/TC-02/case.md",
+      "owner": "TV2",
+      "tasks": [
+        "E2EH"
+      ],
+      "kind": "khung bằng chứng chưa chạy"
+    },
+    {
+      "path": "evidence/TC-03/case.md",
+      "owner": "TV1",
+      "tasks": [
+        "EXTP"
+      ],
+      "kind": "khung bằng chứng chưa chạy"
+    },
+    {
+      "path": "evidence/TC-04/case.md",
+      "owner": "TV2",
+      "tasks": [
+        "EXTH"
+      ],
+      "kind": "khung bằng chứng chưa chạy"
+    },
+    {
+      "path": "evidence/TC-05/case.md",
+      "owner": "TV2",
+      "tasks": [
+        "FAILH"
+      ],
+      "kind": "khung bằng chứng chưa chạy"
+    },
+    {
+      "path": "evidence/TC-06/case.md",
+      "owner": "TV1",
+      "tasks": [
+        "FAILP"
+      ],
+      "kind": "khung bằng chứng chưa chạy"
+    },
+    {
+      "path": "evidence/TC-07/case.md",
+      "owner": "TV2",
+      "tasks": [
+        "FAILH"
+      ],
+      "kind": "khung bằng chứng chưa chạy"
+    },
+    {
+      "path": "evidence/TC-08/case.md",
+      "owner": "TV3",
+      "tasks": [
+        "DUP01"
+      ],
+      "kind": "khung bằng chứng chưa chạy"
+    },
+    {
+      "path": "evidence/TC-09/case.md",
+      "owner": "TV1/TV2",
+      "tasks": [
+        "E2EP",
+        "E2EH"
+      ],
+      "kind": "khung bằng chứng chưa chạy"
+    },
+    {
+      "path": "evidence/TC-09/hub/case.md",
+      "owner": "TV2",
+      "tasks": [
+        "E2EH"
+      ],
+      "kind": "khung bằng chứng chưa chạy"
+    },
+    {
+      "path": "evidence/TC-09/p2p/case.md",
+      "owner": "TV1",
+      "tasks": [
+        "E2EP"
+      ],
+      "kind": "khung bằng chứng chưa chạy"
+    },
+    {
+      "path": "evidence/TC-10/TV1/case.md",
+      "owner": "TV1",
+      "tasks": [
+        "M05"
+      ],
+      "kind": "khung bằng chứng chưa chạy"
+    },
+    {
+      "path": "evidence/TC-10/TV2/case.md",
+      "owner": "TV2",
+      "tasks": [
+        "M05"
+      ],
+      "kind": "khung bằng chứng chưa chạy"
+    },
+    {
+      "path": "evidence/TC-10/TV3/case.md",
+      "owner": "TV3",
+      "tasks": [
+        "M05"
+      ],
+      "kind": "khung bằng chứng chưa chạy"
+    },
+    {
+      "path": "evidence/TC-10/case.md",
+      "owner": "ALL",
+      "tasks": [
+        "M05"
+      ],
+      "kind": "khung bằng chứng chưa chạy"
+    },
+    {
+      "path": "evidence/baseline_3app/hub/README.md",
+      "owner": "TV2",
+      "tasks": [
+        "E2EH"
+      ],
+      "kind": "hướng dẫn"
+    },
+    {
+      "path": "evidence/baseline_3app/p2p/README.md",
+      "owner": "TV1",
+      "tasks": [
+        "E2EP"
+      ],
+      "kind": "hướng dẫn"
+    },
+    {
+      "path": "evidence/final_run/README.md",
+      "owner": "TV1",
+      "tasks": [
+        "PACK01"
+      ],
+      "kind": "hướng dẫn"
+    },
+    {
+      "path": "evidence/optional_latency/README.md",
+      "owner": "ALL",
+      "tasks": [
+        "OPT01"
+      ],
+      "kind": "hướng dẫn"
+    },
+    {
+      "path": "evidence/templates/case.template.md",
+      "owner": "ALL",
+      "tasks": [],
+      "kind": "mẫu trống"
+    },
+    {
+      "path": "hub/README.md",
+      "owner": "TV2; module logger: TV3",
+      "tasks": [
+        "HUB01",
+        "MAP01",
+        "LOG01",
+        "EXTH"
+      ],
+      "kind": "hướng dẫn"
+    },
+    {
+      "path": "hub/__init__.py",
+      "owner": "TV2",
+      "tasks": [
+        "HUB01"
+      ],
+      "kind": "Python khung"
+    },
+    {
+      "path": "hub/app.py",
+      "owner": "TV2",
+      "tasks": [
+        "HUB01"
+      ],
+      "kind": "Python khung"
+    },
+    {
+      "path": "hub/logger.py",
+      "owner": "TV3",
+      "tasks": [
+        "LOG01"
+      ],
+      "kind": "Python khung"
+    },
+    {
+      "path": "hub/router.py",
+      "owner": "TV2",
+      "tasks": [
+        "HUB01"
+      ],
+      "kind": "Python khung"
+    },
+    {
+      "path": "hub/routes.json",
+      "owner": "TV2",
+      "tasks": [
+        "HUB01",
+        "EXTH"
+      ],
+      "kind": "cấu hình dự thảo"
+    },
+    {
+      "path": "hub/transformers.py",
+      "owner": "TV2",
+      "tasks": [
+        "MAP01",
+        "EXTH"
+      ],
+      "kind": "Python khung"
+    },
+    {
+      "path": "plan/IMPLEMENTATION_PLAN.csv",
+      "owner": "Theo tài liệu/kế hoạch hiện có",
+      "tasks": [],
+      "kind": "đã có, giữ nguyên"
+    },
+    {
+      "path": "plan/IMPLEMENTATION_PLAN.md",
+      "owner": "Theo tài liệu/kế hoạch hiện có",
+      "tasks": [],
+      "kind": "đã có, giữ nguyên"
+    },
+    {
+      "path": "plan/IMPLEMENTATION_PLAN.xlsx",
+      "owner": "Theo tài liệu/kế hoạch hiện có",
+      "tasks": [],
+      "kind": "đã có, giữ nguyên"
+    },
+    {
+      "path": "plan/SCHEDULE_ANALYSIS.json",
+      "owner": "Theo tài liệu/kế hoạch hiện có",
+      "tasks": [],
+      "kind": "đã có, giữ nguyên"
+    },
+    {
+      "path": "plan/SCHEDULE_ANALYSIS.md",
+      "owner": "Theo tài liệu/kế hoạch hiện có",
+      "tasks": [],
+      "kind": "đã có, giữ nguyên"
+    },
+    {
+      "path": "postman/README.md",
+      "owner": "TV1: P2P; TV2: Hub; TV3: khung/môi trường",
+      "tasks": [
+        "DOC01",
+        "E2EP",
+        "E2EH"
+      ],
+      "kind": "hướng dẫn"
+    },
+    {
+      "path": "postman/environments/hub_3app.postman_environment.json",
+      "owner": "TV3",
+      "tasks": [
+        "DOC01"
+      ],
+      "kind": "Postman môi trường mẫu"
+    },
+    {
+      "path": "postman/environments/hub_4app.postman_environment.json",
+      "owner": "TV3",
+      "tasks": [
+        "DOC01"
+      ],
+      "kind": "Postman môi trường mẫu"
+    },
+    {
+      "path": "postman/environments/p2p_3app.postman_environment.json",
+      "owner": "TV3",
+      "tasks": [
+        "DOC01"
+      ],
+      "kind": "Postman môi trường mẫu"
+    },
+    {
+      "path": "postman/environments/p2p_4app.postman_environment.json",
+      "owner": "TV3",
+      "tasks": [
+        "DOC01"
+      ],
+      "kind": "Postman môi trường mẫu"
+    },
+    {
+      "path": "postman/hub.postman_collection.json",
+      "owner": "TV2",
+      "tasks": [
+        "E2EH",
+        "EXTH",
+        "FAILH"
+      ],
+      "kind": "Postman khung rỗng"
+    },
+    {
+      "path": "postman/p2p.postman_collection.json",
+      "owner": "TV1",
+      "tasks": [
+        "E2EP",
+        "EXTP",
+        "FAILP"
+      ],
+      "kind": "Postman khung rỗng"
+    },
+    {
+      "path": "report/BAO_CAO_CHU_DE_5.md",
+      "owner": "TV3",
+      "tasks": [
+        "FINAL01"
+      ],
+      "kind": "báo cáo khung"
+    },
+    {
+      "path": "report/DE_CUONG_BAO_CAO.md",
+      "owner": "ALL",
+      "tasks": [],
+      "kind": "tai lieu/cau hinh da cap nhat"
+    },
+    {
+      "path": "report/README.md",
+      "owner": "TV1/TV2/TV3 theo chương; TV3 ghép",
+      "tasks": [
+        "REP01",
+        "REP02",
+        "REP03",
+        "FINAL01"
+      ],
+      "kind": "hướng dẫn"
+    },
+    {
+      "path": "report/chapters/01_bai_toan.md",
+      "owner": "TV1",
+      "tasks": [
+        "REP01"
+      ],
+      "kind": "chương báo cáo khung"
+    },
+    {
+      "path": "report/chapters/02_co_so_ly_thuyet.md",
+      "owner": "TV1",
+      "tasks": [
+        "REP01"
+      ],
+      "kind": "chương báo cáo khung"
+    },
+    {
+      "path": "report/chapters/03_thiet_ke_chung.md",
+      "owner": "TV2",
+      "tasks": [
+        "REP02"
+      ],
+      "kind": "chương báo cáo khung"
+    },
+    {
+      "path": "report/chapters/04_trien_khai_hai_kien_truc.md",
+      "owner": "TV2",
+      "tasks": [
+        "REP02"
+      ],
+      "kind": "chương báo cáo khung"
+    },
+    {
+      "path": "report/chapters/05_kiem_thu_so_sanh.md",
+      "owner": "TV3",
+      "tasks": [
+        "REP03"
+      ],
+      "kind": "chương báo cáo khung"
+    },
+    {
+      "path": "report/chapters/06_ket_luan.md",
+      "owner": "TV3",
+      "tasks": [
+        "REP03"
+      ],
+      "kind": "chương báo cáo khung"
+    },
+    {
+      "path": "report/connection_counts.md",
+      "owner": "TV3",
+      "tasks": [
+        "CMP01"
+      ],
+      "kind": "bảng kết quả khung"
+    },
+    {
+      "path": "report/contributions/p2p_implementation.md",
+      "owner": "TV1",
+      "tasks": [
+        "REP01",
+        "REP02"
+      ],
+      "kind": "khung bàn giao"
+    },
+    {
+      "path": "requirements.txt",
+      "owner": "Theo tài liệu/kế hoạch hiện có",
+      "tasks": [],
+      "kind": "đã có, giữ nguyên"
+    },
+    {
+      "path": "runtime/README.md",
+      "owner": "TV3",
+      "tasks": [
+        "RUN01"
+      ],
+      "kind": "hướng dẫn"
+    },
+    {
+      "path": "scripts/README.md",
+      "owner": "TV3",
+      "tasks": [
+        "RUN01",
+        "E2E00",
+        "CMP01",
+        "OPT01"
+      ],
+      "kind": "hướng dẫn"
+    },
+    {
+      "path": "scripts/analyze_plan.py",
+      "owner": "Theo tài liệu/kế hoạch hiện có",
+      "tasks": [],
+      "kind": "đã có, giữ nguyên"
+    },
+    {
+      "path": "scripts/benchmark_compare.py",
+      "owner": "TV3",
+      "tasks": [
+        "OPT01"
+      ],
+      "kind": "Python khung"
+    },
+    {
+      "path": "scripts/check_structure.py",
+      "owner": "ALL",
+      "tasks": [],
+      "kind": "công cụ kiểm tra cấu trúc"
+    },
+    {
+      "path": "scripts/compare_results.py",
+      "owner": "TV3",
+      "tasks": [
+        "CMP01"
+      ],
+      "kind": "Python khung"
+    },
+    {
+      "path": "scripts/reset_demo.py",
+      "owner": "TV3",
+      "tasks": [
+        "RUN01"
+      ],
+      "kind": "Python khung"
+    },
+    {
+      "path": "scripts/run_cluster.py",
+      "owner": "TV3",
+      "tasks": [
+        "RUN01"
+      ],
+      "kind": "Python khung"
+    },
+    {
+      "path": "scripts/run_scenarios.py",
+      "owner": "TV3",
+      "tasks": [
+        "E2E00"
+      ],
+      "kind": "Python khung"
+    },
+    {
+      "path": "services/__init__.py",
+      "owner": "ALL",
+      "tasks": [],
+      "kind": "Python khung"
+    },
+    {
+      "path": "services/academic/README.md",
+      "owner": "TV1",
+      "tasks": [
+        "ACA01"
+      ],
+      "kind": "hướng dẫn"
+    },
+    {
+      "path": "services/academic/__init__.py",
+      "owner": "TV1",
+      "tasks": [
+        "ACA01"
+      ],
+      "kind": "Python khung"
+    },
+    {
+      "path": "services/academic/app.py",
+      "owner": "TV1",
+      "tasks": [
+        "ACA01"
+      ],
+      "kind": "Python khung"
+    },
+    {
+      "path": "services/academic/hub_client.py",
+      "owner": "TV1",
+      "tasks": [
+        "CLI01"
+      ],
+      "kind": "Python khung"
+    },
+    {
+      "path": "services/academic/p2p_client.py",
+      "owner": "TV1",
+      "tasks": [
+        "P2P01",
+        "EXTP"
+      ],
+      "kind": "Python khung"
+    },
+    {
+      "path": "services/academic/repository.py",
+      "owner": "TV1",
+      "tasks": [
+        "ACA01"
+      ],
+      "kind": "Python khung"
+    },
+    {
+      "path": "services/academic/schemas.py",
+      "owner": "TV1",
+      "tasks": [
+        "ACA01"
+      ],
+      "kind": "Python khung"
+    },
+    {
+      "path": "services/finance/README.md",
+      "owner": "TV3",
+      "tasks": [
+        "FIN01"
+      ],
+      "kind": "hướng dẫn"
+    },
+    {
+      "path": "services/finance/__init__.py",
+      "owner": "TV3",
+      "tasks": [
+        "FIN01"
+      ],
+      "kind": "Python khung"
+    },
+    {
+      "path": "services/finance/app.py",
+      "owner": "TV3",
+      "tasks": [
+        "FIN01"
+      ],
+      "kind": "Python khung"
+    },
+    {
+      "path": "services/finance/billing.py",
+      "owner": "TV3",
+      "tasks": [
+        "FIN01"
+      ],
+      "kind": "Python khung"
+    },
+    {
+      "path": "services/finance/repository.py",
+      "owner": "TV3",
+      "tasks": [
+        "FIN01"
+      ],
+      "kind": "Python khung"
+    },
+    {
+      "path": "services/finance/schemas.py",
+      "owner": "TV3",
+      "tasks": [
+        "FIN01"
+      ],
+      "kind": "Python khung"
+    },
+    {
+      "path": "services/lms/README.md",
+      "owner": "TV2",
+      "tasks": [
+        "LMS01"
+      ],
+      "kind": "hướng dẫn"
+    },
+    {
+      "path": "services/lms/__init__.py",
+      "owner": "TV2",
+      "tasks": [
+        "LMS01"
+      ],
+      "kind": "Python khung"
+    },
+    {
+      "path": "services/lms/app.py",
+      "owner": "TV2",
+      "tasks": [
+        "LMS01"
+      ],
+      "kind": "Python khung"
+    },
+    {
+      "path": "services/lms/repository.py",
+      "owner": "TV2",
+      "tasks": [
+        "LMS01"
+      ],
+      "kind": "Python khung"
+    },
+    {
+      "path": "services/lms/schemas.py",
+      "owner": "TV2",
+      "tasks": [
+        "LMS01"
+      ],
+      "kind": "Python khung"
+    },
+    {
+      "path": "services/notification/README.md",
+      "owner": "TV3",
+      "tasks": [
+        "NOT01"
+      ],
+      "kind": "hướng dẫn"
+    },
+    {
+      "path": "services/notification/__init__.py",
+      "owner": "TV3",
+      "tasks": [
+        "NOT01"
+      ],
+      "kind": "Python khung"
+    },
+    {
+      "path": "services/notification/app.py",
+      "owner": "TV3",
+      "tasks": [
+        "NOT01"
+      ],
+      "kind": "Python khung"
+    },
+    {
+      "path": "services/notification/repository.py",
+      "owner": "TV3",
+      "tasks": [
+        "NOT01"
+      ],
+      "kind": "Python khung"
+    },
+    {
+      "path": "services/notification/schemas.py",
+      "owner": "TV3",
+      "tasks": [
+        "NOT01"
+      ],
+      "kind": "Python khung"
+    },
+    {
+      "path": "tests/README.md",
+      "owner": "TV1/TV2/TV3 theo từng tệp",
+      "tasks": [
+        "E2E00",
+        "E2EP",
+        "E2EH",
+        "DUP01"
+      ],
+      "kind": "hướng dẫn"
+    },
+    {
+      "path": "tests/conftest.py",
+      "owner": "TV3",
+      "tasks": [
+        "E2E00"
+      ],
+      "kind": "test khung chưa có fixture"
+    },
+    {
+      "path": "tests/test_academic.py",
+      "owner": "TV1",
+      "tasks": [
+        "ACA01"
+      ],
+      "kind": "test khung chưa có ca"
+    },
+    {
+      "path": "tests/test_e2e_hub.py",
+      "owner": "TV2",
+      "tasks": [
+        "E2EH",
+        "EXTH",
+        "FAILH"
+      ],
+      "kind": "test khung chưa có ca"
+    },
+    {
+      "path": "tests/test_e2e_p2p.py",
+      "owner": "TV1",
+      "tasks": [
+        "E2EP",
+        "EXTP",
+        "FAILP"
+      ],
+      "kind": "test khung chưa có ca"
+    },
+    {
+      "path": "tests/test_finance.py",
+      "owner": "TV3",
+      "tasks": [
+        "FIN01"
+      ],
+      "kind": "test khung chưa có ca"
+    },
+    {
+      "path": "tests/test_hub_logger.py",
+      "owner": "TV3",
+      "tasks": [
+        "LOG01"
+      ],
+      "kind": "test khung chưa có ca"
+    },
+    {
+      "path": "tests/test_idempotency.py",
+      "owner": "TV3",
+      "tasks": [
+        "DUP01"
+      ],
+      "kind": "test khung chưa có ca"
+    },
+    {
+      "path": "tests/test_lms.py",
+      "owner": "TV2",
+      "tasks": [
+        "LMS01"
+      ],
+      "kind": "test khung chưa có ca"
+    },
+    {
+      "path": "tests/test_notification.py",
+      "owner": "TV3",
+      "tasks": [
+        "NOT01"
+      ],
+      "kind": "test khung chưa có ca"
+    },
+    {
+      "path": "tests/test_plan_schedule.py",
+      "owner": "Theo tài liệu/kế hoạch hiện có",
+      "tasks": [],
+      "kind": "đã có, giữ nguyên"
+    },
+    {
+      "path": "tests/test_transformers.py",
+      "owner": "TV2",
+      "tasks": [
+        "MAP01"
+      ],
+      "kind": "test khung chưa có ca"
+    }
+  ]
+}
