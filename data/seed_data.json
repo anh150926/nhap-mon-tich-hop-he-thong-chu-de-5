@@ -1,5 +1,102 @@
 {
-  "students": [],
-  "courses": [],
-  "tuition_rates": []
+  "students": [
+    {
+      "student_id": "SV001",
+      "student_name": "Sinh viên giả lập 01",
+      "email": "sv01@demo.example",
+      "notification_recipient": "sv01@demo.example",
+      "major": "Hệ thống Thông tin",
+      "cohort": "K21"
+    },
+    {
+      "student_id": "SV002",
+      "student_name": "Sinh viên giả lập 02",
+      "email": "sv02@demo.example",
+      "notification_recipient": "sv02@demo.example",
+      "major": "Công nghệ Thông tin",
+      "cohort": "K21"
+    },
+    {
+      "student_id": "SV003",
+      "student_name": "Sinh viên giả lập 03",
+      "email": "sv03@demo.example",
+      "notification_recipient": "sv03@demo.example",
+      "major": "Khoa học Máy tính",
+      "cohort": "K22"
+    },
+    {
+      "student_id": "SV004",
+      "student_name": "Sinh viên giả lập 04",
+      "email": "sv04@demo.example",
+      "notification_recipient": "sv04@demo.example",
+      "major": "Mạng máy tính & An toàn thông tin",
+      "cohort": "K22"
+    },
+    {
+      "student_id": "SV005",
+      "student_name": "Sinh viên giả lập 05",
+      "email": "sv05@demo.example",
+      "notification_recipient": "sv05@demo.example",
+      "major": "Kỹ thuật Phần mềm",
+      "cohort": "K23"
+    }
+  ],
+  "courses": [
+    {
+      "course_code": "THHT01",
+      "course_name": "Nhập môn Tích hợp Hệ thống",
+      "credits": 3,
+      "department": "Khoa Hệ thống Thông tin"
+    },
+    {
+      "course_code": "THHT02",
+      "course_name": "Kiến trúc Hướng Dịch vụ",
+      "credits": 3,
+      "department": "Khoa Hệ thống Thông tin"
+    },
+    {
+      "course_code": "THHT03",
+      "course_name": "Hệ thống Phân tán",
+      "credits": 4,
+      "department": "Khoa Khoa học Máy tính"
+    }
+  ],
+  "tuition_rates": [
+    {
+      "course_code": "THHT01",
+      "semester": "2026-1",
+      "unit_price": 500000,
+      "currency": "VND"
+    },
+    {
+      "course_code": "THHT02",
+      "semester": "2026-1",
+      "unit_price": 500000,
+      "currency": "VND"
+    },
+    {
+      "course_code": "THHT03",
+      "semester": "2026-1",
+      "unit_price": 550000,
+      "currency": "VND"
+    },
+    {
+      "course_code": "THHT01",
+      "semester": "2026-2",
+      "unit_price": 500000,
+      "currency": "VND"
+    },
+    {
+      "course_code": "THHT02",
+      "semester": "2026-2",
+      "unit_price": 500000,
+      "currency": "VND"
+    },
+    {
+      "course_code": "THHT03",
+      "semester": "2026-2",
+      "unit_price": 550000,
+      "currency": "VND"
+    }
+  ]
 }
