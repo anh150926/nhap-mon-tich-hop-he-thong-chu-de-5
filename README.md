@@ -4,9 +4,11 @@
 
 Nhóm 3 người xây dựng mô hình đăng ký học phần với Academic, LMS và Finance; chạy cùng một nghiệp vụ qua hai kiến trúc, sau đó bổ sung Notification và kiểm tra lỗi Hub.
 
-**Tình trạng:** đã dựng cây thư mục, module Python/TODO, JSON/Postman mẫu, khung test/evidence/báo cáo và hướng dẫn theo thành viên. Backend chưa triển khai; các hàm/script demo chủ động báo chưa cài đặt. Công cụ phân tích lịch và kiểm tra cấu trúc dùng được; không thay bằng chứng chạy demo.
+**Tình trạng 01/12/2026:** đã có Academic/config/client baseline của TV1, LMS/Hub/mapper của TV2 và dữ liệu/tài liệu của TV3. Finance, Notification, logger bền vững và runner/E2E chung còn chờ triển khai. Có test API/client và HTTP smoke thật với Finance chưa chạy; chưa nghiệm thu đủ ba ứng dụng. Xem [bàn giao TV1](docs/BAN_GIAO_TV1_20261201.md) và [checkbox tiến độ độc lập](docs/TIEN_DO_TV1_20261201.md). REP01 đã có bản thảo chương 1–2, sơ đồ P2P và nội dung chương 4; bản cuối vẫn chờ mở rộng/đối soát.
 
 **Bắt đầu tại:** [bản đồ cấu trúc](docs/CAU_TRUC_DU_AN.md) và [hướng dẫn TV1/TV2/TV3](docs/HUONG_DAN_BAT_DAU.md).
+
+**Ghép nối sau rà soát 01/12:** dùng [cấu hình, payload và lệnh chạy chung](docs/HUONG_DAN_GHEP_NOI.md). Checklist bổ sung có bằng chứng cho [TV2](docs/BO_SUNG_TV2.md) và [TV3](docs/BO_SUNG_TV3.md); Hub/LMS còn finding chưa xử lý, Finance/logger/runner còn khung. Collection P2P đã có 7 request smoke chạy Newman thật; chưa thay baseline đầy đủ.
 
 - Lịch ban đầu: 28/11–08/12/2026; kế hoạch điều chỉnh ngày 29/11/2026.
 - 08/12 là mốc nội bộ kế thừa từ kế hoạch trước. Hai ảnh đề chưa xác nhận hạn nộp chính thức; TV1 xác minh ở M01 và điều chỉnh lịch nếu cần.
@@ -94,13 +96,13 @@ runtime/      # README; dữ liệu chạy được sinh và ignore khi triển 
 
 README phải có lệnh đã thử thực tế cho: tạo venv/cài dependencies; nạp/reset dữ liệu; khởi chạy cả bốn cấu hình; gửi đăng ký mẫu; xem dữ liệu/log; dừng riêng Hub/Finance; chạy pytest; dừng cụm và xử lý cổng bận. Mỗi lệnh kèm kết quả kỳ vọng và môi trường đã kiểm tra.
 
-Đã có file khung cho service/script nhưng chưa có backend hoạt động để kiểm chứng lệnh demo. `scripts/analyze_plan.py` chỉ mô phỏng lịch; `scripts/check_structure.py` chỉ kiểm tra cấu trúc/cú pháp. Khung runner chỉ dùng được `--help`, chạy demo sẽ báo NotImplementedError. Không dùng tài liệu kế hoạch thay cho hướng dẫn demo đã chạy được. GUIDE01 hoàn thành ngày 05/12, trước buổi cài sạch M05.
+Academic/LMS/Hub đã có backend và lệnh chạy riêng ở bàn giao TV1; bộ chạy toàn demo vẫn chờ RUN01/Finance. `scripts/analyze_plan.py` chỉ mô phỏng lịch; `scripts/check_structure.py` chỉ kiểm tra cấu trúc/cú pháp. Khung runner chung hiện chỉ dùng được `--help`; chưa thay các lệnh uvicorn riêng đã chạy trong kiểm thử. Không dùng tài liệu kế hoạch thay cho hướng dẫn demo đã chạy được. GUIDE01 hoàn thành ngày 05/12, trước buổi cài sạch M05.
 
 ## 8. Làm việc nhóm
 
 Mỗi module có một người chủ trì sửa tệp. Review chéo bằng diff và chạy thử; đổi API phải cập nhật contract, test và các bên gọi. Mỗi người viết unit/E2E cho phần mình, TV3 chỉ ghép khung chạy. TV3 tổng hợp báo cáo từ nội dung từng người để tránh cùng sửa một tệp.
 
-Có thể dùng nhánh `feat/`, `test/`, `docs/` theo quy ước nhóm; việc tạo commit, tag, push hoặc nộp được thực hiện khi người dùng/nhóm chủ động yêu cầu. **Lần chỉnh sửa kế hoạch này chỉ thay đổi tệp cục bộ, không tự commit hoặc push.**
+Có thể dùng nhánh `feature/` hoặc `feat/`, `test/`, `docs/` theo quy ước nhóm; bản nháp TV1 hiện ở `feature/tv1-foundation`, sẽ bàn giao thành các nhánh theo mã việc từ develop theo [GitFlow TV1](docs/GITFLOW_TV1.md); việc tạo commit, tag, push hoặc nộp được thực hiện khi người dùng/nhóm chủ động yêu cầu. **Lần chỉnh sửa kế hoạch này chỉ thay đổi tệp cục bộ, không tự commit hoặc push.**
 
 ## 9. Điều phối khi xong sớm hoặc bị chậm
 
@@ -116,4 +118,4 @@ python -m unittest discover -s tests -p test_plan_schedule.py -v
 python scripts/run_cluster.py --help
 ```
 
-Các lệnh trên không chạy nghiệp vụ. File test mới chỉ là TODO, seed/collection còn trống và case evidence Chưa chạy; không ghi chúng thành kết quả đã đạt. Danh mục file theo chủ trì/mã việc ở docs/PROJECT_STRUCTURE.json.
+Các lệnh trên chỉ kiểm tra cấu trúc/lịch/trợ giúp runner. API và client đã có test riêng, seed/collection đã được cập nhật; xem bàn giao TV1 và evidence/academic_core_20261201 cho phần đã chạy. Các case E2E chung còn Chưa chạy, không tự ghi đạt theo số test unit/smoke. Danh mục file theo chủ trì/mã việc ở docs/PROJECT_STRUCTURE.json.

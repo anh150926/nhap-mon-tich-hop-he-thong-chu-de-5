@@ -1,0 +1,55 @@
+newman
+
+Chủ đề 05 — P2P — Academic smoke (chưa baseline E2EP)
+
+□ Academic smoke — không thay baseline E2EP
+└ 01 Academic health
+  GET http://127.0.0.1:55228/health [200 OK, 174B, 57ms]
+  √  Academic P2P health
+
+└ 02 LMS health
+  GET http://127.0.0.1:55225/health [200 OK, 156B, 6ms]
+  √  LMS health
+
+└ 03 Create a fresh registration
+  POST http://127.0.0.1:55228/registrations [200 OK, 459B, 2s]
+  √  New registration has contract result
+
+└ 04 Read Academic by event ID
+  GET http://127.0.0.1:55228/registrations?event_id=b67fdabf-0b1a-4234-b38c-b08741d12a15 [200 OK, 959B, 22ms]
+  √  One persisted registration matches event and status
+
+└ 05 Read LMS by registration ID
+  GET http://127.0.0.1:55225/enrollments?registration_id=70481549-1005-4662-b36f-db9724427196 [200 OK, 424B, 7ms]
+  √  LMS has one matching enrollment
+
+└ 06 Duplicate registration
+  POST http://127.0.0.1:55228/registrations [409 Conflict, 358B, 9ms]
+  √  Duplicate returns original IDs and 409
+
+└ 07 Invalid student
+  POST http://127.0.0.1:55228/registrations [422 Unprocessable Entity, 278B, 4ms]
+  √  Unknown student is rejected before dispatch
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │                7 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │                7 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                0 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │                7 │                0 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 2.8s                                      │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 1.9kB (approx)                           │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 313ms [min: 4ms, max: 2s, s.d.: 725ms] │
+└───────────────────────────────────────────────────────────────┘
+
+(node:3320) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)

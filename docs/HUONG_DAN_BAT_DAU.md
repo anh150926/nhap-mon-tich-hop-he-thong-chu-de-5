@@ -1,10 +1,12 @@
 # Bắt đầu triển khai theo thành viên
 
-Cây thư mục đã được tạo; các hàm backend mới chỉ báo NotImplementedError, schema/test/seed/collection còn TODO. Có file không có nghĩa đầu việc đã nghiệm thu. Giữ trạng thái trong Implementation Plan cho đến khi có kết quả thật và reviewer.
+Cập nhật 01/12/2026: Academic/config/client của TV1 và LMS/Hub của TV2 đã có code/test, TV3 đã bàn giao dữ liệu/ma trận/đề cương. Finance/Notification/logger và runner/E2E chung còn TODO. Có code không tự thay nghiệm thu/reviewer. Xem [bàn giao TV1](BAN_GIAO_TV1_20261201.md) để chạy phần hiện có.
 
 ## 1. Cả nhóm
 
 Đọc README, API_CONTRACT, PHAN_CONG_CONG_BANG và DIEU_PHOI_CONG_VIEC. Chốt API01/CFG01 và lịch khả dụng trước khi code tích hợp. Bảng ưu tiên/phụ thuộc trong plan là nơi điều phối; folder không ép mọi người làm tuần tự.
+
+Sau rà soát, dùng HUONG_DAN_GHEP_NOI.md để nạp cùng profile trong từng terminal và dùng các payload/ACK trong data/examples. Việc cần hoàn thiện đã có checklist riêng BO_SUNG_TV2.md và BO_SUNG_TV3.md, kèm evidence finding chưa sửa. Test suite xanh không xác nhận các finding đó đã được xử lý.
 
 ## 2. TV1
 
@@ -12,7 +14,7 @@ Cây thư mục đã được tạo; các hàm backend mới chỉ báo NotImple
 2. Làm services/academic: schemas/repository/app, kiểm tra đăng ký và tạo event đủ dữ liệu.
 3. Viết p2p_client/hub_client theo contract; TV2/TV3 có thể làm nhánh riêng song song. Không đặt công thức tiền trong Academic.
 4. Tự viết test Academic/P2P; E2EP chạy thật và lưu baseline P2P trước EXTP. Thêm adapter Notification sau baseline, không dựng sẵn code rồi chỉ bật cờ làm bằng chứng.
-5. Viết chương 1–2 và phần P2P gửi TV2; đóng gói/chạy bản giải nén sau khi đủ điều kiện.
+5. Bản thảo chương 1–2, sơ đồ P2P và phần P2P gửi TV2 đã chuẩn bị tại report/chapters và report/contributions. Xem TIEN_DO_TV1_20261201.md; REP01 chốt cuối sau EXTP/CMP01. Đóng gói/chạy bản giải nén sau khi đủ điều kiện.
 
 ## 3. TV2
 
@@ -40,7 +42,7 @@ python -m unittest discover -s tests -p test_plan_schedule.py -v
 python scripts/run_cluster.py --help
 ```
 
-Lệnh đầu chỉ kiểm tra cấu trúc/cú pháp. Lệnh thứ hai chạy 7 test mô hình lịch hiện có. Lệnh cuối chỉ xem trợ giúp của khung runner; chưa có demo backend để chạy. Không dùng các kết quả này như bằng chứng TC-01–10.
+Lệnh đầu chỉ kiểm tra cấu trúc/cú pháp. Lệnh thứ hai chạy 7 test mô hình lịch. Lệnh cuối chỉ xem trợ giúp runner chung. Chạy backend và kiểm tra API theo bàn giao TV1; chưa coi HTTP smoke thiếu Finance là bằng chứng baseline TC-01/02 hoặc lỗi bốn app TC-06/07.
 
 ## 6. Bàn giao
 

@@ -184,8 +184,8 @@ Reviewer và ưu tiên theo Implementation Plan. Mỗi tệp có chủ trì; h�
 ## Phân biệt trạng thái tệp
 
 - **Đã dùng được:** analyze_plan.py và 7 test mô hình lịch từ lần trước; check_structure.py chỉ kiểm tra tệp/cú pháp. Đây không phải demo nghiệp vụ.
-- **Khung Python:** create_app, client, mapper, repository, billing, logger và script demo báo NotImplementedError khi gọi; chưa có API/DB chạy thật.
-- **Dữ liệu/công cụ mẫu:** seed/test_cases có danh sách rỗng; examples là JSON giả lập minh họa; Postman collection chưa có request/assertion, environment chỉ là mẫu client.
+- **Backend đã cài một phần:** Academic/config/client baseline của TV1 và LMS/Hub/mapper của TV2 đã có test. Finance/Notification/logger bền vững và script demo chung còn khung. Xem BAN_GIAO_TV1_20261201.md; chưa nghiệm thu đủ luồng ba app.
+- **Dữ liệu/công cụ:** TV3 đã điền seed/test_cases, cập nhật Postman/ma trận/đề cương. Examples là JSON giả lập; chỉ xác nhận ca Postman đạt sau khi chạy thật.
 - **Evidence/báo cáo:** case.md đều Chưa chạy; chapter/bảng/tệp tổng là khung. Chỉ thêm kết quả/log/ảnh/PDF sau khi triển khai thật.
 - **Runtime:** chỉ README được giữ trong Git; DB/log và bốn thư mục profile sẽ sinh lúc chạy. Không đặt DB chung cho các service hoặc trộn bốn cấu hình.
 
