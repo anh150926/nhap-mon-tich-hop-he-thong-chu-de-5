@@ -1,0 +1,9 @@
+{
+  "event_id": "b8d781a7-1000-4000-8000-000000000001",
+  "registration_id": "b8d781a7-2000-4000-8000-000000000001",
+  "invoice_id": "b8d781a7-4000-4000-8000-000000000001",
+  "unit_price": 500000,
+  "amount": 1500000,
+  "currency": "VND",
+  "status": "CREATED"
+}
