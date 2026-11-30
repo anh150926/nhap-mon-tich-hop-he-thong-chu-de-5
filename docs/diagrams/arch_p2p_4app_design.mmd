@@ -1,0 +1,16 @@
+flowchart LR
+    C["Caller kiểm thử<br/>POST /registrations"]
+    A["Academic :8001<br/>Validate → UUID → PENDING<br/>Adapter P2P; SQLite riêng"]
+    C --> A
+    L["LMS · :8002<br/>POST /enrollments<br/>DB riêng · đã có code"]
+    A -->|"POST /enrollments"| L
+    F["Finance · :8003<br/>POST /invoices<br/>DB riêng · chờ FIN01"]
+    A -->|"POST /invoices"| F
+    N["Notification · :8004<br/>POST /notify (mock)<br/>Thiết kế · chờ NOT01/EXTP"]
+    A -.->|"POST /notify (mock)"| N
+    classDef ready fill:#EDF8F3,stroke:#247D66,color:#233548;
+    classDef pending fill:#F3F5F7,stroke:#687586,stroke-dasharray:5 4,color:#233548;
+    classDef planned fill:#F5F1FB,stroke:#7455A2,stroke-dasharray:5 4,color:#233548;
+    class L ready;
+    class F pending;
+    class N planned;

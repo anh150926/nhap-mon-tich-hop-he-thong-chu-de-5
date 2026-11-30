@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760">
+<rect width="1280" height="760" fill="white"/>
+<text x="64" y="61.239999999999995" font-family="Arial,DejaVu Sans,sans-serif" font-size="32" font-weight="700" fill="#285B88">P2P · Bốn ứng dụng — thiết kế mở rộng</text>
+<text x="64" y="101.4" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#687586">Dự kiến sau E2EP/EXTP; chưa có adapter Notification hoặc bằng chứng TC-03.</text>
+<rect x="65" y="170" width="350" height="88" rx="13" fill="#F7F9FB" stroke="#687586" stroke-width="2"/>
+<text x="84" y="207.04" font-family="Arial,DejaVu Sans,sans-serif" font-size="22" font-weight="700" fill="#687586">Caller kiểm thử</text>
+<text x="84" y="236.57999999999998" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#233548">POST /registrations</text>
+<polyline points="240,258 240,325" fill="none" stroke="#687586" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="240,325 233.91048252244278,312.39374056706254 246.08951747755722,312.39374056706254" fill="#687586"/>
+<text x="260" y="295.94" font-family="Arial,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#687586">Yêu cầu đăng ký</text>
+<rect x="65" y="325" width="350" height="190" rx="13" fill="#EFF5FB" stroke="#285B88" stroke-width="2"/>
+<text x="84" y="362.04" font-family="Arial,DejaVu Sans,sans-serif" font-size="22" font-weight="700" fill="#285B88">Academic · :8001</text>
+<text x="84" y="391.58" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#233548">Validate → UUID → PENDING</text>
+<text x="84" y="423.58" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#233548">p2p_client ánh xạ từng đích</text>
+<text x="84" y="455.58" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#233548">SQLite Academic riêng</text>
+<polyline points="415,380 650,380 650,207 820,207" fill="none" stroke="#247D66" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="820,207 807.3937405670625,213.08951747755722 807.3937405670625,200.91048252244278" fill="#247D66"/>
+<text x="665" y="190.94" font-family="Arial,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#247D66">POST /enrollments</text>
+<rect x="820" y="145" width="350" height="125" rx="13" fill="#EDF8F3" stroke="#247D66" stroke-width="2"/>
+<text x="839" y="182.04" font-family="Arial,DejaVu Sans,sans-serif" font-size="22" font-weight="700" fill="#247D66">LMS · :8002</text>
+<text x="839" y="211.57999999999998" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#233548">POST /enrollments</text>
+<text x="839" y="243.57999999999998" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#233548">DB riêng · đã có code</text>
+<polyline points="415,425 650,425 650,392 820,392" fill="none" stroke="#687586" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="820,392 807.3937405670625,398.08951747755725 807.3937405670625,385.91048252244275" fill="#687586"/>
+<text x="665" y="375.94" font-family="Arial,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#687586">POST /invoices</text>
+<rect x="820" y="330" width="350" height="125" rx="13" fill="#F3F5F7" stroke="#687586" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="839" y="367.04" font-family="Arial,DejaVu Sans,sans-serif" font-size="22" font-weight="700" fill="#687586">Finance · :8003</text>
+<text x="839" y="396.58" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#233548">POST /invoices</text>
+<text x="839" y="428.58" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#233548">DB riêng · chờ FIN01</text>
+<polyline points="415,470 650,470 650,577 820,577" fill="none" stroke="#7455A2" stroke-width="3" stroke-linejoin="round" stroke-dasharray="9 7"/>
+<polygon points="820,577 807.3937405670625,583.0895174775573 807.3937405670625,570.9104825224427" fill="#7455A2"/>
+<text x="665" y="560.94" font-family="Arial,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#7455A2">POST /notify</text>
+<rect x="820" y="515" width="350" height="125" rx="13" fill="#F5F1FB" stroke="#7455A2" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="839" y="552.04" font-family="Arial,DejaVu Sans,sans-serif" font-size="22" font-weight="700" fill="#7455A2">Notification · :8004</text>
+<text x="839" y="581.58" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#233548">POST /notify (mock)</text>
+<text x="839" y="613.58" font-family="Arial,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#233548">Thiết kế · chờ NOT01/EXTP</text>
+<rect x="65" y="665" width="1105" height="69" rx="13" fill="#F7F9FB" stroke="#DCE4EC" stroke-width="2"/>
+<text x="84" y="691.76" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="700" fill="#233548">Quan hệ chuyển tiếp nội bộ: 3. Mỗi đích giữ DB và nghiệp vụ riêng.</text>
+<text x="84" y="720.94" font-family="Arial,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#687586">Không cộng caller, health/GET quan sát hoặc HTTP response vào số quan hệ này.</text>
+</svg>

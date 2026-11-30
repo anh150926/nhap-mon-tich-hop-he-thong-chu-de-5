@@ -1,0 +1,21 @@
+{
+  "event_id": "b8d781a7-1000-4000-8000-000000000001",
+  "registration_id": "b8d781a7-2000-4000-8000-000000000001",
+  "integration_status": "FAILED",
+  "deliveries": [
+    {
+      "target": "lms",
+      "status": "FAILED",
+      "http_status": null,
+      "error": "CONNECTION_ERROR",
+      "duration_ms": 1
+    },
+    {
+      "target": "finance",
+      "status": "FAILED",
+      "http_status": null,
+      "error": "CONNECTION_ERROR",
+      "duration_ms": 1
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "review_date": "2026-12-01",
+  "reviewed_at": "2026-12-01T00:54:41.339785+07:00",
+  "git_head": "e6dbcbd6221c06e420c10354a34d5c650a4d54aa",
+  "scope": "member-module characterization only; current source hashes below, source files unchanged by probe",
+  "source_sha256": {
+    "hub/app.py": "dcd3f81e66e67b16e28b34be3405fd505b83d7472d777a2f2be7ccef47ef32a4",
+    "hub/router.py": "79a390cfc461738cca580aba50464a11de66af3813318294e93b14ddf9ae62b7",
+    "services/lms/repository.py": "ebb7a692ad7ad6c9665d66c1aeae0eb957b68b1b65912838809f894166ef9e11"
+  },
+  "unresolved_findings": [
+    "hub_accepts_boolean_credits",
+    "hub_accepts_missing_recipient",
+    "hub_accepts_wrong_ack",
+    "lms_concurrent_duplicates"
+  ],
+  "checks": [
+    {
+      "id": "hub_accepts_boolean_credits",
+      "method": "API schema with dispatcher mock",
+      "expected_http": 422,
+      "observed_http": 200,
+      "dispatched": true
+    },
+    {
+      "id": "hub_accepts_missing_recipient",
+      "method": "API schema with dispatcher mock",
+      "expected_http": 422,
+      "observed_http": 200,
+      "dispatched": true
+    },
+    {
+      "id": "hub_accepts_wrong_ack",
+      "method": "router with HTTP MockTransport, no real targets",
+      "expected": "FAILED or failed deliveries for invalid ACK",
+      "observed": {
+        "event_id": "b8d781a7-1000-4000-8000-000000000001",
+        "registration_id": "b8d781a7-2000-4000-8000-000000000001",
+        "integration_status": "SUCCESS",
+        "deliveries": [
+          {
+            "target": "lms",
+            "status": "SUCCESS",
+            "http_status": 201,
+            "error": null,
+            "duration_ms": 0
+          },
+          {
+            "target": "finance",
+            "status": "SUCCESS",
+            "http_status": 201,
+            "error": null,
+            "duration_ms": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "lms_concurrent_duplicates",
+      "method": "32 direct repository calls, 16 threads, temp SQLite",
+      "expected": "1 created + 31 duplicate; no exception",
+      "observed": {
+        "duplicate": 24,
+        "IntegrityError": 7,
+        "created": 1
+      }
+    }
+  ]
+}

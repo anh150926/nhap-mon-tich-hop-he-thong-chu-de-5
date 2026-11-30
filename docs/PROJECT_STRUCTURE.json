@@ -35,7 +35,7 @@
       "tasks": [
         "CFG01"
       ],
-      "kind": "Python khung"
+      "kind": "Python package"
     },
     {
       "path": "common/config.py",
@@ -43,7 +43,7 @@
       "tasks": [
         "CFG01"
       ],
-      "kind": "Python khung"
+      "kind": "Python đã cài, chờ review"
     },
     {
       "path": "common/http_client.py",
@@ -51,7 +51,7 @@
       "tasks": [
         "CFG01"
       ],
-      "kind": "Python khung"
+      "kind": "Python đã cài, chờ review"
     },
     {
       "path": "common/logger.py",
@@ -59,7 +59,7 @@
       "tasks": [
         "CFG01"
       ],
-      "kind": "Python khung"
+      "kind": "Python đã cài, chờ review"
     },
     {
       "path": "data/README.md",
@@ -505,7 +505,7 @@
         "EXTP",
         "FAILP"
       ],
-      "kind": "Postman khung rỗng"
+      "kind": "collection P2P có 7 request smoke, chưa đạt E2EP"
     },
     {
       "path": "report/BAO_CAO_CHU_DE_5.md",
@@ -538,7 +538,7 @@
       "tasks": [
         "REP01"
       ],
-      "kind": "chương báo cáo khung"
+      "kind": "bản thảo TV1, chờ chốt theo EXTP/CMP01"
     },
     {
       "path": "report/chapters/02_co_so_ly_thuyet.md",
@@ -546,7 +546,7 @@
       "tasks": [
         "REP01"
       ],
-      "kind": "chương báo cáo khung"
+      "kind": "bản thảo TV1, chờ chốt theo EXTP/CMP01"
     },
     {
       "path": "report/chapters/03_thiet_ke_chung.md",
@@ -595,7 +595,7 @@
         "REP01",
         "REP02"
       ],
-      "kind": "khung bàn giao"
+      "kind": "bản thảo TV1, chờ chốt theo EXTP/CMP01"
     },
     {
       "path": "requirements.txt",
@@ -684,9 +684,11 @@
       "path": "services/academic/README.md",
       "owner": "TV1",
       "tasks": [
-        "ACA01"
+        "ACA01",
+        "P2P01",
+        "CLI01"
       ],
-      "kind": "hướng dẫn"
+      "kind": "hướng dẫn Academic đã triển khai"
     },
     {
       "path": "services/academic/__init__.py",
@@ -694,7 +696,7 @@
       "tasks": [
         "ACA01"
       ],
-      "kind": "Python khung"
+      "kind": "Python package"
     },
     {
       "path": "services/academic/app.py",
@@ -702,7 +704,7 @@
       "tasks": [
         "ACA01"
       ],
-      "kind": "Python khung"
+      "kind": "Python đã cài, chờ review"
     },
     {
       "path": "services/academic/hub_client.py",
@@ -710,7 +712,7 @@
       "tasks": [
         "CLI01"
       ],
-      "kind": "Python khung"
+      "kind": "Python đã cài, chờ review"
     },
     {
       "path": "services/academic/p2p_client.py",
@@ -719,7 +721,7 @@
         "P2P01",
         "EXTP"
       ],
-      "kind": "Python khung"
+      "kind": "Python đã cài, chờ review"
     },
     {
       "path": "services/academic/repository.py",
@@ -727,7 +729,7 @@
       "tasks": [
         "ACA01"
       ],
-      "kind": "Python khung"
+      "kind": "Python đã cài, chờ review"
     },
     {
       "path": "services/academic/schemas.py",
@@ -735,7 +737,7 @@
       "tasks": [
         "ACA01"
       ],
-      "kind": "Python khung"
+      "kind": "Python đã cài, chờ review"
     },
     {
       "path": "services/finance/README.md",
@@ -890,7 +892,7 @@
       "tasks": [
         "ACA01"
       ],
-      "kind": "test khung chưa có ca"
+      "kind": "Python đã cài, chờ review"
     },
     {
       "path": "tests/test_e2e_hub.py",
@@ -965,6 +967,280 @@
         "MAP01"
       ],
       "kind": "test khung chưa có ca"
+    },
+    {
+      "path": "tests/test_common.py",
+      "owner": "TV1",
+      "tasks": [
+        "CFG01"
+      ],
+      "kind": "unit test cấu hình/HTTP/logger"
+    },
+    {
+      "path": "tests/test_p2p_client.py",
+      "owner": "TV1",
+      "tasks": [
+        "P2P01"
+      ],
+      "kind": "unit test client P2P riêng theo mã việc"
+    },
+    {
+      "path": "tests/test_academic_http.py",
+      "owner": "TV1",
+      "tasks": [
+        "ACA01",
+        "P2P01",
+        "CLI01"
+      ],
+      "kind": "HTTP smoke thật, Finance chưa chạy"
+    },
+    {
+      "path": "docs/BAN_GIAO_TV1_20261201.md",
+      "owner": "TV1",
+      "tasks": [
+        "API01",
+        "CFG01",
+        "ACA01",
+        "P2P01",
+        "CLI01"
+      ],
+      "kind": "bàn giao chờ review"
+    },
+    {
+      "path": "docs/TIEN_DO_TV1_20261201.md",
+      "owner": "TV1",
+      "tasks": [
+        "CLI01",
+        "REP01"
+      ],
+      "kind": "tiến độ sản phẩm độc lập, không thay nghiệm thu"
+    },
+    {
+      "path": "docs/GITFLOW_TV1.md",
+      "owner": "TV1",
+      "tasks": [],
+      "kind": "hướng dẫn nhánh/commit/PR TV1"
+    },
+    {
+      "path": "docs/diagrams/render_p2p.py",
+      "owner": "TV1",
+      "tasks": [
+        "REP01"
+      ],
+      "kind": "công cụ tác giả dựng sơ đồ P2P"
+    },
+    {
+      "path": "docs/diagrams/arch_p2p_3app.mmd",
+      "owner": "TV1",
+      "tasks": [
+        "REP01"
+      ],
+      "kind": "sơ đồ baseline chưa đủ Finance"
+    },
+    {
+      "path": "docs/diagrams/arch_p2p_3app.svg",
+      "owner": "TV1",
+      "tasks": [
+        "REP01"
+      ],
+      "kind": "sơ đồ baseline chưa đủ Finance"
+    },
+    {
+      "path": "docs/diagrams/arch_p2p_3app.png",
+      "owner": "TV1",
+      "tasks": [
+        "REP01"
+      ],
+      "kind": "sơ đồ baseline chưa đủ Finance"
+    },
+    {
+      "path": "docs/diagrams/arch_p2p_4app_design.mmd",
+      "owner": "TV1",
+      "tasks": [
+        "REP01"
+      ],
+      "kind": "sơ đồ thiết kế, chưa triển khai EXTP"
+    },
+    {
+      "path": "docs/diagrams/arch_p2p_4app_design.svg",
+      "owner": "TV1",
+      "tasks": [
+        "REP01"
+      ],
+      "kind": "sơ đồ thiết kế, chưa triển khai EXTP"
+    },
+    {
+      "path": "docs/diagrams/arch_p2p_4app_design.png",
+      "owner": "TV1",
+      "tasks": [
+        "REP01"
+      ],
+      "kind": "sơ đồ thiết kế, chưa triển khai EXTP"
+    },
+    {
+      "path": "common/Set-DemoProfile.ps1",
+      "owner": "TV1",
+      "tasks": [
+        "CFG01"
+      ],
+      "kind": "helper nạp môi trường; không thay RUN01"
+    },
+    {
+      "path": "tests/test_handoff_contract.py",
+      "owner": "TV1",
+      "tasks": [
+        "API01",
+        "P2P01",
+        "CLI01"
+      ],
+      "kind": "test sample/schema/parity mapping"
+    },
+    {
+      "path": "data/examples/README.md",
+      "owner": "TV1",
+      "tasks": [
+        "API01"
+      ],
+      "kind": "mô tả mẫu, không phải evidence"
+    },
+    {
+      "path": "docs/HUONG_DAN_GHEP_NOI.md",
+      "owner": "TV1",
+      "tasks": [
+        "API01",
+        "CFG01"
+      ],
+      "kind": "quy trình ghép nối theo vai trò"
+    },
+    {
+      "path": "docs/BO_SUNG_TV2.md",
+      "owner": "TV1",
+      "tasks": [
+        "LMS01",
+        "HUB01",
+        "MAP01"
+      ],
+      "kind": "finding/review TV1 bàn giao TV2"
+    },
+    {
+      "path": "docs/BO_SUNG_TV3.md",
+      "owner": "TV1",
+      "tasks": [
+        "FIN01",
+        "LOG01",
+        "RUN01",
+        "NOT01"
+      ],
+      "kind": "finding/review TV1 bàn giao TV3"
+    },
+    {
+      "path": "docs/review/probe_integration_gaps.py",
+      "owner": "TV1",
+      "tasks": [
+        "LMS01",
+        "HUB01"
+      ],
+      "kind": "probe audit; không phải pytest pass"
+    },
+    {
+      "path": "evidence/integration_review_20261201/README.md",
+      "owner": "TV1",
+      "tasks": [],
+      "kind": "giới hạn bằng chứng ghép nối"
+    },
+    {
+      "path": "data/examples/lms_request.json",
+      "owner": "TV1",
+      "tasks": [
+        "API01"
+      ],
+      "kind": "mẫu contract, không phải response đã chạy"
+    },
+    {
+      "path": "data/examples/finance_request.json",
+      "owner": "TV1",
+      "tasks": [
+        "API01"
+      ],
+      "kind": "mẫu contract, không phải response đã chạy"
+    },
+    {
+      "path": "data/examples/lms_response_created.json",
+      "owner": "TV1",
+      "tasks": [
+        "API01"
+      ],
+      "kind": "mẫu contract, không phải response đã chạy"
+    },
+    {
+      "path": "data/examples/finance_response_created.json",
+      "owner": "TV1",
+      "tasks": [
+        "API01"
+      ],
+      "kind": "mẫu contract, không phải response đã chạy"
+    },
+    {
+      "path": "data/examples/hub_response_success.json",
+      "owner": "TV1",
+      "tasks": [
+        "API01"
+      ],
+      "kind": "mẫu contract, không phải response đã chạy"
+    },
+    {
+      "path": "data/examples/hub_response_partial.json",
+      "owner": "TV1",
+      "tasks": [
+        "API01"
+      ],
+      "kind": "mẫu contract, không phải response đã chạy"
+    },
+    {
+      "path": "data/examples/hub_response_failed.json",
+      "owner": "TV1",
+      "tasks": [
+        "API01"
+      ],
+      "kind": "mẫu contract, không phải response đã chạy"
+    },
+    {
+      "path": "evidence/integration_review_20261201/member_findings.json",
+      "owner": "TV1",
+      "tasks": [],
+      "kind": "evidence audit/smoke có giới hạn phạm vi"
+    },
+    {
+      "path": "evidence/integration_review_20261201/profile_checks.json",
+      "owner": "TV1",
+      "tasks": [],
+      "kind": "evidence audit/smoke có giới hạn phạm vi"
+    },
+    {
+      "path": "evidence/integration_review_20261201/newman.json",
+      "owner": "TV1",
+      "tasks": [],
+      "kind": "evidence audit/smoke có giới hạn phạm vi"
+    },
+    {
+      "path": "evidence/integration_review_20261201/newman.txt",
+      "owner": "TV1",
+      "tasks": [],
+      "kind": "evidence audit/smoke có giới hạn phạm vi"
+    },
+    {
+      "path": "tests/test_hub_client.py",
+      "owner": "TV1",
+      "tasks": [
+        "CLI01"
+      ],
+      "kind": "unit test client Hub riêng theo mã việc"
+    },
+    {
+      "path": "docs/COMMIT_GROUPS_TV1.json",
+      "owner": "TV1",
+      "tasks": [],
+      "kind": "phạm vi nhánh/commit theo mã việc; chưa thực thi commit"
     }
   ]
 }
