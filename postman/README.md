@@ -45,3 +45,9 @@ Cả 2 collection khung và 4 environment mẫu đều đã khai báo sẵn:
 3. Export response thực tế vào `evidence/TC-NN/` — không ghi đè payload ví dụ thành kết quả thật.
 
 Contract chính nằm ở [API_CONTRACT.md](../docs/API_CONTRACT.md).
+
+## Bổ sung TV1 ngày 01/12 — folder smoke đã chạy
+
+p2p.postman_collection.json hiện có folder Academic smoke với 7 request và post-response script, đã chạy Newman thật 7/7. Chỉ bao gồm Academic/LMS, trạng thái khi Finance chưa chạy, truy vấn ID, trùng và đầu vào sai; chưa kiểm tra hóa đơn hoặc Notification, chưa thay TC-01/03/06. Collection Hub của TV2 vẫn còn khung.
+
+Biến smoke_event_id/smoke_registration_id thuộc collection, khác event_id trống của environment để tránh che ID mới. Dữ liệu mặc định SV005/THHT02/2026-2 phải chưa đăng ký ở lần bắt đầu; chạy lại sẽ 409 ở bước tạo mới. Đổi dữ liệu hoặc dùng DB kiểm thử sạch có kiểm soát. Environment Postman không nạp env server; đặt server bằng helper trong [hướng dẫn ghép nối](../docs/HUONG_DAN_GHEP_NOI.md).
