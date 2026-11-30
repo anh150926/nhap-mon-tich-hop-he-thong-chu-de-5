@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Chủ đề 05 — HUB — KHUNG",
-    "description": "TV2: chưa có request/assertion. Bổ sung khi service và contract được chốt; không phải collection đã chạy đạt.",
+    "description": "Khung collection dùng chung cho kiến trúc Hub-and-Spoke (ARCH=HUB). TV3/DOC01 tạo khung biến; TV2 bổ sung request và assertion cho TC-02, TC-04, TC-05, TC-07 và phần Hub của TC-09 ở E2EH/EXTH/FAILH.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [],
@@ -29,6 +29,11 @@
     {
       "key": "hub_url",
       "value": "http://127.0.0.1:8000",
+      "type": "string"
+    },
+    {
+      "key": "event_id",
+      "value": "",
       "type": "string"
     }
   ]

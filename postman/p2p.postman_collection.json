@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Chủ đề 05 — P2P — KHUNG",
-    "description": "TV1: chưa có request/assertion. Bổ sung khi service và contract được chốt; không phải collection đã chạy đạt.",
+    "description": "Khung collection dùng chung cho kiến trúc P2P (ARCH=P2P). TV3/DOC01 tạo khung biến; TV1 bổ sung request và assertion cho TC-01, TC-03, TC-06 và phần P2P của TC-09 ở E2EP/EXTP/FAILP.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [],
@@ -29,6 +29,11 @@
     {
       "key": "hub_url",
       "value": "http://127.0.0.1:8000",
+      "type": "string"
+    },
+    {
+      "key": "event_id",
+      "value": "",
       "type": "string"
     }
   ]
