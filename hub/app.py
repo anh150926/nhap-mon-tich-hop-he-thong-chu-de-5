@@ -3,7 +3,7 @@
 Chủ trì: TV2. Mã việc: HUB01.
 """
 
-from typing import Optional
+from typing import Any, Optional
 
 from fastapi import FastAPI, Query, Request
 from fastapi.exceptions import RequestValidationError
@@ -19,20 +19,27 @@ class EventPayload(BaseModel):
     course_code: str
     credits: int
     semester: str
-    notification_recipient: Optional[str] = None
+    notification_recipient: str
 
-    @field_validator("student_id", "student_name", "course_code", "semester")
+    @field_validator(
+        "student_id",
+        "student_name",
+        "course_code",
+        "semester",
+        "notification_recipient",
+        mode="before",
+    )
     @classmethod
-    def must_not_be_blank(cls, v: str) -> str:
+    def must_not_be_blank(cls, v: Any) -> str:
         if not isinstance(v, str) or not v.strip():
-            raise ValueError("Trường không được để trống")
+            raise ValueError("Trường chuỗi bắt buộc không được để trống")
         return v.strip()
 
-    @field_validator("credits")
+    @field_validator("credits", mode="before")
     @classmethod
-    def must_be_positive(cls, v: int) -> int:
-        if v <= 0:
-            raise ValueError("credits phải > 0")
+    def must_be_strict_positive_int(cls, v: Any) -> int:
+        if isinstance(v, bool) or not isinstance(v, int) or v <= 0:
+            raise ValueError("credits phải là số nguyên dương (từ chối bool, chuỗi, số thực)")
         return v
 
 
@@ -43,11 +50,11 @@ class CourseRegisteredEvent(BaseModel):
     occurred_at: str
     payload: EventPayload
 
-    @field_validator("event_id", "registration_id", "occurred_at")
+    @field_validator("event_id", "event_type", "registration_id", "occurred_at", mode="before")
     @classmethod
-    def must_not_be_blank(cls, v: str) -> str:
+    def must_not_be_blank(cls, v: Any) -> str:
         if not isinstance(v, str) or not v.strip():
-            raise ValueError("Trường không được để trống")
+            raise ValueError("Trường chuỗi bắt buộc không được để trống")
         return v.strip()
 
 
@@ -88,7 +95,21 @@ def create_app() -> FastAPI:
                 },
             )
 
-        result = route_registration_event(event.model_dump())
+        try:
+            result = route_registration_event(event.model_dump())
+        except ValueError as exc:
+            return JSONResponse(
+                status_code=500,
+                content={
+                    "error": {
+                        "code": "HUB_CONFIG_ERROR",
+                        "message": str(exc),
+                    },
+                    "event_id": event.event_id,
+                    "registration_id": event.registration_id,
+                },
+            )
+
         status_code = 502 if result["integration_status"] == "FAILED" else 200
         return JSONResponse(status_code=status_code, content=result)
 

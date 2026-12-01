@@ -1,9 +1,33 @@
 # hub
 
-**Chủ trì:** TV2; module logger: TV3. **Mã việc:** HUB01, MAP01, LOG01, EXTH.
+**Chủ trì:** TV2 (`HUB01`, `MAP01`, `EXTH`); module logger: TV3 (`LOG01`).
 
-`app.py`, `router.py`, `transformers.py`, `routes.json` do TV2 sửa. `logger.py` do TV3 sửa; hai người chốt interface trước khi code. `routes.json` là hình dạng cấu hình dự thảo, parser chưa được triển khai.
+- `app.py`: FastAPI trên cổng `8000` (`POST /events/register`, `GET /logs`, `GET /health`), kiểm tra schema canonical nghiêm ngặt (`credits` nguyên dương, từ chối `bool`/chuỗi/số thực; bắt buộc `notification_recipient` không rỗng ngay từ baseline; trả `422 VALIDATION_ERROR` trước khi gọi đích).
+- `router.py` & `routes.json`: nạp cấu hình route baseline bắt buộc (`lms`, `finance`), gửi tuần tự từng đích, kiểm tra ACK HTTP 2xx theo contract (sai trả `FAILED` / `INVALID_RESPONSE` và giữ `http_status` thật), không dừng các đích còn lại khi một đích lỗi.
+- `transformers.py`: ánh xạ sự kiện canonical sang schema LMS và Finance; không đặt công thức học phí hay truy cập chéo DB vào Hub.
+- `logger.py`: do TV3 cài đặt theo interface `record_delivery(...)` và `list_deliveries(event_id=None)` (DB riêng qua `HUB_LOG_DB_PATH`). Khi `logger.py` chưa triển khai, Hub dùng fallback bộ nhớ tạm để phát triển (không dùng thay nghiệm thu `LOG01`).
 
-Baseline chỉ có LMS và Finance; chưa có route/mapper Notification. Lưu baseline thật ở E2EH trước EXTH, không dùng bộ khung làm baseline thành công. Không đặt công thức học phí hay truy cập chéo DB vào Hub.
+Baseline chỉ có LMS và Finance; chưa thêm route/mapper Notification trước khi lưu baseline thật ở `E2EH`. Contract chính nằm ở [API_CONTRACT.md](../docs/API_CONTRACT.md).
 
-Các tệp khung không chứng minh đầu việc đã hoàn thành. Contract chính nằm ở [API_CONTRACT.md](../docs/API_CONTRACT.md).
+## Biến môi trường
+- `LMS_BASE_URL` / `LMS_URL` (mặc định `http://127.0.0.1:8002`)
+- `FINANCE_BASE_URL` / `FINANCE_URL` (mặc định `http://127.0.0.1:8003`)
+- `HUB_TARGET_TIMEOUT` / `TARGET_TIMEOUT_SECONDS` (mặc định `2.0` giây/đích)
+- `HUB_LOG_DB_PATH` (mặc định `runtime/<profile>/hub_logs.db` khi `LOG01` được cài đặt)
+
+## Lệnh chạy và kiểm thử
+```powershell
+# Nạp cấu hình profile thống nhất
+. ./common/Set-DemoProfile.ps1 -Profile hub_3app
+
+# Chạy Integration Hub (cổng 8000)
+./.venv/Scripts/python.exe -m uvicorn hub.app:app --host 127.0.0.1 --port 8000
+
+# Chạy unit test mapper, router, ACK và validation (mock transport, không thay E2EH)
+./.venv/Scripts/python.exe -m pytest tests/test_transformers.py -v
+```
+
+## Phản hồi mẫu theo contract (không thay bằng chứng E2E)
+- `GET /health` → `200 {"status": "ok", "service": "hub"}`
+- `POST /events/register` → `200` khi `SUCCESS`/`PARTIAL`, `502` khi `FAILED`, `422` với `error.code = "VALIDATION_ERROR"` khi đầu vào sai.
+- `GET /logs?event_id=<event_id>` → `200 {"items": [...]}`
