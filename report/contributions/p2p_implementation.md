@@ -1,68 +1,50 @@
-# Phần triển khai P2P gửi cho chương 4
+# TV1 — triển khai P2P để ghép chương 4
 
-TV1 / REP01 → TV2 / REP02. Bản bàn giao nội dung ngày 01/12/2026. Phần baseline đã có code/test; mở rộng Notification chưa triển khai. TV2 ghép các mục phù hợp vào chương 4, TV3 giữ quyền ghép báo cáo tổng.
+**Kết quả rà soát mới nhất:** 162 test đạt; Newman baseline 20/20, EXTP 10/10, FAILP 8/8. Các số liệu/gói trước được giữ làm lịch sử; xem [biên bản rà soát](../../docs/RA_SOAT_TV1_20261201.md) để biết nguồn kiểm chứng mới.
 
-## 1. Thành phần và thứ tự xử lý
+Nguồn nền 506876d + thay đổi TV1 chưa commit. Baseline ba app được đóng băng trước EXTP; source snapshot/hash, thời điểm, môi trường và kết quả ở [baseline trước](../../evidence/baseline_3app/p2p/20261201_tv1/run.json) và [bản mở rộng](../../evidence/tv1_final_review/20261201/extension/run.json). Reviewer chưa xác nhận; không suy kết quả Hub từ P2P.
 
-`services/academic/app.py` tạo FastAPI với startup khởi tạo SQLite và nhập catalog Academic từ seed. `schemas.py` chỉ nhận student_id/course_code/semester, cấm trường thừa. `repository.py` kiểm tra danh mục và khóa nghiệp vụ trong giao dịch BEGIN IMMEDIATE; hai yêu cầu bằng nhau chạy đồng thời chỉ một yêu cầu tạo đăng ký và dispatch.
+## Trình tự và quyền dữ liệu
 
-Đăng ký hợp lệ nhận hai UUID, timestamp UTC và một canonical event lưu cùng bản ghi PENDING. Giao dịch lưu đã kết thúc trước khi gửi HTTP, tránh giữ khóa ghi DB trong lúc chờ đích. Event giữ snapshot tên, tín chỉ, recipient tại thời điểm đăng ký. Academic không đọc bảng đơn giá hoặc DB của LMS/Finance.
+Academic kiểm tra student_id/course_code/semester và danh mục; sinh event_id/registration_id, lưu event snapshot/PENDING rồi mới gửi HTTP. Cùng SV/môn/kỳ trả 409, không dispatch lần nữa. Mỗi ứng dụng có DB riêng; đối soát bằng GET, không đọc chéo DB. Academic không đọc đơn giá để quyết định học kỳ hoặc học phí.
 
-Ở ARCH=P2P, app chỉ nạp `p2p_client` khi dispatch đường này. Client tạo payload riêng cho từng đích và gọi LMS rồi Finance. Ở ARCH=HUB, app chỉ nạp `hub_client`, không import client P2P hay nạp URL các đích. Kết quả tích hợp được lưu lại vào DB Academic trước khi trả response.
+## Mapping do Academic sở hữu
 
-## 2. Mapping của baseline P2P
+| Event | LMS | Finance | Notification sau EXTP |
+|---|---|---|---|
+| Hai ID | Giữ nguyên | Giữ nguyên | Giữ nguyên |
+| student_id | learner_code | payer_id | Không gửi |
+| course_code | class_id | course_ref | Dùng tạo content |
+| student_name | full_name | Không gửi | Không cần |
+| credits | Không gửi | credits | Không gửi |
+| semester | semester | semester | Dùng tạo content |
+| notification_recipient | Không gửi | Không gửi | recipient |
 
-| Canonical event | LMS /enrollments | Finance /invoices |
+Adapter P2P độc lập mapper Hub. ENABLE_NOTIFICATION=0 chỉ gọi LMS/Finance; =1 thêm /notify với channel=mock. Content chỉ ghi đã nhận yêu cầu, không đọc hóa đơn/giá để quyết định gửi.
+
+## ACK, lỗi và trạng thái
+
+HTTP client không retry POST hoặc theo redirect. Mỗi đích có try/catch và delivery riêng; ACK 2xx phải có hai ID đúng, ID kết quả không rỗng và status ENROLLED/CREATED/SIMULATED tương ứng. ACK sai là INVALID_RESPONSE; lỗi không có response giữ http_status=null. Không bỏ các đích còn lại khi Finance lỗi.
+
+SUCCESS của đăng ký mới → 201; PARTIAL → 200; tất cả đích lỗi → 502. Academic lưu deliveries trước trả response. Không rollback/replay tự động. Hub client vẫn chỉ gửi một event; không import P2P, không đọc URL đích hoặc giữ danh sách route. Hub không truy cập được → 503/FAILED, không tạo kết quả đích giả.
+
+## Bằng chứng P2P đã chạy
+
+| Ca | Kết quả kỹ thuật | Bằng chứng |
 |---|---|---|
-| event_id, registration_id | Giữ nguyên | Giữ nguyên |
-| payload.student_id | learner_code | payer_id |
-| payload.course_code | class_id | course_ref |
-| payload.student_name | full_name | Không gửi |
-| payload.credits | Không gửi | credits |
-| payload.semester | semester | semester |
+| TC-01 | Ba học phần tạo ghi danh/hóa đơn đúng; 1500000/2200000 VND | Baseline trước |
+| TC-09/P2P | 422 sai, 409 trùng, dữ liệu đích không tăng | Baseline trước |
+| TC-03 | Ba deliveries SUCCESS, thông báo đúng người/ID/content, SIMULATED | [Case](../../evidence/tv1_final_review/20261201/extension/TC-03/case.json) |
+| TC-06 | Finance dừng → PARTIAL; LMS/Notification thành công; khôi phục không tự tạo hóa đơn | [Case](../../evidence/tv1_final_review/20261201/extension/TC-06/case.json) |
 
-`notification_recipient` có sẵn trong event nhưng chưa dùng để gọi Notification. Không gửi amount hoặc unit_price; Finance tự quyết định giá và số tiền. Các adapter P2P được cài tại Academic, không import mapper từ Hub để làm hai kiến trúc phụ thuộc chung vào cùng module chuyển đổi.
+Suite sau mở rộng có 162 test đạt; Newman EXTP 10/10 và FAILP 8/8. Các con số này là kiểm tra kỹ thuật và có source snapshot; không thay review hay cài sạch ba máy. Helper test P2P có process/port/DB riêng, chưa nghiệm thu runner chung TV3.
 
-## 3. HTTP và kết quả
+## Sơ đồ và phạm vi thay đổi
 
-`common/http_client.py` thực hiện một POST với connect/read timeout rõ ràng, không retry và không theo redirect. Kết quả có status/http_status/error/duration_ms/body. Không nhận HTTP response thì http_status=null. HTTP lỗi giữ mã thật và lấy error.code nếu có; 2xx không có JSON object hợp lệ bị đánh dấu lỗi.
+![P2P ba ứng dụng đã chạy](../../docs/diagrams/arch_p2p_3app_verified.png)
 
-Client P2P còn kiểm tra ID, trạng thái nghiệp vụ và ID bản ghi trong ACK thành công của mỗi đích. JSON như {"ok":true} không đủ để báo thành công. Lỗi kết nối/timeout/ACK sai ở một đích không bỏ lần thử gửi tới đích còn lại.
+![P2P bốn ứng dụng đã chạy](../../docs/diagrams/arch_p2p_4app_verified.png)
 
-| Số đích thành công | Trạng thái Academic | HTTP |
-|---:|---|---:|
-| 2/2 | SUCCESS | 201 |
-| 1/2 | PARTIAL | 200 |
-| 0/2 | FAILED | 502 |
+P2P một nguồn có 2→3 quan hệ khi thêm Notification; không cộng caller/health/GET/response. [Bảng diff](../../docs/P2P_VS_HUB_CHANGE_DIFF.md) và patch trong gói sau ghi đúng 2 tệp backend Academic thay đổi; schema event, Finance/LMS/Notification/Hub không đổi. Tách test/harness/Postman và công cụ PACK01 khỏi backend tích hợp để tránh suy sai chi phí.
 
-Logger cục bộ ghi timestamp, event_id và từng kết quả ra stderr. DB giữ đăng ký cùng deliveries để GET đối soát. Khóa trùng trả 409 với ID cũ, không tạo đăng ký thứ hai hay dispatch lại. Trạng thái PARTIAL/FAILED không rollback ghi danh đã có, và không có gửi bù tự động sau khi Finance chạy lại.
-
-## 4. Phân biệt với client Hub
-
-Client Hub gửi nguyên event đến một endpoint /events/register; không ánh xạ LMS/Finance, không biết danh sách route và không phụ thuộc cờ Notification tại Academic. Nó kiểm tra ID, danh sách deliveries không rỗng, target không trùng, kiểu dữ liệu và tổng hợp trạng thái phù hợp HTTP. Quyết định tập đích thuộc Hub; việc thiếu một route bắt buộc phải được test ở Hub/E2E thay vì hard-code lại tại Academic.
-
-Nếu Hub không kết nối được hoặc timeout, Academic trả 503/FAILED và chỉ ghi delivery target=hub. Nếu nhận response không hợp lệ, trả 502/FAILED. Khi Hub trả kết quả hợp lệ, Academic lưu các deliveries đó. Ca test synthetic bổ sung một target ở response chỉ chứng minh client không phụ thuộc danh sách đích, không chứng minh Notification/EXTH đã chạy.
-
-## 5. Bằng chứng hiện tại và phần còn chờ
-
-Các test được cung cấp tại test_academic.py, test_common.py, test_p2p_client.py và test_hub_client.py và test_academic_http.py. Transcript/JUnit nằm ở [evidence TV1](../../evidence/academic_core_20261201/). Ca HTTP thật đã chạy gồm P2P/HUB với Finance không có dịch vụ, cùng ca Academic gặp Hub không có dịch vụ; DB và cổng được tách riêng.
-
-Các quan sát đã kiểm tra: LMS có một ghi danh; Academic giữ PARTIAL khi Finance không chạy; đăng ký trùng trả 409; Hub không chạy trả 503/FAILED và vẫn giữ đăng ký. Hub đang dùng fallback log của TV2, chưa nghiệm thu LOG01 bền vững. Chưa tạo được bằng chứng hóa đơn Finance thật nên chưa gọi phần này là baseline SUCCESS đủ ba ứng dụng.
-
-## 6. Sơ đồ và mở rộng sau baseline
-
-![P2P ba ứng dụng — đối chiếu code, Finance còn chờ](../../docs/diagrams/arch_p2p_3app.png)
-
-![P2P bốn ứng dụng — thiết kế dự kiến sau EXTP, chưa triển khai](../../docs/diagrams/arch_p2p_4app_design.png)
-
-Nguồn Mermaid, SVG/PNG và cách dựng lại ở [docs/diagrams](../../docs/diagrams/README.md). Hai quan hệ baseline là Academic→LMS và Academic→Finance; sau mở rộng dự kiến thêm Academic→Notification. Caller→Academic và response không làm tăng số quan hệ chuyển tiếp nội bộ này.
-
-Trước EXTP cần Finance thật, E2EP đủ ba app đạt và snapshot baseline đã lưu. Sau đó mới thêm adapter Notification vào P2P và ghi diff tệp/hàm/config thật; không dựng sẵn adapter rồi dùng cờ để thay bằng chứng mở rộng. Sơ đồ bốn app hiện là thiết kế, chưa phải minh chứng TC-03.
-
-## 7. Các điểm TV2/TV3 cần đồng bộ khi ghép
-
-- Notification là bước mở rộng bắt buộc của bài tập; chỉ OPT01/đo latency là bổ sung. Đề cương DOC01 hiện có chữ “tùy chọn” cạnh Notification, cần chủ tài liệu sửa khi review.
-- So sánh số quan hệ phải tách mô hình một nguồn (P2P N−1, Hub N) khỏi mạng đủ cặp N(N−1)/2; không nói Hub luôn có ít quan hệ hơn demo P2P.
-- P2P cũng phụ thuộc nguồn Academic; không diễn giải “không có Hub” thành “không có SPOF”.
-- Khi tổng hợp timeout, đích sau mở rộng là tối đa ba đích; bốn ứng dụng nghiệp vụ bao gồm Academic. Không nhân 2 giây với bốn đích hoặc gọi timeout thư viện là giới hạn tuyệt đối toàn giao dịch.
-- Chưa điền phần diff mở rộng/số liệu Finance vào chương kết quả trước khi có evidence tương ứng.
+Chương 1–2 và hai sơ đồ là phần TV1; TV2 ghép chương 4 và dữ liệu Hub, TV3/CMP01 đối soát hai kiến trúc. Không kết luận Hub ít quan hệ/nhanh hơn từ các ca P2P này. Notification là bước bắt buộc, OPT01 mới là tùy chọn; tối đa ba đích ở cấu hình bốn app.

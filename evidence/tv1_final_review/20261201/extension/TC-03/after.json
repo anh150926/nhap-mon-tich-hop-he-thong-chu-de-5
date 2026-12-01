@@ -1,0 +1,90 @@
+{
+  "academic": [
+    {
+      "registration_id": "e064ae5b-0e07-47d3-a2ee-a81027dd9b06",
+      "event_id": "031da89d-5882-426e-9782-05cabe819377",
+      "student_id": "SV002",
+      "course_code": "THHT02",
+      "semester": "2026-1",
+      "occurred_at": "2026-12-01T16:10:19.217171+00:00",
+      "integration_status": "SUCCESS",
+      "deliveries": [
+        {
+          "target": "lms",
+          "status": "SUCCESS",
+          "http_status": 201,
+          "error": null,
+          "duration_ms": 13
+        },
+        {
+          "target": "finance",
+          "status": "SUCCESS",
+          "http_status": 201,
+          "error": null,
+          "duration_ms": 36
+        },
+        {
+          "target": "notification",
+          "status": "SUCCESS",
+          "http_status": 201,
+          "error": null,
+          "duration_ms": 8
+        }
+      ],
+      "event": {
+        "event_id": "031da89d-5882-426e-9782-05cabe819377",
+        "registration_id": "e064ae5b-0e07-47d3-a2ee-a81027dd9b06",
+        "occurred_at": "2026-12-01T16:10:19.217171+00:00",
+        "event_type": "COURSE_REGISTERED",
+        "payload": {
+          "student_id": "SV002",
+          "course_code": "THHT02",
+          "semester": "2026-1",
+          "student_name": "Sinh viên giả lập 02",
+          "credits": 3,
+          "notification_recipient": "sv02@demo.example"
+        }
+      }
+    }
+  ],
+  "lms": [
+    {
+      "enrollment_id": "a0c64e1d-0130-42fb-aaec-8c1a4fb81c82",
+      "event_id": "031da89d-5882-426e-9782-05cabe819377",
+      "registration_id": "e064ae5b-0e07-47d3-a2ee-a81027dd9b06",
+      "learner_code": "SV002",
+      "class_id": "THHT02",
+      "full_name": "Sinh viên giả lập 02",
+      "semester": "2026-1",
+      "status": "ENROLLED"
+    }
+  ],
+  "finance": [
+    {
+      "invoice_id": "ebbbb526-d75f-464f-acf1-6b4e07dbab87",
+      "event_id": "031da89d-5882-426e-9782-05cabe819377",
+      "registration_id": "e064ae5b-0e07-47d3-a2ee-a81027dd9b06",
+      "payer_id": "SV002",
+      "course_ref": "THHT02",
+      "credits": 3,
+      "semester": "2026-1",
+      "unit_price": 500000,
+      "amount": 1500000,
+      "currency": "VND",
+      "status": "CREATED",
+      "created_at": "2026-12-01T16:10:19.391143+00:00"
+    }
+  ],
+  "notification": [
+    {
+      "notification_id": "10e5ad6b-52d0-4933-95a0-ba8cc96ad31f",
+      "event_id": "031da89d-5882-426e-9782-05cabe819377",
+      "registration_id": "e064ae5b-0e07-47d3-a2ee-a81027dd9b06",
+      "recipient": "sv02@demo.example",
+      "channel": "mock",
+      "content": "Đã ghi nhận yêu cầu đăng ký THHT02, kỳ 2026-1.",
+      "status": "SIMULATED",
+      "created_at": "2026-12-01T16:10:19.402471+00:00"
+    }
+  ]
+}

@@ -1,18 +1,11 @@
-# TC-06 — khung ghi kết quả
+# TC-06 — Finance dừng trong P2P bốn ứng dụng
 
-Chủ trì: TV1. Mã việc: FAILP. Cấu hình/tình huống: P2P, tắt Finance.
+TV1 / EXTP hoặc FAILP. **Đã chạy đạt kỹ thuật ngày 01/12/2026, chờ TV3 review và đầu vào theo kế hoạch.** Kết quả: 200/PARTIAL; LMS/Notification có bản ghi; Finance khôi phục vẫn không có hóa đơn, không tự gửi bù.
 
-**Trạng thái: Chưa chạy.** Tham chiếu docs/TEST_MATRIX.md và API_CONTRACT.md.
+[Case thật](../../evidence/p2p_extension/20261201_tv1/TC-06/case.json), [request](../../evidence/p2p_extension/20261201_tv1/TC-06/request.json), [response](../../evidence/p2p_extension/20261201_tv1/TC-06/response.json), [before](../../evidence/p2p_extension/20261201_tv1/TC-06/before.json), [after](../../evidence/p2p_extension/20261201_tv1/TC-06/after.json), [log](../../evidence/p2p_extension/20261201_tv1/TC-06/logs.txt). [run.json](../../evidence/p2p_extension/20261201_tv1/run.json) ghi nguồn, hash, phiên bản và baseline trước; cleanup xác nhận tiến trình test đã thoát. Fixture chung E2E00 chưa được nghiệm thu.
 
-- Phiên bản/snapshot: Chưa ghi.
-- Môi trường/Python/dependencies: Chưa ghi.
-- Người chạy/reviewer/thời điểm: Chưa ghi.
-- Input, event_id/registration_id: Chưa ghi.
-- Điều kiện trước và dữ liệu before: Chưa ghi.
-- Bước thực hiện: Điền theo ca trong ma trận.
-- Kỳ vọng: Đối chiếu ma trận, không điền vào kết quả thật.
-- Kết quả thực tế/sai khác: Chưa có.
-- Nhận xét: Chưa có.
-- Bằng chứng: Chưa có; thêm request.json, response.json, logs.txt, before.json, after.json hoặc ảnh thực tế khi chạy.
+Chạy lại bằng python tests/run_p2p_baseline.py --phase extension vào thư mục mới. Baseline trước giữ nguyên; không coi đây là xác nhận M03/M04 hoặc cài sạch M05.
 
-Không sao chép payload minh họa hoặc số liệu mô phỏng lịch làm bằng chứng demo.
+## Lượt rà soát mới
+
+[Kết quả mới](../../evidence/tv1_final_review/20261201/extension/TC-06/case.json) và [nguồn chạy](../../evidence/tv1_final_review/20261201/extension/run.json). Các kết quả trước ở trên giữ nguyên lịch sử. Bản mới đã xác minh nguồn không đổi trong lúc chạy và teardown hoàn tất; vẫn chờ reviewer.

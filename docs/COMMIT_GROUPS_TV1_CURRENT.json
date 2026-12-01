@@ -1,0 +1,57 @@
+{
+  "base": "506876d",
+  "branch": "feature/e2ep-kiem-thu-p2p",
+  "snapshot_date": "2026-12-01",
+  "groups": [
+    {
+      "task": "P2P code and tests",
+      "message": "feat(p2p): tích hợp thông báo và kiểm thử luồng đăng ký",
+      "paths": [
+        "services/academic/app.py",
+        "services/academic/p2p_client.py",
+        "tests/p2p_support.py",
+        "tests/run_p2p_baseline.py",
+        "tests/test_e2e_p2p.py",
+        "tests/test_e2e_p2p_extension.py",
+        "tests/test_p2p_client.py",
+        "tests/test_p2p_runner.py",
+        "postman/p2p.postman_collection.json",
+        "evidence/baseline_3app/p2p/20261201_tv1"
+      ],
+      "branch": "feature/p2p-thong-bao-va-kiem-thu"
+    },
+    {
+      "task": "PACK01 preparation",
+      "message": "build(pack01): bổ sung công cụ đóng gói nháp và kiểm tra tính toàn vẹn",
+      "paths": [
+        "tools",
+        "tests/test_package_submission.py"
+      ],
+      "branch": "feature/pack01-dong-goi-nhap"
+    },
+    {
+      "task": "TV1 documentation and evidence",
+      "message": "docs(tv1): cập nhật báo cáo, bằng chứng và tiến độ bàn giao",
+      "paths": [
+        "README.md",
+        "docs",
+        "plan",
+        "report",
+        "services/academic/README.md",
+        "postman/README.md",
+        "tests/README.md",
+        "evidence/TC-01",
+        "evidence/TC-03",
+        "evidence/TC-06",
+        "evidence/TC-09/p2p",
+        "evidence/baseline_3app/p2p/README.md",
+        "evidence/review_tv1_20261201",
+        "evidence/p2p_extension",
+        "evidence/packaging_preparation",
+        "evidence/tv1_final_review"
+      ],
+      "branch": "docs/tv1-bao-cao-va-ban-giao"
+    }
+  ],
+  "workflow": "Merge each topic PR into develop before creating the next branch from updated develop"
+}

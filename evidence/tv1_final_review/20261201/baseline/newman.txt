@@ -1,0 +1,107 @@
+newman
+
+Chủ đề 05 — P2P — baseline ba ứng dụng và smoke
+
+□ P2P baseline 3 app — TC-01 + TC-09
+└ 01 academic health
+  GET http://127.0.0.1:63415/health [200 OK, 174B, 20ms]
+  √  academic health
+
+└ 02 lms health
+  GET http://127.0.0.1:63416/health [200 OK, 156B, 9ms]
+  √  lms health
+
+└ 03 finance health
+  GET http://127.0.0.1:63417/health [200 OK, 160B, 12ms]
+  √  finance health
+
+└ 04 academic before: empty isolated DB
+  GET http://127.0.0.1:63415/registrations [200 OK, 137B, 5ms]
+  √  Fresh isolated baseline
+
+└ 05 lms before: empty isolated DB
+  GET http://127.0.0.1:63416/enrollments [200 OK, 137B, 9ms]
+  √  Fresh isolated baseline
+
+└ 06 finance before: empty isolated DB
+  GET http://127.0.0.1:63417/invoices [200 OK, 137B, 8ms]
+  √  Fresh isolated baseline
+
+└ 07 TC-01 create registration
+  POST http://127.0.0.1:63415/registrations [201 Created, 457B, 176ms]
+  √  201 SUCCESS and two real target receipts
+
+└ 08 TC-01 reconcile academic by event_id
+  GET http://127.0.0.1:63415/registrations?event_id=7e5dcc91-902c-4b50-915f-18c0bb241625 [200 OK, 952B, 4ms]
+  √  academic: same IDs and correct business data
+
+└ 09 TC-01 reconcile lms by event_id
+  GET http://127.0.0.1:63416/enrollments?event_id=7e5dcc91-902c-4b50-915f-18c0bb241625 [200 OK, 424B, 9ms]
+  √  lms: same IDs and correct business data
+
+└ 10 TC-01 reconcile finance by event_id
+  GET http://127.0.0.1:63417/invoices?event_id=7e5dcc91-902c-4b50-915f-18c0bb241625 [200 OK, 492B, 11ms]
+  √  finance: same IDs and correct business data
+
+└ 11 TC-09 duplicate does not dispatch
+  POST http://127.0.0.1:63415/registrations [409 Conflict, 358B, 4ms]
+  √  409 duplicate retains IDs
+
+└ 12 TC-09 TC-INVALID-01
+  POST http://127.0.0.1:63415/registrations [422 Unprocessable Entity, 278B, 7ms]
+  √  422 rejected before dispatch
+
+└ 13 TC-09 TC-INVALID-02
+  POST http://127.0.0.1:63415/registrations [422 Unprocessable Entity, 278B, 3ms]
+  √  422 rejected before dispatch
+
+└ 14 TC-09 TC-INVALID-03
+  POST http://127.0.0.1:63415/registrations [422 Unprocessable Entity, 278B, 10ms]
+  √  422 rejected before dispatch
+
+└ 15 TC-09 TC-INVALID-04
+  POST http://127.0.0.1:63415/registrations [422 Unprocessable Entity, 288B, 4ms]
+  √  422 rejected before dispatch
+
+└ 16 TC-09 TC-INVALID-05
+  POST http://127.0.0.1:63415/registrations [422 Unprocessable Entity, 288B, 3ms]
+  √  422 rejected before dispatch
+
+└ 17 TC-09 TC-INVALID-06
+  POST http://127.0.0.1:63415/registrations [422 Unprocessable Entity, 288B, 4ms]
+  √  422 rejected before dispatch
+
+└ 18 TC-09 academic: no added rows
+  GET http://127.0.0.1:63415/registrations [200 OK, 952B, 5ms]
+  √  Duplicate/invalid input did not add persisted rows
+
+└ 19 TC-09 lms: no added rows
+  GET http://127.0.0.1:63416/enrollments [200 OK, 424B, 8ms]
+  √  Duplicate/invalid input did not add persisted rows
+
+└ 20 TC-09 finance: no added rows
+  GET http://127.0.0.1:63417/invoices [200 OK, 492B, 6ms]
+  √  Duplicate/invalid input did not add persisted rows
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                20 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                20 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                20 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 1953ms                                     │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 4.52kB (approx)                           │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 15ms [min: 3ms, max: 176ms, s.d.: 36ms] │
+└────────────────────────────────────────────────────────────────┘
+
+(node:1344) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)

@@ -1,6 +1,6 @@
 # Cấu trúc dự án và bản đồ trách nhiệm
 
-Cây dưới là các tệp/thư mục đã tạo, không gồm .git, cache và .gitkeep. Các hàm backend/schema/test mới là khung; code chưa có nghiệp vụ, seed/collection chưa hoàn chỉnh và evidence chưa chạy. Không thay trạng thái nghiệm thu chỉ vì tệp tồn tại.
+Cây dưới là bản đồ cấu trúc ban đầu, không gồm .git, cache và .gitkeep. Các service đã có code/test; TV1 bổ sung tests/p2p_support.py, tests/run_p2p_baseline.py và baseline P2P thật tại evidence/baseline_3app/p2p/20261201_tv1. Danh mục máy đọc cập nhật trong PROJECT_STRUCTURE.json; tiến độ và phần còn thiếu xem BAN_GIAO_TV1_20261201.md/REVIEW_TV1_MOC_0312.md. Tệp tồn tại không tự thay nghiệm thu.
 
 ## Cây thư mục hiện có
 

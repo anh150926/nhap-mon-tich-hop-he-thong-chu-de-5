@@ -1,0 +1,56 @@
+{
+  "academic": [
+    {
+      "registration_id": "1bfd56f0-46d9-42b7-a015-f84bc319a84d",
+      "event_id": "6c861c3b-35be-4712-b54e-c67b1e2175d4",
+      "student_id": "SV001",
+      "course_code": "THHT01",
+      "semester": "2026-2",
+      "occurred_at": "2026-12-01T16:10:42.513617+00:00",
+      "integration_status": "PARTIAL",
+      "deliveries": [
+        {
+          "target": "lms",
+          "status": "SUCCESS",
+          "http_status": 201,
+          "error": null,
+          "duration_ms": 35
+        },
+        {
+          "target": "finance",
+          "status": "FAILED",
+          "http_status": 422,
+          "error": "PRICE_NOT_FOUND",
+          "duration_ms": 8
+        }
+      ],
+      "event": {
+        "event_id": "6c861c3b-35be-4712-b54e-c67b1e2175d4",
+        "registration_id": "1bfd56f0-46d9-42b7-a015-f84bc319a84d",
+        "occurred_at": "2026-12-01T16:10:42.513617+00:00",
+        "event_type": "COURSE_REGISTERED",
+        "payload": {
+          "student_id": "SV001",
+          "course_code": "THHT01",
+          "semester": "2026-2",
+          "student_name": "Sinh viên giả lập 01",
+          "credits": 3,
+          "notification_recipient": "sv01@demo.example"
+        }
+      }
+    }
+  ],
+  "lms": [
+    {
+      "enrollment_id": "d280cb63-18bc-4816-be70-0f4ee82bbe76",
+      "event_id": "6c861c3b-35be-4712-b54e-c67b1e2175d4",
+      "registration_id": "1bfd56f0-46d9-42b7-a015-f84bc319a84d",
+      "learner_code": "SV001",
+      "class_id": "THHT01",
+      "full_name": "Sinh viên giả lập 01",
+      "semester": "2026-2",
+      "status": "ENROLLED"
+    }
+  ],
+  "finance": []
+}

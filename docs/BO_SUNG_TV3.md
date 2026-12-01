@@ -1,5 +1,7 @@
 # Bàn giao việc cần bổ sung cho TV3
 
+**Cập nhật sau bàn giao:** xem [review TV1 mới](REVIEW_TV1_MOC_0312.md). Nội dung bên dưới giữ lịch sử yêu cầu đầu tiên: bốn lỗi Hub/LMS đã sửa; Finance/Notification/logger và runner ban đầu đã có. Các điểm RUN01/E2E00/DUP01/DOC01 còn thiếu được ghi trong review mới, không suy từ checkbox cũ.
+
 Rà soát ngày 01/12/2026. TV3 đã có seed/test_cases và bản thảo ma trận/đề cương, Postman environment/khung collection. Các mục sau hoàn thiện đúng FIN01/NOT01/LOG01/RUN01/E2E00/DUP01/CMP01/GUIDE01/REP03/FINAL01 đã phân công, không tạo thêm module ngoài đề.
 
 ## 1. Ưu tiên Finance để mở baseline cho cả hai nhánh

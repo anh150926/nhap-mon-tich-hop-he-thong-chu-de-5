@@ -1,0 +1,24 @@
+{
+  "http_status": 200,
+  "body": {
+    "event_id": "6c861c3b-35be-4712-b54e-c67b1e2175d4",
+    "registration_id": "1bfd56f0-46d9-42b7-a015-f84bc319a84d",
+    "integration_status": "PARTIAL",
+    "deliveries": [
+      {
+        "target": "lms",
+        "status": "SUCCESS",
+        "http_status": 201,
+        "error": null,
+        "duration_ms": 35
+      },
+      {
+        "target": "finance",
+        "status": "FAILED",
+        "http_status": 422,
+        "error": "PRICE_NOT_FOUND",
+        "duration_ms": 8
+      }
+    ]
+  }
+}
