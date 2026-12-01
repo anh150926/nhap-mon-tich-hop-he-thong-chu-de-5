@@ -1,10 +1,327 @@
 {
   "info": {
-    "name": "Chủ đề 05 — HUB — KHUNG",
-    "description": "Khung collection dùng chung cho kiến trúc Hub-and-Spoke (ARCH=HUB). TV3/DOC01 tạo khung biến; TV2 bổ sung request và assertion cho TC-02, TC-04, TC-05, TC-07 và phần Hub của TC-09 ở E2EH/EXTH/FAILH.",
+    "name": "Chủ đề 05 — HUB — Hub smoke (chưa baseline E2EH)",
+    "description": "TV2 bổ sung folder Hub smoke để kiểm tra luồng Academic -> Hub -> LMS, GET /logs, chống trùng 409 và validation 422. Không thay thế nghiệm thu baseline TC-02/04/05/07 khi chưa có Finance/Logger/Notification thật. Dùng với server cấu hình ARCH=HUB, ENABLE_NOTIFICATION=0 và profile dữ liệu riêng.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
-  "item": [],
+  "item": [
+    {
+      "name": "Hub smoke — không thay baseline E2EH",
+      "item": [
+        {
+          "name": "01 Academic health (HUB)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{academic_url}}/health"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Academic HUB health\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.service).to.eql(\"academic\");",
+                  "    pm.expect(body.arch).to.eql(\"HUB\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 Hub health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{hub_url}}/health"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Hub health\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.json().service).to.eql(\"hub\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 LMS health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{lms_url}}/health"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"LMS health\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.json().service).to.eql(\"lms\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "04 Create a fresh registration via Hub",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{academic_url}}/registrations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\":\"{{smoke_student_id}}\",\"course_code\":\"{{smoke_course_code}}\",\"semester\":\"{{smoke_semester}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"New registration via Hub matches contract\", function () {",
+                  "    pm.expect([201, 200, 502]).to.include(pm.response.code);",
+                  "    pm.expect([\"SUCCESS\", \"PARTIAL\", \"FAILED\"]).to.include(body.integration_status);",
+                  "    pm.expect(body.event_id).to.match(/^[0-9a-f-]{36}$/i);",
+                  "    pm.expect(body.registration_id).to.match(/^[0-9a-f-]{36}$/i);",
+                  "    pm.expect(body.deliveries.map(d => d.target)).to.eql([\"lms\", \"finance\"]);",
+                  "    body.deliveries.forEach(d => {",
+                  "        pm.expect(d).to.have.all.keys(\"target\", \"status\", \"http_status\", \"error\", \"duration_ms\");",
+                  "    });",
+                  "    const expectedHttp = {SUCCESS: 201, PARTIAL: 200, FAILED: 502};",
+                  "    pm.expect(pm.response.code).to.eql(expectedHttp[body.integration_status]);",
+                  "});",
+                  "if (body.event_id && body.registration_id) {",
+                  "    pm.collectionVariables.set(\"smoke_event_id\", body.event_id);",
+                  "    pm.collectionVariables.set(\"smoke_registration_id\", body.registration_id);",
+                  "    pm.collectionVariables.set(\"smoke_status\", body.integration_status);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "05 Read Academic by event ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{academic_url}}/registrations?event_id={{smoke_event_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Academic persisted registration matches event and status\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const items = pm.response.json().items;",
+                  "    pm.expect(items).to.have.lengthOf(1);",
+                  "    pm.expect(items[0].registration_id).to.eql(pm.collectionVariables.get(\"smoke_registration_id\"));",
+                  "    pm.expect(items[0].integration_status).to.eql(pm.collectionVariables.get(\"smoke_status\"));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "06 Read Hub logs by event ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{hub_url}}/logs?event_id={{smoke_event_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Hub logs contain LMS and Finance deliveries for event\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const items = pm.response.json().items;",
+                  "    pm.expect(items.length).to.be.at.least(2);",
+                  "    const targets = items.map(i => i.target);",
+                  "    pm.expect(targets).to.include(\"lms\");",
+                  "    pm.expect(targets).to.include(\"finance\");",
+                  "    items.forEach(i => {",
+                  "        pm.expect(i.event_id).to.eql(pm.collectionVariables.get(\"smoke_event_id\"));",
+                  "        pm.expect(i).to.have.all.keys(\"event_id\", \"target\", \"status\", \"http_status\", \"error\", \"duration_ms\", \"timestamp\");",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "07 Read LMS by registration ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{lms_url}}/enrollments?registration_id={{smoke_registration_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"LMS has one matching ENROLLED record\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const items = pm.response.json().items;",
+                  "    pm.expect(items).to.have.lengthOf(1);",
+                  "    pm.expect(items[0].event_id).to.eql(pm.collectionVariables.get(\"smoke_event_id\"));",
+                  "    pm.expect(items[0].learner_code).to.eql(pm.variables.get(\"smoke_student_id\"));",
+                  "    pm.expect(items[0].class_id).to.eql(pm.variables.get(\"smoke_course_code\"));",
+                  "    pm.expect(items[0].status).to.eql(\"ENROLLED\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "08 Duplicate registration (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{academic_url}}/registrations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\":\"{{smoke_student_id}}\",\"course_code\":\"{{smoke_course_code}}\",\"semester\":\"{{smoke_semester}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Duplicate returns 409 REGISTRATION_EXISTS with original IDs\", function () {",
+                  "    pm.response.to.have.status(409);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.error.code).to.eql(\"REGISTRATION_EXISTS\");",
+                  "    pm.expect(body.event_id).to.eql(pm.collectionVariables.get(\"smoke_event_id\"));",
+                  "    pm.expect(body.registration_id).to.eql(pm.collectionVariables.get(\"smoke_registration_id\"));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "09 Invalid student at Academic (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{academic_url}}/registrations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\":\"SV999\",\"course_code\":\"{{smoke_course_code}}\",\"semester\":\"{{smoke_semester}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Unknown student rejected before dispatch\", function () {",
+                  "    pm.response.to.have.status(422);",
+                  "    pm.expect(pm.response.json().error.code).to.eql(\"VALIDATION_ERROR\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "10 Invalid canonical event directly at Hub (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{hub_url}}/events/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"event_id\":\"b8d781a7-1000-4000-8000-000000000099\",\"event_type\":\"COURSE_REGISTERED\",\"registration_id\":\"b8d781a7-2000-4000-8000-000000000099\",\"occurred_at\":\"2026-12-01T10:00:00+07:00\",\"payload\":{\"student_id\":\"SV001\",\"student_name\":\"Sinh viên giả lập 01\",\"course_code\":\"THHT01\",\"credits\":true,\"semester\":\"2026-1\",\"notification_recipient\":\"\"}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Hub rejects boolean credits and blank recipient with 422\", function () {",
+                  "    pm.response.to.have.status(422);",
+                  "    pm.expect(pm.response.json().error.code).to.eql(\"VALIDATION_ERROR\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
   "variable": [
     {
       "key": "academic_url",
@@ -33,6 +350,36 @@
     },
     {
       "key": "event_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "smoke_student_id",
+      "value": "SV005",
+      "type": "string"
+    },
+    {
+      "key": "smoke_course_code",
+      "value": "THHT02",
+      "type": "string"
+    },
+    {
+      "key": "smoke_semester",
+      "value": "2026-2",
+      "type": "string"
+    },
+    {
+      "key": "smoke_event_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "smoke_registration_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "smoke_status",
       "value": "",
       "type": "string"
     }
