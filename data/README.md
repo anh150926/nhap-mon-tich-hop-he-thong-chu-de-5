@@ -45,7 +45,7 @@ Gồm 3 nhóm ca kiểm thử phục vụ toàn bộ ma trận test (TC-01 đế
 2. **`invalid_registrations` (6 ca):**
    - `TC-INVALID-01`: Mã sinh viên không tồn tại (`SV999`).
    - `TC-INVALID-02`: Mã học phần không tồn tại (`KHONG_TON_TAI`).
-   - `TC-INVALID-03`: Học kỳ không hợp lệ / không có đơn giá (`2099-9`).
+   - `TC-INVALID-03`: Học kỳ nằm ngoài danh mục mở đăng ký tại Academic (`2099-9`).
    - `TC-INVALID-04`: Thiếu trường bắt buộc `student_id`.
    - `TC-INVALID-05`: Thiếu trường bắt buộc `course_code`.
    - `TC-INVALID-06`: Payload rỗng `{}`.

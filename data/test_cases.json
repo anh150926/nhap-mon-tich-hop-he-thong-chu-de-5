@@ -144,7 +144,7 @@
     },
     {
       "case_id": "TC-INVALID-03",
-      "description": "Sai học kỳ: 2099-9 không mở đăng ký hoặc không có đơn giá.",
+      "description": "Sai học kỳ: 2099-9 nằm ngoài danh mục học kỳ mở đăng ký tại Academic.",
       "request": {
         "student_id": "SV001",
         "course_code": "THHT01",
@@ -239,6 +239,25 @@
         "error_code": "EVENT_CONFLICT",
         "record_created": false,
         "description": "Cùng event_id nhưng nội dung khác trả về lỗi xung đột 409."
+      }
+    }
+  ],
+  "finance_error_cases": [
+    {
+      "case_id": "TC-FIN-PRICE-01",
+      "description": "Thiếu đơn giá ở tầng Finance (FIN01): POST /invoices với course_ref hoặc semester không có trong bảng tuition_rates.",
+      "request": {
+        "event_id": "b8d781a7-1000-4000-8000-000000000099",
+        "registration_id": "b8d781a7-2000-4000-8000-000000000099",
+        "payer_id": "SV001",
+        "course_ref": "THHT01",
+        "credits": 3,
+        "semester": "2099-9"
+      },
+      "expected": {
+        "http_status": 422,
+        "error_code": "PRICE_NOT_FOUND",
+        "invoice_created": false
       }
     }
   ]
