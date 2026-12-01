@@ -1,0 +1,31 @@
+=== academic.log ===
+INFO:     Started server process [17448]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:59760 (Press CTRL+C to quit)
+INFO:     127.0.0.1:59779 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59779 - "GET /registrations HTTP/1.1" 200 OK
+{"timestamp": "2026-12-01T15:36:10.549812+00:00", "level": "INFO", "logger": "academic.p2p", "event_id": "eff8ba41-29a7-4785-9180-788cd5a40e7e", "message": "delivery={'target': 'lms', 'status': 'SUCCESS', 'http_status': 201, 'error': None, 'duration_ms': 42}"}
+{"timestamp": "2026-12-01T15:36:10.579008+00:00", "level": "INFO", "logger": "academic.p2p", "event_id": "eff8ba41-29a7-4785-9180-788cd5a40e7e", "message": "delivery={'target': 'finance', 'status': 'FAILED', 'http_status': 422, 'error': 'PRICE_NOT_FOUND', 'duration_ms': 29}"}
+INFO:     127.0.0.1:59779 - "POST /registrations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59779 - "GET /registrations?event_id=eff8ba41-29a7-4785-9180-788cd5a40e7e HTTP/1.1" 200 OK
+
+=== finance.log ===
+INFO:     Started server process [27152]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:59762 (Press CTRL+C to quit)
+INFO:     127.0.0.1:59774 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59774 - "GET /invoices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59782 - "POST /invoices HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:59774 - "GET /invoices?event_id=eff8ba41-29a7-4785-9180-788cd5a40e7e HTTP/1.1" 200 OK
+
+=== lms.log ===
+INFO:     Started server process [19268]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:59761 (Press CTRL+C to quit)
+INFO:     127.0.0.1:59769 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59769 - "GET /enrollments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59781 - "POST /enrollments HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59769 - "GET /enrollments?event_id=eff8ba41-29a7-4785-9180-788cd5a40e7e HTTP/1.1" 200 OK
