@@ -41,7 +41,9 @@ def _default_db_path() -> str:
         config_dir = f"{arch}_{suffix}"
     else:
         config_dir = "default"
-    return str(PROJECT_ROOT / "runtime" / config_dir / "finance.db")
+    runtime_dir = os.environ.get("DEMO_DATA_DIR") or os.environ.get("RUNTIME_DIR")
+    base_dir = Path(runtime_dir) if runtime_dir else PROJECT_ROOT / "runtime" / config_dir
+    return str(base_dir / "finance.db")
 
 
 def _error_payload(
@@ -64,7 +66,12 @@ def create_app(
 ) -> FastAPI:
     """Khởi tạo FastAPI và khai báo các endpoint Finance theo contract."""
     resolved_db_path = str(db_path) if db_path is not None else _default_db_path()
-    resolved_seed_path = Path(seed_path) if seed_path is not None else DEFAULT_SEED_PATH
+    configured_seed = os.environ.get("SEED_FILE")
+    resolved_seed_path = (
+        Path(seed_path) if seed_path is not None
+        else Path(configured_seed) if configured_seed
+        else DEFAULT_SEED_PATH
+    )
 
     initialize_database(resolved_db_path)
 

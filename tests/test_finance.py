@@ -175,3 +175,112 @@ def test_price_not_found_returns_422(tmp_path: Path) -> None:
     assert resp_p.status_code == 422
     assert body_p["error"]["code"] == "PRICE_NOT_FOUND"
     assert len(list_records(db_path)) == 0
+
+
+def test_concurrent_duplicate_requests_create_one_invoice(tmp_path: Path) -> None:
+    from concurrent.futures import ThreadPoolExecutor
+
+    db_path = str(tmp_path / "finance.db")
+    app = create_app(db_path=db_path)
+    post_route = _get_route(app, "/invoices", "POST")
+    req = InvoiceCreateRequest(
+        event_id="evt-concurrent",
+        registration_id="reg-concurrent",
+        payer_id="SV001",
+        course_ref="THHT01",
+        credits=3,
+        semester="2026-1",
+    )
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        responses = list(pool.map(lambda _: post_route.endpoint(req), range(8)))
+
+    assert sorted(response.status_code for response in responses) == [201] + [200] * 7
+    records = list_records(db_path)
+    assert len(records) == 1
+    assert records[0]["amount"] == 1500000
+
+
+def test_invoice_snapshot_survives_restart_and_price_change(tmp_path: Path) -> None:
+    seed_path = tmp_path / "seed.json"
+    seed_path.write_text(
+        json.dumps({"tuition_rates": [{"course_code": "THHT01", "semester": "2026-1", "unit_price": 500000}]}),
+        encoding="utf-8",
+    )
+    db_path = str(tmp_path / "finance.db")
+    req = InvoiceCreateRequest(
+        event_id="evt-snapshot",
+        registration_id="reg-snapshot",
+        payer_id="SV001",
+        course_ref="THHT01",
+        credits=3,
+        semester="2026-1",
+    )
+    first_app = create_app(db_path=db_path, seed_path=seed_path)
+    first_response = _get_route(first_app, "/invoices", "POST").endpoint(req)
+    first_body = json.loads(first_response.body.decode("utf-8"))
+    assert first_response.status_code == 201
+
+    seed_path.write_text(
+        json.dumps({"tuition_rates": [{"course_code": "THHT01", "semester": "2026-1", "unit_price": 900000}]}),
+        encoding="utf-8",
+    )
+    restarted_app = create_app(db_path=db_path, seed_path=seed_path)
+    replay = _get_route(restarted_app, "/invoices", "POST").endpoint(req)
+    replay_body = json.loads(replay.body.decode("utf-8"))
+
+    assert replay.status_code == 200
+    assert replay_body["invoice_id"] == first_body["invoice_id"]
+    assert replay_body["unit_price"] == 500000
+    assert replay_body["amount"] == 1500000
+
+
+def test_get_invoices_filters_by_registration_id(tmp_path: Path) -> None:
+    db_path = str(tmp_path / "finance.db")
+    app = create_app(db_path=db_path)
+    post_route = _get_route(app, "/invoices", "POST")
+    get_route = _get_route(app, "/invoices", "GET")
+    req = InvoiceCreateRequest(
+        event_id="evt-filter",
+        registration_id="reg-filter",
+        payer_id="SV001",
+        course_ref="THHT01",
+        credits=3,
+        semester="2026-1",
+    )
+    post_route.endpoint(req)
+
+    result = get_route.endpoint(event_id=None, registration_id="reg-filter")
+    assert len(result["items"]) == 1
+    assert result["items"][0]["registration_id"] == "reg-filter"
+
+
+def test_finance_reads_profile_seed_and_runtime_paths(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    seed_path = tmp_path / "profile-seed.json"
+    seed_path.write_text(
+        json.dumps({"tuition_rates": [{"course_code": "THHT01", "semester": "2026-1", "unit_price": 700000}]}),
+        encoding="utf-8",
+    )
+    runtime_dir = tmp_path / "profile-runtime"
+    monkeypatch.setenv("SEED_FILE", str(seed_path))
+    monkeypatch.setenv("RUNTIME_DIR", str(runtime_dir))
+    monkeypatch.delenv("DEMO_DATA_DIR", raising=False)
+    monkeypatch.delenv("FINANCE_DB_PATH", raising=False)
+
+    app = create_app()
+    post_route = _get_route(app, "/invoices", "POST")
+    req = InvoiceCreateRequest(
+        event_id="evt-profile",
+        registration_id="reg-profile",
+        payer_id="SV001",
+        course_ref="THHT01",
+        credits=3,
+        semester="2026-1",
+    )
+    response = post_route.endpoint(req)
+    body = json.loads(response.body.decode("utf-8"))
+
+    assert response.status_code == 201
+    assert body["unit_price"] == 700000
+    assert body["amount"] == 2100000
+    assert (runtime_dir / "finance.db").exists()

@@ -106,6 +106,8 @@ def create_or_get_invoice(
     """
     canonical = _canonical_payload(registration_id, payer_id, course_ref, credits, semester)
     with _connect(db_path) as conn:
+        # Serialize read-check-insert so concurrent duplicate POSTs see the committed row.
+        conn.execute("BEGIN IMMEDIATE")
         existing_event = conn.execute(
             "SELECT * FROM invoices WHERE event_id = ?",
             (event_id,),
