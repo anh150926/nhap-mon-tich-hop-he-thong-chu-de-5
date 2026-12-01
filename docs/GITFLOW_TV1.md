@@ -1,6 +1,8 @@
 # Tách nhánh và commit TV1 theo mã việc trong kế hoạch
 
-Áp dụng cho trạng thái hiện tại: feature/tv1-foundation chưa có commit riêng, HEAD và develop cùng e6dbcbd, index trống. Đây là hướng dẫn thao tác; chưa tạo commit, push hoặc merge. Nhánh foundation hiện giữ toàn bộ bản nháp đang sửa, không phải nhánh để gộp tất cả vào một PR nữa.
+**Lưu ý phiên bản:** tám gói trong hướng dẫn bên dưới đã merge vào develop. Đây là lịch sử bàn giao đầu, không phải lệnh tạo lại nhánh cho các thay đổi hiện tại. Baseline mới thuộc nhánh `feature/e2ep-kiem-thu-p2p`, nền develop 506876d; xem [bàn giao TV1 hiện tại](BAN_GIAO_TV1_20261201.md). Gói mới chưa commit/push. Phạm vi lệnh hiện tại ở [COMMIT_TV1_HIEN_TAI.md](COMMIT_TV1_HIEN_TAI.md); không chạy lại tám khối cũ cho gói mới.
+
+Phần lịch sử dưới đây áp dụng cho thời điểm đầu: feature/tv1-foundation chưa có commit riêng, HEAD và develop cùng e6dbcbd, index trống. Đây là hướng dẫn thao tác; chưa tạo commit, push hoặc merge. Nhánh foundation hiện giữ toàn bộ bản nháp đang sửa, không phải nhánh để gộp tất cả vào một PR nữa.
 
 Mỗi mã việc có một nhánh/topic và một commit rõ phạm vi. Các nhánh bắt đầu từ develop sau khi PR đầu vào đã merge, rồi tạo PR trở lại develop theo [GitFlow](https://nvie.com/posts/a-successful-git-branching-model/). Scope Conventional Commit dùng mã việc, ví dụ feat(aca01): ...; không viết “hoàn thành nghiệm thu” khi còn chờ reviewer/dịch vụ thật.
 

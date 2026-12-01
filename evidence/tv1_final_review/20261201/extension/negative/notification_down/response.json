@@ -1,0 +1,31 @@
+{
+  "http_status": 200,
+  "body": {
+    "event_id": "43d2f772-fd1e-426e-91ce-b4921989c77d",
+    "registration_id": "0fbde0b0-ed5b-4e69-9248-627bce81b5c3",
+    "integration_status": "PARTIAL",
+    "deliveries": [
+      {
+        "target": "lms",
+        "status": "SUCCESS",
+        "http_status": 201,
+        "error": null,
+        "duration_ms": 38
+      },
+      {
+        "target": "finance",
+        "status": "SUCCESS",
+        "http_status": 201,
+        "error": null,
+        "duration_ms": 35
+      },
+      {
+        "target": "notification",
+        "status": "FAILED",
+        "http_status": null,
+        "error": "TIMEOUT",
+        "duration_ms": 2008
+      }
+    ]
+  }
+}

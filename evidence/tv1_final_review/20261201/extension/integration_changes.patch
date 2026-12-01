@@ -1,0 +1,255 @@
+--- before/services/academic/app.py
++++ after/services/academic/app.py
+@@ -1,86 +1,83 @@
+-"""Academic API on port 8001 (ACA01); store PENDING before dispatch."""
+-from contextlib import asynccontextmanager
+-from pathlib import Path
+-from typing import Callable
+-
+-from fastapi import FastAPI
+-from fastapi.exceptions import RequestValidationError
+-from fastapi.responses import JSONResponse
+-
+-from common.config import load_settings
+-from common.logger import get_logger
+-from services.academic import repository
+-from services.academic.schemas import RegistrationRequest
+-
+-
+-def create_app(
+-    db_path: str | Path | None = None,
+-    seed_file: str | Path | None = None,
+-    settings: dict[str, object] | None = None,
+-    dispatcher: Callable[[dict], dict] | None = None,
+-) -> FastAPI:
+-    """Dependencies can be injected for isolated unit tests, never for demo evidence."""
+-    config = load_settings() if settings is None else dict(settings)
+-    database = db_path if db_path is not None else config["academic_db_path"]
+-    seed = seed_file if seed_file is not None else config["seed_file"]
+-    if config["arch"] == "P2P" and config["enable_notification"]:
+-        raise ValueError("P2P Notification must be implemented after the E2EP baseline (EXTP)")
+-
+-    @asynccontextmanager
+-    async def lifespan(_: FastAPI):
+-        repository.initialize_database(database)
+-        repository.seed_catalog(database, seed, config["academic_semesters"])
+-        yield
+-
+-    app = FastAPI(title="Academic Service", version="1.0.0", lifespan=lifespan)
+-
+-    @app.exception_handler(RequestValidationError)
+-    async def invalid_request(_, exc: RequestValidationError):
+-        return JSONResponse(status_code=422, content={"error": {
+-            "code": "VALIDATION_ERROR", "message": "Cần student_id, course_code, semester hợp lệ; không nhận tín chỉ/giá từ client."}})
+-
+-    @app.get("/health")
+-    def health():
+-        return {"status": "ok", "service": "academic", "arch": config["arch"]}
+-
+-    @app.get("/registrations")
+-    def registrations(event_id: str | None = None, registration_id: str | None = None):
+-        return {"items": repository.list_records(database, event_id=event_id, registration_id=registration_id)}
+-
+-    @app.post("/registrations")
+-    def register(request: RegistrationRequest):
+-        try:
+-            record = repository.create_registration(database, request.model_dump())
+-        except repository.InvalidRegistration as exc:
+-            return JSONResponse(status_code=422, content={"error": {"code": "VALIDATION_ERROR", "message": str(exc)}})
+-        except repository.RegistrationExists as exc:
+-            return JSONResponse(status_code=409, content={
+-                "error": {"code": "REGISTRATION_EXISTS", "message": "Đăng ký đã tồn tại; không gửi tích hợp lần nữa."},
+-                "registration_id": exc.record["registration_id"], "event_id": exc.record["event_id"],
+-            })
+-        event = record["event"]
+-        try:
+-            if dispatcher is not None:
+-                result = dispatcher(event)
+-            elif config["arch"] == "HUB":
+-                from services.academic import hub_client
+-                result = hub_client.send_registration_event(event, config)
+-            else:
+-                from services.academic import p2p_client
+-                result = p2p_client.dispatch_registration(event, config)
+-        except Exception:
+-            # Keep the saved registration visible even if a local adapter crashes.
+-            get_logger("academic").exception("dispatch_error", extra={"event_id": event["event_id"]})
+-            result = dict(integration_status="FAILED", deliveries=[dict(
+-                target="academic", status="FAILED", http_status=None, error="DISPATCH_ERROR", duration_ms=0)])
+-        repository.save_delivery_result(database, event["registration_id"], result)
+-        status = result["integration_status"]
+-        code = result.get("http_status", {"SUCCESS": 201, "PARTIAL": 200, "FAILED": 502}[status])
+-        return JSONResponse(status_code=code, content=dict(
+-            event_id=event["event_id"], registration_id=event["registration_id"],
+-            integration_status=status, deliveries=result["deliveries"]))
+-
+-    return app
+-
+-
+-app = create_app()
++"""Academic API on port 8001 (ACA01); store PENDING before dispatch."""
++from contextlib import asynccontextmanager
++from pathlib import Path
++from typing import Callable
++
++from fastapi import FastAPI
++from fastapi.exceptions import RequestValidationError
++from fastapi.responses import JSONResponse
++
++from common.config import load_settings
++from common.logger import get_logger
++from services.academic import repository
++from services.academic.schemas import RegistrationRequest
++
++
++def create_app(
++    db_path: str | Path | None = None,
++    seed_file: str | Path | None = None,
++    settings: dict[str, object] | None = None,
++    dispatcher: Callable[[dict], dict] | None = None,
++) -> FastAPI:
++    """Dependencies can be injected for isolated unit tests, never for demo evidence."""
++    config = load_settings() if settings is None else dict(settings)
++    database = db_path if db_path is not None else config["academic_db_path"]
++    seed = seed_file if seed_file is not None else config["seed_file"]
++    @asynccontextmanager
++    async def lifespan(_: FastAPI):
++        repository.initialize_database(database)
++        repository.seed_catalog(database, seed, config["academic_semesters"])
++        yield
++
++    app = FastAPI(title="Academic Service", version="1.0.0", lifespan=lifespan)
++
++    @app.exception_handler(RequestValidationError)
++    async def invalid_request(_, exc: RequestValidationError):
++        return JSONResponse(status_code=422, content={"error": {
++            "code": "VALIDATION_ERROR", "message": "Cần student_id, course_code, semester hợp lệ; không nhận tín chỉ/giá từ client."}})
++
++    @app.get("/health")
++    def health():
++        return {"status": "ok", "service": "academic", "arch": config["arch"]}
++
++    @app.get("/registrations")
++    def registrations(event_id: str | None = None, registration_id: str | None = None):
++        return {"items": repository.list_records(database, event_id=event_id, registration_id=registration_id)}
++
++    @app.post("/registrations")
++    def register(request: RegistrationRequest):
++        try:
++            record = repository.create_registration(database, request.model_dump())
++        except repository.InvalidRegistration as exc:
++            return JSONResponse(status_code=422, content={"error": {"code": "VALIDATION_ERROR", "message": str(exc)}})
++        except repository.RegistrationExists as exc:
++            return JSONResponse(status_code=409, content={
++                "error": {"code": "REGISTRATION_EXISTS", "message": "Đăng ký đã tồn tại; không gửi tích hợp lần nữa."},
++                "registration_id": exc.record["registration_id"], "event_id": exc.record["event_id"],
++            })
++        event = record["event"]
++        try:
++            if dispatcher is not None:
++                result = dispatcher(event)
++            elif config["arch"] == "HUB":
++                from services.academic import hub_client
++                result = hub_client.send_registration_event(event, config)
++            else:
++                from services.academic import p2p_client
++                result = p2p_client.dispatch_registration(event, config)
++        except Exception:
++            # Keep the saved registration visible even if a local adapter crashes.
++            get_logger("academic").exception("dispatch_error", extra={"event_id": event["event_id"]})
++            result = dict(integration_status="FAILED", deliveries=[dict(
++                target="academic", status="FAILED", http_status=None, error="DISPATCH_ERROR", duration_ms=0)])
++        repository.save_delivery_result(database, event["registration_id"], result)
++        status = result["integration_status"]
++        code = result.get("http_status", {"SUCCESS": 201, "PARTIAL": 200, "FAILED": 502}[status])
++        return JSONResponse(status_code=code, content=dict(
++            event_id=event["event_id"], registration_id=event["registration_id"],
++            integration_status=status, deliveries=result["deliveries"]))
++
++    return app
++
++
++app = create_app()
+--- before/services/academic/p2p_client.py
++++ after/services/academic/p2p_client.py
+@@ -1,37 +1,43 @@
+-"""Direct baseline adapters: LMS + Finance only (P2P01). EXTP comes later."""
+-from common.config import load_settings
+-from common.http_client import post_json
+-from common.logger import get_logger
+-from services.academic.schemas import CourseRegisteredEvent
+-
+-
+-def dispatch_registration(event: dict[str, object], settings: dict[str, object] | None = None) -> dict[str, object]:
+-    config = load_settings() if settings is None else settings
+-    if config["enable_notification"]:
+-        raise ValueError("P2P Notification is not implemented before the E2EP baseline (EXTP)")
+-    CourseRegisteredEvent.model_validate(event)
+-    payload = event["payload"]
+-    ids = {key: event[key] for key in ("event_id", "registration_id")}
+-    # P2P owns adapters locally, without importing Hub's mappers.
+-    destinations = [
+-        ("lms", "/enrollments", dict(**ids, learner_code=payload["student_id"],
+-             class_id=payload["course_code"], full_name=payload["student_name"], semester=payload["semester"])),
+-        ("finance", "/invoices", dict(**ids, payer_id=payload["student_id"],
+-             course_ref=payload["course_code"], credits=payload["credits"], semester=payload["semester"])),
+-    ]
+-    deliveries = []
+-    logger = get_logger("academic.p2p")
+-    for target, endpoint, mapped in destinations:
+-        response = post_json(f"{config[target + '_url']}{endpoint}", mapped, config["target_timeout_seconds"])
+-        if response["status"] == "SUCCESS":
+-            body = response["body"]
+-            record_id, expected_status = ("enrollment_id", "ENROLLED") if target == "lms" else ("invoice_id", "CREATED")
+-            if (not isinstance(body, dict) or any(body.get(key) != value for key, value in ids.items())
+-                    or body.get("status") != expected_status or not isinstance(body.get(record_id), str) or not body[record_id].strip()):
+-                response = dict(response, status="FAILED", error="INVALID_RESPONSE")
+-        delivery = dict(target=target, **{key: response[key] for key in ("status", "http_status", "error", "duration_ms")})
+-        deliveries.append(delivery)
+-        logger.info("delivery=%s", delivery, extra={"event_id": event["event_id"]})
+-    successes = sum(item["status"] == "SUCCESS" for item in deliveries)
+-    status = "SUCCESS" if successes == len(deliveries) else "PARTIAL" if successes else "FAILED"
+-    return dict(**ids, integration_status=status, deliveries=deliveries)
++"""TV1 P2P adapters; Notification extension follows the frozen E2EP source snapshot."""
++from common.config import load_settings
++from common.http_client import post_json
++from common.logger import get_logger
++from services.academic.schemas import CourseRegisteredEvent
++
++
++def dispatch_registration(event: dict[str, object], settings: dict[str, object] | None = None) -> dict[str, object]:
++    config = load_settings() if settings is None else settings
++    CourseRegisteredEvent.model_validate(event)
++    payload = event["payload"]
++    ids = {key: event[key] for key in ("event_id", "registration_id")}
++    # P2P owns adapters locally, without importing Hub's mappers.
++    destinations = [
++        ("lms", "/enrollments", dict(**ids, learner_code=payload["student_id"],
++             class_id=payload["course_code"], full_name=payload["student_name"], semester=payload["semester"])),
++        ("finance", "/invoices", dict(**ids, payer_id=payload["student_id"],
++             course_ref=payload["course_code"], credits=payload["credits"], semester=payload["semester"])),
++    ]
++    if config["enable_notification"]:
++        destinations.append(("notification", "/notify", dict(
++            **ids, recipient=payload["notification_recipient"], channel="mock",
++            content=f"Đã ghi nhận yêu cầu đăng ký {payload['course_code']}, kỳ {payload['semester']}.")))
++    deliveries = []
++    logger = get_logger("academic.p2p")
++    for target, endpoint, mapped in destinations:
++        response = post_json(f"{config[target + '_url']}{endpoint}", mapped, config["target_timeout_seconds"])
++        if response["status"] == "SUCCESS":
++            body = response["body"]
++            record_id, expected_status = {
++                "lms": ("enrollment_id", "ENROLLED"),
++                "finance": ("invoice_id", "CREATED"),
++                "notification": ("notification_id", "SIMULATED"),
++            }[target]
++            if (not isinstance(body, dict) or any(body.get(key) != value for key, value in ids.items())
++                    or body.get("status") != expected_status or not isinstance(body.get(record_id), str) or not body[record_id].strip()):
++                response = dict(response, status="FAILED", error="INVALID_RESPONSE")
++        delivery = dict(target=target, **{key: response[key] for key in ("status", "http_status", "error", "duration_ms")})
++        deliveries.append(delivery)
++        logger.info("delivery=%s", delivery, extra={"event_id": event["event_id"]})
++    successes = sum(item["status"] == "SUCCESS" for item in deliveries)
++    status = "SUCCESS" if successes == len(deliveries) else "PARTIAL" if successes else "FAILED"
++    return dict(**ids, integration_status=status, deliveries=deliveries)

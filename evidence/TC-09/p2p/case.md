@@ -1,18 +1,13 @@
-# TC-09/p2p — khung ghi kết quả
+# TC-09/P2P — dữ liệu sai và trùng
 
-Chủ trì: TV1. Mã việc: E2EP. Cấu hình/tình huống: p2p — input sai/trùng.
+Chủ trì TV1/E2EP. **Đã đạt kiểm tra kỹ thuật ngày 01/12/2026, chờ TV3 review.** Kết quả: 422 cho sáu input sai + ba ca bổ sung; 409 trùng; không tăng dữ liệu ở ba ứng dụng.
 
-**Trạng thái: Chưa chạy.** Tham chiếu docs/TEST_MATRIX.md và API_CONTRACT.md.
+Nguồn nền 506876d và snapshot thay đổi chưa commit được ghi trong [run.json](../../../evidence/baseline_3app/p2p/20261201_tv1/run.json). Môi trường/phiên bản/thời gian và SHA-256 có trong gói đó. Test dùng ba tiến trình thật, cổng/DB riêng, khởi tạo trên thư mục mới; teardown được kiểm tra.
 
-- Phiên bản/snapshot: Chưa ghi.
-- Môi trường/Python/dependencies: Chưa ghi.
-- Người chạy/reviewer/thời điểm: Chưa ghi.
-- Input, event_id/registration_id: Chưa ghi.
-- Điều kiện trước và dữ liệu before: Chưa ghi.
-- Bước thực hiện: Điền theo ca trong ma trận.
-- Kỳ vọng: Đối chiếu ma trận, không điền vào kết quả thật.
-- Kết quả thực tế/sai khác: Chưa có.
-- Nhận xét: Chưa có.
-- Bằng chứng: Chưa có; thêm request.json, response.json, logs.txt, before.json, after.json hoặc ảnh thực tế khi chạy.
+Bằng chứng thật: [case.json](../../../evidence/baseline_3app/p2p/20261201_tv1/TC-09/p2p/case.json), [request](../../../evidence/baseline_3app/p2p/20261201_tv1/TC-09/p2p/request.json), [response](../../../evidence/baseline_3app/p2p/20261201_tv1/TC-09/p2p/response.json), [before](../../../evidence/baseline_3app/p2p/20261201_tv1/TC-09/p2p/before.json), [after](../../../evidence/baseline_3app/p2p/20261201_tv1/TC-09/p2p/after.json), [logs](../../../evidence/baseline_3app/p2p/20261201_tv1/TC-09/p2p/logs.txt).
 
-Không sao chép payload minh họa hoặc số liệu mô phỏng lịch làm bằng chứng demo.
+Đây là kết quả gói TV1 chạy bằng công cụ hỗ trợ, không phải xác nhận review của TV3 hoặc mốc chung M03. RUN01/E2E00 còn chờ TV3 sửa/ghép. Chạy lại bằng python tests/run_p2p_baseline.py và lưu thư mục mới.
+
+## Lượt rà soát mới
+
+[Kết quả mới](../../../evidence/tv1_final_review/20261201/baseline/TC-09/p2p/case.json) và [nguồn chạy](../../../evidence/tv1_final_review/20261201/baseline/run.json). Các kết quả trước ở trên giữ nguyên lịch sử. Bản mới đã xác minh nguồn không đổi trong lúc chạy và teardown hoàn tất; vẫn chờ reviewer.

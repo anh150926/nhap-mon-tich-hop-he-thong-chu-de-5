@@ -16,3 +16,7 @@ Tệp .svg và .png có cùng tên gốc. Mũi tên là request nghiệp vụ; k
 Sơ đồ Hub và sequence do TV2/TV3 bàn giao riêng. Trước chốt báo cáo, đối chiếu sơ đồ cuối với baseline/diff mở rộng và kết quả CMP01.
 
 Các tệp khung không chứng minh đầu việc đã hoàn thành. Contract chính nằm ở [API_CONTRACT.md](../../docs/API_CONTRACT.md).
+
+## Hình đã chạy kiểm tra kỹ thuật
+
+arch_p2p_3app_verified và arch_p2p_4app_verified có đủ .mmd/.svg/.png, sinh bằng render_p2p.py. Hình cũ _design giữ làm lịch sử thiết kế. Hình mới khớp TC-01/03 và 2/3 quan hệ chuyển tiếp; dùng cổng mặc định khi trình bày, các test thực tế dùng cổng tạm trong run.json. Reviewer và M03/M04 vẫn chờ xác nhận.

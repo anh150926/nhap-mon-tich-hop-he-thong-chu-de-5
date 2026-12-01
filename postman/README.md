@@ -1,53 +1,21 @@
-# postman/
+# Postman — chạy đúng folder và profile
 
-**Chủ trì:** TV3 (`DOC01`: khung biến & môi trường); TV1 (`E2EP`/`EXTP`/`FAILP`: collection P2P); TV2 (`E2EH`/`EXTH`/`FAILH`: collection Hub).
+TV1 sở hữu collection P2P; TV2 sở hữu Hub; TV3 cung cấp environment. Environment chỉ cấu hình client, không start/reset server.
 
----
+| Folder P2P | Profile/điều kiện | Dữ liệu mặc định | Request/assertion |
+|---|---|---|---:|
+| P2P baseline 3 app — TC-01 + TC-09 | p2p_3app; ba DB đầu vào mới/rỗng | SV001/THHT01/2026-1 | 20/20 |
+| EXTP — TC-03 P2P bốn ứng dụng | p2p_4app; cả bốn app khỏe | SV002/THHT02/2026-1 | 10/10 |
+| FAILP — TC-06 Finance dừng | p2p_4app; dừng đúng Finance trước folder | SV004/THHT01/2026-1 | 8/8 |
+| Academic smoke — không thay baseline E2EP | Smoke giai đoạn đầu, giữ lịch sử | SV005/THHT02/2026-2 | 7 request |
 
-## Cấu trúc thư mục
+Chọn đúng một folder, không dùng Run toàn collection để thay các bước start/stop giữa profile. Academic health kiểm tra ARCH=P2P trước khi gửi nghiệp vụ. Chạy lại cùng SV/môn/kỳ sẽ 409: dùng cụm tạm mới do script tạo hoặc sửa dữ liệu/assertion nhất quán; không reset DB đang dùng để chữa test.
 
-```text
-postman/
-├── p2p.postman_collection.json            # Khung P2P (TV3 tạo khung biến; TV1 điền request/assertion)
-├── hub.postman_collection.json            # Khung Hub (TV3 tạo khung biến; TV2 điền request/assertion)
-├── environments/
-│   ├── p2p_3app.postman_environment.json  # P2P, 3 app, Notification OFF
-│   ├── p2p_4app.postman_environment.json  # P2P, 4 app, Notification ON
-│   ├── hub_3app.postman_environment.json  # Hub, 3 app, Notification OFF
-│   └── hub_4app.postman_environment.json  # Hub, 4 app, Notification ON
-└── README.md
+```powershell
+newman run postman/p2p.postman_collection.json -e postman/environments/p2p_3app.postman_environment.json --folder "P2P baseline 3 app — TC-01 + TC-09"
+./.venv/Scripts/python.exe tests/run_p2p_baseline.py --phase extension
 ```
 
----
+Script tạo cụm P2P riêng; chạy EXTP khi Finance khỏe, dừng Finance trước FAILP, khôi phục và GET đối soát không tự tạo hóa đơn thiếu; cuối cùng dọn các tiến trình test. Windows npm shim được chuyển sang JS; có thể truyền --newman-cli path/newman.js --node path/node.exe. Không có Newman thì ghi not_run, không coi là Postman đạt.
 
-## Biến dùng chung trong khung (TV3 / DOC01)
-
-Cả 2 collection khung và 4 environment mẫu đều đã khai báo sẵn:
-- Base URLs: `academic_url` (`8001`), `lms_url` (`8002`), `finance_url` (`8003`), `notification_url` (`8004`), `hub_url` (`8000`)
-- Biến định danh sự kiện: `event_id`
-- Cờ cấu hình (trong environment): `arch` (`P2P` / `HUB`), `enable_notification` (`0` / `1`)
-
-> Các biến environment chỉ dùng cho client Postman, không tự cấu hình server.
-
----
-
-## Phần việc tiếp theo theo phân công
-
-- **TV1 (`E2EP`, `EXTP`, `FAILP`):** Bổ sung folder, request và assertion vào `p2p.postman_collection.json` cho TC-01, TC-03, TC-06 và phần P2P của TC-09.
-- **TV2 (`E2EH`, `EXTH`, `FAILH`):** Bổ sung folder, request và assertion vào `hub.postman_collection.json` cho TC-02, TC-04, TC-05, TC-07 và phần Hub của TC-09.
-
----
-
-## Quy tắc sử dụng và thu bằng chứng
-
-1. Import collection và 4 file environment tương ứng cấu hình cần test (`p2p_3app`, `p2p_4app`, `hub_3app`, `hub_4app`).
-2. Chọn đúng environment ở góc trên phải Postman trước khi gửi request.
-3. Export response thực tế vào `evidence/TC-NN/` — không ghi đè payload ví dụ thành kết quả thật.
-
-Contract chính nằm ở [API_CONTRACT.md](../docs/API_CONTRACT.md).
-
-## Bổ sung TV1 ngày 01/12 — folder smoke đã chạy
-
-p2p.postman_collection.json hiện có folder Academic smoke với 7 request và post-response script, đã chạy Newman thật 7/7. Chỉ bao gồm Academic/LMS, trạng thái khi Finance chưa chạy, truy vấn ID, trùng và đầu vào sai; chưa kiểm tra hóa đơn hoặc Notification, chưa thay TC-01/03/06. Collection Hub của TV2 vẫn còn khung.
-
-Biến smoke_event_id/smoke_registration_id thuộc collection, khác event_id trống của environment để tránh che ID mới. Dữ liệu mặc định SV005/THHT02/2026-2 phải chưa đăng ký ở lần bắt đầu; chạy lại sẽ 409 ở bước tạo mới. Đổi dữ liệu hoặc dùng DB kiểm thử sạch có kiểm soát. Environment Postman không nạp env server; đặt server bằng helper trong [hướng dẫn ghép nối](../docs/HUONG_DAN_GHEP_NOI.md).
+[Kết quả baseline mới](../evidence/tv1_final_review/20261201/baseline/run.json) và [mở rộng mới](../evidence/tv1_final_review/20261201/extension/run.json) giữ exported JSON/TXT, snapshot và hash. Biến p2p_*, extp_* và failp_* tách khỏi event_id trống của environment. TC-09 kiểm tra input sai/trùng tại Academic; không thay DUP01 nhận lặp ở đích. Hub E2EH/EXTH/FAILH vẫn do TV2 bàn giao.

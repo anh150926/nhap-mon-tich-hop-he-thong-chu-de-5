@@ -60,3 +60,9 @@ Sơ đồ [ba ứng dụng](../../docs/diagrams/arch_p2p_3app.mmd) thể hiện 
 ## Tài liệu tham khảo
 
 [1] IBM, *What is enterprise application integration?*, truy cập 01/12/2026: https://www.ibm.com/think/topics/enterprise-application-integration. Sử dụng cho bối cảnh EAI; các quy tắc đăng ký và phạm vi demo do nhóm xác định tại [API contract](../../docs/API_CONTRACT.md) và [phân tích yêu cầu](../../docs/PHAN_TICH_YEU_CAU_CHU_DE_5.md).
+
+## Liên kết bằng chứng P2P đã thực hiện
+
+Ngày 01/12/2026, TV1 đã lưu baseline ba app trước và bản mở rộng bốn app sau. TC-03 có ba kết quả thành công, thông báo mock đúng người nhận; TC-06 có Finance lỗi, LMS/Notification vẫn thành công và hóa đơn không tự xuất hiện sau khôi phục. Đây là dữ liệu P2P, chưa thay đối chiếu Hub/CMP01 hoặc review. [Nguồn trước](../../evidence/baseline_3app/p2p/20261201_tv1/run.json), [nguồn sau](../../evidence/p2p_extension/20261201_tv1/run.json), [bảng thay đổi](../../docs/P2P_VS_HUB_CHANGE_DIFF.md).
+
+Hai quan hệ P2P trước mở rộng và ba quan hệ sau khớp mô hình một nguồn N−1. Không dùng số này làm kết quả thực nghiệm của mạng đủ cặp hoặc chứng minh Hub nhanh/chậm. Các giới hạn không rollback, không tự gửi bù và chưa kiểm chứng ba máy vẫn giữ nguyên.

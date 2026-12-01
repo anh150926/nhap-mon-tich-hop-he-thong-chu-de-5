@@ -1,0 +1,59 @@
+newman
+
+Chủ đề 05 — P2P — baseline ba ứng dụng và smoke
+
+□ FAILP — TC-06 Finance dừng
+└ 01 academic health
+  GET http://127.0.0.1:63434/health [200 OK, 174B, 25ms]
+  √  academic ready
+
+└ 02 lms health
+  GET http://127.0.0.1:63435/health [200 OK, 156B, 14ms]
+  √  lms ready
+
+└ 03 notification health
+  GET http://127.0.0.1:63438/health [200 OK, 165B, 5ms]
+  √  notification ready
+
+└ 04 TC-06 create registration
+  POST http://127.0.0.1:63434/registrations [200 OK, 552B, 2s]
+  √  Three deliveries and correct aggregate
+
+└ 05 Reconcile academic
+  GET http://127.0.0.1:63434/registrations?event_id=d206712d-c537-4e2d-948c-b6eb1432a1f4 [200 OK, 1.05kB, 21ms]
+  √  Correct receipt and linked IDs
+
+└ 06 Reconcile lms
+  GET http://127.0.0.1:63435/enrollments?event_id=d206712d-c537-4e2d-948c-b6eb1432a1f4 [200 OK, 424B, 22ms]
+  √  Correct receipt and linked IDs
+
+└ 07 Reconcile notification
+  GET http://127.0.0.1:63438/notifications?event_id=d206712d-c537-4e2d-948c-b6eb1432a1f4 [200 OK, 492B, 12ms]
+  √  Correct receipt and linked IDs
+
+└ 08 Duplicate remains 409
+  POST http://127.0.0.1:63434/registrations [409 Conflict, 358B, 11ms]
+  √  Duplicate must not dispatch again
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │                8 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │                8 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                0 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │                8 │                0 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 2.8s                                      │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 2.36kB (approx)                          │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 276ms [min: 5ms, max: 2s, s.d.: 689ms] │
+└───────────────────────────────────────────────────────────────┘
+
+(node:23348) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)

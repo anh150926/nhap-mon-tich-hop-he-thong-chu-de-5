@@ -1,7 +1,7 @@
 # Ma trận kiểm thử và bằng chứng — Chủ đề 05
 
 **Phiên bản rà soát:** TV3 / DOC01 — 30/11/2026.
-Chưa có kết quả chạy thực tế. Mọi kết quả dưới đây là **kỳ vọng**, không phải ca đã đạt.
+Cập nhật TV1 01/12: TC-01/03/06 và TC-09/P2P đã có bằng chứng kiểm tra kỹ thuật, chờ TV3 review. Bảng kỳ vọng không thay kết quả thực tế; các ca còn lại không tự chuyển đạt.
 Mỗi người viết test phần mình; TV3 cung cấp fixture/khung chạy và tổng hợp, không làm thay toàn bộ kiểm thử.
 
 ---
@@ -79,15 +79,15 @@ Mỗi thư mục `evidence/TC-NN/` nên có:
 
 | Mã ca | Phiên bản / Cấu hình | Kết quả thật | Nhận xét sai khác | Người chạy / Review | Link bằng chứng |
 |---|---|---|---|---|---|
-| TC-01 | — | Chưa chạy | — | TV1 / TV3 | — |
+| TC-01 | 506876d + source snapshot | Đạt kỹ thuật; chờ review | Ba app thật, hóa đơn đúng | TV1 / TV3 chờ review | [Gói chạy](../evidence/tv1_final_review/20261201/baseline/run.json) |
 | TC-02 | — | Chưa chạy | — | TV2 / TV3 | — |
-| TC-03 | — | Chưa chạy | — | TV1 / TV3 | — |
+| TC-03 | 506876d + snapshot sau baseline | Đạt kỹ thuật; chờ review | Bốn app P2P; xem case | TV1 / TV3 chờ review | [Case](../evidence/tv1_final_review/20261201/extension/TC-03/case.json) |
 | TC-04 | — | Chưa chạy | — | TV2 / TV3 | — |
 | TC-05 | — | Chưa chạy | — | TV2 / TV3 | — |
-| TC-06 | — | Chưa chạy | — | TV1 / TV3 | — |
+| TC-06 | 506876d + snapshot sau baseline | Đạt kỹ thuật; chờ review | Bốn app P2P; xem case | TV1 / TV3 chờ review | [Case](../evidence/tv1_final_review/20261201/extension/TC-06/case.json) |
 | TC-07 | — | Chưa chạy | — | TV2 / TV3 | — |
 | TC-08 | — | Chưa chạy | — | TV3 / TV1 | — |
-| TC-09 (P2P) | — | Chưa chạy | — | TV1 / TV2 | — |
+| TC-09 (P2P) | 506876d + source snapshot | Đạt kỹ thuật; chờ review | Sai/trùng không tăng dữ liệu | TV1 / TV2 chờ review | [Case](../evidence/tv1_final_review/20261201/baseline/TC-09/p2p/case.json) |
 | TC-09 (Hub) | — | Chưa chạy | — | TV2 / TV1 | — |
 | TC-10 | — | Chưa chạy | — | ALL / TV3 | — |
 
@@ -115,9 +115,9 @@ Mỗi thư mục `evidence/TC-NN/` nên có:
 
 ## 8. Trạng thái tệp khung hiện tại
 
-- `tests/conftest.py`: khung fixture chưa có logic khởi/dừng cụm (TV3/E2E00 chủ trì).
-- `tests/test_e2e_p2p.py`, `test_e2e_hub.py`: khung chưa có assertion (TV1/TV2 chủ trì từng file).
+- `tests/conftest.py`: fixture ban đầu TV3/E2E00; runner/reset chưa đạt lifecycle, xem REVIEW_TV1_MOC_0312.md.
+- `tests/test_e2e_p2p.py`: 6 ca HTTP thật và harness riêng TV1; `test_e2e_hub.py` vẫn chờ TV2 bổ sung.
 - `tests/test_idempotency.py`: khung TC-08 chưa có assertion (TV3/DUP01 chủ trì).
 - `tests/test_plan_schedule.py`: 7 ca kiểm tra mô hình lịch — không phải bằng chứng TC-01–10.
-- `evidence/TC-*/case.md`: tất cả đang ghi "Chưa chạy".
+- TC-01/03/06 và TC-09/P2P có hồ sơ kỹ thuật; các ca khác chưa tự nghiệm thu. Chỉ gói TV1 có baseline trong lần cập nhật này.
 - `scripts/check_structure.py`: xác minh tồn tại/cú pháp, không xác nhận TC đã đạt.

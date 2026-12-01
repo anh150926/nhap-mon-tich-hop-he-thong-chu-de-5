@@ -1,0 +1,519 @@
+{
+  "base_commit": "506876d6a1b94053e0bae144dd7f44b8a76f9638",
+  "review_date": "2026-12-01",
+  "scope": "TV1 assigned module technical review, shared milestone acceptance pending",
+  "closed_hub_lms_findings": {
+    "review_date": "2026-12-01",
+    "reviewed_at": "2026-12-01T22:07:34.769027+07:00",
+    "git_head": null,
+    "scope": "member-module characterization only; current source hashes below, source files unchanged by probe",
+    "source_sha256": {
+      "hub/app.py": "ef0e34611b169c999c5544a9d2970dd99b319c607fb311e6e7ca1fb9190a5182",
+      "hub/router.py": "6ed3372dd65036901cab9bdf38b76ef4528e6fcd937bf622c08c3857acabb93a",
+      "services/lms/repository.py": "b5c5350d6a1c3163da3ef96474112cd02d25de88317651ac5710f5bef9efa652"
+    },
+    "unresolved_findings": [],
+    "checks": [
+      {
+        "id": "hub_accepts_boolean_credits",
+        "method": "API schema with dispatcher mock",
+        "expected_http": 422,
+        "observed_http": 422,
+        "dispatched": false
+      },
+      {
+        "id": "hub_accepts_missing_recipient",
+        "method": "API schema with dispatcher mock",
+        "expected_http": 422,
+        "observed_http": 422,
+        "dispatched": false
+      },
+      {
+        "id": "hub_accepts_wrong_ack",
+        "method": "router with HTTP MockTransport, no real targets",
+        "expected": "FAILED or failed deliveries for invalid ACK",
+        "observed": {
+          "event_id": "b8d781a7-1000-4000-8000-000000000001",
+          "registration_id": "b8d781a7-2000-4000-8000-000000000001",
+          "integration_status": "FAILED",
+          "deliveries": [
+            {
+              "target": "lms",
+              "status": "FAILED",
+              "http_status": 201,
+              "error": "INVALID_RESPONSE",
+              "duration_ms": 0
+            },
+            {
+              "target": "finance",
+              "status": "FAILED",
+              "http_status": 201,
+              "error": "INVALID_RESPONSE",
+              "duration_ms": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "lms_concurrent_duplicates",
+        "method": "32 direct repository calls, 16 threads, temp SQLite",
+        "expected": "1 created + 31 duplicate; no exception",
+        "observed": {
+          "duplicate": 31,
+          "created": 1
+        }
+      }
+    ]
+  },
+  "reset_checks": {
+    "reset_p2p_3app": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"D:\\Thực hành tích hợp hệ thống\\tmp\\audit_dec03_20261201\\snapshot_1796137591979576800\\scripts\\reset_demo.py\", line 25, in <module>\n    if __name__==\"__main__\": main()\n                             ^^^^^^\n  File \"D:\\Thực hành tích hợp hệ thống\\tmp\\audit_dec03_20261201\\snapshot_1796137591979576800\\scripts\\reset_demo.py\", line 23, in main\n    for f in files: f.unlink()\n                    ^^^^^^^^^^\n  File \"C:\\Users\\NGUYEN LE ANH\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\pathlib.py\", line 1342, in unlink\n    os.unlink(self)\nPermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'D:\\\\Thực hành tích hợp hệ thống\\\\tmp\\\\audit_dec03_20261201\\\\snapshot_1796137591979576800\\\\runtime\\\\p2p_3app\\\\academic.db'\n"
+    },
+    "reset_hub_3app": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"D:\\Thực hành tích hợp hệ thống\\tmp\\audit_dec03_20261201\\snapshot_1796137591979576800\\scripts\\reset_demo.py\", line 25, in <module>\n    if __name__==\"__main__\": main()\n                             ^^^^^^\n  File \"D:\\Thực hành tích hợp hệ thống\\tmp\\audit_dec03_20261201\\snapshot_1796137591979576800\\scripts\\reset_demo.py\", line 23, in main\n    for f in files: f.unlink()\n                    ^^^^^^^^^^\n  File \"C:\\Users\\NGUYEN LE ANH\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\pathlib.py\", line 1342, in unlink\n    os.unlink(self)\nPermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'D:\\\\Thực hành tích hợp hệ thống\\\\tmp\\\\audit_dec03_20261201\\\\snapshot_1796137591979576800\\\\runtime\\\\hub_3app\\\\academic.db'\n"
+    }
+  },
+  "finance_replay": {
+    "first_http": 201,
+    "first": {
+      "invoice_id": "1c81fa76-5097-48a8-8666-45690641406d",
+      "event_id": "evt-replay-audit",
+      "registration_id": "reg-replay-audit",
+      "payer_id": "SV001",
+      "course_ref": "THHT01",
+      "credits": 3,
+      "semester": "2026-1",
+      "unit_price": 500000,
+      "amount": 1500000,
+      "currency": "VND",
+      "status": "CREATED",
+      "created_at": "2026-12-01T15:07:36.442595+00:00"
+    },
+    "replay_http": 422,
+    "replay": {
+      "error": {
+        "code": "PRICE_NOT_FOUND",
+        "message": "Không tìm thấy đơn giá cho học phần 'THHT01' trong học kỳ '2026-1'.",
+        "event_id": "evt-replay-audit",
+        "registration_id": "reg-replay-audit"
+      }
+    }
+  },
+  "native_runner_encoding": {
+    "exit": 1,
+    "stdout": "academic: healthy on 23501\nlms: healthy on 23502\nfinance: healthy on 23503\n",
+    "stderr": "Traceback (most recent call last):\n  File \"D:\\Th\\u1ef1c h�nh t�ch h\\u1ee3p h\\u1ec7 th\\u1ed1ng\\tmp\\audit_dec03_20261201\\snapshot_1796137547850945200\\scripts\\run_cluster.py\", line 81, in <module>\n    if __name__==\"__main__\": main()\n                             ^^^^^^\n  File \"D:\\Th\\u1ef1c h�nh t�ch h\\u1ee3p h\\u1ec7 th\\u1ed1ng\\tmp\\audit_dec03_20261201\\snapshot_1796137547850945200\\scripts\\run_cluster.py\", line 80, in main\n    print(f\"Profile {a.profile} started. Logs/runtime: {runtime}\")\n  File \"C:\\Users\\NGUYEN LE ANH\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\encodings\\cp1252.py\", line 19, in encode\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'charmap' codec can't encode character '\\u1ef1' in position 45: character maps to <undefined>\n"
+  },
+  "full_suite": {
+    "tests": 139,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit": "evidence/baseline_3app/p2p/20261201_tv1/full_suite.xml"
+  },
+  "runner_stop_checks": {
+    "commit": "506876d6a1b94053e0bae144dd7f44b8a76f9638",
+    "snapshot": "D:\\Thực hành tích hợp hệ thống\\tmp\\audit_dec03_20261201\\snapshot_1796137591979576800",
+    "utf8_environment_workaround": true,
+    "profiles": [
+      {
+        "profile": "p2p_3app",
+        "base_port": 23000,
+        "start": {
+          "exit": 0,
+          "stdout": "academic: healthy on 23001\nlms: healthy on 23002\nfinance: healthy on 23003\nProfile p2p_3app started. Logs/runtime: D:\\Thực hành tích hợp hệ thống\\tmp\\audit_dec03_20261201\\snapshot_1796137591979576800\\runtime\\p2p_3app\n",
+          "stderr": ""
+        },
+        "before": {
+          "academic": {
+            "http_status": 200,
+            "body": {
+              "items": []
+            }
+          },
+          "lms": {
+            "http_status": 200,
+            "body": {
+              "items": []
+            }
+          },
+          "finance": {
+            "http_status": 200,
+            "body": {
+              "items": []
+            }
+          }
+        },
+        "registration": {
+          "http_status": 201,
+          "body": {
+            "event_id": "35e592c9-55ea-432a-a066-926965dd18e2",
+            "registration_id": "e8a87597-97fe-4c69-b99e-1771b0a42082",
+            "integration_status": "SUCCESS",
+            "deliveries": [
+              {
+                "target": "lms",
+                "status": "SUCCESS",
+                "http_status": 201,
+                "error": null,
+                "duration_ms": 24
+              },
+              {
+                "target": "finance",
+                "status": "SUCCESS",
+                "http_status": 201,
+                "error": null,
+                "duration_ms": 31
+              }
+            ]
+          }
+        },
+        "after": {
+          "academic": {
+            "http_status": 200,
+            "body": {
+              "items": [
+                {
+                  "registration_id": "e8a87597-97fe-4c69-b99e-1771b0a42082",
+                  "event_id": "35e592c9-55ea-432a-a066-926965dd18e2",
+                  "student_id": "SV001",
+                  "course_code": "THHT01",
+                  "semester": "2026-1",
+                  "occurred_at": "2026-12-01T15:06:36.075252+00:00",
+                  "integration_status": "SUCCESS",
+                  "deliveries": [
+                    {
+                      "target": "lms",
+                      "status": "SUCCESS",
+                      "http_status": 201,
+                      "error": null,
+                      "duration_ms": 24
+                    },
+                    {
+                      "target": "finance",
+                      "status": "SUCCESS",
+                      "http_status": 201,
+                      "error": null,
+                      "duration_ms": 31
+                    }
+                  ],
+                  "event": {
+                    "event_id": "35e592c9-55ea-432a-a066-926965dd18e2",
+                    "registration_id": "e8a87597-97fe-4c69-b99e-1771b0a42082",
+                    "occurred_at": "2026-12-01T15:06:36.075252+00:00",
+                    "event_type": "COURSE_REGISTERED",
+                    "payload": {
+                      "student_id": "SV001",
+                      "course_code": "THHT01",
+                      "semester": "2026-1",
+                      "student_name": "Sinh viên giả lập 01",
+                      "credits": 3,
+                      "notification_recipient": "sv01@demo.example"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "lms": {
+            "http_status": 200,
+            "body": {
+              "items": [
+                {
+                  "enrollment_id": "9b608650-d0ea-4213-9f4f-e717dd4133a8",
+                  "event_id": "35e592c9-55ea-432a-a066-926965dd18e2",
+                  "registration_id": "e8a87597-97fe-4c69-b99e-1771b0a42082",
+                  "learner_code": "SV001",
+                  "class_id": "THHT01",
+                  "full_name": "Sinh viên giả lập 01",
+                  "semester": "2026-1",
+                  "status": "ENROLLED"
+                }
+              ]
+            }
+          },
+          "finance": {
+            "http_status": 200,
+            "body": {
+              "items": [
+                {
+                  "invoice_id": "b81798a9-3501-4b36-9bd2-4484e7b81a5e",
+                  "event_id": "35e592c9-55ea-432a-a066-926965dd18e2",
+                  "registration_id": "e8a87597-97fe-4c69-b99e-1771b0a42082",
+                  "payer_id": "SV001",
+                  "course_ref": "THHT01",
+                  "credits": 3,
+                  "semester": "2026-1",
+                  "unit_price": 500000,
+                  "amount": 1500000,
+                  "currency": "VND",
+                  "status": "CREATED",
+                  "created_at": "2026-12-01T15:06:36.240877+00:00"
+                }
+              ]
+            }
+          }
+        },
+        "duplicate_registration": {
+          "http_status": 409,
+          "body": {
+            "error": {
+              "code": "REGISTRATION_EXISTS",
+              "message": "Đăng ký đã tồn tại; không gửi tích hợp lần nữa."
+            },
+            "registration_id": "e8a87597-97fe-4c69-b99e-1771b0a42082",
+            "event_id": "35e592c9-55ea-432a-a066-926965dd18e2"
+          }
+        },
+        "invalid_registration": {
+          "http_status": 422,
+          "body": {
+            "error": {
+              "code": "VALIDATION_ERROR",
+              "message": "Mã sinh viên, học phần hoặc kỳ học không có trong danh mục Academic."
+            }
+          }
+        },
+        "baseline_ok": true,
+        "stop": {
+          "exit": 0,
+          "stdout": "Stopped runner-owned services for p2p_3app.\n",
+          "stderr": ""
+        },
+        "ports_after_stop": {
+          "academic": true,
+          "lms": true,
+          "finance": true
+        },
+        "audit_error": "Runner stop left services listening",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\Thực hành tích hợp hệ thống\\tmp\\audit_dec03_20261201\\audit.py\", line 89, in <module>\n    raise RuntimeError('Runner stop left services listening')\nRuntimeError: Runner stop left services listening\n",
+        "ports_after_cleanup": {
+          "academic": false,
+          "lms": false,
+          "finance": false
+        }
+      },
+      {
+        "profile": "hub_3app",
+        "base_port": 23000,
+        "start": {
+          "exit": 0,
+          "stdout": "hub: healthy on 23000\nacademic: healthy on 23001\nlms: healthy on 23002\nfinance: healthy on 23003\nProfile hub_3app started. Logs/runtime: D:\\Thực hành tích hợp hệ thống\\tmp\\audit_dec03_20261201\\snapshot_1796137591979576800\\runtime\\hub_3app\n",
+          "stderr": ""
+        },
+        "before": {
+          "academic": {
+            "http_status": 200,
+            "body": {
+              "items": []
+            }
+          },
+          "lms": {
+            "http_status": 200,
+            "body": {
+              "items": []
+            }
+          },
+          "finance": {
+            "http_status": 200,
+            "body": {
+              "items": []
+            }
+          }
+        },
+        "registration": {
+          "http_status": 201,
+          "body": {
+            "event_id": "d5d040da-5360-4389-a3a4-c945c9a46012",
+            "registration_id": "6ac2966e-b9a1-4122-9c0d-a352b83bbc90",
+            "integration_status": "SUCCESS",
+            "deliveries": [
+              {
+                "target": "lms",
+                "status": "SUCCESS",
+                "http_status": 201,
+                "error": null,
+                "duration_ms": 23
+              },
+              {
+                "target": "finance",
+                "status": "SUCCESS",
+                "http_status": 201,
+                "error": null,
+                "duration_ms": 33
+              }
+            ]
+          }
+        },
+        "after": {
+          "academic": {
+            "http_status": 200,
+            "body": {
+              "items": [
+                {
+                  "registration_id": "6ac2966e-b9a1-4122-9c0d-a352b83bbc90",
+                  "event_id": "d5d040da-5360-4389-a3a4-c945c9a46012",
+                  "student_id": "SV001",
+                  "course_code": "THHT01",
+                  "semester": "2026-1",
+                  "occurred_at": "2026-12-01T15:06:45.692250+00:00",
+                  "integration_status": "SUCCESS",
+                  "deliveries": [
+                    {
+                      "target": "lms",
+                      "status": "SUCCESS",
+                      "http_status": 201,
+                      "error": null,
+                      "duration_ms": 23
+                    },
+                    {
+                      "target": "finance",
+                      "status": "SUCCESS",
+                      "http_status": 201,
+                      "error": null,
+                      "duration_ms": 33
+                    }
+                  ],
+                  "event": {
+                    "event_id": "d5d040da-5360-4389-a3a4-c945c9a46012",
+                    "registration_id": "6ac2966e-b9a1-4122-9c0d-a352b83bbc90",
+                    "occurred_at": "2026-12-01T15:06:45.692250+00:00",
+                    "event_type": "COURSE_REGISTERED",
+                    "payload": {
+                      "student_id": "SV001",
+                      "course_code": "THHT01",
+                      "semester": "2026-1",
+                      "student_name": "Sinh viên giả lập 01",
+                      "credits": 3,
+                      "notification_recipient": "sv01@demo.example"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "lms": {
+            "http_status": 200,
+            "body": {
+              "items": [
+                {
+                  "enrollment_id": "335a02a4-84a8-4243-8dba-685346b2ce08",
+                  "event_id": "d5d040da-5360-4389-a3a4-c945c9a46012",
+                  "registration_id": "6ac2966e-b9a1-4122-9c0d-a352b83bbc90",
+                  "learner_code": "SV001",
+                  "class_id": "THHT01",
+                  "full_name": "Sinh viên giả lập 01",
+                  "semester": "2026-1",
+                  "status": "ENROLLED"
+                }
+              ]
+            }
+          },
+          "finance": {
+            "http_status": 200,
+            "body": {
+              "items": [
+                {
+                  "invoice_id": "494993f1-1944-4422-b45e-a1202d44db89",
+                  "event_id": "d5d040da-5360-4389-a3a4-c945c9a46012",
+                  "registration_id": "6ac2966e-b9a1-4122-9c0d-a352b83bbc90",
+                  "payer_id": "SV001",
+                  "course_ref": "THHT01",
+                  "credits": 3,
+                  "semester": "2026-1",
+                  "unit_price": 500000,
+                  "amount": 1500000,
+                  "currency": "VND",
+                  "status": "CREATED",
+                  "created_at": "2026-12-01T15:06:46.125283+00:00"
+                }
+              ]
+            }
+          }
+        },
+        "duplicate_registration": {
+          "http_status": 409,
+          "body": {
+            "error": {
+              "code": "REGISTRATION_EXISTS",
+              "message": "Đăng ký đã tồn tại; không gửi tích hợp lần nữa."
+            },
+            "registration_id": "6ac2966e-b9a1-4122-9c0d-a352b83bbc90",
+            "event_id": "d5d040da-5360-4389-a3a4-c945c9a46012"
+          }
+        },
+        "invalid_registration": {
+          "http_status": 422,
+          "body": {
+            "error": {
+              "code": "VALIDATION_ERROR",
+              "message": "Mã sinh viên, học phần hoặc kỳ học không có trong danh mục Academic."
+            }
+          }
+        },
+        "baseline_ok": true,
+        "logs": {
+          "http_status": 200,
+          "body": {
+            "items": [
+              {
+                "event_id": "d5d040da-5360-4389-a3a4-c945c9a46012",
+                "target": "lms",
+                "status": "SUCCESS",
+                "http_status": 201,
+                "error": null,
+                "duration_ms": 23,
+                "timestamp": "2026-12-01T15:06:46.089018+00:00"
+              },
+              {
+                "event_id": "d5d040da-5360-4389-a3a4-c945c9a46012",
+                "target": "finance",
+                "status": "SUCCESS",
+                "http_status": 201,
+                "error": null,
+                "duration_ms": 33,
+                "timestamp": "2026-12-01T15:06:46.135837+00:00"
+              }
+            ]
+          }
+        },
+        "stop": {
+          "exit": 0,
+          "stdout": "Stopped runner-owned services for hub_3app.\n",
+          "stderr": ""
+        },
+        "ports_after_stop": {
+          "hub": true,
+          "academic": true,
+          "lms": true,
+          "finance": true
+        },
+        "audit_error": "Runner stop left services listening",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\Thực hành tích hợp hệ thống\\tmp\\audit_dec03_20261201\\audit.py\", line 89, in <module>\n    raise RuntimeError('Runner stop left services listening')\nRuntimeError: Runner stop left services listening\n",
+        "ports_after_cleanup": {
+          "hub": false,
+          "academic": false,
+          "lms": false,
+          "finance": false
+        }
+      }
+    ],
+    "four_app_start": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "4app profile is not ready: Notification route/adapter must be added after the 3app baseline.\n"
+    }
+  },
+  "pending": [
+    "RUN01",
+    "E2E00",
+    "DUP01",
+    "DOC01 corrections",
+    "E2EH baseline",
+    "human reviews and ADM01/M01/M02/M03 confirmations"
+  ]
+}

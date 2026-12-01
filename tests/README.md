@@ -1,13 +1,17 @@
-# tests
+# Kiểm thử và bằng chứng theo phạm vi
 
-**Chủ trì:** TV1/TV2/TV3 theo từng tệp. **Mã việc:** E2E00, E2EP, E2EH, DUP01.
+Hiện có 162 test đạt, không failure/error/skip; 1 cảnh báo deprecation TestClient. [JUnit mới](../evidence/tv1_final_review/20261201/full_suite.xml). Đây không phải tất cả test E2E; suite gồm unit/mock/API/HTTP và mô hình lịch.
 
-`test_plan_schedule.py` có 7 ca mô hình lịch. TV1 đã bổ sung test_academic.py, test_common.py, test_p2p_client.py và test_hub_client.py và test_academic_http.py; TV2 có test_lms.py/test_transformers.py. Các test Finance/Notification/logger/E2E chung còn TODO. Suite xanh không nghiệm thu các file chưa có ca. `conftest.py` và fixture chung vẫn do TV3 phụ trách.
+- TV1: Academic/common/client và test_handoff_contract; test_academic_http là smoke lỗi cũ. test_e2e_p2p có 6 ca ba process thật; test_e2e_p2p_extension có 4 ca bốn app, gồm TC-03/06 và lỗi riêng LMS/Notification.
+- test_p2p_runner có 6 regression test controller với kết quả con giả, không tính là bằng chứng nghiệp vụ. test_package_submission có 4 ca đóng gói.
+- p2p_support.py chỉ phục vụ test TV1, khởi động theo yêu cầu từng ca, tự dọn Popen handle. Không khởi động/reset khi import/collection; không đọc chéo DB.
+- TV2: LMS/mapper/router đã có test; test_e2e_hub còn khung. TV3: Finance/Notification/logger đã có test; test_idempotency còn khung, fixture/runner chung còn cần sửa.
+- test_plan_schedule có 7 ca lịch, không thay TC-01–10. Các finding còn lại ghi riêng trong review TV1.
 
-`test_academic_http.py` chạy HTTP localhost thật với DB/cổng tạm, Finance không có dịch vụ; hai nhánh phải PARTIAL và trùng phải 409. Đây chưa phải baseline E2EP/E2EH có đủ ba ứng dụng. Chạy `python -m pytest -q`; bằng chứng ở evidence/academic_core_20261201/.
+```powershell
+./.venv/Scripts/python.exe -m pytest -q
+./.venv/Scripts/python.exe tests/run_p2p_baseline.py --phase baseline
+./.venv/Scripts/python.exe tests/run_p2p_baseline.py --phase extension
+```
 
-Dùng tmp_path/DB/cổng riêng khi triển khai. Cấu hình test cùng profile và chính sách timeout; không dùng stub thay bằng chứng E2E. Ca tương ứng và nơi lưu evidence xem docs/TEST_MATRIX.md.
-
-Các tệp khung không chứng minh đầu việc đã hoàn thành. Contract chính nằm ở [API_CONTRACT.md](../docs/API_CONTRACT.md).
-
-`test_handoff_contract.py` kiểm tra mẫu bàn giao qua model thật, so adapter P2P với mapper Hub và kiểm tra envelope mẫu với client Academic. Đây là kiểm tra contract có transport giả, không thay E2E có Finance thật. Các finding chưa sửa của Hub/LMS ghi riêng ở evidence/integration_review_20261201/member_findings.json; audit probe không phải test đã pass.
+Mỗi lượt tạo evidence mới, kiểm tra case/teardown và hash nguồn. Không có Newman được ghi not_run; pytest bị lỗi/skip/zero case hoặc thiếu proof không được báo đạt. Có thể chỉ định --newman-cli/--node hoặc --baseline-dir; xem [bàn giao](../docs/BAN_GIAO_TV1_20261201.md). Baseline gốc và các gói 139/151 test được giữ làm lịch sử.

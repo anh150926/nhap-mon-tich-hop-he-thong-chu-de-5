@@ -1241,6 +1241,186 @@
       "owner": "TV1",
       "tasks": [],
       "kind": "phạm vi nhánh/commit theo mã việc; chưa thực thi commit"
+    },
+    {
+      "path": "tests/p2p_support.py",
+      "owner": "TV1",
+      "tasks": [
+        "E2EP"
+      ],
+      "kind": "helper HTTP/process riêng E2EP"
+    },
+    {
+      "path": "tests/run_p2p_baseline.py",
+      "owner": "TV1",
+      "tasks": [
+        "E2EP"
+      ],
+      "kind": "tái lập và thu bằng chứng P2P"
+    },
+    {
+      "path": "docs/REVIEW_TV1_MOC_0312.md",
+      "owner": "TV1",
+      "tasks": [
+        "LMS01",
+        "HUB01",
+        "NOT01",
+        "E2E00",
+        "DOC01"
+      ],
+      "kind": "review kỹ thuật theo phân công TV1"
+    },
+    {
+      "path": "tests/test_e2e_p2p_extension.py",
+      "owner": "TV1",
+      "tasks": [
+        "EXTP",
+        "FAILP"
+      ],
+      "kind": "sản phẩm làm sớm TV1; chưa thay nghiệm thu"
+    },
+    {
+      "path": "tests/test_package_submission.py",
+      "owner": "TV1",
+      "tasks": [
+        "PACK01"
+      ],
+      "kind": "sản phẩm làm sớm TV1; chưa thay nghiệm thu"
+    },
+    {
+      "path": "tools/__init__.py",
+      "owner": "TV1",
+      "tasks": [
+        "PACK01"
+      ],
+      "kind": "sản phẩm làm sớm TV1; chưa thay nghiệm thu"
+    },
+    {
+      "path": "tools/package_submission.py",
+      "owner": "TV1",
+      "tasks": [
+        "PACK01"
+      ],
+      "kind": "sản phẩm làm sớm TV1; chưa thay nghiệm thu"
+    },
+    {
+      "path": "docs/TV1_LAM_SOM_20261201.md",
+      "owner": "TV1",
+      "tasks": [
+        "EXTP",
+        "FAILP",
+        "REP01",
+        "PACK01"
+      ],
+      "kind": "sản phẩm làm sớm TV1; chưa thay nghiệm thu"
+    },
+    {
+      "path": "docs/CHUAN_BI_DONG_GOI_TV1.md",
+      "owner": "TV1",
+      "tasks": [
+        "PACK01"
+      ],
+      "kind": "sản phẩm làm sớm TV1; chưa thay nghiệm thu"
+    },
+    {
+      "path": "report/contributions/tv1_demo_qa.md",
+      "owner": "TV1",
+      "tasks": [
+        "REP01"
+      ],
+      "kind": "sản phẩm làm sớm TV1; chưa thay nghiệm thu"
+    },
+    {
+      "path": "docs/diagrams/arch_p2p_3app_verified.mmd",
+      "owner": "TV1",
+      "tasks": [
+        "REP01"
+      ],
+      "kind": "sản phẩm làm sớm TV1; chưa thay nghiệm thu"
+    },
+    {
+      "path": "docs/diagrams/arch_p2p_3app_verified.svg",
+      "owner": "TV1",
+      "tasks": [
+        "REP01"
+      ],
+      "kind": "sản phẩm làm sớm TV1; chưa thay nghiệm thu"
+    },
+    {
+      "path": "docs/diagrams/arch_p2p_3app_verified.png",
+      "owner": "TV1",
+      "tasks": [
+        "REP01"
+      ],
+      "kind": "sản phẩm làm sớm TV1; chưa thay nghiệm thu"
+    },
+    {
+      "path": "docs/diagrams/arch_p2p_4app_verified.mmd",
+      "owner": "TV1",
+      "tasks": [
+        "REP01"
+      ],
+      "kind": "sản phẩm làm sớm TV1; chưa thay nghiệm thu"
+    },
+    {
+      "path": "docs/diagrams/arch_p2p_4app_verified.svg",
+      "owner": "TV1",
+      "tasks": [
+        "REP01"
+      ],
+      "kind": "sản phẩm làm sớm TV1; chưa thay nghiệm thu"
+    },
+    {
+      "path": "docs/diagrams/arch_p2p_4app_verified.png",
+      "owner": "TV1",
+      "tasks": [
+        "REP01"
+      ],
+      "kind": "sản phẩm làm sớm TV1; chưa thay nghiệm thu"
+    },
+    {
+      "path": "tests/test_p2p_runner.py",
+      "owner": "TV1",
+      "tasks": [
+        "E2EP",
+        "EXTP",
+        "FAILP",
+        "PACK01"
+      ],
+      "kind": "rà soát và bàn giao TV1"
+    },
+    {
+      "path": "docs/RA_SOAT_TV1_20261201.md",
+      "owner": "TV1",
+      "tasks": [
+        "E2EP",
+        "EXTP",
+        "FAILP",
+        "PACK01"
+      ],
+      "kind": "rà soát và bàn giao TV1"
+    },
+    {
+      "path": "docs/COMMIT_TV1_HIEN_TAI.md",
+      "owner": "TV1",
+      "tasks": [
+        "E2EP",
+        "EXTP",
+        "FAILP",
+        "PACK01"
+      ],
+      "kind": "rà soát và bàn giao TV1"
+    },
+    {
+      "path": "docs/COMMIT_GROUPS_TV1_CURRENT.json",
+      "owner": "TV1",
+      "tasks": [
+        "E2EP",
+        "EXTP",
+        "FAILP",
+        "PACK01"
+      ],
+      "kind": "rà soát và bàn giao TV1"
     }
   ]
 }

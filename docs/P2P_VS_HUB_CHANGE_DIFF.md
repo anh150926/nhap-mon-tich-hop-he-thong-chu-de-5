@@ -1,12 +1,17 @@
-# Khung ghi nhận thay đổi khi thêm Notification
+# Thay đổi khi thêm Notification — đối chiếu thực tế
 
-Chủ trì: TV1/EXTP, TV2/EXTH; TV3 kiểm tra đối soát. **Chưa có baseline chạy đạt hoặc diff thực nghiệm.**
+TV1/EXTP đã có baseline kỹ thuật trước và source snapshot sau; TV3 review còn chờ. TV2/EXTH chưa bàn giao nên không suy ra số dòng hoặc kết quả Hub từ nhánh P2P.
 
-Lưu baseline P2P sau E2EP và Hub sau E2EH trước khi viết adapter tương ứng. Bộ khung hiện tại chưa có adapter/route Notification, không phải baseline đã nghiệm thu. Có thể dùng snapshot nếu chưa có commit phù hợp; không tự commit/tag để lấp bằng chứng.
+| Phần | Trước | Sau | Nguồn đối chiếu |
+|---|---|---|---|
+| Backend P2P | Academic→LMS/Finance; Notification bị chặn | Academic thêm adapter /notify và bật app P2P 4 app | [Patch](../evidence/p2p_extension/20261201_tv1/integration_changes.patch) |
+| Event gốc/schema | Đã đủ recipient, tên, học phần, kỳ | Giữ nguyên | Hai source snapshot |
+| LMS/Finance/Notification service | Service độc lập | Giữ nguyên code/nghiệp vụ | Hash từng file trong run.json |
+| Config chung | Có ENABLE_NOTIFICATION và URL Notification | Dùng cờ/URL đã có, không thêm biến | common/config.py không đổi |
+| Kiểm thử | E2EP ba app và harness riêng | Harness bật thêm process; test client/TC-03/TC-06 mới | source_changes và full_suite.xml |
+| Quan hệ nội bộ P2P | 2 | 3 | TC-03, GET/log thực tế |
+| Hub | Chưa có baseline E2EH được review | Chờ EXTH của TV2 | Không ghi 0 dòng khi chưa đo |
 
-| Kiến trúc | Phiên bản trước/sau | Tệp/hàm/config đổi | Lý do | Ứng dụng cũ phải sửa | Bằng chứng |
-|---|---|---|---|---|---|
-| P2P | Chưa ghi | Chưa đo | — | Chưa xác minh | Chưa có |
-| Hub | Chưa ghi | Chưa đo | — | Chưa xác minh | Chưa có |
+Backend P2P thay đúng 2 tệp: services/academic/app.py bỏ chặn cấu hình bốn app; services/academic/p2p_client.py thêm mapping và ACK Notification. Không thay công thức Finance, DTO event hay app cũ tại đích. Dữ liệu thông báo lấy từ event đã có; chỉ nói đã ghi nhận yêu cầu, không nói học phí thành công.
 
-Tách mã Notification mới khỏi mã tích hợp phải sửa; không ép kết luận 0 dòng nếu thực tế có thay đổi. Đếm dòng chỉ bổ sung cho phân tích thành phần/trách nhiệm.
+Baseline trước: [evidence/baseline_3app/p2p/20261201_tv1](../evidence/baseline_3app/p2p/20261201_tv1/run.json). Sau: [evidence/p2p_extension/20261201_tv1](../evidence/p2p_extension/20261201_tv1/run.json). Đếm dòng trong patch chỉ bổ sung; phân tích chính là nơi sở hữu thay đổi. Bản gói sau còn chứa công cụ chuẩn bị PACK01 mới; không cộng công cụ đóng gói vào số tệp backend tích hợp phải sửa.

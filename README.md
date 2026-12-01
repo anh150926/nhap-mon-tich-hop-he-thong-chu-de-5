@@ -1,14 +1,16 @@
 # Bài tập lớn — Nhập môn Tích hợp Hệ thống (RIPT1305)
 
+**Kết quả rà soát mới nhất:** 162 test đạt; Newman baseline 20/20, EXTP 10/10, FAILP 8/8. Các số liệu/gói trước được giữ làm lịch sử; xem [biên bản rà soát](docs/RA_SOAT_TV1_20261201.md) để biết nguồn kiểm chứng mới.
+
 ## Chủ đề 05: So sánh Point-to-Point và Hub-and-Spoke trong EAI
 
 Nhóm 3 người xây dựng mô hình đăng ký học phần với Academic, LMS và Finance; chạy cùng một nghiệp vụ qua hai kiến trúc, sau đó bổ sung Notification và kiểm tra lỗi Hub.
 
-**Tình trạng 01/12/2026:** đã có Academic/config/client baseline của TV1, LMS/Hub/mapper của TV2 và dữ liệu/tài liệu của TV3. Finance, Notification, logger bền vững và runner/E2E chung còn chờ triển khai. Có test API/client và HTTP smoke thật với Finance chưa chạy; chưa nghiệm thu đủ ba ứng dụng. Xem [bàn giao TV1](docs/BAN_GIAO_TV1_20261201.md) và [checkbox tiến độ độc lập](docs/TIEN_DO_TV1_20261201.md). REP01 đã có bản thảo chương 1–2, sơ đồ P2P và nội dung chương 4; bản cuối vẫn chờ mở rộng/đối soát.
+**Tình trạng 01/12/2026:** TV1 có baseline P2P ba app đóng băng trước, bản mở rộng Notification EXTP và ca Finance lỗi FAILP đã chạy kỹ thuật. Suite hiện tại 162 test đạt; Newman EXTP 10/10, FAILP 8/8. [Gói làm sớm](docs/TV1_LAM_SOM_20261201.md) ghi nguồn/diff/evidence và phần còn chờ reviewer. Hub extension, RUN01/E2E00/DUP01/CMP01 và các mốc chung chưa tự nghiệm thu. REP01 đã bổ sung hình và nội dung; PACK01 mới chuẩn bị công cụ/bản nháp, chưa nộp.
 
 **Bắt đầu tại:** [bản đồ cấu trúc](docs/CAU_TRUC_DU_AN.md) và [hướng dẫn TV1/TV2/TV3](docs/HUONG_DAN_BAT_DAU.md).
 
-**Ghép nối sau rà soát 01/12:** dùng [cấu hình, payload và lệnh chạy chung](docs/HUONG_DAN_GHEP_NOI.md). Checklist bổ sung có bằng chứng cho [TV2](docs/BO_SUNG_TV2.md) và [TV3](docs/BO_SUNG_TV3.md); Hub/LMS còn finding chưa xử lý, Finance/logger/runner còn khung. Collection P2P đã có 7 request smoke chạy Newman thật; chưa thay baseline đầy đủ.
+**Ghép nối sau rà soát 01/12:** dùng [hướng dẫn chung](docs/HUONG_DAN_GHEP_NOI.md). Bốn lỗi Hub/LMS cũ đã sửa; [review TV1 mới](docs/REVIEW_TV1_MOC_0312.md) tách lỗi runner/reset/replay Finance còn tồn tại khỏi baseline P2P đã chạy đạt. Không dùng tổng số test để tự xác nhận các file E2E/DUP còn khung.
 
 - Lịch ban đầu: 28/11–08/12/2026; kế hoạch điều chỉnh ngày 29/11/2026.
 - 08/12 là mốc nội bộ kế thừa từ kế hoạch trước. Hai ảnh đề chưa xác nhận hạn nộp chính thức; TV1 xác minh ở M01 và điều chỉnh lịch nếu cần.
@@ -96,13 +98,13 @@ runtime/      # README; dữ liệu chạy được sinh và ignore khi triển 
 
 README phải có lệnh đã thử thực tế cho: tạo venv/cài dependencies; nạp/reset dữ liệu; khởi chạy cả bốn cấu hình; gửi đăng ký mẫu; xem dữ liệu/log; dừng riêng Hub/Finance; chạy pytest; dừng cụm và xử lý cổng bận. Mỗi lệnh kèm kết quả kỳ vọng và môi trường đã kiểm tra.
 
-Academic/LMS/Hub đã có backend và lệnh chạy riêng ở bàn giao TV1; bộ chạy toàn demo vẫn chờ RUN01/Finance. `scripts/analyze_plan.py` chỉ mô phỏng lịch; `scripts/check_structure.py` chỉ kiểm tra cấu trúc/cú pháp. Khung runner chung hiện chỉ dùng được `--help`; chưa thay các lệnh uvicorn riêng đã chạy trong kiểm thử. Không dùng tài liệu kế hoạch thay cho hướng dẫn demo đã chạy được. GUIDE01 hoàn thành ngày 05/12, trước buổi cài sạch M05.
+Academic/LMS/Finance đã chạy thật trong baseline P2P; lệnh start riêng và cách thu lại evidence nằm ở bàn giao TV1. Hub/Notification/logger có code/test riêng. RUN01/E2E00 đã có phần triển khai ban đầu nhưng còn lỗi dừng/reset/UTF-8, cần TV3 sửa; harness P2P chỉ phục vụ E2EP. `scripts/analyze_plan.py` chỉ mô phỏng lịch và `scripts/check_structure.py` chỉ kiểm tra cấu trúc/cú pháp. GUIDE01 tổng hợp bốn cấu hình là mốc ngày 05/12, trước cài sạch M05.
 
 ## 8. Làm việc nhóm
 
 Mỗi module có một người chủ trì sửa tệp. Review chéo bằng diff và chạy thử; đổi API phải cập nhật contract, test và các bên gọi. Mỗi người viết unit/E2E cho phần mình, TV3 chỉ ghép khung chạy. TV3 tổng hợp báo cáo từ nội dung từng người để tránh cùng sửa một tệp.
 
-Có thể dùng nhánh `feature/` hoặc `feat/`, `test/`, `docs/` theo quy ước nhóm; bản nháp TV1 hiện ở `feature/tv1-foundation`, sẽ bàn giao thành các nhánh theo mã việc từ develop theo [GitFlow TV1](docs/GITFLOW_TV1.md); việc tạo commit, tag, push hoặc nộp được thực hiện khi người dùng/nhóm chủ động yêu cầu. **Lần chỉnh sửa kế hoạch này chỉ thay đổi tệp cục bộ, không tự commit hoặc push.**
+Có thể dùng nhánh `feature/`, `feat/`, `test/`, `docs/` theo quy ước nhóm. Tám gói TV1 đầu đã merge vào develop; gói baseline P2P mới ở `feature/e2ep-kiem-thu-p2p`, từ nền develop 506876d. [GitFlow TV1](docs/GITFLOW_TV1.md) giữ lịch sử chia gói trước; xem bàn giao hiện tại trước khi chạy lệnh. **Gói này chưa commit hoặc push.**
 
 ## 9. Điều phối khi xong sớm hoặc bị chậm
 
