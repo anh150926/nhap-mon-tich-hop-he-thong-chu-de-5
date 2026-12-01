@@ -195,7 +195,7 @@ def test_concurrent_duplicate_requests_create_one_invoice(tmp_path: Path) -> Non
     with ThreadPoolExecutor(max_workers=8) as pool:
         responses = list(pool.map(lambda _: post_route.endpoint(req), range(8)))
 
-    assert sorted(response.status_code for response in responses) == [201] + [200] * 7
+    assert sorted(response.status_code for response in responses) == [200] * 7 + [201]
     records = list_records(db_path)
     assert len(records) == 1
     assert records[0]["amount"] == 1500000
