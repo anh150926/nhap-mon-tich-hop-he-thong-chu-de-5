@@ -1,0 +1,11 @@
+{
+  "http_status": 409,
+  "body": {
+    "error": {
+      "code": "REGISTRATION_EXISTS",
+      "message": "Đăng ký đã tồn tại; không gửi tích hợp lần nữa."
+    },
+    "registration_id": "7d7aa928-ac22-4c75-b00e-2497ccc98e6e",
+    "event_id": "de1f5adf-28a3-4c60-b220-2e83d5f6d32a"
+  }
+}
