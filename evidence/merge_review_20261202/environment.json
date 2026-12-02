@@ -1,0 +1,12 @@
+{
+  "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
+  "platform": "win32",
+  "dependencies": {
+    "fastapi": "0.165.0",
+    "uvicorn": "0.55.0",
+    "httpx": "0.29.0",
+    "pytest": "9.2.0",
+    "pydantic": "2.14.4",
+    "starlette": "1.10.0"
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "before": {
+    "request": {
+      "method": "GET",
+      "path": "/enrollments"
+    },
+    "response": {
+      "status_code": 200,
+      "body": {
+        "items": []
+      }
+    }
+  },
+  "created": {
+    "request": {
+      "method": "POST",
+      "path": "/enrollments",
+      "json": {
+        "event_id": "dup01-lms-event",
+        "registration_id": "dup01-lms-registration",
+        "learner_code": "SV001",
+        "class_id": "THHT01",
+        "full_name": "Sinh vien demo",
+        "semester": "2026-1"
+      }
+    },
+    "response": {
+      "status_code": 201,
+      "body": {
+        "enrollment_id": "0c014178-0aa6-4713-b074-7bc86cedc7bd",
+        "event_id": "dup01-lms-event",
+        "registration_id": "dup01-lms-registration",
+        "learner_code": "SV001",
+        "class_id": "THHT01",
+        "full_name": "Sinh vien demo",
+        "semester": "2026-1",
+        "status": "ENROLLED"
+      }
+    }
+  },
+  "replay": {
+    "request": {
+      "method": "POST",
+      "path": "/enrollments",
+      "json": {
+        "event_id": "dup01-lms-event",
+        "registration_id": "dup01-lms-registration",
+        "learner_code": "SV001",
+        "class_id": "THHT01",
+        "full_name": "Sinh vien demo",
+        "semester": "2026-1"
+      }
+    },
+    "response": {
+      "status_code": 200,
+      "body": {
+        "enrollment_id": "0c014178-0aa6-4713-b074-7bc86cedc7bd",
+        "event_id": "dup01-lms-event",
+        "registration_id": "dup01-lms-registration",
+        "learner_code": "SV001",
+        "class_id": "THHT01",
+        "full_name": "Sinh vien demo",
+        "semester": "2026-1",
+        "status": "ENROLLED"
+      }
+    }
+  },
+  "after_replay": {
+    "request": {
+      "method": "GET",
+      "path": "/enrollments"
+    },
+    "response": {
+      "status_code": 200,
+      "body": {
+        "items": [
+          {
+            "enrollment_id": "0c014178-0aa6-4713-b074-7bc86cedc7bd",
+            "event_id": "dup01-lms-event",
+            "registration_id": "dup01-lms-registration",
+            "learner_code": "SV001",
+            "class_id": "THHT01",
+            "full_name": "Sinh vien demo",
+            "semester": "2026-1",
+            "status": "ENROLLED"
+          }
+        ]
+      }
+    }
+  },
+  "event_payload_conflict": {
+    "request": {
+      "method": "POST",
+      "path": "/enrollments",
+      "json": {
+        "event_id": "dup01-lms-event",
+        "registration_id": "dup01-lms-registration",
+        "learner_code": "changed-content",
+        "class_id": "THHT01",
+        "full_name": "Sinh vien demo",
+        "semester": "2026-1"
+      }
+    },
+    "response": {
+      "status_code": 409,
+      "body": {
+        "error": {
+          "code": "EVENT_CONFLICT",
+          "message": "event_id đã tồn tại nhưng nội dung nghiệp vụ không khớp."
+        },
+        "event_id": "dup01-lms-event",
+        "registration_id": "dup01-lms-registration"
+      }
+    }
+  },
+  "registration_id_conflict": {
+    "request": {
+      "method": "POST",
+      "path": "/enrollments",
+      "json": {
+        "event_id": "dup01-lms-event-other",
+        "registration_id": "dup01-lms-registration",
+        "learner_code": "SV001",
+        "class_id": "THHT01",
+        "full_name": "Sinh vien demo",
+        "semester": "2026-1"
+      }
+    },
+    "response": {
+      "status_code": 409,
+      "body": {
+        "error": {
+          "code": "EVENT_CONFLICT",
+          "message": "registration_id đã thuộc về một event_id khác."
+        },
+        "event_id": "dup01-lms-event-other",
+        "registration_id": "dup01-lms-registration"
+      }
+    }
+  },
+  "after_conflicts": {
+    "request": {
+      "method": "GET",
+      "path": "/enrollments"
+    },
+    "response": {
+      "status_code": 200,
+      "body": {
+        "items": [
+          {
+            "enrollment_id": "0c014178-0aa6-4713-b074-7bc86cedc7bd",
+            "event_id": "dup01-lms-event",
+            "registration_id": "dup01-lms-registration",
+            "learner_code": "SV001",
+            "class_id": "THHT01",
+            "full_name": "Sinh vien demo",
+            "semester": "2026-1",
+            "status": "ENROLLED"
+          }
+        ]
+      }
+    }
+  }
+}

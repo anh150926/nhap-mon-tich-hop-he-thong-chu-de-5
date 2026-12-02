@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import argparse
 import sys
 import tempfile
 from datetime import datetime, timezone
@@ -78,9 +79,18 @@ def _run_service(name: str, app, endpoint: str, list_endpoint: str, payload: dic
 
 
 def main() -> int:
+    global EVIDENCE_ROOT
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=ROOT / "evidence" / "dup01_runs" /
+                        datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ"))
+    args = parser.parse_args()
+    EVIDENCE_ROOT = args.output.resolve()
+    if EVIDENCE_ROOT.exists() and any(EVIDENCE_ROOT.iterdir()):
+        parser.error("Output directory is not empty; use a new directory to preserve existing evidence")
     EVIDENCE_ROOT.mkdir(parents=True, exist_ok=True)
     summary = {
         "task": "DUP01 / TC-08",
+        "transport": "in_process_testclient",
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "method": "FastAPI TestClient over destination HTTP routes; isolated temporary SQLite DBs",
         "services": [],
@@ -109,6 +119,7 @@ def main() -> int:
              "recipient": "sv01@demo.example", "channel": "mock", "content": "Da ghi nhan yeu cau dang ky"},
         ))
 
+    summary["status"] = "passed"
     (EVIDENCE_ROOT / "run.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
     )

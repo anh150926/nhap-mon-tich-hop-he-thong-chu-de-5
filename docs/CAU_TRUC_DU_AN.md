@@ -1,5 +1,7 @@
 # Cấu trúc dự án và bản đồ trách nhiệm
 
+> Ghi chép giai đoạn trước. Bản ghép/sửa lỗi ngày 02/12 tại [MERGE_REVIEW_20261202.md](MERGE_REVIEW_20261202.md) cập nhật Finance, runner, E2E00, Hub baseline và DUP01; không coi các finding/trạng thái cũ bên dưới là kết quả hiện tại.
+
 Cây dưới là bản đồ cấu trúc ban đầu, không gồm .git, cache và .gitkeep. Các service đã có code/test; TV1 bổ sung tests/p2p_support.py, tests/run_p2p_baseline.py và baseline P2P thật tại evidence/baseline_3app/p2p/20261201_tv1. Danh mục máy đọc cập nhật trong PROJECT_STRUCTURE.json; tiến độ và phần còn thiếu xem BAN_GIAO_TV1_20261201.md/REVIEW_TV1_MOC_0312.md. Tệp tồn tại không tự thay nghiệm thu.
 
 ## Cây thư mục hiện có

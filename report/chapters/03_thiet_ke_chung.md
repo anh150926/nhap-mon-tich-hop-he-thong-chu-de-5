@@ -1,7 +1,7 @@
 # Chương 3. Thiết kế chung — nghiệp vụ, dữ liệu và contract
 
 **Chủ trì:** TV2 (`REP02`) — TV3 cung cấp phần dữ liệu, cả nhóm cung cấp phần dịch vụ.  
-**Trạng thái:** Bản thảo hoàn thiện theo `docs/API_CONTRACT.md` và mã nguồn đã nghiệm thu mức module; cập nhật lại nếu hợp đồng thay đổi trong giai đoạn E2E.
+**Trạng thái:** Bản thảo hoàn thiện theo `docs/API_CONTRACT.md` và mã nguồn đã kiểm tra kỹ thuật; không thay xác nhận reviewer; cập nhật lại nếu hợp đồng thay đổi trong giai đoạn E2E.
 
 ---
 
@@ -22,7 +22,7 @@ Hệ thống mô phỏng luồng đồng bộ nghiệp vụ đăng ký học ph�
 | **Academic** | `8001` | Ứng dụng nguồn; xác thực danh mục, lưu `PENDING`, gọi `p2p_client` hoặc `hub_client` | `academic.db` (`students`, `courses`, `semesters`, `registrations`) |
 | **Integration Hub** | `8000` | Chỉ chạy ở `ARCH=HUB`; tiếp nhận sự kiện chuẩn, định tuyến, ánh xạ schema và ghi log tập trung | `hub_logs.db` (nhật ký điều phối) |
 | **LMS** | `8002` | Ghi danh sinh viên vào lớp học | `lms.db` (`enrollments`) |
-| **Finance** | `8003` | Quản lý đơn giá và tạo hóa đơn học phí | `finance.db` (`tuition_rates`, `invoices`) |
+| **Finance** | `8003` | Quản lý đơn giá và tạo hóa đơn học phí | `finance.db` (`invoices`); đơn giá đọc từ seed JSON của Finance |
 | **Notification** | `8004` | Gửi thông báo giả lập (mở rộng 4 app) | `notification.db` (`notifications`) |
 
 ---
@@ -68,8 +68,9 @@ Mỗi dịch vụ đích dùng tên trường nghiệp vụ riêng; tầng tích
 | `student_name` | `full_name` | — | — |
 | `course_code` | `class_id` | `course_ref` | — |
 | `credits` | — | `credits` | — |
-| `semester` | `semester` | `semester` | `semester` |
+| `semester` | `semester` | `semester` | Đưa vào `content`, không gửi trường semester riêng |
 | `notification_recipient` | — | — | `recipient` |
+| Nội dung từ course_code/kỳ; hằng `mock` | — | — | `content`; `channel=mock` |
 | `event_id`, `registration_id` | Giữ nguyên | Giữ nguyên | Giữ nguyên |
 
 ---

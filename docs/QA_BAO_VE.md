@@ -19,7 +19,7 @@
 * **Trong bài toán demo hiện tại (1 nguồn phát — `Academic` gửi một chiều tới $N-1$ đích):**
   * **Baseline 3 ứng dụng (`Academic`, `LMS`, `Finance`):** P2P có **2** quan hệ (`Academic → LMS`, `Academic → Finance`); Hub có **3** quan hệ (`Academic → Hub`, `Hub → LMS`, `Hub → Finance`).
   * **Mở rộng 4 ứng dụng (thêm `Notification`):** P2P có **3** quan hệ; Hub có **4** quan hệ.
-  * *Kết luận trung thực:* Ở mô hình 1 nguồn phát quy mô nhỏ, Hub **không** giảm số đường nối vật lý (thậm chí nhiều hơn 1 đoạn nối vào Hub). Giá trị của Hub trong demo nằm ở **tách rời phụ thuộc (decoupling)** — `Academic` không cần sửa code khi thêm đích — và **tập trung hóa** định tuyến, ánh xạ, ghi log.
+  * *Kết luận trung thực:* Ở mô hình 1 nguồn phát quy mô nhỏ, Hub **không** giảm số quan hệ tích hợp có hướng (thậm chí nhiều hơn 1 đoạn nối vào Hub). Giá trị của Hub trong demo nằm ở **tách rời phụ thuộc (decoupling)** — `Academic` không cần sửa code khi thêm đích — và **tập trung hóa** định tuyến, ánh xạ, ghi log.
 * **Trong mô hình đủ cặp (Full Mesh — mọi ứng dụng đều có thể giao tiếp với nhau):**
   * **P2P:** Số kết nối tăng theo bậc hai $\frac{N(N-1)}{2}$ cặp vô hướng (hoặc $N(N-1)$ kênh có hướng). Ví dụ: 4 ứng dụng = 6 cặp; 10 ứng dụng = 45 cặp.
   * **Hub-and-Spoke:** Số kết nối tăng tuyến tính theo $N$ (mỗi ứng dụng chỉ nối đúng 1 kênh vào Hub). Khi $N$ lớn, Hub giảm mạnh độ phức tạp kết nối và chi phí bảo trì.
@@ -28,11 +28,12 @@
 
 ## 3. Finance lỗi thì dữ liệu nào đã lưu, `PARTIAL` nghĩa là gì?
 
-* **Dữ liệu đã lưu khi `Finance` tắt hoặc lỗi (`TC-07`):**
-  1. **`Academic` (`academic.db`):** Đã lưu bản ghi đăng ký ngay từ bước `PENDING`, sau đó cập nhật `integration_status = "PARTIAL"` cùng mảng `deliveries` (ghi rõ `lms: SUCCESS`, `finance: FAILED / CONNECTION_ERROR`).
+* **Dữ liệu khi Finance dừng:** TC-06 là P2P bốn app đã có bằng chứng; TC-07 là Hub bốn app còn chờ EXTH/FAILH. Khi Notification bật, kỳ vọng có ba kết quả đích:
+  1. **`Academic` (`academic.db`):** Đã lưu bản ghi đăng ký ngay từ bước `PENDING`, sau đó cập nhật `integration_status = "PARTIAL"` cùng mảng `deliveries` (LMS SUCCESS, Finance FAILED/CONNECTION_ERROR và Notification SUCCESS khi bật).
   2. **`LMS` (`lms.db`):** Đã lưu thành công bản ghi ghi danh (`status = "ENROLLED"`, `201`), vì lỗi ở `Finance` không chặn và không rollback các đích khác.
   3. **`Finance` (`finance.db`):** Không có hóa đơn nào được tạo.
-  4. **`Integration Hub` (nhánh Hub):** Lưu log điều phối đầy đủ cho cả 2 đích (`lms: SUCCESS`, `finance: FAILED`).
+  4. **Notification:** Đã lưu thông báo SIMULATED nếu dịch vụ được bật và đang hoạt động.
+  5. **Integration Hub (kỳ vọng TC-07):** Ghi ba delivery: LMS SUCCESS, Finance FAILED, Notification SUCCESS. Với baseline ba app chỉ có hai đích, không gọi ca này là TC-07.
 * **Ý nghĩa của `PARTIAL`:**
   * Trạng thái tổng hợp báo rằng **có ít nhất 1 dịch vụ đích xử lý thành công và ít nhất 1 dịch vụ đích thất bại** trong cùng một giao dịch đăng ký.
   * Hệ thống trả mã HTTP **`200`** (khác với `201` khi `SUCCESS` toàn bộ và `502`/`503` khi `FAILED` toàn bộ) để client biết đăng ký đã ghi nhận nhưng tích hợp chưa hoàn tất, cần đối soát hoặc bù dữ liệu cho đích lỗi.
@@ -54,13 +55,13 @@
 
 * **Ở P2P (`EXTP` — phải sửa trực tiếp ứng dụng nguồn `Academic`):**
   * Phải sửa code và cấu hình trong `Academic` (`services/academic/p2p_client.py`, cấu hình URL/flag `ENABLE_NOTIFICATION` của `Academic`, `app.py`) để thêm hàm ánh xạ payload Notification và lời gọi HTTP tới cổng `8004`.
-* **Ở Hub-and-Spoke (`EXTH` — không sửa code `Academic`):**
+* **Thiết kế dự kiến ở Hub-and-Spoke (`EXTH`, chưa triển khai trong các nhánh ghép ngày 02/12):**
   * **Không sửa bất kỳ tệp nào trong `services/academic/`**, vì sự kiện canonical `COURSE_REGISTERED` đã mang sẵn trường `notification_recipient` ngay từ baseline.
   * Chỉ sửa phía Hub: thêm hàm ánh xạ trong `hub/transformers.py`, thêm route `notification` trong `hub/routes.json` và quy tắc kiểm tra ACK cho `notification` trong `hub/router.py`.
-* **Bằng chứng đối chiếu (cập nhật sau khi hoàn tất `E2EP`/`E2EH` và `EXTP`/`EXTH`):**
-  * Snapshot baseline 3 ứng dụng: `evidence/baseline_3app/p2p/` và `evidence/baseline_3app/hub/` (`Chưa chạy`).
+* **Bằng chứng đã có và phần còn chờ:**
+  * Hai baseline đã có hồ sơ kỹ thuật tại `evidence/baseline_3app/p2p/` và `evidence/baseline_3app/hub/`; lượt kiểm tra bản ghép mới tại `evidence/merge_review_20261202/`.
   * Bảng diff số tệp/dòng thay đổi: `docs/P2P_VS_HUB_CHANGE_DIFF.md` (`Chưa chốt`).
-  * Bằng chứng mở rộng 4 ứng dụng: `evidence/TC-03/` (P2P) và `evidence/TC-04/` (Hub) (`Chưa chạy`).
+  * P2P mở rộng đã có `evidence/TC-03/` và `evidence/tv1_final_review/20261201/extension/`; Hub TC-04 chưa chạy, không suy ra từ số test baseline.
 
 ---
 
@@ -68,7 +69,7 @@
 
 * **Chống nhận lặp thực hiện ở 2 tầng độc lập:**
   1. **Tầng `Academic` (`TC-09` — chống trùng nghiệp vụ):** Khóa `UNIQUE(student_id, course_code, semester)` trong transaction `BEGIN IMMEDIATE`. Gửi lại cùng bộ 3 này trả **`409 REGISTRATION_EXISTS`** kèm `registration_id` và `event_id` cũ, **không** gửi lại sang Hub/đích.
-  2. **Tầng dịch vụ đích (`TC-08` — Idempotency tại `LMS`, `Finance`, `Notification`):** Khóa `UNIQUE` trên `event_id` và `registration_id` trong transaction `BEGIN IMMEDIATE`. Gửi lặp cùng `event_id` + cùng payload trả **`200`** (trả bản ghi cũ, không tạo dòng mới); trùng `event_id` khác payload hoặc trùng `registration_id` khác `event_id` trả **`409 EVENT_CONFLICT`**.
+  2. **Tầng dịch vụ đích (`TC-08` — Idempotency tại `LMS`, `Finance`, `Notification`):** Các đích dùng `UNIQUE(event_id)` và transaction `BEGIN IMMEDIATE`; LMS/Finance có thêm `UNIQUE(registration_id)`, Notification kiểm tra registration_id trong cùng transaction trước insert. Gửi lặp cùng `event_id` + cùng payload trả **`200`** (trả bản ghi cũ, không tạo dòng mới); trùng `event_id` khác payload hoặc trùng `registration_id` khác `event_id` trả **`409 EVENT_CONFLICT`**.
 * **Vì sao không tự khẳng định `exactly-once`?**
   * Trong hệ thống phân tán giao tiếp qua HTTP đồng bộ không có giao dịch phân tán (2PC) hay hàng đợi bền vững (Outbox + Broker):
     * Nếu lỗi mạng/timeout xảy ra **sau khi đích đã ghi DB nhưng trước khi phản hồi về tới nguồn**, nguồn ghi nhận `TIMEOUT`/`FAILED` dù đích đã xử lý xong.

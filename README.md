@@ -1,12 +1,12 @@
 # Bài tập lớn — Nhập môn Tích hợp Hệ thống (RIPT1305)
 
-**Kết quả rà soát mới nhất:** 162 test đạt; Newman baseline 20/20, EXTP 10/10, FAILP 8/8. Các số liệu/gói trước được giữ làm lịch sử; xem [biên bản rà soát](docs/RA_SOAT_TV1_20261201.md) để biết nguồn kiểm chứng mới.
+**Bản ghép ngày 02/12/2026:** Đã tích hợp bảy nhánh Finance, runner, Hub baseline, Postman Hub, QA/REP02, E2E00 và DUP01; **180 test và 50/50 kiểm tra Newman đạt**. Xem [phân tích/sửa lỗi và kết quả](docs/MERGE_REVIEW_20261202.md). Số liệu 01/12 bên dưới là lịch sử; không thay kết quả bản ghép mới.
 
 ## Chủ đề 05: So sánh Point-to-Point và Hub-and-Spoke trong EAI
 
 Nhóm 3 người xây dựng mô hình đăng ký học phần với Academic, LMS và Finance; chạy cùng một nghiệp vụ qua hai kiến trúc, sau đó bổ sung Notification và kiểm tra lỗi Hub.
 
-**Tình trạng 01/12/2026:** TV1 có baseline P2P ba app đóng băng trước, bản mở rộng Notification EXTP và ca Finance lỗi FAILP đã chạy kỹ thuật. Suite hiện tại 162 test đạt; Newman EXTP 10/10, FAILP 8/8. [Gói làm sớm](docs/TV1_LAM_SOM_20261201.md) ghi nguồn/diff/evidence và phần còn chờ reviewer. Hub extension, RUN01/E2E00/DUP01/CMP01 và các mốc chung chưa tự nghiệm thu. REP01 đã bổ sung hình và nội dung; PACK01 mới chuẩn bị công cụ/bản nháp, chưa nộp.
+**Lịch sử bàn giao 01/12/2026:** TV1 có baseline P2P ba app đóng băng trước, bản mở rộng Notification EXTP và ca Finance lỗi FAILP đã chạy kỹ thuật. Suite hiện tại 162 test đạt; Newman EXTP 10/10, FAILP 8/8. [Gói làm sớm](docs/TV1_LAM_SOM_20261201.md) ghi nguồn/diff/evidence và phần còn chờ reviewer. Hub extension, RUN01/E2E00/DUP01/CMP01 và các mốc chung chưa tự nghiệm thu. REP01 đã bổ sung hình và nội dung; PACK01 mới chuẩn bị công cụ/bản nháp, chưa nộp.
 
 **Bắt đầu tại:** [bản đồ cấu trúc](docs/CAU_TRUC_DU_AN.md) và [hướng dẫn TV1/TV2/TV3](docs/HUONG_DAN_BAT_DAU.md).
 
@@ -94,17 +94,42 @@ report/       # Đề cương, chapter riêng, phần bàn giao và bản tổng
 runtime/      # README; dữ liệu chạy được sinh và ignore khi triển khai
 ```
 
-## 7. Hướng dẫn chạy sẽ hoàn thiện ở GUIDE01
+## 7. Chạy bản ghép hiện tại trên PowerShell
+
+Tại thư mục dự án đã có Python và dependencies trong `.venv`:
+
+```powershell
+./.venv/Scripts/python.exe -m pytest -q
+./.venv/Scripts/python.exe scripts/run_scenarios.py --profile both
+./.venv/Scripts/python.exe scripts/run_scenarios.py --profile p2p_4app
+./.venv/Scripts/python.exe scripts/run_dup01.py
+```
+
+Hai lệnh scenarios dùng DB/cổng tạm riêng, tự dừng/reset và lưu bằng chứng dưới evidence. DUP01 kiểm tra route bằng TestClient trong tiến trình, không thay thử qua cổng mạng thật; mỗi lượt ghi thư mục mới. Hub 4-app chưa có EXTH và bị runner từ chối rõ ràng.
+
+Chạy thủ công baseline Hub (đổi profile thành p2p_3app hoặc p2p_4app khi cần):
+
+```powershell
+./.venv/Scripts/python.exe scripts/run_cluster.py start --profile hub_3app
+./.venv/Scripts/python.exe scripts/run_cluster.py status --profile hub_3app
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8001/registrations -ContentType application/json -Body '{"student_id":"SV001","course_code":"THHT01","semester":"2026-1"}'
+./.venv/Scripts/python.exe scripts/run_cluster.py stop --profile hub_3app
+./.venv/Scripts/python.exe scripts/reset_demo.py --profile hub_3app --yes
+```
+
+Kỳ vọng đăng ký mới 201/SUCCESS. Đăng ký lại cùng SV/môn/kỳ trả 409. Reset --yes xóa các DB giả lập đã liệt kê của đúng profile, chỉ dùng sau stop và khi muốn bỏ dữ liệu demo; bỏ --yes để xem trước. Nếu cổng bận, chọn --base-port khác và dùng cùng base-port khi status. Hướng dẫn cài sạch ENV01/GUIDE01 và M05 trên máy thành viên vẫn cần xác minh riêng.
+
+### Phạm vi GUIDE01 còn cần hoàn thiện
 
 README phải có lệnh đã thử thực tế cho: tạo venv/cài dependencies; nạp/reset dữ liệu; khởi chạy cả bốn cấu hình; gửi đăng ký mẫu; xem dữ liệu/log; dừng riêng Hub/Finance; chạy pytest; dừng cụm và xử lý cổng bận. Mỗi lệnh kèm kết quả kỳ vọng và môi trường đã kiểm tra.
 
-Academic/LMS/Finance đã chạy thật trong baseline P2P; lệnh start riêng và cách thu lại evidence nằm ở bàn giao TV1. Hub/Notification/logger có code/test riêng. RUN01/E2E00 đã có phần triển khai ban đầu nhưng còn lỗi dừng/reset/UTF-8, cần TV3 sửa; harness P2P chỉ phục vụ E2EP. `scripts/analyze_plan.py` chỉ mô phỏng lịch và `scripts/check_structure.py` chỉ kiểm tra cấu trúc/cú pháp. GUIDE01 tổng hợp bốn cấu hình là mốc ngày 05/12, trước cài sạch M05.
+Academic/LMS/Finance đã chạy thật trong baseline P2P; lệnh start riêng và cách thu lại evidence nằm ở bàn giao TV1. Hub/Notification/logger có code/test riêng. RUN01/E2E00 đã ghép bản sửa ngày 02/12: hỗ trợ runtime/cổng riêng, dừng có kiểm tra và reset sau dừng; harness P2P tiếp tục giữ riêng cho bộ ca TV1. `scripts/analyze_plan.py` chỉ mô phỏng lịch và `scripts/check_structure.py` chỉ kiểm tra cấu trúc/cú pháp. GUIDE01 tổng hợp bốn cấu hình là mốc ngày 05/12, trước cài sạch M05.
 
 ## 8. Làm việc nhóm
 
 Mỗi module có một người chủ trì sửa tệp. Review chéo bằng diff và chạy thử; đổi API phải cập nhật contract, test và các bên gọi. Mỗi người viết unit/E2E cho phần mình, TV3 chỉ ghép khung chạy. TV3 tổng hợp báo cáo từ nội dung từng người để tránh cùng sửa một tệp.
 
-Có thể dùng nhánh `feature/`, `feat/`, `test/`, `docs/` theo quy ước nhóm. Tám gói TV1 đầu đã merge vào develop; gói baseline P2P mới ở `feature/e2ep-kiem-thu-p2p`, từ nền develop 506876d. [GitFlow TV1](docs/GITFLOW_TV1.md) giữ lịch sử chia gói trước; xem bàn giao hiện tại trước khi chạy lệnh. **Gói này chưa commit hoặc push.**
+Có thể dùng nhánh `feature/`, `feat/`, `test/`, `docs/` theo quy ước nhóm. Tám gói TV1 đầu đã merge vào develop; gói baseline P2P mới ở `feature/e2ep-kiem-thu-p2p`, từ nền develop 506876d. [GitFlow TV1](docs/GITFLOW_TV1.md) giữ lịch sử chia gói trước; xem bàn giao hiện tại trước khi chạy lệnh. Ghi chú chưa commit/push ở các biên bản 01/12 là lịch sử. Trạng thái ghép hiện tại xem MERGE_REVIEW_20261202.md và git log.
 
 ## 9. Điều phối khi xong sớm hoặc bị chậm
 

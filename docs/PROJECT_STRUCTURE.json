@@ -1421,6 +1421,45 @@
         "PACK01"
       ],
       "kind": "rà soát và bàn giao TV1"
+    },
+    {
+      "path": "tests/test_cluster_lifecycle.py",
+      "owner": "TV3",
+      "tasks": [
+        "RUN01",
+        "E2E00"
+      ],
+      "kind": "integration update 02/12; see merge review"
+    },
+    {
+      "path": "docs/MERGE_REVIEW_20261202.md",
+      "owner": "ALL",
+      "tasks": [],
+      "kind": "integration update 02/12; see merge review"
+    },
+    {
+      "path": "docs/E2E00.md",
+      "owner": "TV3",
+      "tasks": [
+        "E2E00"
+      ],
+      "kind": "integration update 02/12; see merge review"
+    },
+    {
+      "path": "scripts/run_dup01.py",
+      "owner": "TV3",
+      "tasks": [
+        "DUP01"
+      ],
+      "kind": "integration update 02/12; see merge review"
+    },
+    {
+      "path": "tests/test_e2e_smoke.py",
+      "owner": "TV3",
+      "tasks": [
+        "E2E00"
+      ],
+      "kind": "integration update 02/12; see merge review"
     }
   ]
 }

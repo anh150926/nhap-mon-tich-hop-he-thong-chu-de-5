@@ -40,10 +40,12 @@ flowchart LR
     A_CLI -->|Canonical Event<br/>COURSE_REGISTERED| H_API
     H_RTR -->|learner_code, class_id| L_API
     H_RTR -->|payer_id, course_ref, credits| F_API
-    H_RTR -.->|recipient, semester| N_API
+    H_RTR -.->|recipient, channel, content| N_API
 ```
 
 ## Ghi chú kiến trúc
+
+Nét đứt Notification là thiết kế EXTH chưa triển khai; bật cờ đơn lẻ chưa tạo route. Hai ID được giữ trong mọi payload đích; semester được dùng để tạo content, không gửi trường semester tới /notify.
 * **Tách rời phụ thuộc (Decoupling):** `Academic` chỉ biết `HUB_URL` (`:8000`), không chứa URL hay mã ánh xạ của `LMS`, `Finance`, `Notification`.
 * **Sở hữu dữ liệu riêng:** Mỗi dịch vụ dùng tệp SQLite độc lập trong `runtime/hub_3app/` hoặc `runtime/hub_4app/`; không truy cập chéo DB.
 * **Mở rộng 4 ứng dụng (nét đứt):** Khi bật `Notification`, chỉ bổ sung cấu hình/mapper ở `Integration Hub`, giữ nguyên mã nguồn `Academic`.

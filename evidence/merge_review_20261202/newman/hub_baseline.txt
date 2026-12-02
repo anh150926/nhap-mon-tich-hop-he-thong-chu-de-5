@@ -1,0 +1,72 @@
+newman
+
+Chủ đề 05 — HUB — Baseline 3 ứng dụng (TC-02 & TC-09/hub)
+
+□ Baseline Hub 3-app (TC-02 & TC-09/hub)
+└ 01 Academic health (HUB)
+  GET http://127.0.0.1:51317/health [200 OK, 174B, 102ms]
+  √  Academic HUB health
+
+└ 02 Hub health
+  GET http://127.0.0.1:51316/health [200 OK, 156B, 12ms]
+  √  Hub health
+
+└ 03 LMS health
+  GET http://127.0.0.1:51314/health [200 OK, 156B, 7ms]
+  √  LMS health
+
+└ 04 Finance health
+  GET http://127.0.0.1:51315/health [200 OK, 160B, 7ms]
+  √  Finance health
+
+└ 05 Create valid registration via Hub (TC-02)
+  POST http://127.0.0.1:51317/registrations [201 Created, 457B, 914ms]
+  √  TC-02: Registration via Hub returns 201 SUCCESS for LMS and Finance
+
+└ 06 Read Academic by event ID
+  GET http://127.0.0.1:51317/registrations?event_id=44a3cc57-88b5-4544-9ed2-61fee952e914 [200 OK, 952B, 16ms]
+  √  Academic persisted registration matches event_id, registration_id and SUCCESS
+
+└ 07 Read LMS by registration ID
+  GET http://127.0.0.1:51314/enrollments?registration_id=74369672-4ee1-4bcd-97b9-926c15252f11 [200 OK, 424B, 19ms]
+  √  LMS has one matching ENROLLED record
+
+└ 08 Read Finance invoice by registration ID
+  GET http://127.0.0.1:51315/invoices?registration_id=74369672-4ee1-4bcd-97b9-926c15252f11 [200 OK, 492B, 22ms]
+  √  Finance has one matching CREATED invoice with correct tuition
+
+└ 09 Read Hub logs by event ID
+  GET http://127.0.0.1:51316/logs?event_id=44a3cc57-88b5-4544-9ed2-61fee952e914 [200 OK, 503B, 27ms]
+  √  Hub logs contain SUCCESS deliveries for LMS and Finance
+
+└ 10 Duplicate registration (TC-09: 409)
+  POST http://127.0.0.1:51317/registrations [409 Conflict, 358B, 20ms]
+  √  TC-09: Duplicate returns 409 REGISTRATION_EXISTS with original IDs
+
+└ 11 Invalid student at Academic (TC-09: 422)
+  POST http://127.0.0.1:51317/registrations [422 Unprocessable Entity, 278B, 16ms]
+  √  TC-09: Unknown student rejected with 422 before dispatch
+
+└ 12 Invalid canonical event directly at Hub (TC-09: 422)
+  POST http://127.0.0.1:51316/events/register [422 Unprocessable Entity, 277B, 7ms]
+  √  TC-09: Hub rejects invalid canonical event with 422
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                12 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                12 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 0 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │                12 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 2s                                          │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 2.83kB (approx)                            │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 97ms [min: 7ms, max: 914ms, s.d.: 247ms] │
+└─────────────────────────────────────────────────────────────────┘

@@ -28,10 +28,10 @@ Trong chế độ Point-to-Point (`ARCH=P2P`, `ENABLE_NOTIFICATION=0`), ứng d�
 Sau khi đóng băng baseline 3 ứng dụng (`evidence/baseline_3app/p2p/`), nhánh P2P mở rộng sang 4 ứng dụng bằng cách triển khai dịch vụ **Notification** (`8004`, `POST /notify`) và bật `ENABLE_NOTIFICATION=1` (`EXTP`):
 
 - **Thay đổi bắt buộc tại ứng dụng nguồn (`Academic`):**
-  - Sửa `services/academic/p2p_client.py` để bổ sung hàm ánh xạ payload Notification (`recipient`, `semester`, `event_id`, `registration_id`) và thêm lời gọi HTTP thứ ba tới `Notification` (`8004`).
-  - Bổ sung cấu hình đọc địa chỉ `NOTIFICATION_URL` và bỏ chặn `ARCH=P2P` + `ENABLE_NOTIFICATION=1` trong `services/academic/app.py`.
+  - Sửa `services/academic/p2p_client.py` để bổ sung hàm ánh xạ payload Notification (`recipient`, `channel=mock`, `content`, `event_id`, `registration_id`); kỳ học nằm trong content và thêm lời gọi HTTP thứ ba tới `Notification` (`8004`).
+  - Dùng cấu hình `NOTIFICATION_URL` đã có sẵn ở baseline và bỏ chặn `ARCH=P2P` + `ENABLE_NOTIFICATION=1` trong `services/academic/app.py`.
 - **Ứng dụng cũ không đổi:** `LMS` và `Finance` giữ nguyên mã nguồn.
-- **Phạm vi thay đổi dự kiến:** Sửa trực tiếp 1–2 tệp trong `services/academic/` và thêm mới `services/notification/`.
+- **Phạm vi thực nghiệm:** Hai tệp backend Academic đổi (`app.py`, `p2p_client.py`); config/event/schema chung và dịch vụ đích đã có từ baseline không đổi. Xem `docs/P2P_VS_HUB_CHANGE_DIFF.md`.
 - **Số quan hệ tích hợp (4 app):** **3** quan hệ (`Academic → LMS`, `Academic → Finance`, `Academic → Notification`).
 
 ---
@@ -57,7 +57,7 @@ Trong chế độ Hub-and-Spoke (`ARCH=HUB`, `ENABLE_NOTIFICATION=0`), **Integra
 
 ## 4.4. Kiến trúc Hub — Mở rộng 4 app (thêm Notification)
 
-Sau khi đóng băng baseline 3 ứng dụng (`evidence/baseline_3app/hub/`), nhánh Hub mở rộng sang 4 ứng dụng bằng cách tích hợp dịch vụ **Notification** (`8004`, `POST /notify`) với `ENABLE_NOTIFICATION=1` (`EXTH`):
+**Thiết kế EXTH còn chờ triển khai/kiểm thử; các nhánh ghép ngày 02/12 chỉ có Hub baseline.** Sau khi đóng băng baseline 3 ứng dụng (`evidence/baseline_3app/hub/`), dự kiến mở rộng sang 4 ứng dụng bằng cách tích hợp dịch vụ **Notification** (`8004`, `POST /notify`) với `ENABLE_NOTIFICATION=1` (`EXTH`):
 
 - **Thay đổi tập trung tại `Integration Hub`:**
   - Bổ sung route `notification` trong `hub/routes.json`.

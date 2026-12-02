@@ -101,6 +101,21 @@ def demo_cluster(request, tmp_path):
                 shutil.copy2(service_log, evidence / f"{service_log.stem}.txt")
             if result.returncode:
                 pytest.fail(f"Cluster stop failed; inspect {evidence / 'stop.txt'}")
+            offsets = (0, 1, 2, 3) if profile == "hub_3app" else ((1, 2, 3, 4) if profile == "p2p_4app" else (1, 2, 3))
+            listening = []
+            for offset in offsets:
+                with socket.socket() as sock:
+                    sock.settimeout(0.5)
+                    if sock.connect_ex(("127.0.0.1", base_port + offset)) == 0:
+                        listening.append(base_port + offset)
+            if listening:
+                pytest.fail(f"Runner left listening ports after stop: {listening}")
+            result = subprocess.run(reset, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", timeout=15)
+            (evidence / "reset-after.txt").write_text(result.stdout + result.stderr, encoding="utf-8")
+            if result.returncode or list(runtime.glob("*.db")):
+                pytest.fail(f"Reset after stop failed; inspect {evidence / 'reset-after.txt'}")
+            (evidence / "cleanup.json").write_text(json.dumps({"ports_closed": True, "databases_removed": True,
+                "runner_record_removed": not (runtime / "run_cluster.json").exists()}), encoding="utf-8")
 
 
 @pytest.fixture
@@ -116,7 +131,7 @@ def run_demo_cluster():
     """Factory to start/stop a chosen RUN01 profile explicitly within a test."""
     started=[]
     def manage(action: str, profile: str="p2p_3app", timeout: float=30):
-        result=subprocess.run([sys.executable,str(ROOT/"scripts"/"run_cluster.py"),action,"--profile",profile,"--timeout",str(timeout)],cwd=ROOT,text=True,capture_output=True)
+        result=subprocess.run([sys.executable,str(ROOT/"scripts"/"run_cluster.py"),action,"--profile",profile,"--timeout",str(timeout)],cwd=ROOT,text=True,encoding="utf-8",capture_output=True,timeout=150)
         if result.returncode: raise RuntimeError(result.stdout+result.stderr)
         if action=="start": started.append(profile)
         if action=="stop" and profile in started: started.remove(profile)

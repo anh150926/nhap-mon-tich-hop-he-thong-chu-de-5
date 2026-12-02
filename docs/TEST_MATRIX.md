@@ -80,15 +80,15 @@ Mỗi thư mục `evidence/TC-NN/` nên có:
 | Mã ca | Phiên bản / Cấu hình | Kết quả thật | Nhận xét sai khác | Người chạy / Review | Link bằng chứng |
 |---|---|---|---|---|---|
 | TC-01 | 506876d + source snapshot | Đạt kỹ thuật; chờ review | Ba app thật, hóa đơn đúng | TV1 / TV3 chờ review | [Gói chạy](../evidence/tv1_final_review/20261201/baseline/run.json) |
-| TC-02 | — | Chưa chạy | — | TV2 / TV3 | — |
+| TC-02 | Bản ghép 02/12 | Đạt kỹ thuật; chờ reviewer | 6 ca HTTP Hub thật | TV2 / TV3 | [Case](../evidence/baseline_3app/hub/TC-02/) |
 | TC-03 | 506876d + snapshot sau baseline | Đạt kỹ thuật; chờ review | Bốn app P2P; xem case | TV1 / TV3 chờ review | [Case](../evidence/tv1_final_review/20261201/extension/TC-03/case.json) |
 | TC-04 | — | Chưa chạy | — | TV2 / TV3 | — |
 | TC-05 | — | Chưa chạy | — | TV2 / TV3 | — |
 | TC-06 | 506876d + snapshot sau baseline | Đạt kỹ thuật; chờ review | Bốn app P2P; xem case | TV1 / TV3 chờ review | [Case](../evidence/tv1_final_review/20261201/extension/TC-06/case.json) |
 | TC-07 | — | Chưa chạy | — | TV2 / TV3 | — |
-| TC-08 | — | Chưa chạy | — | TV3 / TV1 | — |
+| TC-08 | Bản ghép 02/12 | Đạt API trong tiến trình | TestClient, không phải E2E qua cổng mạng | TV3 / TV1 | [Run](../evidence/merge_review_20261202/dup01/run.json) |
 | TC-09 (P2P) | 506876d + source snapshot | Đạt kỹ thuật; chờ review | Sai/trùng không tăng dữ liệu | TV1 / TV2 chờ review | [Case](../evidence/tv1_final_review/20261201/baseline/TC-09/p2p/case.json) |
-| TC-09 (Hub) | — | Chưa chạy | — | TV2 / TV1 | — |
+| TC-09 (Hub) | Bản ghép 02/12 | Đạt kỹ thuật; chờ reviewer | Sai/trùng không tăng dữ liệu đích | TV2 / TV1 | [Case](../evidence/baseline_3app/hub/TC-09/hub/) |
 | TC-10 | — | Chưa chạy | — | ALL / TV3 | — |
 
 ---
@@ -113,11 +113,8 @@ Mỗi thư mục `evidence/TC-NN/` nên có:
 
 ---
 
-## 8. Trạng thái tệp khung hiện tại
+## 8. Integration update 02/12/2026
 
-- `tests/conftest.py`: fixture ban đầu TV3/E2E00; runner/reset chưa đạt lifecycle, xem REVIEW_TV1_MOC_0312.md.
-- `tests/test_e2e_p2p.py`: 6 ca HTTP thật và harness riêng TV1; `test_e2e_hub.py` vẫn chờ TV2 bổ sung.
-- `tests/test_idempotency.py`: khung TC-08 chưa có assertion (TV3/DUP01 chủ trì).
-- `tests/test_plan_schedule.py`: 7 ca kiểm tra mô hình lịch — không phải bằng chứng TC-01–10.
-- TC-01/03/06 và TC-09/P2P có hồ sơ kỹ thuật; các ca khác chưa tự nghiệm thu. Chỉ gói TV1 có baseline trong lần cập nhật này.
-- `scripts/check_structure.py`: xác minh tồn tại/cú pháp, không xác nhận TC đã đạt.
+- Shared E2E00 now starts/stops/resets isolated runtimes and verifies teardown. Hub baseline has six real HTTP cases. DUP01 has three destination API tests.
+- Whole suite: 180 passed. Separate scenarios for P2P 3-app, Hub 3-app, and P2P 4-app passed; this does not certify TC-10 clean installs or pending Hub extension/failure work.
+- Current findings, decisions and evidence: [MERGE_REVIEW_20261202.md](MERGE_REVIEW_20261202.md). Historical 01/12 counts and findings are retained in their dated reports.

@@ -1,0 +1,27 @@
+{
+  "base": "4903930",
+  "integrated_branches": [
+    "feat/fin01-finance-service",
+    "feat/run01-cluster-scripts",
+    "feat/tv2-e2eh-baseline",
+    "docs/tv2-postman-readme",
+    "docs/tv2-qa01-rep02",
+    "test/e2e00-test-framework",
+    "test/dup01-idempotency"
+  ],
+  "pytest": {
+    "tests": 180,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "newman_assertions": 50,
+  "scenario_profiles": [
+    "hub_3app",
+    "p2p_3app",
+    "p2p_4app"
+  ],
+  "source_matches_newman_hashes": true,
+  "smoke_ids_match_actual_responses": true,
+  "legacy_lms_branch": "superseded by lms-service-v2; intentionally not merged"
+}
