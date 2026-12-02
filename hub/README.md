@@ -23,8 +23,11 @@ Baseline chỉ có LMS và Finance; chưa thêm route/mapper Notification trư�
 # Chạy Integration Hub (cổng 8000)
 ./.venv/Scripts/python.exe -m uvicorn hub.app:app --host 127.0.0.1 --port 8000
 
-# Chạy unit test mapper, router, ACK và validation (mock transport, không thay E2EH)
+# Chạy unit test mapper, router, ACK và validation (mock transport)
 ./.venv/Scripts/python.exe -m pytest tests/test_transformers.py -v
+
+# Chạy kiểm thử E2E baseline Hub 3 ứng dụng (TC-02, TC-09/hub, persistence, missing_price)
+./.venv/Scripts/python.exe -m pytest tests/test_e2e_hub.py -v
 ```
 
 ## Phản hồi mẫu theo contract (không thay bằng chứng E2E)
