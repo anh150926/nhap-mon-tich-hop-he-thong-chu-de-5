@@ -15,3 +15,5 @@ Hiện có 162 test đạt, không failure/error/skip; 1 cảnh báo deprecation
 ```
 
 Mỗi lượt tạo evidence mới, kiểm tra case/teardown và hash nguồn. Không có Newman được ghi not_run; pytest bị lỗi/skip/zero case hoặc thiếu proof không được báo đạt. Có thể chỉ định --newman-cli/--node hoặc --baseline-dir; xem [bàn giao](../docs/BAN_GIAO_TV1_20261201.md). Baseline gốc và các gói 139/151 test được giữ làm lịch sử.
+
+E2E00: `demo_cluster` uses isolated temporary databases/ports and records real registration IDs. `python scripts/run_scenarios.py --profile both` runs both baselines; `--profile p2p_4app` includes Notification. See [E2E00](../docs/E2E00.md).

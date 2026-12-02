@@ -1,0 +1,5 @@
+hub: healthy on 18000
+academic: healthy on 18001
+lms: healthy on 18002
+finance: healthy on 18003
+Started hub_3app at C:\Users\ADMIN\AppData\Local\Temp\pytest-of-ADMIN\pytest-26\test_demo_profile_health_smoke0\runtime\hub_3app

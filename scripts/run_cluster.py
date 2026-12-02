@@ -1,109 +1,202 @@
-"""TV3 RUN01: start, inspect, and stop only processes owned by this runner."""
+"""Start/stop an isolated demo profile and wait for service health."""
 from __future__ import annotations
-import argparse, json, os, signal, socket, subprocess, sys, time, urllib.error, urllib.request
+
+import argparse
+import json
+import math
+import os
+import signal
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 
-ROOT=Path(__file__).resolve().parents[1]
-PROFILES={"p2p_3app":("P2P",False),"hub_3app":("HUB",False),"p2p_4app":("P2P",True),"hub_4app":("HUB",True)}
-SERVICES={"hub":(8000,"hub.app:app",False),"academic":(8001,"services.academic.app:app",False),"lms":(8002,"services.lms.app:app",False),"finance":(8003,"services.finance.app:create_app",True),"notification":(8004,"services.notification.app:app",False)}
+ROOT = Path(__file__).resolve().parents[1]
+PROFILES = {"p2p_3app": ("P2P", False), "hub_3app": ("HUB", False),
+            "p2p_4app": ("P2P", True), "hub_4app": ("HUB", True)}
+SERVICES = {"hub": ("hub.app:app", False), "academic": ("services.academic.app:app", False),
+            "lms": ("services.lms.app:app", False), "finance": ("services.finance.app:create_app", True),
+            "notification": ("services.notification.app:app", False)}
 
-def paths(profile):
-    runtime=(ROOT/"runtime"/profile).resolve()
-    if runtime.parent != (ROOT/"runtime").resolve(): raise RuntimeError("Invalid profile runtime path")
-    return runtime, runtime/"run_cluster.json"
 
-def selected(profile, arch, notification):
-    names=["academic","lms","finance"]
-    if arch=="HUB": names.insert(0,"hub")
-    if notification: names.append("notification")
-    return names
+def service_names(profile: str) -> list[str]:
+    arch, notification = PROFILES[profile]
+    return (["hub"] if arch == "HUB" else []) + ["academic", "lms", "finance"] + (["notification"] if notification else [])
 
-def port_free(port):
-    with socket.socket() as s:
-        try: s.bind(("127.0.0.1",port)); return True
-        except OSError: return False
 
-def health(name, port):
+def runtime_path(profile: str, override: str | None) -> Path:
+    path = Path(override).resolve() if override else (ROOT / "runtime" / profile).resolve()
+    if override is None and path.parent != (ROOT / "runtime").resolve():
+        raise RuntimeError("Invalid profile runtime path")
+    if override is not None:
+        temp_root = Path(tempfile.gettempdir()).resolve()
+        if path.name != profile or path.parent.name != "runtime" or temp_root not in path.parents:
+            raise RuntimeError("Custom runtime must be <system-temp>/<case>/runtime/<profile>")
+    return path
+
+
+def healthy(port: int) -> bool:
     try:
-        with urllib.request.urlopen(f"http://127.0.0.1:{port}/health",timeout=0.5) as r:
-            return r.status==200
-    except (OSError, urllib.error.URLError): return False
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/health", timeout=0.5) as response:
+            return response.status == 200
+    except (OSError, urllib.error.URLError):
+        return False
 
-def stop_record(record, force=False):
-    errors=[]
-    for item in reversed(record.get("processes",[])):
-        pid=int(item["pid"])
+
+def pid_alive(pid: int) -> bool:
+    if os.name == "nt":
+        result = subprocess.run(
+            ["tasklist", "/FI", f"PID eq {pid}", "/FO", "CSV", "/NH"],
+            capture_output=True, text=True, timeout=5,
+        )
+        if result.returncode:
+            raise RuntimeError(f"Cannot inspect PID {pid}: {result.stderr}")
+        import csv
+        return any(len(row) > 1 and row[1] == str(pid) for row in csv.reader(result.stdout.splitlines()))
+    try:
+        os.kill(pid, 0)
+        return True
+    except ProcessLookupError:
+        return False
+
+
+def stop_record(record: dict) -> None:
+    errors = []
+    for item in reversed(record.get("processes", [])):
+        pid = int(item["pid"])
         try:
-            if os.name=="nt":
-                result=subprocess.run(["taskkill","/PID",str(pid),"/T",*( ["/F"] if force else [])],check=False,capture_output=True,timeout=10)
-                if result.returncode not in (0,128) and not force:
-                    # Windows may refuse graceful termination of a process tree;
-                    # escalate only for the runner-owned PID recorded in metadata.
-                    result=subprocess.run(["taskkill","/PID",str(pid),"/T","/F"],check=False,capture_output=True,timeout=10)
-                if result.returncode not in (0,128): errors.append(f"taskkill PID {pid} failed: {result.stderr.decode(errors='replace')}")
+            if not pid_alive(pid):
+                continue
+            if os.name == "nt":
+                result = subprocess.run(["taskkill", "/PID", str(pid), "/T"], capture_output=True, timeout=10)
+                if result.returncode:
+                    result = subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"], capture_output=True, timeout=10)
+                if result.returncode and pid_alive(pid):
+                    errors.append(f"taskkill PID {pid}: {result.stderr.decode(errors='replace')}")
             else:
-                os.killpg(pid, signal.SIGKILL if force else signal.SIGTERM)
-        except ProcessLookupError: pass
-        except (PermissionError, OSError, subprocess.TimeoutExpired) as exc: errors.append(f"PID {pid}: {exc}")
-    deadline=time.monotonic()+10
-    for item in record.get("processes",[]):
-        pid=int(item["pid"])
-        while time.monotonic()<deadline:
-            if os.name=="nt":
-                result=subprocess.run(["tasklist","/FI",f"PID eq {pid}","/NH"],capture_output=True,text=True,timeout=3)
-                alive=result.returncode==0 and str(pid) in result.stdout
+                os.killpg(pid, signal.SIGTERM)
+        except ProcessLookupError:
+            pass
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            errors.append(f"PID {pid}: {exc}")
+    for item in record.get("processes", []):
+        pid = int(item["pid"])
+        deadline = time.monotonic() + 10
+        while time.monotonic() < deadline:
+            if not pid_alive(pid):
+                break
+            time.sleep(0.2)
+        else:
+            if os.name != "nt":
+                try:
+                    os.killpg(pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                kill_deadline = time.monotonic() + 5
+                while time.monotonic() < kill_deadline:
+                    try:
+                        os.kill(pid, 0)
+                    except ProcessLookupError:
+                        break
+                    time.sleep(0.2)
+                else:
+                    errors.append(f"PID {pid} did not exit after SIGKILL")
             else:
-                try: os.kill(pid,0); alive=True
-                except ProcessLookupError: alive=False
-                except PermissionError: alive=True
-            if not alive: break
-            time.sleep(.2)
-        else: errors.append(f"PID {pid} did not exit before timeout")
-    if errors: raise RuntimeError("Could not confirm all runner processes stopped: " + "; ".join(errors))
+                errors.append(f"PID {pid} did not exit before timeout")
+    if errors:
+        raise RuntimeError("Could not confirm runner process shutdown: " + "; ".join(errors))
 
-def main():
-    p=argparse.ArgumentParser(description=__doc__); p.add_argument("action",choices=("start","stop","status")); p.add_argument("--profile",choices=PROFILES,default="p2p_3app"); p.add_argument("--base-port",type=int,default=8000); p.add_argument("--timeout",type=float,default=30); a=p.parse_args()
-    for stream in (sys.stdout,sys.stderr):
-        if hasattr(stream,"reconfigure"): stream.reconfigure(encoding="utf-8",errors="replace")
-    arch,notif=PROFILES[a.profile]; runtime,meta=paths(a.profile); names=selected(a.profile,arch,notif)
-    if a.action=="status":
-        print(json.dumps({n:health(n,SERVICES[n][0]+a.base_port-8000) for n in names},ensure_ascii=False)); return
-    if a.action=="stop":
-        if not meta.exists(): print("No runner process record for this profile."); return
-        record=json.loads(meta.read_text(encoding="utf-8")); stop_record(record); meta.unlink(missing_ok=True); print(f"Stopped runner-owned services for {a.profile}."); return
-    if notif:
-        # Notification is not integrated into the baseline dispatch paths yet.
-        raise SystemExit("4app profile is not ready: Notification route/adapter must be added after the 3app baseline.")
-    if not 1024 <= a.base_port <= 65531: raise SystemExit("base-port must be between 1024 and 65531")
-    runtime.mkdir(parents=True,exist_ok=True)
-    if meta.exists(): raise SystemExit(f"Runner record exists ({meta}); run stop/status first.")
-    ports=[a.base_port+SERVICES[n][0]-8000 for n in names]
-    busy=[port for port in ports if not port_free(port)]
-    if busy: raise SystemExit(f"Port(s) already in use: {busy}; no processes were started.")
-    env=os.environ.copy(); env.update(ARCH=arch,ENABLE_NOTIFICATION="0",DEMO_PROFILE=a.profile,DEMO_DATA_DIR=str(runtime),RUNTIME_DIR=str(runtime),SEED_FILE=str(ROOT/"data"/"seed_data.json"),ACADEMIC_DB_PATH=str(runtime/"academic.db"),LMS_DB_PATH=str(runtime/"lms.db"),FINANCE_DB_PATH=str(runtime/"finance.db"),NOTIFICATION_DB_PATH=str(runtime/"notification.db"),HUB_LOG_DB_PATH=str(runtime/"hub_logs.db"))
-    offsets={"hub":0,"academic":1,"lms":2,"finance":3,"notification":4}
-    for name,off in offsets.items():
-        url=f"http://127.0.0.1:{a.base_port+off}"; env[f"{name.upper()}_URL"]=url; env[f"{name.upper()}_BASE_URL"]=url
-    env["ACADEMIC_PORT"]=str(a.base_port+1); env["FINANCE_PORT"]=str(a.base_port+3)
-    record={"profile":a.profile,"base_port":a.base_port,"processes":[]}
+
+def main() -> int:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=("start", "stop", "status"))
+    parser.add_argument("--profile", choices=PROFILES, default="p2p_3app")
+    parser.add_argument("--base-port", type=int, default=8000)
+    parser.add_argument("--runtime-dir")
+    parser.add_argument("--timeout", type=float, default=30)
+    args = parser.parse_args()
+    runtime = runtime_path(args.profile, args.runtime_dir)
+    meta = runtime / "run_cluster.json"
+    names = service_names(args.profile)
+    if args.action == "status":
+        print(json.dumps({name: healthy(args.base_port + list(SERVICES).index(name)) for name in names}))
+        return 0
+    if args.action == "stop":
+        if not meta.exists():
+            print("No runner record for this runtime.")
+            return 0
+        stop_record(json.loads(meta.read_text(encoding="utf-8")))
+        meta.unlink()
+        print(f"Stopped {args.profile}.")
+        return 0
+    if not 1024 <= args.base_port <= 65531:
+        parser.error("base-port must be 1024..65531")
+    if not math.isfinite(args.timeout) or args.timeout <= 0:
+        parser.error("timeout must be finite and positive")
+    if args.profile == "hub_4app":
+        raise SystemExit("hub_4app requires the EXTH Notification route; baseline Hub is still 3-app.")
+    if meta.exists():
+        raise SystemExit(f"Runner record exists at {meta}; stop this runtime first.")
+    ports = [args.base_port + list(SERVICES).index(name) for name in names]
+    for port in ports:
+        with socket.socket() as sock:
+            try:
+                sock.bind(("127.0.0.1", port))
+            except OSError:
+                raise SystemExit(f"Port {port} is busy; no processes started.")
+    runtime.mkdir(parents=True, exist_ok=True)
+    arch, notification = PROFILES[args.profile]
+    env = os.environ.copy()
+    env.update(ARCH=arch, ENABLE_NOTIFICATION="1" if notification else "0", DEMO_PROFILE=args.profile,
+               PYTHONIOENCODING="utf-8", PYTHONUTF8="1",
+               DEMO_DATA_DIR=str(runtime), RUNTIME_DIR=str(runtime),
+               SEED_FILE=str(ROOT / "data" / "seed_data.json"),
+               ACADEMIC_DB_PATH=str(runtime / "academic.db"), LMS_DB_PATH=str(runtime / "lms.db"),
+               FINANCE_DB_PATH=str(runtime / "finance.db"), HUB_LOG_DB_PATH=str(runtime / "hub_logs.db"),
+               NOTIFICATION_DB_PATH=str(runtime / "notification.db"))
+    for name in SERVICES:
+        port = args.base_port + list(SERVICES).index(name)
+        env[f"{name.upper()}_URL"] = env[f"{name.upper()}_BASE_URL"] = f"http://127.0.0.1:{port}"
+    record = {"profile": args.profile, "base_port": args.base_port, "runtime": str(runtime), "processes": []}
     try:
         for name in names:
-            port=a.base_port+offsets[name]
-            if not port_free(port): raise RuntimeError(f"Port {port} became busy before starting {name}")
-            module=SERVICES[name][1]; cmd=[sys.executable,"-m","uvicorn",module,"--factory"] if SERVICES[name][2] else [sys.executable,"-m","uvicorn",module]
-            cmd += ["--host","127.0.0.1","--port",str(port)]
-            log=open(runtime/f"{name}.log","ab")
-            kwargs={"cwd":ROOT,"env":env,"stdout":log,"stderr":subprocess.STDOUT}
-            if os.name=="nt": kwargs["creationflags"]=subprocess.CREATE_NEW_PROCESS_GROUP
-            else: kwargs["start_new_session"]=True
-            proc=subprocess.Popen(cmd,**kwargs); record["processes"].append({"name":name,"pid":proc.pid,"port":port}); meta.write_text(json.dumps(record,indent=2),encoding="utf-8")
-            deadline=time.time()+a.timeout
-            while time.time()<deadline and proc.poll() is None and not health(name,port): time.sleep(.25)
-            if proc.poll() is not None or not health(name,port): raise RuntimeError(f"{name} did not become healthy; inspect {runtime/name}.log")
+            port = args.base_port + list(SERVICES).index(name)
+            with socket.socket() as sock:
+                sock.bind(("127.0.0.1", port))
+            module, factory = SERVICES[name]
+            cmd = [sys.executable, "-m", "uvicorn", module] + (["--factory"] if factory else []) + ["--host", "127.0.0.1", "--port", str(port)]
+            with (runtime / f"{name}.log").open("ab") as log:
+                kwargs = {"cwd": ROOT, "env": env, "stdout": log, "stderr": subprocess.STDOUT}
+                if os.name == "nt":
+                    kwargs["creationflags"] = subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.CREATE_NO_WINDOW
+                else:
+                    kwargs["start_new_session"] = True
+                proc = subprocess.Popen(cmd, **kwargs)
+            record["processes"].append({"name": name, "pid": proc.pid, "port": port})
+            meta.write_text(json.dumps(record, indent=2), encoding="utf-8")
+            deadline = time.monotonic() + args.timeout
+            while time.monotonic() < deadline and proc.poll() is None and not healthy(port):
+                time.sleep(0.2)
+            if proc.poll() is not None or not healthy(port):
+                raise RuntimeError(f"{name} health timeout; inspect {runtime / (name + '.log')}")
             print(f"{name}: healthy on {port}")
     except Exception as exc:
-        try: stop_record(record,force=True)
-        except Exception as stop_exc: raise SystemExit(f"{exc}; cleanup failed and runner record was preserved at {meta}: {stop_exc}")
-        meta.unlink(missing_ok=True); raise SystemExit(str(exc))
-    print(f"Profile {a.profile} started. Logs/runtime: {runtime}")
-if __name__=="__main__": main()
+        try:
+            stop_record(record)
+        except Exception as cleanup_exc:
+            raise SystemExit(f"{exc}; cleanup failed; record preserved at {meta}: {cleanup_exc}")
+        meta.unlink(missing_ok=True)
+        raise SystemExit(str(exc))
+    print(f"Started {args.profile} at {runtime}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
