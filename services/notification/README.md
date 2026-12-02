@@ -1,13 +1,29 @@
-# services/notification
+# Notification service
 
-**Chủ trì:** TV3. **Mã việc:** NOT01.
+TV3 owns this mock destination service (NOT01). It accepts only `channel=mock`
+and stores `SIMULATED` notifications locally; it does not send email or SMS.
 
-- `app.py`: tạo FastAPI, nhận/trả HTTP và health trên cổng 8004.
-- `schemas.py`: DTO/validation riêng.
-- `repository.py`: lưu/truy vấn SQLite, ràng buộc chống trùng.
+## API
 
-Giữ schema độc lập; chỉ tương tác qua API, không đọc trực tiếp DB ứng dụng khác.
+- `GET /health`
+- `POST /notify`
+- `GET /notifications?event_id=...&registration_id=...`
 
-Bắt đầu bằng contract và unit test theo ca đã ghi. Hàm `create_app()` hiện chủ động báo chưa cài đặt, không có endpoint trả thành công giả. DB/log được sinh khi triển khai runner/repository, không tạo DB rỗng để coi là đã hoàn thành.
+A new notification returns `201`; a matching replay returns `200` with the
+existing record. Reusing an event with different content, or reusing a
+registration ID for a different event, returns `409 EVENT_CONFLICT`. Invalid
+payloads and non-mock channels return `422 VALIDATION_ERROR`.
 
-Các tệp khung không chứng minh đầu việc đã hoàn thành. Contract chính nằm ở [API_CONTRACT.md](../../docs/API_CONTRACT.md).
+## Configuration and local run
+
+The SQLite file is selected by `NOTIFICATION_DB_PATH`, then `DEMO_DATA_DIR` or
+`RUNTIME_DIR`, then the active profile under `runtime/`.
+
+From the project root in PowerShell:
+
+```powershell
+$env:NOTIFICATION_DB_PATH = "runtime/default/notification.db"
+python -m uvicorn services.notification.app:app --host 127.0.0.1 --port 8004
+```
+
+Run the NOT01 tests with `python -m pytest -q tests/test_notification.py`.

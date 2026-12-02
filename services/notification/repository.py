@@ -4,20 +4,27 @@ from __future__ import annotations
 import json
 import sqlite3
 import uuid
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Iterator
 
 
 class EventConflictError(Exception):
     """An event was replayed with different notification data."""
 
 
-def _connect(db_path: str) -> sqlite3.Connection:
+@contextmanager
+def _connect(db_path: str) -> Iterator[sqlite3.Connection]:
     path = Path(db_path)
     path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(str(path), timeout=5.0)
     conn.row_factory = sqlite3.Row
-    return conn
+    try:
+        with conn:
+            yield conn
+    finally:
+        conn.close()
 
 
 def _payload_key(registration_id: str, recipient: str, channel: str, content: str) -> str:
@@ -73,6 +80,11 @@ def create_or_get_notification(
             if row["payload_key"] == key:
                 return _row_to_dict(row), False
             raise EventConflictError(f"event_id '{event_id}' đã tồn tại với nội dung thông báo khác.")
+        registration = conn.execute(
+            "SELECT event_id FROM notifications WHERE registration_id = ?", (registration_id,)
+        ).fetchone()
+        if registration is not None:
+            raise EventConflictError(f"registration_id '{registration_id}' đã thuộc về một event_id khác.")
         notification_id = str(uuid.uuid4())
         created_at = datetime.now(timezone.utc).isoformat()
         conn.execute(
