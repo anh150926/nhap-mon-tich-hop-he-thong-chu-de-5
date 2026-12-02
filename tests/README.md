@@ -11,3 +11,5 @@ Dùng tmp_path/DB/cổng riêng khi triển khai. Cấu hình test cùng profile
 Các tệp khung không chứng minh đầu việc đã hoàn thành. Contract chính nằm ở [API_CONTRACT.md](../docs/API_CONTRACT.md).
 
 `test_handoff_contract.py` kiểm tra mẫu bàn giao qua model thật, so adapter P2P với mapper Hub và kiểm tra envelope mẫu với client Academic. Đây là kiểm tra contract có transport giả, không thay E2E có Finance thật. Các finding chưa sửa của Hub/LMS ghi riêng ở evidence/integration_review_20261201/member_findings.json; audit probe không phải test đã pass.
+
+E2E00 now provides a lazy `demo_cluster` fixture and `test_e2e_smoke.py`. Run `python scripts/run_scenarios.py --profile both` for one real registration through each 3-app baseline; evidence is written under `evidence/e2e00_smoke_<timestamp>/`. Detailed branch assertions in `test_e2e_p2p.py` and `test_e2e_hub.py` remain owned by TV1 and TV2.
