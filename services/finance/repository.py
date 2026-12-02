@@ -8,20 +8,27 @@ from __future__ import annotations
 import json
 import sqlite3
 import uuid
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Callable, Iterator
 
 
 class EventConflictError(Exception):
     """Ngoại lệ khi trùng event_id nhưng khác payload hoặc trùng registration_id."""
 
 
-def _connect(db_path: str) -> sqlite3.Connection:
+@contextmanager
+def _connect(db_path: str) -> Iterator[sqlite3.Connection]:
     path = Path(db_path)
     path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(str(path))
     conn.row_factory = sqlite3.Row
-    return conn
+    try:
+        with conn:
+            yield conn
+    finally:
+        conn.close()
 
 
 def _canonical_payload(
@@ -93,8 +100,7 @@ def create_or_get_invoice(
     course_ref: str,
     credits: int,
     semester: str,
-    unit_price: int,
-    amount: int,
+    price_lookup: Callable[[], int],
 ) -> tuple[dict[str, object], bool]:
     """Tạo hóa đơn mới hoặc trả lại hóa đơn cũ nếu nhận lặp hợp lệ.
 
@@ -128,6 +134,10 @@ def create_or_get_invoice(
                 f"registration_id '{registration_id}' đã thuộc về event_id '{existing_reg['event_id']}'."
             )
 
+        # Resolve current pricing only for a new invoice. A valid replay returns
+        # its stored price snapshot even if the catalog has since changed.
+        unit_price = price_lookup()
+        amount = credits * unit_price
         invoice_id = str(uuid.uuid4())
         created_at = datetime.now(timezone.utc).isoformat()
         conn.execute(

@@ -234,6 +234,36 @@ def test_invoice_snapshot_survives_restart_and_price_change(tmp_path: Path) -> N
     assert replay_body["unit_price"] == 500000
     assert replay_body["amount"] == 1500000
 
+    # A replay is resolved from the saved invoice before consulting the current catalog.
+    seed_path.write_text(json.dumps({"tuition_rates": []}), encoding="utf-8")
+    replay_without_price = _get_route(restarted_app, "/invoices", "POST").endpoint(req)
+    replay_without_price_body = json.loads(replay_without_price.body.decode("utf-8"))
+    assert replay_without_price.status_code == 200
+    assert replay_without_price_body == first_body
+
+    changed_payload = InvoiceCreateRequest(
+        event_id=req.event_id,
+        registration_id=req.registration_id,
+        payer_id=req.payer_id,
+        course_ref=req.course_ref,
+        credits=req.credits + 1,
+        semester=req.semester,
+    )
+    conflict_without_price = _get_route(restarted_app, "/invoices", "POST").endpoint(changed_payload)
+    assert conflict_without_price.status_code == 409
+
+    new_invoice_without_price = InvoiceCreateRequest(
+        event_id="evt-no-price-new",
+        registration_id="reg-no-price-new",
+        payer_id="SV001",
+        course_ref="THHT01",
+        credits=3,
+        semester="2026-1",
+    )
+    missing_price = _get_route(restarted_app, "/invoices", "POST").endpoint(new_invoice_without_price)
+    assert missing_price.status_code == 422
+    assert len(list_records(db_path)) == 1
+
 
 def test_get_invoices_filters_by_registration_id(tmp_path: Path) -> None:
     db_path = str(tmp_path / "finance.db")

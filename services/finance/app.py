@@ -15,7 +15,6 @@ from fastapi.responses import JSONResponse
 from services.finance.billing import (
     DEFAULT_SEED_PATH,
     PriceNotFoundError,
-    calculate_amount,
     find_unit_price,
 )
 from services.finance.repository import (
@@ -107,10 +106,19 @@ def create_app(
     @app.post("/invoices", response_model=InvoiceResponse)
     def create_invoice(payload: InvoiceCreateRequest) -> JSONResponse:
         try:
-            unit_price = find_unit_price(
-                payload.course_ref,
-                payload.semester,
-                seed_path=resolved_seed_path,
+            record, created = create_or_get_invoice(
+                resolved_db_path,
+                event_id=payload.event_id,
+                registration_id=payload.registration_id,
+                payer_id=payload.payer_id,
+                course_ref=payload.course_ref,
+                credits=payload.credits,
+                semester=payload.semester,
+                price_lookup=lambda: find_unit_price(
+                    payload.course_ref,
+                    payload.semester,
+                    seed_path=resolved_seed_path,
+                ),
             )
         except PriceNotFoundError as exc:
             return JSONResponse(
@@ -123,20 +131,6 @@ def create_app(
                 ),
             )
 
-        amount = calculate_amount(payload.credits, unit_price)
-
-        try:
-            record, created = create_or_get_invoice(
-                resolved_db_path,
-                event_id=payload.event_id,
-                registration_id=payload.registration_id,
-                payer_id=payload.payer_id,
-                course_ref=payload.course_ref,
-                credits=payload.credits,
-                semester=payload.semester,
-                unit_price=unit_price,
-                amount=amount,
-            )
         except EventConflictError as exc:
             return JSONResponse(
                 status_code=409,
