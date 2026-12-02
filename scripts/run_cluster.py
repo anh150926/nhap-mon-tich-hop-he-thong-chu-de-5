@@ -30,15 +30,41 @@ def health(name, port):
     except (OSError, urllib.error.URLError): return False
 
 def stop_record(record, force=False):
+    errors=[]
     for item in reversed(record.get("processes",[])):
         pid=int(item["pid"])
         try:
-            if os.name=="nt": subprocess.run(["taskkill","/PID",str(pid),"/T",*( ["/F"] if force else [])],check=False,capture_output=True)
-            else: os.killpg(pid, signal.SIGTERM)
-        except (ProcessLookupError,PermissionError): pass
+            if os.name=="nt":
+                result=subprocess.run(["taskkill","/PID",str(pid),"/T",*( ["/F"] if force else [])],check=False,capture_output=True,timeout=10)
+                if result.returncode not in (0,128) and not force:
+                    # Windows may refuse graceful termination of a process tree;
+                    # escalate only for the runner-owned PID recorded in metadata.
+                    result=subprocess.run(["taskkill","/PID",str(pid),"/T","/F"],check=False,capture_output=True,timeout=10)
+                if result.returncode not in (0,128): errors.append(f"taskkill PID {pid} failed: {result.stderr.decode(errors='replace')}")
+            else:
+                os.killpg(pid, signal.SIGKILL if force else signal.SIGTERM)
+        except ProcessLookupError: pass
+        except (PermissionError, OSError, subprocess.TimeoutExpired) as exc: errors.append(f"PID {pid}: {exc}")
+    deadline=time.monotonic()+10
+    for item in record.get("processes",[]):
+        pid=int(item["pid"])
+        while time.monotonic()<deadline:
+            if os.name=="nt":
+                result=subprocess.run(["tasklist","/FI",f"PID eq {pid}","/NH"],capture_output=True,text=True,timeout=3)
+                alive=result.returncode==0 and str(pid) in result.stdout
+            else:
+                try: os.kill(pid,0); alive=True
+                except ProcessLookupError: alive=False
+                except PermissionError: alive=True
+            if not alive: break
+            time.sleep(.2)
+        else: errors.append(f"PID {pid} did not exit before timeout")
+    if errors: raise RuntimeError("Could not confirm all runner processes stopped: " + "; ".join(errors))
 
 def main():
     p=argparse.ArgumentParser(description=__doc__); p.add_argument("action",choices=("start","stop","status")); p.add_argument("--profile",choices=PROFILES,default="p2p_3app"); p.add_argument("--base-port",type=int,default=8000); p.add_argument("--timeout",type=float,default=30); a=p.parse_args()
+    for stream in (sys.stdout,sys.stderr):
+        if hasattr(stream,"reconfigure"): stream.reconfigure(encoding="utf-8",errors="replace")
     arch,notif=PROFILES[a.profile]; runtime,meta=paths(a.profile); names=selected(a.profile,arch,notif)
     if a.action=="status":
         print(json.dumps({n:health(n,SERVICES[n][0]+a.base_port-8000) for n in names},ensure_ascii=False)); return
@@ -76,6 +102,8 @@ def main():
             if proc.poll() is not None or not health(name,port): raise RuntimeError(f"{name} did not become healthy; inspect {runtime/name}.log")
             print(f"{name}: healthy on {port}")
     except Exception as exc:
-        stop_record(record,force=True); meta.unlink(missing_ok=True); raise SystemExit(str(exc))
+        try: stop_record(record,force=True)
+        except Exception as stop_exc: raise SystemExit(f"{exc}; cleanup failed and runner record was preserved at {meta}: {stop_exc}")
+        meta.unlink(missing_ok=True); raise SystemExit(str(exc))
     print(f"Profile {a.profile} started. Logs/runtime: {runtime}")
 if __name__=="__main__": main()

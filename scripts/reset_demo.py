@@ -1,6 +1,6 @@
 """TV3 RUN01: remove only this profile's known SQLite files, while stopped."""
 from __future__ import annotations
-import argparse, json, sqlite3
+import argparse, sqlite3
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 PROFILES=("p2p_3app","hub_3app","p2p_4app","hub_4app")
@@ -17,9 +17,16 @@ def main():
         print("Would reset only these profile DBs:"); [print(f"  {f}") for f in files]; print("Re-run with --yes to confirm."); return
     for f in files:
         # Validate SQLite before unlinking; reject non-SQLite files with matching names.
+        conn=None
         try:
-            with sqlite3.connect(f) as conn: conn.execute("PRAGMA schema_version").fetchone()
+            conn=sqlite3.connect(f, timeout=2)
+            conn.execute("PRAGMA schema_version").fetchone()
         except sqlite3.Error as exc: raise SystemExit(f"Refusing non-SQLite file {f}: {exc}")
-    for f in files: f.unlink()
+        finally:
+            if conn is not None: conn.close()
+    for f in files:
+        try: f.unlink()
+        except PermissionError as exc:
+            raise SystemExit(f"Cannot reset {f}; a process may still have it open (Windows WinError 32). Stop the profile and close SQLite users, then retry. Details: {exc}")
     print(f"Reset {len(files)} database(s) for {a.profile}.")
 if __name__=="__main__": main()
