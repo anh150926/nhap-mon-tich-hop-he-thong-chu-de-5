@@ -1,4 +1,4 @@
-"""Analyze task dependencies and a resource-constrained hypothetical schedule.
+"""Summarize task dependencies, readiness and progress from the current plan.
 
 Standard library only. Reads the synchronized CSV, writes JSON/Markdown analysis;
 never changes task status, target dates, source CSV, workbook or Git state.
@@ -28,12 +28,17 @@ def read_tasks(path):
         tasks.append(dict(
             id=row['Mã việc'], title=row['Công việc'], owner=row['Phụ trách'],
             reviewer=row['Kiểm tra chéo'], priority=row['Ưu tiên'], status=row['Trạng thái'],
-            start=row['BĐ mục tiêu'], due=row['HT mục tiêu'], hours=float(row['Giờ chủ trì']),
-            review_hours=float(row['Giờ review']), prep_hours=float(row['Giờ chuẩn bị']),
+            start=row['BĐ mục tiêu'], due=row['HT mục tiêu'],
             start_deps=ids(row['Chờ để bắt đầu']), finish_deps=ids(row['Chờ để nghiệm thu']),
             parallel_with=row['Có thể song song'], priority_reason=row['Lý do ưu tiên'],
             on_delay=row['Nếu bị trễ'],
         ))
+        # Retain compatibility with historical CSV snapshots and scheduler tests.
+        # The current plan has no effort estimates; do not invent missing hours.
+        if 'Giờ chủ trì' in row:
+            tasks[-1].update(hours=float(row['Giờ chủ trì']),
+                             review_hours=float(row['Giờ review']),
+                             prep_hours=float(row['Giờ chuẩn bị']))
     validate_tasks(tasks)
     return tasks
 
@@ -55,7 +60,7 @@ def validate_tasks(tasks):
             raise ValueError('Chủ trì/ưu tiên không hợp lệ: ' + key)
         if t['owner'] != 'ALL' and (t['reviewer'] not in MEMBERS or t['reviewer'] == t['owner']):
             raise ValueError('Review chéo không hợp lệ: ' + key)
-        if not 0 <= t['prep_hours'] <= t['hours'] or t['review_hours'] < 0:
+        if 'hours' in t and (not 0 <= t['prep_hours'] <= t['hours'] or t['review_hours'] < 0):
             raise ValueError('Giờ không hợp lệ: ' + key)
         for dep in t['start_deps'] + t['finish_deps']:
             if dep not in lookup:
@@ -288,12 +293,53 @@ def write_report(result, tasks, out_dir):
     (out_dir/'SCHEDULE_ANALYSIS.md').write_text('\n'.join(lines), encoding='utf-8')
 
 
+def write_progress_report(tasks, out_dir, as_of):
+    """Report existing targets and real status without estimating work duration."""
+    lookup={task['id']:task for task in tasks}
+    records=[]
+    for task in tasks:
+        missing_start=[key for key in task['start_deps'] if lookup[key]['status']!='Hoàn thành']
+        missing_finish=[key for key in task['finish_deps'] if lookup[key]['status']!='Hoàn thành']
+        records.append({**task, 'waiting_to_start':missing_start,
+                        'waiting_to_accept':list(dict.fromkeys(missing_start+missing_finish)),
+                        'start_ready':not missing_start,
+                        'acceptance_ready':not (missing_start or missing_finish),
+                        'overdue':task['priority']!='P2' and task['status'] not in ('Hoàn thành','Bỏ qua')
+                                  and date.fromisoformat(task['due'])<as_of})
+    members=[]
+    for member in MEMBERS:
+        owned=[task for task in records if task['owner']==member and task['priority']!='P2']
+        members.append(dict(member=member,owned=len(owned),
+                            completed=sum(task['status']=='Hoàn thành' for task in owned),
+                            overdue=sum(task['overdue'] for task in owned)))
+    result=dict(as_of=as_of.isoformat(),tracking='tasks_deliverables_status_and_target_dates',
+                total_tasks=len(tasks),completed=sum(t['status']=='Hoàn thành' for t in tasks),
+                members=members,tasks=records)
+    out_dir.mkdir(parents=True,exist_ok=True)
+    (out_dir/'SCHEDULE_ANALYSIS.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    def table(headers,rows):
+        return '\n'.join('| '+' | '.join(str(v) for v in row)+' |' for row in [headers,['---']*len(headers),*rows])
+    lines=['# Phân tích phụ thuộc và tiến độ','',f"Ngày rà soát: {as_of.isoformat()}. Nguồn: IMPLEMENTATION_PLAN.csv.",'',
+           'Theo dõi theo nhiệm vụ, người phụ trách, sản phẩm và ngày mục tiêu. Điều kiện đủ đầu vào không thay cho việc thực hiện, kiểm thử và review của chính đầu việc.','',
+           table(['Thành viên','Việc cá nhân cơ sở','Đã hoàn thành','Quá hạn'],
+                 [[m['member'],m['owned'],m['completed'],m['overdue']] for m in members]),'',
+           f"Tổng {len(tasks)} việc; {result['completed']} Hoàn thành, gồm cả việc cá nhân và mốc chung.",'',
+           table(['Mã','Chủ trì','Review','Ưu tiên','Trạng thái','BĐ mục tiêu','HT mục tiêu','Chờ bắt đầu','Chờ nghiệm thu'],
+                 [[t['id'],t['owner'],t['reviewer'],t['priority'],t['status'],t['start'],t['due'],
+                   ', '.join(t['waiting_to_start']) or '—',', '.join(t['waiting_to_accept']) or '—'] for t in records]),'',
+           'Việc chưa đủ đầu vào nghiệm thu có thể chuẩn bị phần độc lập. Chỉ chốt kết quả sau khi đủ sản phẩm và bằng chứng; các nhánh độc lập tiếp tục theo phân công.','',
+           'Cập nhật: `python scripts/analyze_plan.py`. Dùng `--as-of YYYY-MM-DD` khi cần giữ một ngày rà soát cố định. Script không sửa kế hoạch, trạng thái, workbook hoặc Git.','']
+    (out_dir/'SCHEDULE_ANALYSIS.md').write_text('\n'.join(lines),encoding='utf-8')
+    return result
+
+
 def main():
     root=Path(__file__).resolve().parents[1]
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--csv',type=Path,default=root/'plan/IMPLEMENTATION_PLAN.csv')
     parser.add_argument('--tasks-json',type=Path,help=argparse.SUPPRESS)
     parser.add_argument('--start-date',default='2026-11-29')
+    parser.add_argument('--as-of',default=date.today().isoformat())
     parser.add_argument('--daily-hours',type=float,default=4)
     parser.add_argument('--output-dir',type=Path,default=root/'plan')
     parser.add_argument('--adjust',action='append',default=[])
@@ -301,6 +347,13 @@ def main():
     args=parser.parse_args()
     tasks=json.loads(args.tasks_json.read_text(encoding='utf-8')) if args.tasks_json else read_tasks(args.csv)
     validate_tasks(tasks)
+    if not all('hours' in task for task in tasks):
+        if args.adjust or args.wait:
+            parser.error('Kế hoạch hiện tại theo dõi nhiệm vụ; không dùng điều chỉnh giờ hoặc mô phỏng chờ.')
+        result=write_progress_report(tasks,args.output_dir,date.fromisoformat(args.as_of))
+        print(json.dumps(dict(total_tasks=result['total_tasks'],completed=result['completed'],
+                             output_dir=str(args.output_dir)),ensure_ascii=True))
+        return
     result=analyze(tasks,date.fromisoformat(args.start_date),args.daily_hours)
     if args.adjust or args.wait:
         changes={key:float(value) for key,value in (x.split('=',1) for x in args.adjust)}
