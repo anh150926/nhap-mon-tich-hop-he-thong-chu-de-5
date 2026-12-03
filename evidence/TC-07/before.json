@@ -1,0 +1,109 @@
+{
+  "before_stop_finance": {
+    "health": {
+      "hub": {
+        "status_code": 200,
+        "body": {
+          "status": "ok",
+          "service": "hub"
+        }
+      },
+      "academic": {
+        "status_code": 200,
+        "body": {
+          "status": "ok",
+          "service": "academic",
+          "arch": "HUB"
+        }
+      },
+      "lms": {
+        "status_code": 200,
+        "body": {
+          "status": "ok",
+          "service": "lms"
+        }
+      },
+      "finance": {
+        "status_code": 200,
+        "body": {
+          "status": "ok",
+          "service": "finance"
+        }
+      },
+      "notification": {
+        "status_code": 200,
+        "body": {
+          "status": "ok",
+          "service": "notification"
+        }
+      }
+    },
+    "academic": {
+      "status_code": 200,
+      "body": {
+        "items": []
+      }
+    },
+    "lms": {
+      "status_code": 200,
+      "body": {
+        "items": []
+      }
+    },
+    "finance": {
+      "status_code": 200,
+      "body": {
+        "items": []
+      }
+    },
+    "notification": {
+      "status_code": 200,
+      "body": {
+        "items": []
+      }
+    },
+    "hub_logs": {
+      "status_code": 200,
+      "body": {
+        "items": []
+      }
+    }
+  },
+  "killed_finance_pid": 15948,
+  "health_after_stop_finance": {
+    "hub": {
+      "status_code": 200,
+      "body": {
+        "status": "ok",
+        "service": "hub"
+      }
+    },
+    "academic": {
+      "status_code": 200,
+      "body": {
+        "status": "ok",
+        "service": "academic",
+        "arch": "HUB"
+      }
+    },
+    "lms": {
+      "status_code": 200,
+      "body": {
+        "status": "ok",
+        "service": "lms"
+      }
+    },
+    "finance": {
+      "status_code": null,
+      "error": "ConnectTimeout",
+      "detail": "timed out"
+    },
+    "notification": {
+      "status_code": 200,
+      "body": {
+        "status": "ok",
+        "service": "notification"
+      }
+    }
+  }
+}
