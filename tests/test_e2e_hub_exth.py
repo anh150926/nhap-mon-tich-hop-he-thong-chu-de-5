@@ -146,12 +146,16 @@ def test_tc04_hub_4app_extension(tmp_path: Path):
                     text=True,
                     encoding="utf-8",
                 ).stdout.strip()
+                branch = subprocess.run(
+                    ["git", "branch", "--show-current"], cwd=ROOT, capture_output=True,
+                    text=True, encoding="utf-8",
+                ).stdout.strip() or "snapshot ngoài Git"
                 now = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
                 case_md = (
                     "# TC-04 — Mở rộng Hub lên 4 ứng dụng (thêm Notification)\n\n"
                     "Chủ trì: TV2. Mã việc: EXTH. Cấu hình: `ARCH=HUB`, `ENABLE_NOTIFICATION=1` (`hub_4app`).\n\n"
-                    "**Trạng thái: Đạt kỹ thuật (chờ TV3 review).**\n\n"
-                    f"- Phiên bản/commit nền: `{commit}` (nhánh `feat/tv2-exth-notification`)\n"
+                    "**Trạng thái: Đạt kỹ thuật (chờ TV1 review theo kế hoạch).**\n\n"
+                    f"- Phiên bản/commit nền: `{commit}` (nhánh `{branch}`)\n"
                     f"- Môi trường: {platform.system()} {platform.release()}, Python {platform.python_version()}\n"
                     f"- Thời điểm chạy: `{now}`\n"
                     f"- Input: `TC-VALID-02` (`SV002`, `THHT02`, `2026-1`)\n"

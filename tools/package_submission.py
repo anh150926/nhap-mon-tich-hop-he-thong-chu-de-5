@@ -21,14 +21,52 @@ def final_blockers(root: Path) -> list[str]:
     plan = root / "plan/IMPLEMENTATION_PLAN.csv"
     if plan.exists():
         with plan.open(encoding="utf-8-sig", newline="") as stream:
-            rows = {row["Mã việc"]: row for row in csv.DictReader(stream)}
+            reader = csv.DictReader(stream)
+            required = {"Mã việc", "Trạng thái", "Chờ để bắt đầu", "Chờ để nghiệm thu"}
+            if not required.issubset(reader.fieldnames or []):
+                missing.append("Kế hoạch thiếu cột trạng thái/phụ thuộc")
+                rows = {}
+            else:
+                source = list(reader)
+                if any(None in row or any(row.get(key) is None for key in required) for row in source):
+                    missing.append("Kế hoạch có dòng thiếu/thừa ô; cần sửa CSV trước khi tạo gói cuối")
+                rows = {row["Mã việc"]: row for row in source}
+                if len(rows) != len(source):
+                    missing.append("Kế hoạch có mã việc trùng")
+        visited, active = set(), set()
+
+        def visit(task):
+            if task in active:
+                missing.append(f"Phụ thuộc vòng tại {task}")
+                return
+            if task in visited:
+                return
+            visited.add(task)
+            active.add(task)
+            row = rows.get(task)
+            if row is None:
+                missing.append(f"Thiếu đầu vào {task} trong kế hoạch")
+            else:
+                if row["Trạng thái"] != "Hoàn thành":
+                    missing.append(f"{task} chưa được xác nhận Hoàn thành trong kế hoạch")
+                for key in ("Chờ để bắt đầu", "Chờ để nghiệm thu"):
+                    for dependency in (row[key] or "").split(","):
+                        dependency = dependency.strip()
+                        if dependency and dependency != "—":
+                            visit(dependency)
+            active.remove(task)
+
         for task in ("FINAL01", "M05"):
-            if rows.get(task, {}).get("Trạng thái") != "Hoàn thành":
-                missing.append(f"{task} chưa được xác nhận Hoàn thành trong kế hoạch")
+            visit(task)
     else:
         missing.append("Thiếu kế hoạch nghiệm thu")
-    if not (root / "report/BAO_CAO_CHU_DE_5.pdf").is_file():
+    pdf = root / "report/BAO_CAO_CHU_DE_5.pdf"
+    if not pdf.is_file():
         missing.append("Thiếu báo cáo PDF cuối")
+    else:
+        content = pdf.read_bytes()
+        if not content.startswith(b"%PDF-") or not content.rstrip().endswith(b"%%EOF"):
+            missing.append("Báo cáo PDF không có header/kết thúc PDF hợp lệ; cần xuất và review bản thật")
     return missing
 
 
@@ -39,14 +77,18 @@ def package(root: Path, output: Path, draft: bool = False) -> dict:
     blockers = final_blockers(root)
     if blockers and not draft:
         raise ValueError("Chưa đủ điều kiện đóng gói cuối: " + "; ".join(blockers) + ". Dùng --draft để chuẩn bị bản nháp.")
-    candidates = [root / name for name in ("README.md", "requirements.txt", ".env.example", ".gitignore")]
+    if output.is_relative_to(root):
+        raise ValueError("Đặt ZIP ngoài thư mục source để tránh đóng gói lồng các bản nộp")
+    candidates = [root / name for name in ("README.md", "requirements.txt", ".env.example", ".gitignore", "runtime/README.md")]
     candidates += [path for folder in FOLDERS for path in (root / folder).rglob("*") if path.is_file()]
     files = []
     for path in sorted(set(candidates)):
         if not path.is_file():
             continue
         relative = path.relative_to(root)
-        if any(part in EXCLUDED for part in relative.parts) or path.name == ".env" or path.name.startswith(".env.") and path.name != ".env.example":
+        folded = relative.as_posix().casefold()
+        local_name = path.name.casefold()
+        if (any(part.casefold() in EXCLUDED for part in relative.parts) and folded != "runtime/readme.md") or local_name == ".env" or local_name.startswith(".env.") and local_name != ".env.example":
             continue
         if path.suffix.lower() not in EXTENSIONS and path.name not in (".env.example", ".gitignore"):
             continue
@@ -86,8 +128,15 @@ def main():
             stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--draft", action="store_true")
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--check-only", action="store_true", help="Read final-package prerequisites without creating a ZIP")
     args = parser.parse_args()
+    if args.check_only:
+        blockers = final_blockers(ROOT)
+        print(json.dumps(dict(package_prerequisites_ready=not blockers, blockers=blockers, final_acceptance=False), ensure_ascii=False))
+        return
+    if args.output is None:
+        parser.error("--output is required unless --check-only is used")
     try:
         result = package(ROOT, args.output, args.draft)
     except (OSError, ValueError) as exc:
