@@ -1,0 +1,7 @@
+{"case": "p2p_3app", "profile": "p2p_3app", "status": "passed", "cleanup": {"processes_exited": true, "errors": []}, "error": null}
+{"case": "hub_3app", "profile": "hub_3app", "status": "passed", "cleanup": {"processes_exited": true, "errors": []}, "error": null}
+{"case": "p2p_4app", "profile": "p2p_4app", "status": "passed", "cleanup": {"processes_exited": true, "errors": []}, "error": null}
+{"case": "p2p_finance_down", "profile": "p2p_4app", "status": "passed", "cleanup": {"processes_exited": true, "errors": []}, "error": null}
+{"case": "hub_baseline_down", "profile": "hub_3app", "status": "passed", "cleanup": {"processes_exited": true, "errors": []}, "error": null}
+{"case": "hub_baseline_lms_down", "profile": "hub_3app", "status": "passed", "cleanup": {"processes_exited": true, "errors": []}, "error": null}
+{"output": "D:\\Thực hành tích hợp hệ thống\\Bài tập lơn nhập môn tích hợp hệ thống\\evidence\\tv1_reaudit_20261203\\unpacked\\delivery", "status": "technical_checks_passed", "pytest": {"passed": 228, "failed": 0, "skipped": 0, "required_cases_present": true, "command": ["C:\\Users\\NGUYEN~1\\AppData\\Local\\Temp\\tv1-unpacked-9yhlp4g6\\venv\\Scripts\\python.exe", "-m", "pytest", "-q", "--junitxml", "D:\\Thực hành tích hợp hệ thống\\Bài tập lơn nhập môn tích hợp hệ thống\\evidence\\tv1_reaudit_20261203\\unpacked\\delivery\\full_suite.xml", "--evidence-dir", "D:\\Thực hành tích hợp hệ thống\\Bài tập lơn nhập môn tích hợp hệ thống\\evidence\\tv1_reaudit_20261203\\unpacked\\delivery\\runner_smoke"]}, "http_cases": 6, "error": null}

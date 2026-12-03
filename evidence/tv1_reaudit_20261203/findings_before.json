@@ -1,0 +1,4 @@
+{
+  "uppercase_local_env_included": true,
+  "accepted_child_without_junit_or_http_cases": true
+}

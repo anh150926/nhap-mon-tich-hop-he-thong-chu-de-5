@@ -1,0 +1,31 @@
+=== academic.log ===
+INFO:     Started server process [28984]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:49524 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49543 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49543 - "GET /registrations HTTP/1.1" 200 OK
+{"timestamp": "2026-12-02T16:13:45.131900+00:00", "level": "INFO", "logger": "academic.p2p", "event_id": "ea0b034f-9dc4-4bcc-9da1-31b1732b9796", "message": "delivery={'target': 'lms', 'status': 'SUCCESS', 'http_status': 201, 'error': None, 'duration_ms': 18}"}
+{"timestamp": "2026-12-02T16:13:45.165985+00:00", "level": "INFO", "logger": "academic.p2p", "event_id": "ea0b034f-9dc4-4bcc-9da1-31b1732b9796", "message": "delivery={'target': 'finance', 'status': 'SUCCESS', 'http_status': 201, 'error': None, 'duration_ms': 36}"}
+INFO:     127.0.0.1:49543 - "POST /registrations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49543 - "GET /registrations?event_id=ea0b034f-9dc4-4bcc-9da1-31b1732b9796 HTTP/1.1" 200 OK
+
+=== finance.log ===
+INFO:     Started server process [8968]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:49526 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49538 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49538 - "GET /invoices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49546 - "POST /invoices HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49538 - "GET /invoices?event_id=ea0b034f-9dc4-4bcc-9da1-31b1732b9796 HTTP/1.1" 200 OK
+
+=== lms.log ===
+INFO:     Started server process [27292]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:49525 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49533 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49533 - "GET /enrollments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49545 - "POST /enrollments HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49533 - "GET /enrollments?event_id=ea0b034f-9dc4-4bcc-9da1-31b1732b9796 HTTP/1.1" 200 OK

@@ -1,0 +1,20 @@
+{
+  "changed_tasks": 25,
+  "csv_markdown_xlsx_match": true,
+  "formatting_and_unrelated_formulas_preserved": true,
+  "owners_hours_target_dates_preserved": true,
+  "technical_completion_date": "2026-12-02",
+  "technical_acceptances": 24,
+  "administrative_skips": 1,
+  "snapshot_files_verified": 102,
+  "local_links_ok": true,
+  "source_commit": "78716caf35fb051d31c4b8e4b597a8b1dd66d2eb",
+  "clean_suite_passed": 180,
+  "real_http_cases": 6,
+  "remaining_technical_deliveries": [
+    "EXTH",
+    "CMP01",
+    "Hub4/FAILH",
+    "M04/M05 complete coverage"
+  ]
+}

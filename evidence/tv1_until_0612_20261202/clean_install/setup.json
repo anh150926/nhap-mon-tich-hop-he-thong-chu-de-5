@@ -1,0 +1,9 @@
+{
+  "source_base": "6c90967adf4b2a6b1bd014e9c2fcda89d37f6c00",
+  "venv_created_new": true,
+  "requirements_input": "requirements.txt",
+  "install_exit": 0,
+  "pip_check_exit": 0,
+  "machine_count": 1,
+  "initial_install_log_note": "pip emitted console encoding warnings for the accented path; installation exit was 0 and pip check passed"
+}

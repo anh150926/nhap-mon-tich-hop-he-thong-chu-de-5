@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "pending_paths": 601,
+  "groups": {
+    "code": 9,
+    "plan": 6,
+    "documentation": 50,
+    "evidence": 523,
+    "cleanup": 13
+  },
+  "topic_branches": 6,
+  "new_commits": 5,
+  "m03_existing_commits_preserved": true,
+  "stash_applied_once": true,
+  "exact_disjoint_staging": true,
+  "final_tree_matches_pending_work": true,
+  "final_simulation_working_tree_clean": true,
+  "real_repo_index_and_branches_unchanged": true,
+  "oversized_files": []
+}

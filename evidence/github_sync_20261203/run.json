@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-03",
+  "finished_at": "2026-12-03T19:32:59.274492+07:00",
+  "status": "merged_and_verified",
+  "pr": 22,
+  "url": "https://github.com/anh150926/nhap-mon-tich-hop-he-thong-chu-de-5/pull/22",
+  "source_branch": "feat/tv2-exth-notification",
+  "source_sha": "ae987f5d83ca9a0155dc31b1ccf017ec867e0ee1",
+  "remote_develop": "a690e7ea7e1d56b6ae6518308791feb63704017b",
+  "local_head": "bccd04e328399af95f0d599f27ec1c9ca892679d",
+  "local_original_commit": "6c90967adf4b2a6b1bd014e9c2fcda89d37f6c00",
+  "local_original_working_paths_preserved_at_merge": 441,
+  "tests": {
+    "review_suite.xml": 184,
+    "local_suite.xml": 232,
+    "hub4_smoke.xml": 1
+  },
+  "existing_warning": "Starlette TestClient deprecation",
+  "business_sources_unchanged": true,
+  "excluded_legacy_branch": {
+    "name": "feat/lms-service",
+    "sha": "38b4df250f",
+    "reason": "Superseded by LMS v2 and later fixes; not merged to avoid restoring obsolete add/add implementation."
+  },
+  "all_other_initial_remote_branches_merged": true,
+  "checked_initial_remote_branches": 28,
+  "local_uncommitted_tv1_changes_published": false,
+  "main_updated": false,
+  "workbook_native_features_preserved": true,
+  "exth_technical_review": "passed under TV1 authorization",
+  "whole_project_complete": false,
+  "remaining": [
+    "CMP01",
+    "FAILH",
+    "ENV01/GUIDE01",
+    "FINAL01",
+    "QA01",
+    "PACK01/SUB01 final acceptance and submission"
+  ]
+}

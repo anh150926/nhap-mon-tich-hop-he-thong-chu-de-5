@@ -1,0 +1,4 @@
+academic: healthy on 18001
+lms: healthy on 18002
+finance: healthy on 18003
+Started p2p_3app at C:\Users\NGUYEN LE ANH\AppData\Local\Temp\pytest-of-NGUYEN LE ANH\pytest-57\test_demo_profile_health_smoke0\runtime\p2p_3app

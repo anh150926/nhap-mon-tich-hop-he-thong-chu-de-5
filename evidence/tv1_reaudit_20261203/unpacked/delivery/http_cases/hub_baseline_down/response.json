@@ -1,0 +1,17 @@
+{
+  "http_status": 503,
+  "body": {
+    "event_id": "8b14aac3-2fcb-4cbb-b4db-e6c0d80d91a3",
+    "registration_id": "fe7ee1a3-a6a4-4bc5-bd97-a361b125d7b3",
+    "integration_status": "FAILED",
+    "deliveries": [
+      {
+        "target": "hub",
+        "status": "FAILED",
+        "http_status": null,
+        "error": "CONNECTION_ERROR",
+        "duration_ms": 2023
+      }
+    ]
+  }
+}

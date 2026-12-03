@@ -1,0 +1,34 @@
+{
+  "scope": {
+    "owned": 10,
+    "reviews": 7,
+    "shared": 5
+  },
+  "clean_tests": 180,
+  "http_cases": 6,
+  "technical_reviews_passed": 5,
+  "reviews_awaiting": [
+    "EXTH",
+    "CMP01"
+  ],
+  "source_base": "6c90967",
+  "member_signoff": "not_required_by_user",
+  "group_m05_accepted": false,
+  "independent_tv1_products_ready": true,
+  "whole_scope_accepted": false,
+  "owned_technical_tasks_accepted": 9,
+  "administrative_confirmation_required": false,
+  "acceptance_reference": "acceptance.json",
+  "latest_verification": {
+    "path": "evidence/tv1_review_20261202/verification/run.json",
+    "pytest_passed": 193,
+    "real_http_cases": 6,
+    "controller_regressions": 13,
+    "ports_confirmed_closed": true
+  },
+  "last_updated": "2026-12-03",
+  "owned_tasks_accepted": 10,
+  "administrative_task_closed": true,
+  "administrative_closure_reference": "evidence/adm01_close_20261203.json",
+  "plan_tracking": "tasks_deliverables_status_and_target_dates"
+}

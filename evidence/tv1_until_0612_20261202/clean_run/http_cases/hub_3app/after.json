@@ -1,0 +1,91 @@
+{
+  "academic": [
+    {
+      "registration_id": "5b5ee83b-5659-4a8c-849e-961f46f13281",
+      "event_id": "917104f3-0f36-4963-9188-3555c639e6cb",
+      "student_id": "SV001",
+      "course_code": "THHT01",
+      "semester": "2026-1",
+      "occurred_at": "2026-12-02T16:13:50.431464+00:00",
+      "integration_status": "SUCCESS",
+      "deliveries": [
+        {
+          "target": "lms",
+          "status": "SUCCESS",
+          "http_status": 201,
+          "error": null,
+          "duration_ms": 255
+        },
+        {
+          "target": "finance",
+          "status": "SUCCESS",
+          "http_status": 201,
+          "error": null,
+          "duration_ms": 29
+        }
+      ],
+      "event": {
+        "event_id": "917104f3-0f36-4963-9188-3555c639e6cb",
+        "registration_id": "5b5ee83b-5659-4a8c-849e-961f46f13281",
+        "occurred_at": "2026-12-02T16:13:50.431464+00:00",
+        "event_type": "COURSE_REGISTERED",
+        "payload": {
+          "student_id": "SV001",
+          "course_code": "THHT01",
+          "semester": "2026-1",
+          "student_name": "Sinh viên giả lập 01",
+          "credits": 3,
+          "notification_recipient": "sv01@demo.example"
+        }
+      }
+    }
+  ],
+  "lms": [
+    {
+      "enrollment_id": "7d4cc7ba-713a-4df2-a1af-905e77ae03a5",
+      "event_id": "917104f3-0f36-4963-9188-3555c639e6cb",
+      "registration_id": "5b5ee83b-5659-4a8c-849e-961f46f13281",
+      "learner_code": "SV001",
+      "class_id": "THHT01",
+      "full_name": "Sinh viên giả lập 01",
+      "semester": "2026-1",
+      "status": "ENROLLED"
+    }
+  ],
+  "finance": [
+    {
+      "invoice_id": "60a5598e-0f09-46f3-89dc-1644f1703792",
+      "event_id": "917104f3-0f36-4963-9188-3555c639e6cb",
+      "registration_id": "5b5ee83b-5659-4a8c-849e-961f46f13281",
+      "payer_id": "SV001",
+      "course_ref": "THHT01",
+      "credits": 3,
+      "semester": "2026-1",
+      "unit_price": 500000,
+      "amount": 1500000,
+      "currency": "VND",
+      "status": "CREATED",
+      "created_at": "2026-12-02T16:13:50.991858+00:00"
+    }
+  ],
+  "hub": [
+    {
+      "event_id": "917104f3-0f36-4963-9188-3555c639e6cb",
+      "target": "lms",
+      "status": "SUCCESS",
+      "http_status": 201,
+      "error": null,
+      "duration_ms": 255,
+      "timestamp": "2026-12-02T16:13:50.964765+00:00"
+    },
+    {
+      "event_id": "917104f3-0f36-4963-9188-3555c639e6cb",
+      "target": "finance",
+      "status": "SUCCESS",
+      "http_status": 201,
+      "error": null,
+      "duration_ms": 29,
+      "timestamp": "2026-12-02T16:13:51.004272+00:00"
+    }
+  ]
+}

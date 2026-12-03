@@ -1,0 +1,93 @@
+{
+  "decision_date": "2026-12-02",
+  "authorized_by": "TV1/user",
+  "executed_by": "Codex",
+  "user_clarification": "User requests autonomous analysis/execution and states the instructor does not require the requested formal confirmations.",
+  "accepted_scope": "Technical deliverables accepted 02/12; assigned topic and repo ADM01 finalized 03/12 per user clarification. No Form submission, signatures or official deadline claimed.",
+  "completed_tasks": [
+    "ADM01",
+    "M01",
+    "API01",
+    "CFG01",
+    "DAT01",
+    "DOC01",
+    "ACA01",
+    "LMS01",
+    "FIN01",
+    "NOT01",
+    "RUN01",
+    "M02",
+    "LOG01",
+    "E2E00",
+    "P2P01",
+    "HUB01",
+    "MAP01",
+    "CLI01",
+    "DUP01",
+    "E2EP",
+    "E2EH",
+    "M03",
+    "EXTP",
+    "FAILP",
+    "REP01"
+  ],
+  "skipped_administration": [],
+  "student1_owned_completed": [
+    "ADM01",
+    "API01",
+    "CFG01",
+    "ACA01",
+    "P2P01",
+    "CLI01",
+    "E2EP",
+    "EXTP",
+    "FAILP",
+    "REP01"
+  ],
+  "evidence": {
+    "clean_run": "evidence/tv1_until_0612_20261202/clean_run/run.json",
+    "pytest_passed": 180,
+    "http_cases": 6,
+    "source_unchanged": true
+  },
+  "change_to_internal_dependency": {
+    "task": "REP01",
+    "before": "EXTP, CMP01",
+    "after": "EXTP",
+    "reason": "REP01 owns P2P figures/theory/chapters 1-2; final four-profile comparison remains CMP01/REP03 and does not invalidate completed TV1 content"
+  },
+  "remaining_actual_work": [
+    "EXTH",
+    "CMP01",
+    "FAILH",
+    "ENV01",
+    "GUIDE01",
+    "M04 full integration",
+    "M05 complete coverage"
+  ],
+  "official_deadline_confirmed": false,
+  "form_submission_claimed": false,
+  "third_party_signatures_claimed": false,
+  "three_machines_claimed": false,
+  "latest_verification": {
+    "path": "evidence/tv1_review_20261202/verification/run.json",
+    "pytest_passed": 193,
+    "real_http_cases": 6,
+    "controller_regressions": 13,
+    "ports_confirmed_closed": true
+  },
+  "decision_history": [
+    {
+      "decision_date": "2026-12-02",
+      "task": "ADM01",
+      "status": "Bỏ qua"
+    },
+    {
+      "decision_date": "2026-12-03",
+      "task": "ADM01",
+      "status": "Hoàn thành",
+      "reference": "evidence/adm01_close_20261203.json"
+    }
+  ],
+  "last_updated": "2026-12-03"
+}

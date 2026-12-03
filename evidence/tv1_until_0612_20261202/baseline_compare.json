@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "scope": "TV1 baseline contribution; CMP01 4-app remains pending",
+  "results": {
+    "p2p_3app": {
+      "registration_id": "fa3c85ba-2d7b-4130-b8e2-1a0213d6495e",
+      "event_id": "ea0b034f-9dc4-4bcc-9da1-31b1732b9796",
+      "business": {
+        "student_id": "SV001",
+        "course_code": "THHT01",
+        "semester": "2026-1",
+        "learner_code": "SV001",
+        "class_id": "THHT01",
+        "full_name": "Sinh viên giả lập 01",
+        "payer_id": "SV001",
+        "course_ref": "THHT01",
+        "credits": 3,
+        "unit_price": 500000,
+        "amount": 1500000,
+        "currency": "VND",
+        "integration_status": "SUCCESS",
+        "enrollment_status": "ENROLLED",
+        "invoice_status": "CREATED"
+      },
+      "relations": 2
+    },
+    "hub_3app": {
+      "registration_id": "5b5ee83b-5659-4a8c-849e-961f46f13281",
+      "event_id": "917104f3-0f36-4963-9188-3555c639e6cb",
+      "business": {
+        "student_id": "SV001",
+        "course_code": "THHT01",
+        "semester": "2026-1",
+        "learner_code": "SV001",
+        "class_id": "THHT01",
+        "full_name": "Sinh viên giả lập 01",
+        "payer_id": "SV001",
+        "course_ref": "THHT01",
+        "credits": 3,
+        "unit_price": 500000,
+        "amount": 1500000,
+        "currency": "VND",
+        "integration_status": "SUCCESS",
+        "enrollment_status": "ENROLLED",
+        "invoice_status": "CREATED"
+      },
+      "relations": 3
+    }
+  }
+}

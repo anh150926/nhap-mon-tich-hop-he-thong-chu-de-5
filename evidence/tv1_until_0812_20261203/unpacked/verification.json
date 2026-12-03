@@ -1,0 +1,49 @@
+{
+  "started_at": "2026-12-02T17:55:30.846568+00:00",
+  "status": "unpacked_checks_passed",
+  "archive": "D:\\Thực hành tích hợp hệ thống\\outputs\\tv1_until_0812_20261203\\chu_de_05_TV1_DRAFT.zip",
+  "checks_requested": true,
+  "final_acceptance": false,
+  "submitted": false,
+  "group_m05_accepted": false,
+  "hub4_accepted": false,
+  "artifact": {
+    "kind": "draft",
+    "files": 797,
+    "blockers": [
+      "FINAL01 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "REP02 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "EXTH chưa được xác nhận Hoàn thành trong kế hoạch",
+      "REP03 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "CMP01 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "FAILH chưa được xác nhận Hoàn thành trong kế hoạch",
+      "M05 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "GUIDE01 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "ENV01 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "Thiếu báo cáo PDF cuối"
+    ],
+    "sha256": "018678d7b1187605a2eafb1e8cf7fc6fb61d40f3e2bcf5fe516d1c3876735626",
+    "final_acceptance": false
+  },
+  "extraction_hashes_match": true,
+  "fresh_venv": true,
+  "pytest": {
+    "passed": 209,
+    "failed": 0,
+    "skipped": 0,
+    "required_cases_present": true,
+    "command": [
+      "C:\\Users\\NGUYEN~1\\AppData\\Local\\Temp\\tv1-unpacked-l1wm5j80\\venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "--junitxml",
+      "D:\\Thực hành tích hợp hệ thống\\Bài tập lơn nhập môn tích hợp hệ thống\\evidence\\tv1_until_0812_20261203\\unpacked\\delivery\\full_suite.xml",
+      "--evidence-dir",
+      "D:\\Thực hành tích hợp hệ thống\\Bài tập lơn nhập môn tích hợp hệ thống\\evidence\\tv1_until_0812_20261203\\unpacked\\delivery\\runner_smoke"
+    ]
+  },
+  "http_cases": 6,
+  "source_unchanged_during_checks": true,
+  "finished_at": "2026-12-02T17:59:30.628886+00:00"
+}
