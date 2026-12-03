@@ -1,0 +1,152 @@
+{
+  "health": {
+    "hub": {
+      "status": "ok",
+      "service": "hub"
+    },
+    "academic": {
+      "status": "ok",
+      "service": "academic",
+      "arch": "HUB"
+    },
+    "lms": {
+      "status": "ok",
+      "service": "lms"
+    },
+    "finance": {
+      "status": "ok",
+      "service": "finance"
+    },
+    "notification": {
+      "status": "ok",
+      "service": "notification"
+    }
+  },
+  "academic": {
+    "items": [
+      {
+        "registration_id": "8e70e02f-9301-4d30-a805-85b03f77c1ce",
+        "event_id": "af4a5618-3626-4f88-8042-82565cf42aa5",
+        "student_id": "SV002",
+        "course_code": "THHT02",
+        "semester": "2026-1",
+        "occurred_at": "2026-12-03T05:30:43.375240+00:00",
+        "integration_status": "SUCCESS",
+        "deliveries": [
+          {
+            "target": "lms",
+            "status": "SUCCESS",
+            "http_status": 201,
+            "error": null,
+            "duration_ms": 21
+          },
+          {
+            "target": "finance",
+            "status": "SUCCESS",
+            "http_status": 201,
+            "error": null,
+            "duration_ms": 29
+          },
+          {
+            "target": "notification",
+            "status": "SUCCESS",
+            "http_status": 201,
+            "error": null,
+            "duration_ms": 37
+          }
+        ],
+        "event": {
+          "event_id": "af4a5618-3626-4f88-8042-82565cf42aa5",
+          "registration_id": "8e70e02f-9301-4d30-a805-85b03f77c1ce",
+          "occurred_at": "2026-12-03T05:30:43.375240+00:00",
+          "event_type": "COURSE_REGISTERED",
+          "payload": {
+            "student_id": "SV002",
+            "course_code": "THHT02",
+            "semester": "2026-1",
+            "student_name": "Sinh viên giả lập 02",
+            "credits": 3,
+            "notification_recipient": "sv02@demo.example"
+          }
+        }
+      }
+    ]
+  },
+  "lms": {
+    "items": [
+      {
+        "enrollment_id": "d480cf52-30d7-4f77-b81b-91110432de8a",
+        "event_id": "af4a5618-3626-4f88-8042-82565cf42aa5",
+        "registration_id": "8e70e02f-9301-4d30-a805-85b03f77c1ce",
+        "learner_code": "SV002",
+        "class_id": "THHT02",
+        "full_name": "Sinh viên giả lập 02",
+        "semester": "2026-1",
+        "status": "ENROLLED"
+      }
+    ]
+  },
+  "finance": {
+    "items": [
+      {
+        "invoice_id": "09082929-0335-4379-99fe-e6898f2a036f",
+        "event_id": "af4a5618-3626-4f88-8042-82565cf42aa5",
+        "registration_id": "8e70e02f-9301-4d30-a805-85b03f77c1ce",
+        "payer_id": "SV002",
+        "course_ref": "THHT02",
+        "credits": 3,
+        "semester": "2026-1",
+        "unit_price": 500000,
+        "amount": 1500000,
+        "currency": "VND",
+        "status": "CREATED",
+        "created_at": "2026-12-03T05:30:43.600269+00:00"
+      }
+    ]
+  },
+  "notification": {
+    "items": [
+      {
+        "notification_id": "e4e9a91e-623d-4c82-8ff8-be0c9fd1828c",
+        "event_id": "af4a5618-3626-4f88-8042-82565cf42aa5",
+        "registration_id": "8e70e02f-9301-4d30-a805-85b03f77c1ce",
+        "recipient": "sv02@demo.example",
+        "channel": "mock",
+        "content": "Sinh viên Sinh viên giả lập 02 (SV002) đã đăng ký môn THHT02 học kỳ 2026-1.",
+        "status": "SIMULATED",
+        "created_at": "2026-12-03T05:30:43.647654+00:00"
+      }
+    ]
+  },
+  "hub_logs": {
+    "items": [
+      {
+        "event_id": "af4a5618-3626-4f88-8042-82565cf42aa5",
+        "target": "lms",
+        "status": "SUCCESS",
+        "http_status": 201,
+        "error": null,
+        "duration_ms": 21,
+        "timestamp": "2026-12-03T05:30:43.573113+00:00"
+      },
+      {
+        "event_id": "af4a5618-3626-4f88-8042-82565cf42aa5",
+        "target": "finance",
+        "status": "SUCCESS",
+        "http_status": 201,
+        "error": null,
+        "duration_ms": 29,
+        "timestamp": "2026-12-03T05:30:43.612069+00:00"
+      },
+      {
+        "event_id": "af4a5618-3626-4f88-8042-82565cf42aa5",
+        "target": "notification",
+        "status": "SUCCESS",
+        "http_status": 201,
+        "error": null,
+        "duration_ms": 37,
+        "timestamp": "2026-12-03T05:30:43.661854+00:00"
+      }
+    ]
+  }
+}

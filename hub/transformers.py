@@ -56,7 +56,31 @@ def map_finance_payload(event: dict[str, object]) -> dict[str, object]:
     }
 
 
+def map_notification_payload(event: dict[str, object]) -> dict[str, object]:
+    """Ánh xạ canonical event sang schema Notification (channel='mock', semester nằm trong content)."""
+    event_id = _require_non_empty_str(event, "event_id")
+    registration_id = _require_non_empty_str(event, "registration_id")
+    payload = event.get("payload")
+    if not isinstance(payload, dict):
+        raise ValueError("Thiếu payload sự kiện")
+
+    student_id = _require_non_empty_str(payload, "student_id")
+    student_name = _require_non_empty_str(payload, "student_name")
+    course_code = _require_non_empty_str(payload, "course_code")
+    semester = _require_non_empty_str(payload, "semester")
+    recipient = _require_non_empty_str(payload, "notification_recipient")
+
+    return {
+        "event_id": event_id,
+        "registration_id": registration_id,
+        "recipient": recipient,
+        "channel": "mock",
+        "content": f"Sinh viên {student_name} ({student_id}) đã đăng ký môn {course_code} học kỳ {semester}.",
+    }
+
+
 MAPPERS = {
     "map_lms_payload": map_lms_payload,
     "map_finance_payload": map_finance_payload,
+    "map_notification_payload": map_notification_payload,
 }

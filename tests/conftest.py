@@ -18,15 +18,22 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 
+PROFILE_OFFSETS = {
+    "p2p_3app": (1, 2, 3),
+    "hub_3app": (0, 1, 2, 3),
+    "p2p_4app": (1, 2, 3, 4),
+    "hub_4app": (0, 1, 2, 3, 4),
+}
+
 
 def pytest_addoption(parser):
     group = parser.getgroup("e2e")
-    group.addoption("--demo-profile", choices=("p2p_3app", "hub_3app", "p2p_4app"), default="p2p_3app")
+    group.addoption("--demo-profile", choices=tuple(PROFILE_OFFSETS), default="p2p_3app")
     group.addoption("--evidence-dir", default=None, help="directory for E2E request/response and runner logs")
 
 
 def _reserve_base(profile: str) -> int:
-    offsets = (0, 1, 2, 3) if profile == "hub_3app" else ((1, 2, 3, 4) if profile == "p2p_4app" else (1, 2, 3))
+    offsets = PROFILE_OFFSETS[profile]
     for base in range(18000, 59996):
         sockets = []
         try:
@@ -101,7 +108,7 @@ def demo_cluster(request, tmp_path):
                 shutil.copy2(service_log, evidence / f"{service_log.stem}.txt")
             if result.returncode:
                 pytest.fail(f"Cluster stop failed; inspect {evidence / 'stop.txt'}")
-            offsets = (0, 1, 2, 3) if profile == "hub_3app" else ((1, 2, 3, 4) if profile == "p2p_4app" else (1, 2, 3))
+            offsets = PROFILE_OFFSETS[profile]
             listening = []
             for offset in offsets:
                 with socket.socket() as sock:
