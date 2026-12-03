@@ -140,8 +140,6 @@ def main() -> int:
         parser.error("base-port must be 1024..65531")
     if not math.isfinite(args.timeout) or args.timeout <= 0:
         parser.error("timeout must be finite and positive")
-    if args.profile == "hub_4app":
-        raise SystemExit("hub_4app requires the EXTH Notification route; baseline Hub is still 3-app.")
     if meta.exists():
         raise SystemExit(f"Runner record exists at {meta}; stop this runtime first.")
     ports = [args.base_port + list(SERVICES).index(name) for name in names]

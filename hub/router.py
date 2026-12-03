@@ -29,6 +29,7 @@ REQUIRED_BASELINE_TARGETS = {"lms", "finance"}
 TARGET_ACK_RULES: dict[str, dict[str, str]] = {
     "lms": {"id_field": "enrollment_id", "status": "ENROLLED"},
     "finance": {"id_field": "invoice_id", "status": "CREATED"},
+    "notification": {"id_field": "notification_id", "status": "SIMULATED"},
 }
 
 # Bộ nhớ đệm dùng tạm khi hub/logger.py của TV3 còn ở trạng thái khung (NotImplementedError)
@@ -84,14 +85,24 @@ def _validate_routes(
     return active_routes
 
 
+def _is_notification_enabled() -> bool:
+    raw = os.getenv("ENABLE_NOTIFICATION", "0").strip().lower()
+    return raw in {"1", "true", "yes", "on"}
+
+
 def load_routes(event_type: str, routes_path: Path = ROUTES_FILE) -> list[dict[str, Any]]:
     with open(routes_path, "r", encoding="utf-8") as f:
         data = json.load(f)
     routes_by_event = data.get("routes", {})
     raw_routes = routes_by_event.get(event_type, []) if isinstance(routes_by_event, dict) else []
-    active = [r for r in raw_routes if r.get("enabled", False)]
+    notification_enabled = _is_notification_enabled()
+    active = [
+        r
+        for r in raw_routes
+        if r.get("enabled", False)
+        and (str(r.get("target", "")).strip() != "notification" or notification_enabled)
+    ]
     return _validate_routes(active, require_baseline=(event_type == "COURSE_REGISTERED"))
-
 
 def _validate_target_ack(
     target: str,

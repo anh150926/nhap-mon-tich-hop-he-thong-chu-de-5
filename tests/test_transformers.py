@@ -1,8 +1,9 @@
-"""Kiểm thử đơn vị cho mapper, router và API Integration Hub — TV2 (MAP01, HUB01).
+"""Kiểm thử đơn vị cho mapper, router và API Integration Hub — TV2 (MAP01, HUB01, EXTH).
 
-Bao phủ: ánh xạ LMS/Finance không tính học phí, validation strict (credits,
+Bao phủ: ánh xạ LMS/Finance/Notification không tính học phí, validation strict (credits,
 notification_recipient, event_type), kiểm tra ACK đích (INVALID_RESPONSE),
-xử lý lỗi từng đích (4xx/5xx, TIMEOUT, CONNECTION_ERROR) và kiểm tra route baseline.
+xử lý lỗi từng đích (4xx/5xx, TIMEOUT, CONNECTION_ERROR), kiểm tra route baseline
+và bật/tắt đích Notification theo ENABLE_NOTIFICATION.
 """
 
 import httpx
@@ -12,7 +13,11 @@ from fastapi.testclient import TestClient
 import hub.app as hub_app_module
 from hub.app import create_app
 from hub.router import load_routes, route_registration_event
-from hub.transformers import map_finance_payload, map_lms_payload
+from hub.transformers import (
+    map_finance_payload,
+    map_lms_payload,
+    map_notification_payload,
+)
 
 client = TestClient(create_app())
 
@@ -279,3 +284,59 @@ def test_hub_health_and_validation():
     res = client.post("/events/register", json=bad_event)
     assert res.status_code == 422
     assert res.json()["error"]["code"] == "VALIDATION_ERROR"
+
+
+def test_map_notification_payload():
+    res = map_notification_payload(sample_event())
+    assert res["event_id"] == "b8d781a7-1000-4000-8000-000000000001"
+    assert res["registration_id"] == "b8d781a7-2000-4000-8000-000000000001"
+    assert res["recipient"] == "sv01@demo.example"
+    assert res["channel"] == "mock"
+    assert "Sinh viên giả lập 01" in res["content"]
+    assert "SV001" in res["content"]
+    assert "THHT01" in res["content"]
+    assert "2026-1" in res["content"]
+
+
+def test_load_routes_toggles_notification_by_env(monkeypatch):
+    monkeypatch.setenv("ENABLE_NOTIFICATION", "0")
+    assert [r["target"] for r in load_routes("COURSE_REGISTERED")] == ["lms", "finance"]
+
+    monkeypatch.setenv("ENABLE_NOTIFICATION", "1")
+    assert [r["target"] for r in load_routes("COURSE_REGISTERED")] == [
+        "lms",
+        "finance",
+        "notification",
+    ]
+
+
+def test_router_4app_with_notification_returns_success(monkeypatch):
+    monkeypatch.setenv("ENABLE_NOTIFICATION", "1")
+    event = sample_event()
+
+    def mock_handler(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        if "8002" in url:
+            return httpx.Response(201, json=valid_lms_ack(event))
+        if "8003" in url:
+            return httpx.Response(201, json=valid_finance_ack(event))
+        return httpx.Response(
+            201,
+            json={
+                "notification_id": "noti-001",
+                "event_id": event["event_id"],
+                "registration_id": event["registration_id"],
+                "recipient": "sv01@demo.example",
+                "channel": "mock",
+                "content": "ok",
+                "status": "SIMULATED",
+                "created_at": "2026-12-03T09:00:00+07:00",
+            },
+        )
+
+    mock_client = httpx.Client(transport=httpx.MockTransport(mock_handler))
+    body = route_registration_event(event, http_client=mock_client)
+
+    assert body["integration_status"] == "SUCCESS"
+    assert [d["target"] for d in body["deliveries"]] == ["lms", "finance", "notification"]
+    assert [d["status"] for d in body["deliveries"]] == ["SUCCESS", "SUCCESS", "SUCCESS"]

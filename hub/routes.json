@@ -13,6 +13,12 @@
         "endpoint": "/invoices",
         "mapper": "map_finance_payload",
         "enabled": true
+      },
+      {
+        "target": "notification",
+        "endpoint": "/notify",
+        "mapper": "map_notification_payload",
+        "enabled": true
       }
     ]
   }

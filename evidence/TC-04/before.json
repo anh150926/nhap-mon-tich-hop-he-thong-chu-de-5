@@ -1,0 +1,40 @@
+{
+  "health": {
+    "hub": {
+      "status": "ok",
+      "service": "hub"
+    },
+    "academic": {
+      "status": "ok",
+      "service": "academic",
+      "arch": "HUB"
+    },
+    "lms": {
+      "status": "ok",
+      "service": "lms"
+    },
+    "finance": {
+      "status": "ok",
+      "service": "finance"
+    },
+    "notification": {
+      "status": "ok",
+      "service": "notification"
+    }
+  },
+  "academic": {
+    "items": []
+  },
+  "lms": {
+    "items": []
+  },
+  "finance": {
+    "items": []
+  },
+  "notification": {
+    "items": []
+  },
+  "hub_logs": {
+    "items": []
+  }
+}
