@@ -1,8 +1,8 @@
 # Đề cương báo cáo Chủ đề 05
 # So sánh kiến trúc Point-to-Point và Hub-and-Spoke trong EAI
 
-**Phiên bản rà soát:** TV3 / DOC01 — 30/11/2026.
-**Trạng thái:** Đề cương chi tiết — chưa phải báo cáo kết quả. Chỉ điền số liệu thực nghiệm, ảnh chụp và nhận xét sau khi có bằng chứng kiểm thử.
+**Phiên bản rà soát:** DOC01 cập nhật sau merge ngày 02/12/2026; chủ trì TV3, reviewer TV1 còn chờ xác nhận.
+**Trạng thái:** Đề cương đã đối chiếu yêu cầu/contract ngày 02/12; chưa phải báo cáo kết quả cuối. Bằng chứng hiện có ở docs/MERGE_REVIEW_20261202.md; checklist nghiệm thu đến 03/12 ở docs/NGHIEM_THU_DEN_0312.md.
 
 > [!IMPORTANT]
 > **Quy tắc bất biến:** Không ghi trạng thái/ảnh/đường dẫn dự kiến như kết quả đã kiểm chứng.
@@ -22,7 +22,7 @@ Hệ thống đăng ký học phần trong một trường đại học giả l�
 - **Academic** (cổng 8001): Hệ thống nguồn — tiếp nhận yêu cầu đăng ký, kiểm tra danh mục sinh viên/học phần/học kỳ, tạo định danh duy nhất (`event_id`, `registration_id`) và điều phối tích hợp theo kiến trúc được chọn.
 - **LMS** (cổng 8002): Hệ thống Quản lý Học tập — ghi danh sinh viên vào lớp học.
 - **Finance** (cổng 8003): Hệ thống Tài chính — tính và lưu hóa đơn học phí theo đơn giá riêng của Finance.
-- **Notification** (cổng 8004): Hệ thống thông báo giả lập — gửi xác nhận mock qua kênh `mock`, **bước mở rộng tùy chọn** (`ENABLE_NOTIFICATION=1`).
+- **Notification** (cổng 8004): Hệ thống thông báo giả lập — gửi xác nhận mock qua kênh `mock`, **phần mở rộng bắt buộc theo đề** (`ENABLE_NOTIFICATION=1`); cờ 0 chỉ dùng cho baseline ba app.
 - **Hub** (cổng 8000): Trung tâm điều phối trong kiến trúc Hub-and-Spoke — nhận sự kiện từ Academic, thực hiện mapping và routing đến các đích.
 
 ### 1.2 Mục tiêu so sánh
@@ -32,7 +32,7 @@ Hệ thống đăng ký học phần trong một trường đại học giả l�
 | 1 | Số quan hệ tích hợp (3-app / 4-app) | 2 / 3 | 3 / 4 |
 | 2 | Coupling | Chặt: Academic biết địa chỉ từng đích | Lỏng: Academic chỉ biết Hub |
 | 3 | Phạm vi sửa khi thêm Notification | Sửa Academic + thêm Notification | Chỉ sửa Hub router + thêm Notification |
-| 4 | Điểm đơn lỗi (SPOF) | Không có Hub → không có SPOF Hub | Hub là SPOF: dừng Hub → tất cả đích không nhận tin |
+| 4 | Điểm đơn lỗi (SPOF) | Không có Hub → không có SPOF Hub | Hub đơn lẻ là SPOF: dừng Hub → đích không nhận sự kiện mới qua Hub, ứng dụng đích vẫn có thể hoạt động |
 | 5 | Tập trung mapping/logging | Phân tán trong Academic | Tập trung tại Hub |
 
 *(Điền số liệu thực tế TC-01–04 sau khi chạy; bảng trên là kỳ vọng thiết kế.)*
@@ -59,7 +59,7 @@ Hệ thống đăng ký học phần trong một trường đại học giả l�
 ### 2.2 Kiến trúc Point-to-Point (P2P)
 
 - Mỗi ứng dụng gọi trực tiếp đến từng ứng dụng đích; không có trung gian.
-- Số kênh tích hợp theo công thức đủ cặp: N×(N−1)/2 *(cho mô hình hai chiều tổng quát)*.
+- Số kênh tích hợp theo công thức đủ cặp: N×(N−1)/2 cặp vô hướng *(mô hình đủ mọi cặp; nếu đếm hai hướng riêng là N×(N−1))*.
 - **Trong demo này (một nguồn — Academic):** N−1 kênh (Academic gọi đến N−1 đích). Không áp dụng công thức đủ cặp vì không phải mô hình mọi cặp gọi lẫn nhau.
 - Ưu điểm: đơn giản với ít ứng dụng, không phụ thuộc trung gian.
 - Nhược điểm: coupling chặt, khó mở rộng khi thêm đích.
@@ -84,7 +84,7 @@ Hệ thống đăng ký học phần trong một trường đại học giả l�
 
 > [!NOTE]
 > Trích nguồn tài liệu đã đọc khi viết chương này.
-> Phân biệt rõ: "bậc hai" (N²) khác "N×(N−1)/2" và khác "N−1". Demo một nguồn không có công thức đủ cặp; ghi nhận giới hạn của kết luận so với mô hình tổng quát hơn.
+> N×(N−1)/2 tăng bậc hai theo N; N−1 tăng tuyến tính. Phân biệt công thức đếm chính xác với bậc tăng trưởng. Demo một nguồn không có công thức đủ cặp; ghi nhận giới hạn của kết luận so với mô hình tổng quát hơn.
 
 ---
 
@@ -146,7 +146,7 @@ Client → POST /registrations (Academic)
 - **PARTIAL:** Ít nhất một đích thành công và có đích lỗi.
 - **FAILED:** Tất cả đích lỗi hoặc không kết nối được Hub (HUB mode).
 - **Idempotency:** Cùng `event_id` + cùng payload → 200 + bản ghi cũ. Cùng `event_id` + payload khác → 409 EVENT_CONFLICT.
-- **Timeout:** 2 s mỗi lời gọi đích; Academic chờ Hub tối đa 8 s (đủ cho 3–4 đích gọi tuần tự × 2 s).
+- **Timeout:** 2 s mỗi lời gọi đích; Academic chờ Hub tối đa 8 s (tối đa 3 đích × 2 s, cộng dự phòng; không đếm Hub là đích nghiệp vụ thứ tư).
 - **Không tự retry/replay/rollback** trong phạm vi demo.
 
 ---
@@ -174,9 +174,9 @@ Client ──POST /registrations──► Academic (8001)
 
 - **Thay đổi khi thêm Notification (`ENABLE_NOTIFICATION=1`):**
   - Sửa `p2p_client.py` trong Academic: thêm lời gọi Notification.
-  - Thêm URL Notification vào config.
+  - Dùng URL/cờ Notification đã có từ baseline; thêm mapping và lời gọi trong p2p_client.py, bỏ chặn bốn app tại app.py.
   - **LMS/Finance không đổi code.**
-- **Phạm vi thay đổi:** 1–2 file trong Academic, 1 service mới (Notification).
+- **Diff thực nghiệm EXTP:** Hai tệp backend Academic đổi; config/schema/event và service đích đã có từ baseline giữ nguyên. Xem docs/P2P_VS_HUB_CHANGE_DIFF.md.
 - **Số quan hệ:** 3 (+Academic→Notification).
 
 ### 4.3 Kiến trúc Hub-and-Spoke — Baseline 3 app
@@ -198,7 +198,7 @@ Client ──POST /registrations──► Academic (8001)
 - **Coupling:** Academic chỉ biết Hub URL.
 - **Số quan hệ:** 3 (Academic→Hub, Hub→LMS, Hub→Finance).
 
-### 4.4 Kiến trúc Hub — Mở rộng 4 app (thêm Notification)
+### 4.4 Kiến trúc Hub — Mở rộng 4 app (thiết kế EXTH còn chờ triển khai)
 
 - **Thay đổi khi thêm Notification (`ENABLE_NOTIFICATION=1`):**
   - Sửa Hub router: thêm route Notification.
@@ -372,9 +372,9 @@ Nhóm đã tự kiểm tra bằng cách: *(điền cách nhóm đã làm, ví d�
 | # | Sản phẩm | File/Thư mục | Trạng thái |
 |---|---|---|---|
 | 1 | Báo cáo | `report/BAO_CAO_CHU_DE_5.md` → PDF | Chưa hoàn thiện |
-| 2 | Source code + seed data | `services/`, `hub/`, `data/seed_data.json` | Đang triển khai |
+| 2 | Source code + seed data | `services/`, `hub/`, `data/seed_data.json` | Hai baseline và P2P mở rộng đã kiểm tra; Hub mở rộng còn chờ |
 | 3 | Hướng dẫn cài đặt/chạy lại | `README.md` + `docs/HUONG_DAN_BAT_DAU.md` | Đang soạn |
-| 4 | Bằng chứng kiểm thử | `evidence/TC-01/` đến `TC-10/` | Chưa chạy |
+| 4 | Bằng chứng kiểm thử | `evidence/TC-01/` đến `TC-10/` | TC-01/02/03/06/08/09 đã có bằng chứng theo phạm vi; TC-04/05/07/10 còn chờ |
 
 ### Phụ lục B — Checklist trước nộp cuối
 

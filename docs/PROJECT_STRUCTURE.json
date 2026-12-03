@@ -1460,6 +1460,15 @@
         "E2E00"
       ],
       "kind": "integration update 02/12; see merge review"
+    },
+    {
+      "path": "docs/NGHIEM_THU_DEN_0312.md",
+      "owner": "ALL",
+      "tasks": [
+        "M03",
+        "DOC01"
+      ],
+      "kind": "checklist acceptance; pending member confirmation"
     }
   ]
 }

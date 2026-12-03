@@ -34,7 +34,11 @@ Phạm vi được yêu cầu: phân tích các nhánh còn thiếu, sửa lỗi
 - Newman: **50/50 request/assertion đạt**: Hub baseline 12/12, P2P baseline 20/20, EXTP 10/10, FAILP 8/8. [run.json](../evidence/merge_review_20261202/newman/run.json); JSON/TXT riêng từng folder giữ response/assertion, hash nguồn và trạng thái dọn cụm.
 - Môi trường thực tế: Windows, Python 3.12.6; [phiên bản dependencies](../evidence/merge_review_20261202/environment.json). Không đổi requirements theo phỏng đoán hoặc nhận là cài sạch ba máy.
 
-## 4. Phần còn lại của bài tập lớn
+## 4. Hồ sơ chốt đến 03/12
+
+[Checklist nghiệm thu](NGHIEM_THU_DEN_0312.md) cập nhật DOC01, baseline Hub 78716ca và đồng bộ tiến độ; xác nhận của thành viên vẫn còn chờ. Không đổi kết quả test/code của lần merge.
+
+## 5. Phần còn lại của bài tập lớn
 
 EXTH (Hub thêm Notification), FAILH/TC-04/05/07 chính thức, CMP01, ENV01/GUIDE01/cài sạch TC-10, ghép báo cáo cuối và nộp bài vẫn cần thực hiện/duyệt theo kế hoạch. Các thay đổi này hoàn tất việc ghép các nhánh hiện có; không tự mở rộng phạm vi thành nghiệm thu các đầu việc chưa có code/evidence.
 

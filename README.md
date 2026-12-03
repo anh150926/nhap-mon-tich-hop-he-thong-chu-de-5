@@ -8,6 +8,8 @@ Nhóm 3 người xây dựng mô hình đăng ký học phần với Academic, L
 
 **Lịch sử bàn giao 01/12/2026:** TV1 có baseline P2P ba app đóng băng trước, bản mở rộng Notification EXTP và ca Finance lỗi FAILP đã chạy kỹ thuật. Suite hiện tại 162 test đạt; Newman EXTP 10/10, FAILP 8/8. [Gói làm sớm](docs/TV1_LAM_SOM_20261201.md) ghi nguồn/diff/evidence và phần còn chờ reviewer. Hub extension, RUN01/E2E00/DUP01/CMP01 và các mốc chung chưa tự nghiệm thu. REP01 đã bổ sung hình và nội dung; PACK01 mới chuẩn bị công cụ/bản nháp, chưa nộp.
 
+**Hồ sơ đến hết 03/12:** [Checklist 22 việc, baseline và phần cần nhóm xác nhận](docs/NGHIEM_THU_DEN_0312.md). Kế hoạch được cập nhật theo bằng chứng 02/12; chưa tự ký nghiệm thu hoặc điền ngày hoàn thành.
+
 **Bắt đầu tại:** [bản đồ cấu trúc](docs/CAU_TRUC_DU_AN.md) và [hướng dẫn TV1/TV2/TV3](docs/HUONG_DAN_BAT_DAU.md).
 
 **Ghép nối sau rà soát 01/12:** dùng [hướng dẫn chung](docs/HUONG_DAN_GHEP_NOI.md). Bốn lỗi Hub/LMS cũ đã sửa; [review TV1 mới](docs/REVIEW_TV1_MOC_0312.md) tách lỗi runner/reset/replay Finance còn tồn tại khỏi baseline P2P đã chạy đạt. Không dùng tổng số test để tự xác nhận các file E2E/DUP còn khung.
