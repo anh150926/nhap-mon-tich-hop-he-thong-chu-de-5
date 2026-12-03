@@ -5,15 +5,15 @@
 - `app.py`: FastAPI trên cổng `8000` (`POST /events/register`, `GET /logs`, `GET /health`), kiểm tra schema canonical nghiêm ngặt (`credits` nguyên dương, từ chối `bool`/chuỗi/số thực; bắt buộc `notification_recipient` không rỗng ngay từ baseline; trả `422 VALIDATION_ERROR` trước khi gọi đích).
 - `router.py` & `routes.json`: nạp cấu hình route baseline bắt buộc (`lms`, `finance`), gửi tuần tự từng đích, kiểm tra ACK HTTP 2xx theo contract (sai trả `FAILED` / `INVALID_RESPONSE` và giữ `http_status` thật), không dừng các đích còn lại khi một đích lỗi.
 - `transformers.py`: ánh xạ sự kiện canonical sang schema LMS và Finance; không đặt công thức học phí hay truy cập chéo DB vào Hub.
-- `logger.py`: do TV3 cài đặt theo interface `record_delivery(...)` và `list_deliveries(event_id=None)` (DB riêng qua `HUB_LOG_DB_PATH`). Khi `logger.py` chưa triển khai, Hub dùng fallback bộ nhớ tạm để phát triển (không dùng thay nghiệm thu `LOG01`).
+- `logger.py`: do TV3 cài đặt theo interface `record_delivery(...)` và `list_deliveries(event_id=None)` (DB riêng qua `HUB_LOG_DB_PATH`). LOG01 đã có SQLite bền vững và test; fallback bộ nhớ trong router chỉ phục vụ tình huống logger lỗi/không dùng được, không thay bằng chứng log SQLite.
 
-Baseline chỉ có LMS và Finance; chưa thêm route/mapper Notification trước khi lưu baseline thật ở `E2EH`. Contract chính nằm ở [API_CONTRACT.md](../docs/API_CONTRACT.md).
+Baseline E2EH đã lưu và kiểm chứng. Baseline giữ hai đích LMS/Finance. Khi ENABLE_NOTIFICATION=1, Hub thêm route/mapper Notification; EXTH đã ghép qua PR #22 và kiểm chứng TC-04 cùng smoke hub_4app ngày 03/12. Contract chính nằm ở [API_CONTRACT.md](../docs/API_CONTRACT.md).
 
 ## Biến môi trường
 - `LMS_BASE_URL` / `LMS_URL` (mặc định `http://127.0.0.1:8002`)
 - `FINANCE_BASE_URL` / `FINANCE_URL` (mặc định `http://127.0.0.1:8003`)
 - `HUB_TARGET_TIMEOUT` / `TARGET_TIMEOUT_SECONDS` (mặc định `2.0` giây/đích)
-- `HUB_LOG_DB_PATH` (mặc định `runtime/<profile>/hub_logs.db` khi `LOG01` được cài đặt)
+- `HUB_LOG_DB_PATH` (ưu tiên biến này, rồi `DEMO_DATA_DIR`/`RUNTIME_DIR`; mặc định khi chưa nạp profile là `runtime/default/hub_logs.db`)
 
 ## Lệnh chạy và kiểm thử
 ```powershell

@@ -1,5 +1,9 @@
 # Bàn giao việc cần bổ sung cho TV3
 
+> Cập nhật đồng bộ 03/12: [PR #22](https://github.com/anh150926/nhap-mon-tich-hop-he-thong-chu-de-5/pull/22) đã đưa EXTH/Notification qua Hub vào develop. TV1 review kỹ thuật đạt: 184 test trên nhánh, smoke Hub4 1/1 và 232 test trên bản ghép với phần TV1. Các đoạn có ngày/lượt chạy trước bên dưới được giữ làm lịch sử; EXTH không còn là đầu vào thiếu. CMP01, FAILH, báo cáo cuối và kiểm tra toàn nhóm vẫn cần hoàn thiện. [Bằng chứng](../evidence/github_sync_20261203/run.json).
+
+> **Hồ sơ lịch sử 01/12.** Trạng thái hiện hành ở [hướng dẫn hiện tại](HUONG_DAN_BAT_DAU.md) và [quyết định chốt](CHOT_KY_THUAT_TV1.md). Finding, số test, nhánh và yêu cầu review cũ bên dưới chỉ mô tả thời điểm ghi nhận; không dùng lại làm việc đang chờ. Các nhiệm vụ chưa hoàn thành tiếp tục theo kế hoạch.
+
 **Cập nhật sau bàn giao:** xem [review TV1 mới](REVIEW_TV1_MOC_0312.md). Nội dung bên dưới giữ lịch sử yêu cầu đầu tiên: bốn lỗi Hub/LMS đã sửa; Finance/Notification/logger và runner ban đầu đã có. Các điểm RUN01/E2E00/DUP01/DOC01 còn thiếu được ghi trong review mới, không suy từ checkbox cũ.
 
 Rà soát ngày 01/12/2026. TV3 đã có seed/test_cases và bản thảo ma trận/đề cương, Postman environment/khung collection. Các mục sau hoàn thiện đúng FIN01/NOT01/LOG01/RUN01/E2E00/DUP01/CMP01/GUIDE01/REP03/FINAL01 đã phân công, không tạo thêm module ngoài đề.

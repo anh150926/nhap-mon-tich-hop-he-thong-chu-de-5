@@ -57,14 +57,14 @@ Trong chế độ Hub-and-Spoke (`ARCH=HUB`, `ENABLE_NOTIFICATION=0`), **Integra
 
 ## 4.4. Kiến trúc Hub — Mở rộng 4 app (thêm Notification)
 
-**Thiết kế EXTH còn chờ triển khai/kiểm thử; các nhánh ghép ngày 02/12 chỉ có Hub baseline.** Sau khi đóng băng baseline 3 ứng dụng (`evidence/baseline_3app/hub/`), dự kiến mở rộng sang 4 ứng dụng bằng cách tích hợp dịch vụ **Notification** (`8004`, `POST /notify`) với `ENABLE_NOTIFICATION=1` (`EXTH`):
+**EXTH đã triển khai và ghép qua PR #22 ngày 03/12; TC-04 và smoke Hub4 đã đạt.** Baseline Hub trước mở rộng được giữ tại `evidence/baseline_3app/hub/` (78716ca). Bản mở rộng ae987f5 tích hợp sang 4 ứng dụng bằng cách tích hợp dịch vụ **Notification** (`8004`, `POST /notify`) với `ENABLE_NOTIFICATION=1` (`EXTH`):
 
 - **Thay đổi tập trung tại `Integration Hub`:**
   - Bổ sung route `notification` trong `hub/routes.json`.
   - Thêm hàm ánh xạ payload Notification trong `hub/transformers.py` (sử dụng trường `notification_recipient` đã có sẵn trong sự kiện chuẩn ngay từ baseline).
   - Bổ sung quy tắc kiểm tra ACK cho `notification` trong `hub/router.py`.
 - **Ứng dụng cũ không đổi:** **`Academic` không sửa một dòng mã nguồn nào**; `LMS` và `Finance` cũng giữ nguyên.
-- **Phạm vi thay đổi dự kiến:** Sửa 2–3 tệp trong `hub/` và thêm mới `services/notification/`.
+- **Phạm vi thay đổi backend thực tế:** Sửa ba tệp `hub/router.py`, `hub/routes.json`, `hub/transformers.py`; dùng lại dịch vụ Notification/NOT01 đã có, không sửa code Academic/LMS/Finance/Notification. Runner, fixture và test cũng được bổ sung, được đếm riêng khỏi backend. [Diff và review](../../docs/P2P_VS_HUB_CHANGE_DIFF.md).
 - **Số quan hệ tích hợp (4 app):** **4** quan hệ (`Academic → Hub`, `Hub → LMS`, `Hub → Finance`, `Hub → Notification`).
 
 ---
@@ -89,9 +89,9 @@ Danh sách 4 biểu đồ tuần tự cần đưa vào mục này:
 | **LMS** | Không đổi | Không đổi |
 | **Finance** | Không đổi | Không đổi |
 | **Integration Hub** | Không có trong kiến trúc | Cần sửa (thêm route, mapper, kiểm tra ACK) |
-| **Notification (mới)** | Thêm mới | Thêm mới |
+| **Notification trong luồng mở rộng** | Dùng lại dịch vụ NOT01 đã có | Dùng lại dịch vụ NOT01 đã có |
 
-*(Bảng trên thể hiện phạm vi thay đổi theo thiết kế; số tệp và số dòng thay đổi thực tế sẽ được xác nhận từ `docs/P2P_VS_HUB_CHANGE_DIFF.md` sau khi chạy `TC-03` và `TC-04`.)*
+Bảng được đối chiếu theo patch EXTP và EXTH tại [bảng thay đổi thực tế](../../docs/P2P_VS_HUB_CHANGE_DIFF.md). Đếm quan hệ không thay cho CMP01 đối soát dữ liệu bốn cấu hình; phần đó vẫn chờ TV3.
 
 ---
 

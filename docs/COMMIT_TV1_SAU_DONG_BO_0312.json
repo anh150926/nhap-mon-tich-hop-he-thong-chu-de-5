@@ -1,0 +1,100 @@
+{
+  "snapshot_date": "2026-12-03",
+  "local_head": "bccd04e328399af95f0d599f27ec1c9ca892679d",
+  "remote_develop": "a690e7ea7e1d56b6ae6518308791feb63704017b",
+  "initial_branch": "develop",
+  "first_existing_commit_branch": "docs/tv1-chot-baseline-m03",
+  "stash_variable": "tv1Wip",
+  "workflow": "Six topic PRs into develop, merged in order with merge commits. Initial existing M03 history, then one commit per remaining branch. Apply stash once.",
+  "groups": [
+    {
+      "id": "code",
+      "branch": "fix/tv1-kiem-chung-va-dong-goi",
+      "message": "fix(pack01): kiểm chứng Hub4 và đối chiếu đầy đủ bằng chứng trong gói",
+      "add": [
+        "-A",
+        "--",
+        "tools/delivery_contract.py",
+        "tools/verify_tv1_delivery.py",
+        "tools/verify_package.py",
+        "tools/package_submission.py",
+        "tests/test_tv1_delivery.py",
+        "tests/test_verify_package.py",
+        "tests/test_package_submission.py",
+        "tests/p2p_support.py",
+        "tests/test_e2e_hub_exth.py"
+      ],
+      "expected_changed_files": 9
+    },
+    {
+      "id": "plan",
+      "branch": "docs/tv1-cap-nhat-ke-hoach-tien-do",
+      "message": "refactor(plan): đồng bộ tiến độ và theo dõi nhiệm vụ sau tích hợp",
+      "add": [
+        "-A",
+        "--",
+        "plan",
+        "scripts/analyze_plan.py"
+      ],
+      "expected_changed_files": 6
+    },
+    {
+      "id": "documentation",
+      "branch": "docs/tv1-cap-nhat-bao-cao-huong-dan",
+      "message": "docs(tv1): thống nhất contract, báo cáo và hướng dẫn bàn giao",
+      "add": [
+        "-A",
+        "--",
+        "README.md",
+        "docs",
+        "report",
+        "common/README.md",
+        "hub/README.md",
+        "runtime/README.md",
+        "services/academic/README.md",
+        "services/finance/README.md",
+        "services/notification/README.md",
+        "scripts/README.md",
+        "tests/README.md",
+        ":(exclude,glob)**/.gitkeep"
+      ],
+      "expected_changed_files": 50
+    },
+    {
+      "id": "evidence",
+      "branch": "test/tv1-bang-chung-kiem-thu",
+      "message": "test(tv1): lưu bằng chứng rà soát, Hub4 và kiểm tra gói giải nén",
+      "add": [
+        "-A",
+        "--",
+        "evidence",
+        ":(exclude,glob)**/.gitkeep"
+      ],
+      "expected_changed_files": 523
+    },
+    {
+      "id": "cleanup",
+      "branch": "chore/don-tep-giu-cho",
+      "message": "chore: xóa các tệp giữ chỗ trong thư mục đã có nội dung",
+      "add": [
+        "-u",
+        "--",
+        "common/.gitkeep",
+        "data/.gitkeep",
+        "docs/diagrams/.gitkeep",
+        "evidence/.gitkeep",
+        "hub/.gitkeep",
+        "postman/.gitkeep",
+        "report/.gitkeep",
+        "scripts/.gitkeep",
+        "services/academic/.gitkeep",
+        "services/finance/.gitkeep",
+        "services/lms/.gitkeep",
+        "services/notification/.gitkeep",
+        "tests/.gitkeep"
+      ],
+      "expected_changed_files": 13
+    }
+  ],
+  "topic_branches": 6
+}

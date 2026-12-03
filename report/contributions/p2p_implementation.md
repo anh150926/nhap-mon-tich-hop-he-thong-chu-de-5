@@ -1,8 +1,14 @@
 # TV1 — triển khai P2P để ghép chương 4
 
-**Kết quả rà soát mới nhất:** 162 test đạt; Newman baseline 20/20, EXTP 10/10, FAILP 8/8. Các số liệu/gói trước được giữ làm lịch sử; xem [biên bản rà soát](../../docs/RA_SOAT_TV1_20261201.md) để biết nguồn kiểm chứng mới.
+> Lượt rà soát công cụ mới: 193 test/sáu ca HTTP thật đạt; xem [biên bản](../../docs/RA_SOAT_BO_SUNG_TV1_20261202.md). Số 180/162 trước đó thuộc các lượt lịch sử, không sửa bằng chứng cũ.
 
-Nguồn nền 506876d + thay đổi TV1 chưa commit. Baseline ba app được đóng băng trước EXTP; source snapshot/hash, thời điểm, môi trường và kết quả ở [baseline trước](../../evidence/baseline_3app/p2p/20261201_tv1/run.json) và [bản mở rộng](../../evidence/tv1_final_review/20261201/extension/run.json). Reviewer chưa xác nhận; không suy kết quả Hub từ P2P.
+> Phần TV1 đã chốt kỹ thuật ngày 02/12; không cần ký hình thức. Hub4/EXTH đã có bằng chứng riêng sau PR #22; so sánh/CMP01 cuối vẫn chờ TV3 hoàn thiện. Xem [quyết định](../../docs/CHOT_KY_THUAT_TV1.md).
+
+**Bàn giao TV1 đến 06/12, cập nhật thực tế 02/12/2026.** Code nền hiện tại đã merge; hồ sơ M03 đã được người dùng commit ở 6c90967. Nội dung gói TV1 mới để chưa commit/push.
+
+Hai baseline và P2P mở rộng đã kiểm tra. Suite merge 180 test/50 Newman đạt; lượt venv mới 180 test và sáu ca HTTP đạt. [Lượt sạch](../../evidence/tv1_until_0612_20261202/clean_run/run.json). Gói 162 test ngày 01/12 giữ làm lịch sử; không thay số liệu của lượt cũ thành số mới.
+
+Nguồn P2P trước EXTP giữ [snapshot gốc](../../evidence/baseline_3app/p2p/20261201_tv1/run.json). Hub trước EXTH ở [78716ca](../../evidence/baseline_3app/hub/20261202_merged/baseline.json). TV2 ghép chương 4 từ phần P2P này; CMP01 còn chờ; EXTH đã ghép qua PR #22, không suy diff Hub từ P2P.
 
 ## Trình tự và quyền dữ liệu
 
@@ -37,7 +43,7 @@ SUCCESS của đăng ký mới → 201; PARTIAL → 200; tất cả đích lỗi
 | TC-03 | Ba deliveries SUCCESS, thông báo đúng người/ID/content, SIMULATED | [Case](../../evidence/tv1_final_review/20261201/extension/TC-03/case.json) |
 | TC-06 | Finance dừng → PARTIAL; LMS/Notification thành công; khôi phục không tự tạo hóa đơn | [Case](../../evidence/tv1_final_review/20261201/extension/TC-06/case.json) |
 
-Suite sau mở rộng có 162 test đạt; Newman EXTP 10/10 và FAILP 8/8. Các con số này là kiểm tra kỹ thuật và có source snapshot; không thay review hay cài sạch ba máy. Helper test P2P có process/port/DB riêng, chưa nghiệm thu runner chung TV3.
+Newman của bản merge: baseline P2P 20/20, EXTP 10/10, FAILP 8/8; Hub baseline 12/12. Runner chung đã kiểm tra start/stop/reset. Lượt venv mới kiểm tra lại TC-06 và các baseline ở [evidence/tv1_until_0612_20261202](../../evidence/tv1_until_0612_20261202/clean_run/run.json), không thay xác nhận reviewer hay ba máy của M05.
 
 ## Sơ đồ và phạm vi thay đổi
 

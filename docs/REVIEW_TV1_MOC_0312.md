@@ -1,5 +1,7 @@
 # Review kỹ thuật TV1 — chuẩn bị mốc 03/12/2026
 
+> **Hồ sơ lịch sử 01/12.** Trạng thái hiện hành ở [hướng dẫn hiện tại](HUONG_DAN_BAT_DAU.md) và [quyết định chốt](CHOT_KY_THUAT_TV1.md). Finding, số test, nhánh và yêu cầu review cũ bên dưới chỉ mô tả thời điểm ghi nhận; không dùng lại làm việc đang chờ. Các nhiệm vụ chưa hoàn thành tiếp tục theo kế hoạch.
+
 > Ghi chép giai đoạn trước. Bản ghép/sửa lỗi ngày 02/12 tại [MERGE_REVIEW_20261202.md](MERGE_REVIEW_20261202.md) cập nhật Finance, runner, E2E00, Hub baseline và DUP01; không coi các finding/trạng thái cũ bên dưới là kết quả hiện tại.
 
 Rà soát nguồn nền develop `506876d`, cập nhật 01/12/2026. Đây là review bằng source/test/evidence; nhóm trưởng và reviewer từng việc xác nhận trước khi chuyển Hoàn thành. Giờ/phân công không thay đổi.
