@@ -45,7 +45,7 @@ flowchart LR
 
 ## Ghi chú kiến trúc
 
-Nét đứt Notification là thiết kế EXTH chưa triển khai; bật cờ đơn lẻ chưa tạo route. Hai ID được giữ trong mọi payload đích; semester được dùng để tạo content, không gửi trường semester tới /notify.
+Hình này giữ snapshot thiết kế trước EXTH, nên Notification dùng nét đứt. Từ PR #22 ngày 03/12, code đã có route/mapper/ACK Notification và TC-04/Hub4 đạt; ảnh SVG/PNG đi cùng vẫn mô tả snapshot cũ. Hai ID được giữ trong mọi payload đích; semester được dùng để tạo content, không gửi trường semester tới /notify.
 * **Tách rời phụ thuộc (Decoupling):** `Academic` chỉ biết `HUB_URL` (`:8000`), không chứa URL hay mã ánh xạ của `LMS`, `Finance`, `Notification`.
 * **Sở hữu dữ liệu riêng:** Mỗi dịch vụ dùng tệp SQLite độc lập trong `runtime/hub_3app/` hoặc `runtime/hub_4app/`; không truy cập chéo DB.
 * **Mở rộng 4 ứng dụng (nét đứt):** Khi bật `Notification`, chỉ bổ sung cấu hình/mapper ở `Integration Hub`, giữ nguyên mã nguồn `Academic`.

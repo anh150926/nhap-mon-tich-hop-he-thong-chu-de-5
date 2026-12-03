@@ -1,5 +1,9 @@
 # Ghép nhánh và sửa lỗi develop — 02/12/2026
 
+> Cập nhật đồng bộ 03/12: [PR #22](https://github.com/anh150926/nhap-mon-tich-hop-he-thong-chu-de-5/pull/22) đã đưa EXTH/Notification qua Hub vào develop. TV1 review kỹ thuật đạt: 184 test trên nhánh, smoke Hub4 1/1 và 232 test trên bản ghép với phần TV1. Các đoạn có ngày/lượt chạy trước bên dưới được giữ làm lịch sử; EXTH không còn là đầu vào thiếu. CMP01, FAILH, báo cáo cuối và kiểm tra toàn nhóm vẫn cần hoàn thiện. [Bằng chứng](../evidence/github_sync_20261203/run.json).
+
+> Cập nhật chốt kỹ thuật theo chỉ đạo người dùng: [CHOT_KY_THUAT_TV1.md](CHOT_KY_THUAT_TV1.md). Các xác nhận hành chính/chữ ký không còn là cổng chặn; các phần thiếu code/bằng chứng như EXTH/CMP01 vẫn chưa được ghi đạt.
+
 Phạm vi được yêu cầu: phân tích các nhánh còn thiếu, sửa lỗi/xung đột, ghép vào develop trên GitHub và cập nhật checkout local. Nền bắt đầu là `4903930`. Không thay lịch, công sức, phân công hoặc tự ký reviewer trong Implementation Plan; kết quả kỹ thuật dưới đây không thay nghiệm thu toàn bộ bài tập lớn.
 
 ## 1. Phân tích từng nhánh

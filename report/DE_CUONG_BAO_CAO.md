@@ -198,7 +198,7 @@ Client ──POST /registrations──► Academic (8001)
 - **Coupling:** Academic chỉ biết Hub URL.
 - **Số quan hệ:** 3 (Academic→Hub, Hub→LMS, Hub→Finance).
 
-### 4.4 Kiến trúc Hub — Mở rộng 4 app (thiết kế EXTH còn chờ triển khai)
+### 4.4 Kiến trúc Hub — Mở rộng 4 app (EXTH đã ghép, cần ghép nội dung vào chương 4)
 
 - **Thay đổi khi thêm Notification (`ENABLE_NOTIFICATION=1`):**
   - Sửa Hub router: thêm route Notification.
@@ -372,7 +372,7 @@ Nhóm đã tự kiểm tra bằng cách: *(điền cách nhóm đã làm, ví d�
 | # | Sản phẩm | File/Thư mục | Trạng thái |
 |---|---|---|---|
 | 1 | Báo cáo | `report/BAO_CAO_CHU_DE_5.md` → PDF | Chưa hoàn thiện |
-| 2 | Source code + seed data | `services/`, `hub/`, `data/seed_data.json` | Hai baseline và P2P mở rộng đã kiểm tra; Hub mở rộng còn chờ |
+| 2 | Source code + seed data | `services/`, `hub/`, `data/seed_data.json` | Hai baseline, P2P mở rộng và Hub mở rộng đã kiểm tra; đối soát/báo cáo cuối còn chờ |
 | 3 | Hướng dẫn cài đặt/chạy lại | `README.md` + `docs/HUONG_DAN_BAT_DAU.md` | Đang soạn |
 | 4 | Bằng chứng kiểm thử | `evidence/TC-01/` đến `TC-10/` | TC-01/02/03/06/08/09 đã có bằng chứng theo phạm vi; TC-04/05/07/10 còn chờ |
 

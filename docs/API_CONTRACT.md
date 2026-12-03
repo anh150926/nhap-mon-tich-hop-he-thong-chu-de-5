@@ -1,6 +1,8 @@
-# API contract — dự thảo để nhóm chốt ở API01
+# API contract — phiên bản kỹ thuật 01, chốt ngày 02/12/2026
 
-Ngày soạn: 29/11/2026. Đây là thiết kế dự kiến, chưa xác nhận service đã được triển khai. Phân công cập nhật 30/11/2026: TV1 (nhóm trưởng) chủ trì; TV3 review chính theo kế hoạch, TV2 xác nhận phía Hub/LMS ở M01. Các bên dùng xác nhận phần liên quan trước khi đổi contract; phải cập nhật các client, mapper, test và Postman tương ứng.
+Bản chốt 02/12 đã đối chiếu với code, 180 test trong venv mới và các ca HTTP thật theo ủy quyền TV1; lượt rà soát sau có 193 test và sáu ca HTTP đạt. Mô tả triển khai dưới đây được đồng bộ ngày 03/12. Không yêu cầu chữ ký hình thức theo chỉ đạo người dùng. Thay đổi contract sau phiên bản này vẫn phải cập nhật code, test, client và mapper cùng nhau. Xem [quyết định chốt](CHOT_KY_THUAT_TV1.md).
+
+Ngày soạn: 29/11/2026. Bản kỹ thuật đã chốt ngày 02/12; cập nhật mô tả triển khai ngày 03/12, không đổi schema/HTTP của phiên bản 01. Phân công cập nhật 30/11/2026: TV1 (nhóm trưởng) chủ trì; TV3 review chính theo kế hoạch, TV2 xác nhận phía Hub/LMS ở M01. Các bên dùng xác nhận phần liên quan trước khi đổi contract; phải cập nhật các client, mapper, test và Postman tương ứng.
 
 ## 1. Quy ước chung
 
@@ -24,7 +26,7 @@ Request:
 
 Academic kiểm tra SV/môn/kỳ, tra tên, số tín chỉ và người nhận trong dữ liệu giả lập. Khóa nghiệp vụ unique: `(student_id, course_code, semester)`. Sai JSON/trường/không có trong danh mục trả `422 VALIDATION_ERROR`; đăng ký trùng trả `409 REGISTRATION_EXISTS`, không gửi tích hợp lần nữa.
 
-Bản cài TV1 ngày 01/12/2026 dùng danh mục kỳ học Academic qua `ACADEMIC_SEMESTERS` (mặc định `2026-1,2026-2`), độc lập bảng đơn giá Finance; baseline cho phép mọi học phần trong danh mục ở mỗi kỳ đó. Request chỉ có ba trường nêu trên; trường thừa như credits/amount bị từ chối. Startup nhập students/courses từ seed vào DB Academic, không đọc DB của đích. Hai yêu cầu đăng ký trùng chạy đồng thời cũng chỉ tạo một đăng ký và một lần dispatch. Đây là bản bàn giao chờ review, chưa tự xác nhận cả nhóm đã chốt contract.
+Bản cài TV1 dùng danh mục kỳ học Academic qua `ACADEMIC_SEMESTERS` (mặc định `2026-1,2026-2`), độc lập bảng đơn giá Finance; baseline cho phép mọi học phần trong danh mục ở mỗi kỳ đó. Request chỉ có ba trường nêu trên; trường thừa như credits/amount bị từ chối. Startup nhập students/courses từ seed vào DB Academic, không đọc DB của đích. Hai yêu cầu đăng ký trùng chạy đồng thời cũng chỉ tạo một đăng ký và một lần dispatch. Quy tắc đã có test và được chốt kỹ thuật trong API01/ACA01.
 
 Sau khi hợp lệ, lưu đăng ký với hai UUID và trạng thái PENDING rồi gửi theo kiến trúc được chọn. Kết quả lưu vào `integration_status`; các trạng thái cuối vẫn giữ bản đăng ký để quan sát lỗi một phần.
 
@@ -148,22 +150,22 @@ Lỗi validation/conflict có dạng `{"error":{"code":"...","message":"..."}}`;
 
 Khi Finance dừng, đăng ký Academic, ghi danh LMS và Notification có thể đã tồn tại; trạng thái PARTIAL phản ánh đúng điều đó. Khi Hub dừng, yêu cầu Academic vẫn có thể được lưu ở FAILED, đích không nhận tin mới. Tắt/bật lại dịch vụ không tự tạo hóa đơn/thông báo còn thiếu. Việc gửi lại là thao tác kiểm thử có kiểm soát với cùng sự kiện; không có endpoint phục hồi tự động trong phạm vi tối thiểu.
 
-Các quyết định này cần được ba thành viên review ở API01 trước khi triển khai; nếu thay đổi, sửa kế hoạch và ma trận test tương ứng.
+API01 đã Hoàn thành theo quyết định chốt kỹ thuật. Nếu đổi quy tắc, cập nhật code, test, client/mapper và tài liệu tương ứng; không ghi thêm yêu cầu ký xác nhận hình thức.
 
-## 8. Bàn giao triển khai TV1 ngày 01/12/2026
+## 8. Trạng thái triển khai hiện hành
 
-Lõi Academic và hai client baseline đã cài theo các schema trên; xem [bàn giao TV1](BAN_GIAO_TV1_20261201.md). Cấu hình đọc biến môi trường, không tự nạp `.env`. `*_BASE_URL` là alias tương thích TV2 cho `*_URL`; `RUNTIME_DIR` là alias thư mục dữ liệu, `DEMO_DATA_DIR` ưu tiên nếu cùng đặt. `TARGET_TIMEOUT_SECONDS` dùng cho P2P; Hub TV2 dùng `HUB_TARGET_TIMEOUT`, mặc định đều 2 giây. Khi đổi, đặt cùng giá trị để so sánh công bằng; `HUB_TIMEOUT_SECONDS` phải đủ ba lần timeout lớn hơn cộng 1 giây dự phòng.
+Academic/config/client, LMS, Finance, Notification, Hub/logger và runner/fixture đã có code/test; P2P 3-app, Hub 3-app và P2P 4-app đã có bằng chứng HTTP thật. E2EP/E2EH, LOG01, EXTP/FAILP và các sản phẩm đã chốt không còn chờ triển khai baseline.
 
-Chưa triển khai Notification trước baseline E2EP/E2EH. Academic ở ARCH=HUB không import P2P hoặc đọc URL của đích; client không hard-code tên/số lượng target hay phụ thuộc cờ Notification phía Academic. Hub sở hữu route; số đích nghiệp vụ bắt buộc cần kiểm tra ở Hub/E2E. Khi response Hub không khớp ID, deliveries rỗng/lặp target hoặc trạng thái không khớp deliveries, Academic lưu FAILED và trả 502 với một delivery target=hub. Đây là lỗi phản hồi tầng tích hợp, không bịa các lần gửi đích. HTTP smoke hiện có Finance không chạy, Hub không chạy và log fallback tạm của TV2; chưa nghiệm thu baseline ba app hay LOG01.
+Academic ở ARCH=HUB chỉ biết Hub, không giữ danh sách đích. Route/mapper Hub có LMS/Finance; khi ENABLE_NOTIFICATION=1 thêm Notification với recipient/channel/content/event_id/registration_id và ACK SIMULATED. Nếu envelope Hub không khớp ID, deliveries rỗng/lặp target hoặc trạng thái sai, Academic lưu FAILED và trả 502 với một delivery target=hub; không bịa lần gửi đến đích.
 
-## 9. Chi tiết bàn giao để ghép nối
+Hub và P2P đều kiểm tra ACK HTTP 2xx: JSON object, hai ID khớp, ID bản ghi không rỗng và trạng thái nghiệp vụ đúng. `{"ok":true}` không phải ACK hợp lệ. Hub logger dùng SQLite; fallback bộ nhớ chỉ là cơ chế chẩn đoán khi logger không dùng được, không thay bằng chứng LOG01.
 
-Quy trình theo terminal/profile và các biến đã đối chiếu ở [HUONG_DAN_GHEP_NOI.md](HUONG_DAN_GHEP_NOI.md). TV1 cung cấp `common/Set-DemoProfile.ps1` để dot-source cùng profile trong từng terminal: đặt cả *_URL/*_BASE_URL, RUNTIME_DIR/DEMO_DATA_DIR và DB path riêng. Helper chỉ nạp env, không thay RUN01. TV3 cần hỗ trợ FINANCE_DB_PATH/NOTIFICATION_DB_PATH/HUB_LOG_DB_PATH khi cài các module còn khung; các tên biến này là bàn giao cấu hình cần xác nhận ở API01.
+## 9. Cấu hình và ghép nối
 
-data/examples có request LMS/Finance, ACK tạo mới và envelope Hub cho ba trạng thái. Đây là mẫu contract, không phải evidence thực nghiệm. Mỗi delivery phải có đủ target/status/http_status/error/duration_ms, kể cả error=null hoặc http_status=null. ACK HTTP 2xx cần JSON object, hai ID khớp, ID bản ghi không rỗng và trạng thái nghiệp vụ đúng; không coi {"ok":true} là ACK đủ. Hub hiện cần TV2 bổ sung validator ACK để đáp ứng cùng nguyên tắc với P2P.
+`load_settings()` đọc môi trường, không tự nạp `.env`. `*_BASE_URL` là alias của `*_URL`; `DEMO_DATA_DIR` ưu tiên hơn `RUNTIME_DIR`. Helper `common/Set-DemoProfile.ps1` đặt URL/alias và các DB path riêng trong từng terminal; helper không thay runner start/stop/reset. Xem [hướng dẫn ghép nối](HUONG_DAN_GHEP_NOI.md).
 
-Các lỗi phân biệt tại ranh giới: Academic kỳ không có trong catalog → 422/VALIDATION_ERROR trước dispatch; Finance thiếu đơn giá cho kỳ/học phần hợp lệ → lỗi đích 422/PRICE_NOT_FOUND, Academic vẫn giữ đăng ký và tổng hợp theo đích còn lại. Không gộp hai ca này thành một lỗi validation nguồn.
+`TARGET_TIMEOUT_SECONDS` dùng cho P2P; Hub dùng `HUB_TARGET_TIMEOUT`, mặc định đều 2 giây. Khi đổi, đặt cùng giá trị để đối chiếu; `HUB_TIMEOUT_SECONDS` mặc định 8 giây, đủ ngân sách các đích bật và dự phòng. Đây là connect/read timeout, không phải cam kết thời lượng tuyệt đối cho mọi giao dịch.
 
-Biên nhận HTTP không có response dùng TIMEOUT/CONNECTION_ERROR/REQUEST_ERROR và http_status=null. Response 2xx không đúng contract dùng INVALID_RESPONSE và giữ mã HTTP thật. Envelope Hub sai có thể dùng INVALID_HUB_RESPONSE; HTTP lỗi không có error.code dùng HTTP_<status>. DISPATCH_ERROR chỉ ra lỗi cục bộ của Academic trước khi có kết quả hợp lệ, không được tự tạo deliveries giả cho các đích.
+`data/examples` là mẫu contract. Delivery luôn có target/status/http_status/error/duration_ms, kể cả error=null hoặc http_status=null. Không có HTTP response dùng TIMEOUT/CONNECTION_ERROR/REQUEST_ERROR; response 2xx sai contract dùng INVALID_RESPONSE và giữ mã HTTP thật. Envelope Hub sai dùng INVALID_HUB_RESPONSE; HTTP lỗi không có error.code dùng HTTP_<status>.
 
-Những finding đã tái hiện, source hash và việc từng người cần sửa được bàn giao trong [TV2](BO_SUNG_TV2.md) và [TV3](BO_SUNG_TV3.md); đây là yêu cầu hoàn thiện code hiện có, không tự xác nhận hai thành viên đã sửa hoặc đã review.
+Phân biệt Academic từ chối kỳ ngoài catalog (422 trước dispatch) với Finance thiếu đơn giá (422/PRICE_NOT_FOUND tại đích, Academic vẫn tổng hợp kết quả các đích). Các bộ bằng chứng gốc giữ nguyên hash và metadata; EXTH đã ghép và kiểm chứng ngày 03/12; CMP01/FAILH và các công việc TV2/TV3 còn thiếu tiếp tục theo kế hoạch.

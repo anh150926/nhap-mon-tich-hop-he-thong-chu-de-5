@@ -1,211 +1,54 @@
 # Cấu trúc dự án và bản đồ trách nhiệm
 
-> Ghi chép giai đoạn trước. Bản ghép/sửa lỗi ngày 02/12 tại [MERGE_REVIEW_20261202.md](MERGE_REVIEW_20261202.md) cập nhật Finance, runner, E2E00, Hub baseline và DUP01; không coi các finding/trạng thái cũ bên dưới là kết quả hiện tại.
-
-Cây dưới là bản đồ cấu trúc ban đầu, không gồm .git, cache và .gitkeep. Các service đã có code/test; TV1 bổ sung tests/p2p_support.py, tests/run_p2p_baseline.py và baseline P2P thật tại evidence/baseline_3app/p2p/20261201_tv1. Danh mục máy đọc cập nhật trong PROJECT_STRUCTURE.json; tiến độ và phần còn thiếu xem BAN_GIAO_TV1_20261201.md/REVIEW_TV1_MOC_0312.md. Tệp tồn tại không tự thay nghiệm thu.
-
-## Cây thư mục hiện có
+Cập nhật 03/12/2026. [README](../README.md), [kế hoạch](../plan/IMPLEMENTATION_PLAN.md) và [quyết định chốt](CHOT_KY_THUAT_TV1.md) là nơi đọc trạng thái hiện hành. Các hồ sơ có ngày 01/12 là lịch sử, không phải danh sách việc còn thiếu.
 
 ```text
-Bài tập lơn nhập môn tích hợp hệ thống/
-├── common/
-│   ├── __init__.py
-│   ├── config.py
-│   ├── http_client.py
-│   ├── logger.py
-│   └── README.md
-├── data/
-│   ├── examples/
-│   │   ├── academic_event.json
-│   │   └── registration_request.json
-│   ├── README.md
-│   ├── seed_data.json
-│   └── test_cases.json
-├── docs/
-│   ├── diagrams/
-│   │   └── README.md
-│   ├── API_CONTRACT.md
-│   ├── CAU_TRUC_DU_AN.md
-│   ├── DIEU_PHOI_CONG_VIEC.md
-│   ├── HUONG_DAN_BAT_DAU.md
-│   ├── P2P_VS_HUB_CHANGE_DIFF.md
-│   ├── PHAN_CONG_CONG_BANG.md
-│   ├── PHAN_TICH_YEU_CAU_CHU_DE_5.md
-│   ├── PROJECT_STRUCTURE.json
-│   ├── QA_BAO_VE.md
-│   └── TEST_MATRIX.md
-├── evidence/
-│   ├── baseline_3app/
-│   │   ├── hub/
-│   │   │   └── README.md
-│   │   └── p2p/
-│   │       └── README.md
-│   ├── final_run/
-│   │   └── README.md
-│   ├── optional_latency/
-│   │   └── README.md
-│   ├── TC-01/
-│   │   └── case.md
-│   ├── TC-02/
-│   │   └── case.md
-│   ├── TC-03/
-│   │   └── case.md
-│   ├── TC-04/
-│   │   └── case.md
-│   ├── TC-05/
-│   │   └── case.md
-│   ├── TC-06/
-│   │   └── case.md
-│   ├── TC-07/
-│   │   └── case.md
-│   ├── TC-08/
-│   │   └── case.md
-│   ├── TC-09/
-│   │   ├── hub/
-│   │   │   └── case.md
-│   │   ├── p2p/
-│   │   │   └── case.md
-│   │   └── case.md
-│   ├── TC-10/
-│   │   ├── TV1/
-│   │   │   └── case.md
-│   │   ├── TV2/
-│   │   │   └── case.md
-│   │   ├── TV3/
-│   │   │   └── case.md
-│   │   └── case.md
-│   ├── templates/
-│   │   └── case.template.md
-│   └── README.md
-├── hub/
-│   ├── __init__.py
-│   ├── app.py
-│   ├── logger.py
-│   ├── README.md
-│   ├── router.py
-│   ├── routes.json
-│   └── transformers.py
-├── plan/
-│   ├── IMPLEMENTATION_PLAN.csv
-│   ├── IMPLEMENTATION_PLAN.md
-│   ├── IMPLEMENTATION_PLAN.xlsx
-│   ├── SCHEDULE_ANALYSIS.json
-│   └── SCHEDULE_ANALYSIS.md
-├── postman/
-│   ├── environments/
-│   │   ├── hub_3app.postman_environment.json
-│   │   ├── hub_4app.postman_environment.json
-│   │   ├── p2p_3app.postman_environment.json
-│   │   └── p2p_4app.postman_environment.json
-│   ├── hub.postman_collection.json
-│   ├── p2p.postman_collection.json
-│   └── README.md
-├── report/
-│   ├── chapters/
-│   │   ├── 01_bai_toan.md
-│   │   ├── 02_co_so_ly_thuyet.md
-│   │   ├── 03_thiet_ke_chung.md
-│   │   ├── 04_trien_khai_hai_kien_truc.md
-│   │   ├── 05_kiem_thu_so_sanh.md
-│   │   └── 06_ket_luan.md
-│   ├── contributions/
-│   │   └── p2p_implementation.md
-│   ├── BAO_CAO_CHU_DE_5.md
-│   ├── connection_counts.md
-│   ├── DE_CUONG_BAO_CAO.md
-│   └── README.md
-├── runtime/
-│   └── README.md
-├── scripts/
-│   ├── analyze_plan.py
-│   ├── benchmark_compare.py
-│   ├── check_structure.py
-│   ├── compare_results.py
-│   ├── README.md
-│   ├── reset_demo.py
-│   ├── run_cluster.py
-│   └── run_scenarios.py
-├── services/
-│   ├── academic/
-│   │   ├── __init__.py
-│   │   ├── app.py
-│   │   ├── hub_client.py
-│   │   ├── p2p_client.py
-│   │   ├── README.md
-│   │   ├── repository.py
-│   │   └── schemas.py
-│   ├── finance/
-│   │   ├── __init__.py
-│   │   ├── app.py
-│   │   ├── billing.py
-│   │   ├── README.md
-│   │   ├── repository.py
-│   │   └── schemas.py
-│   ├── lms/
-│   │   ├── __init__.py
-│   │   ├── app.py
-│   │   ├── README.md
-│   │   ├── repository.py
-│   │   └── schemas.py
-│   ├── notification/
-│   │   ├── __init__.py
-│   │   ├── app.py
-│   │   ├── README.md
-│   │   ├── repository.py
-│   │   └── schemas.py
-│   └── __init__.py
-├── tests/
-│   ├── conftest.py
-│   ├── README.md
-│   ├── test_academic.py
-│   ├── test_e2e_hub.py
-│   ├── test_e2e_p2p.py
-│   ├── test_finance.py
-│   ├── test_hub_logger.py
-│   ├── test_idempotency.py
-│   ├── test_lms.py
-│   ├── test_notification.py
-│   ├── test_plan_schedule.py
-│   └── test_transformers.py
-├── .env.example
-├── .gitignore
-├── README.md
-└── requirements.txt
+common/       Config, HTTP client, JSON logger và helper profile — TV1
+data/         Seed/test_cases — TV3; examples theo contract — TV1
+services/     Academic — TV1; LMS — TV2; Finance/Notification — TV3
+hub/          API/router/mapper/routes — TV2; logger SQLite — TV3
+scripts/      Runner/reset/scenarios, đối soát và phân tích kế hoạch
+tests/        Unit/API/E2E, fixture chung và controller regressions
+postman/      Collection P2P/Hub và bốn environment
+plan/         Kế hoạch Excel/CSV/Markdown; báo cáo phụ thuộc/tiến độ
+docs/         Contract, hướng dẫn, phân công, test, lịch sử và diagrams
+report/       Chương riêng, contributions, đề cương và bản tổng đang ghép
+evidence/     Request/response, log, snapshot/hash và kết quả theo TC/lượt chạy
+tools/        Thu bằng chứng TV1, tạo gói và kiểm tra ZIP/venv mới
+runtime/      README; DB/log sinh khi chạy và không đưa vào Git
 ```
 
-## Điểm vào theo thành viên
+## Thành phần đã dùng được
 
-| Thành viên | Nơi sửa chính | Phần test/tài liệu |
-|---|---|---|
-| TV1 | docs/API_CONTRACT.md, data/examples/, common/, services/academic/ | test_academic, test_e2e_p2p, Postman P2P, chương 1–2, phần P2P gửi chương 4 |
-| TV2 | services/lms/, hub/app.py, router.py, transformers.py, routes.json | test_lms, test_transformers, test_e2e_hub, Postman Hub, chương 3–4; review ACA01/CLI01/REP03 |
-| TV3 | services/finance/, services/notification/, hub/logger.py, scripts/ và fixture | test_finance/notification/hub_logger/idempotency, seed, README, chương 5–6, báo cáo tổng |
+Academic/common/client, LMS, Finance, Notification và Hub/logger có code/test. P2P 3-app, Hub 3-app, P2P 4-app và Hub 4-app có kiểm chứng HTTP thật. Hub4/EXTH được ghép qua PR #22. Runner/fixture start/stop/reset cụm tạm và kiểm tra teardown; DUP01 kiểm tra API đích trong tiến trình.
 
-Reviewer và ưu tiên theo Implementation Plan. Mỗi tệp có chủ trì; hỗ trợ qua phần việc được bàn giao rõ. Hướng dẫn từng bước: [HUONG_DAN_BAT_DAU.md](HUONG_DAN_BAT_DAU.md).
+`analyze_plan.py` tổng hợp phụ thuộc, trạng thái và ngày mục tiêu từ CSV, không yêu cầu giờ làm. `check_structure.py` chỉ kiểm tra file/cú pháp; hai công cụ này không thay bằng chứng nghiệp vụ.
 
-## Phân biệt trạng thái tệp
+## Phần chưa hoàn thiện
 
-- **Đã dùng được:** analyze_plan.py và 7 test mô hình lịch từ lần trước; check_structure.py chỉ kiểm tra tệp/cú pháp. Đây không phải demo nghiệp vụ.
-- **Backend đã cài một phần:** Academic/config/client baseline của TV1 và LMS/Hub/mapper của TV2 đã có test. Finance/Notification/logger bền vững và script demo chung còn khung. Xem BAN_GIAO_TV1_20261201.md; chưa nghiệm thu đủ luồng ba app.
-- **Dữ liệu/công cụ:** TV3 đã điền seed/test_cases, cập nhật Postman/ma trận/đề cương. Examples là JSON giả lập; chỉ xác nhận ca Postman đạt sau khi chạy thật.
-- **Evidence/báo cáo:** case.md đều Chưa chạy; chapter/bảng/tệp tổng là khung. Chỉ thêm kết quả/log/ảnh/PDF sau khi triển khai thật.
-- **Runtime:** chỉ README được giữ trong Git; DB/log và bốn thư mục profile sẽ sinh lúc chạy. Không đặt DB chung cho các service hoặc trộn bốn cấu hình.
+EXTH đã chốt kỹ thuật. CMP01, FAILH và các sản phẩm ENV01/GUIDE01/REP02/REP03/FINAL01/QA01 còn lại tiếp tục theo người phụ trách. Không xóa file khung của các nhiệm vụ này. M04/M05 và các mốc sau chưa tự chuyển Hoàn thành.
 
-## Bốn cấu hình và dữ liệu sinh
+Chương 1–2 và contribution P2P của TV1 đã chốt; báo cáo tổng/PDF cuối chưa hoàn thành. Sơ đồ nguồn và ảnh xuất giữ cùng nhau; [hướng dẫn diagrams](diagrams/README.md) phân biệt hình verified với thiết kế lịch sử.
 
-| Profile | ARCH | ENABLE_NOTIFICATION | Thư mục dữ liệu khi chạy |
-|---|---|---:|---|
-| p2p_3app | P2P | 0 | runtime/p2p_3app/ |
-| p2p_4app | P2P | 1 | runtime/p2p_4app/ |
-| hub_3app | HUB | 0 | runtime/hub_3app/ |
-| hub_4app | HUB | 1 | runtime/hub_4app/ |
+## Bản đồ sửa tệp
 
-Profile chỉ là tên ngắn; TV1/TV3 chốt loader ở CFG01/RUN01. .env.example chưa tự nạp. Trong Hub, cờ Notification chỉ điều khiển Hub. routes.json hiện chỉ có LMS/Finance; mapper/client chưa có adapter Notification để giữ bước thay đổi sau baseline.
+| Thành viên | Nơi phụ trách chính |
+|---|---|
+| TV1 | API_CONTRACT, data/examples, common, services/academic, test/client/P2P, chương 1–2 và contribution P2P |
+| TV2 | services/lms, hub API/router/mapper/routes, test/Postman Hub, chương 3–4, môi trường và bảo vệ |
+| TV3 | services/finance, services/notification, hub/logger, seed, runner/fixture/đối soát, chương 5–6 và ghép báo cáo |
 
-## Liên hệ kế hoạch và bàn giao
+Danh mục tệp chính theo chủ trì/mã việc: [PROJECT_STRUCTURE.json](PROJECT_STRUCTURE.json). Không liệt kê toàn bộ file sinh trong mỗi lượt evidence. Khi đổi đường dẫn chính, cập nhật danh mục và các liên kết; giữ nguyên hash/snapshot gốc.
 
-Các đường dẫn chính giữ nguyên theo kế hoạch, không chuyển các test gốc sang thư mục khác. Tệp mới giúp phân chia nội bộ, không tạo thêm đầu việc/giờ mặc định. Schemas riêng từng app; common chỉ chứa hạ tầng. Finance sở hữu billing. TV3 logger/TV2 Hub API dùng interface trong API_CONTRACT.
+## Bốn cấu hình
 
-Lưu baseline thật ở evidence/baseline_3app/p2p hoặc hub trước EXTP/EXTH. Bằng chứng TC-09 chia theo nhánh, TC-10 theo thành viên. Báo cáo chia chapter, TV1 gửi contributions/p2p_implementation.md cho TV2, TV3 ghép bản tổng.
+| Profile | ARCH | ENABLE_NOTIFICATION | Trạng thái |
+|---|---|---|---|
+| p2p_3app | P2P | 0 | Đã kiểm chứng |
+| hub_3app | HUB | 0 | Đã kiểm chứng |
+| p2p_4app | P2P | 1 | Đã kiểm chứng |
+| hub_4app | HUB | 1 | Chờ EXTH |
 
-Danh mục máy đọc được: PROJECT_STRUCTURE.json. Khi thêm/đổi đường dẫn, cập nhật danh mục và tài liệu liên quan; không sửa kế hoạch/contract ngầm. Không tạo commit/push trong lần dựng khung này.
+Runner/helper profile đặt runtime và DB riêng. `.env.example` là cấu hình mẫu, không tự nạp `.env`. [Bắt đầu theo thành viên](HUONG_DAN_BAT_DAU.md), [ghép nối](HUONG_DAN_GHEP_NOI.md), [GitFlow hiện hành](GITFLOW_TV1.md).
+
+Phần chuẩn bị PACK01/SUB01 đến 08/12 dùng tools/verify_package.py và [checklist TV1](TV1_DEN_0812.md); các nhiệm vụ TV2/TV3 chưa hoàn thành tiếp tục giữ nguyên.

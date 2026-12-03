@@ -1,59 +1,35 @@
-# Bắt đầu triển khai theo thành viên
+# Bắt đầu theo phần việc hiện tại
 
-**Kết quả rà soát mới nhất:** 162 test đạt; Newman baseline 20/20, EXTP 10/10, FAILP 8/8. Các số liệu/gói trước được giữ làm lịch sử; xem [biên bản rà soát](RA_SOAT_TV1_20261201.md) để biết nguồn kiểm chứng mới.
+> Phạm vi TV1 đến 08/12: [12 việc chủ trì, 9 review và phần chuẩn bị đóng gói/nộp](TV1_DEN_0812.md). Mười việc chủ trì đã xong; PACK01/SUB01 và ba review còn chờ đầu vào tương ứng.
 
-Cập nhật 01/12/2026: các service và logger đã có code/test; TV1 có baseline P2P ba ứng dụng thật, 6 test E2EP và Newman 20/20. RUN01/E2E00/DUP01 và E2EH còn việc cần bàn giao. Có code không tự thay nghiệm thu/reviewer. Xem [bàn giao TV1](BAN_GIAO_TV1_20261201.md) và [review TV1](REVIEW_TV1_MOC_0312.md) để phân biệt phần đạt kỹ thuật với phần còn chờ.
+Cập nhật 03/12/2026. Đọc [README](../README.md), [API contract](API_CONTRACT.md), [phân công](PHAN_CONG_CONG_BANG.md) và [kế hoạch](../plan/IMPLEMENTATION_PLAN.md). Trạng thái theo nhiệm vụ và bằng chứng; không theo giờ làm hoặc số dòng code.
 
-## 1. Cả nhóm
+## Phần đã có thể dùng
 
-Đọc README, API_CONTRACT, PHAN_CONG_CONG_BANG và DIEU_PHOI_CONG_VIEC. Chốt API01/CFG01 và lịch khả dụng trước khi code tích hợp. Bảng ưu tiên/phụ thuộc trong plan là nơi điều phối; folder không ép mọi người làm tuần tự.
+Academic, LMS, Finance, Notification và Hub logger đã có code/test. P2P 3-app, Hub 3-app, P2P 4-app và Hub 4-app có bằng chứng HTTP thật sau PR #22. Runner/fixture đã start, stop, reset cụm tạm; DUP01 có ba test API trong tiến trình. Kết quả kiểm chứng xem [rà soát hiện tại](RA_SOAT_BO_SUNG_TV1_20261202.md).
 
-Sau rà soát, dùng HUONG_DAN_GHEP_NOI.md để nạp cùng profile và dùng các payload/ACK trong data/examples. BO_SUNG_TV2.md/BO_SUNG_TV3.md giữ lịch sử bàn giao; bốn lỗi Hub/LMS cũ đã sửa. Review TV1 mới ghi riêng các lỗi runner/reset/replay Finance còn tồn tại. Suite xanh không tự xác nhận các phần còn khung.
+## TV1
 
-## 2. TV1
+Mười việc chủ trì đến hết 06/12 đã Hoàn thành: ADM01, API01, CFG01, ACA01, P2P01, CLI01, E2EP, EXTP, FAILP, REP01. Chương 1–2, hình P2P và contribution đã chốt; không chờ CMP01 để chốt lại REP01.
 
-1. Chủ trì API01: chốt request/response, ID, trạng thái lỗi, interface logger và ví dụ JSON; TV2 xác nhận phía Hub/LMS ở M01, TV3 review chính. Sau đó chốt common/config.py, http_client.py, logger.py và cấu hình mẫu để bàn giao TV2/TV3.
-2. Làm services/academic: schemas/repository/app, kiểm tra đăng ký và tạo event đủ dữ liệu.
-3. Viết p2p_client/hub_client theo contract; TV2/TV3 có thể làm nhánh riêng song song. Không đặt công thức tiền trong Academic.
-4. Tự viết test Academic/P2P; E2EP chạy thật và lưu baseline P2P trước EXTP. Thêm adapter Notification sau baseline, không dựng sẵn code rồi chỉ bật cờ làm bằng chứng.
-5. Bản thảo chương 1–2, sơ đồ P2P và phần P2P gửi TV2 đã chuẩn bị tại report/chapters và report/contributions. Xem TIEN_DO_TV1_20261201.md; REP01 chốt cuối sau EXTP/CMP01. Đóng gói/chạy bản giải nén sau khi đủ điều kiện.
+Sáu review đã thực hiện: DOC01, LMS01, NOT01, E2E00, HUB01 và EXTH. Đến 08/12 còn review CMP01/FINAL01/QA01 khi các chủ trì có sản phẩm tương ứng. PACK01/SUB01 và phần nghiệm thu chung tiếp tục theo đầu vào trong kế hoạch. Chi tiết: [TV1 đến 06/12](TV1_DEN_0612.md).
 
-## 3. TV2
+## TV2
 
-1. Xác nhận contract phía Hub/LMS và interface logger với TV1/TV3 ở M01; TV1 chủ trì ghi/chốt API01, TV3 review chính.
-2. Làm services/lms và hub/app/router/transformers/routes. Mapper chỉ cần contract; không đợi router xong. Một người vẫn phải xếp thời gian riêng.
-3. Ghép logger TV3, Academic client TV1 và dịch vụ thật trước E2EH.
-4. Lưu baseline Hub rồi mới thêm route/mapper Notification ở EXTH; tự viết test Hub/mở rộng/lỗi Hub/Finance.
-5. Viết chương 3–4, nhận phần P2P TV1; chốt môi trường và câu hỏi bảo vệ. Review chính ACA01, CLI01 và REP03 theo kế hoạch; tập trung nghiệp vụ/ID, timeout/trạng thái và sequence khớp evidence.
+Tiếp tục phần chưa hoàn thành theo kế hoạch: lỗi Hub và Finance/FAILH, ENV01, REP02 và QA01. Giữ baseline Hub đã đóng băng trước mở rộng. Các module đã hoàn thành tiếp tục dùng contract và cấu hình hiện hành; không phải làm lại LMS/Hub baseline.
 
-## 4. TV3
+## TV3
 
-1. Điền seed/test_cases giả lập; ví dụ dưới data/examples không phải seed hoàn chỉnh.
-2. Làm Finance/billing, Notification mock và Hub logger; giữ code theo đúng tệp phụ trách.
-3. Làm runner/reset/fixture/đối soát; runner không đọc chéo DB ứng dụng khác và reset đúng phạm vi.
-4. Viết test Finance/Notification/logger/nhận lặp. Hai bạn tự viết E2E nhánh mình; TV3 ghép khung, không làm thay toàn bộ.
-5. Tổng hợp README, chương 5–6, evidence và báo cáo; chỉ điền số liệu thật.
+Tiếp tục CMP01, GUIDE01, REP03 và FINAL01 theo kế hoạch; OPT01 chỉ làm khi phần cơ sở an toàn. Finance, Notification, logger, dữ liệu, runner/fixture và DUP01 đã có sản phẩm được kiểm chứng, không còn được coi là khung. Phần chưa hoàn thành giữ nguyên để chủ trì tiếp tục.
 
-## 5. Kiểm tra khung đã dùng được
+## Chạy và bàn giao
 
-Chạy PowerShell tại thư mục dự án:
+Lệnh cho bốn cấu hình đã có ở [ghép nối](HUONG_DAN_GHEP_NOI.md). Test phần mình, lưu bằng chứng mới vào thư mục mới và giữ nguyên các snapshot gốc. Không lấy số test tổng để xác nhận Hub 4-app hoặc toàn bộ M05 đã xong.
 
 ```powershell
+./.venv/Scripts/python.exe -m pytest -q
 python scripts/check_structure.py
-python -m unittest discover -s tests -p test_plan_schedule.py -v
-python scripts/run_cluster.py --help
+python scripts/analyze_plan.py --as-of 2026-12-03
 ```
 
-Lệnh đầu chỉ kiểm tra cấu trúc/cú pháp. Lệnh thứ hai chạy 7 test mô hình lịch. Lệnh cuối chỉ xem trợ giúp runner chung. Chạy backend và kiểm tra API theo bàn giao TV1; chưa coi HTTP smoke thiếu Finance là bằng chứng baseline TC-01/02 hoặc lỗi bốn app TC-06/07.
-
-## 6. Bàn giao
-
-Sửa module của mình, cập nhật test và hướng dẫn cục bộ; khi đổi API, báo các bên dùng. Tạo bằng chứng dưới evidence/TC-xx sau khi chạy thật. File runtime không đưa vào Git; log nộp bài dùng TXT/JSON/ảnh. Khung báo cáo chia chapter để tránh cùng sửa bản tổng. Không tự commit/push trong lần tạo khung này.
-
-## Cập nhật baseline TV1 ngày 01/12 sau khi Finance được bàn giao
-
-TV1 đã có 6 test P2P ba tiến trình thật, 20 request/assertion Newman đạt và toàn suite 139 test đạt. Xem [bàn giao TV1](BAN_GIAO_TV1_20261201.md) và [review TV1](REVIEW_TV1_MOC_0312.md). P2P01 chờ TV2 review, E2EP chờ TV3 review/ghép E2E00; chưa xác nhận M03. Các mô tả Finance/logger/Notification chưa cài hoặc Hub/LMS còn bốn finding ở phần trước là lịch sử lần bàn giao đầu; Finance/Notification/logger đã có source, bốn finding Hub/LMS đã sửa. RUN01/E2E00/DUP01 và chỉnh DOC01 còn chờ các chủ việc. Phần này mô tả thời điểm baseline đầu; EXTP/FAILP hiện đã có bằng chứng kỹ thuật ở gói mới phía dưới.
-
-## Cập nhật gói làm sớm P2P
-
-TV1 đã có EXTP/TC-03 và FAILP/TC-06 sau baseline đóng băng: suite mới 162 test đạt, Newman EXTP 10/10 và FAILP 8/8. Dùng profile p2p_4app và chạy Notification :8004 cùng ba app; chưa có Hub extension. Folder EXTP cần Finance khỏe; FAILP cần Finance dừng trước và khôi phục sau. Harness riêng và `tests/run_p2p_baseline.py --phase extension` thu evidence tự động; RUN01/E2E00 chung vẫn chờ TV3. Các mô tả 'chưa nối Notification' phía trên là trạng thái gói baseline trước; xem docs/TV1_LAM_SOM_20261201.md và evidence/tv1_final_review/20261201/extension/run.json để biết hiện tại. Reviewer/mốc chung chưa tự xác nhận.
+Sửa đúng module, cập nhật hướng dẫn liên quan và bàn giao cho reviewer. [GitFlow hiện hành](GITFLOW_TV1.md) dành cho người dùng tự commit/push. Các biên bản 01/12 giữ làm lịch sử trong repo và bằng chứng.

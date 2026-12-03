@@ -1,6 +1,6 @@
 # Thay đổi khi thêm Notification — đối chiếu thực tế
 
-TV1/EXTP đã có baseline kỹ thuật trước và source snapshot sau; TV3 review còn chờ. TV2/EXTH chưa bàn giao nên không suy ra số dòng hoặc kết quả Hub từ nhánh P2P.
+TV1/EXTP đã có baseline kỹ thuật trước và source snapshot sau; TV3 review còn chờ. TV2/EXTH đã bàn giao ae987f5 và được ghép qua PR #22 ngày 03/12. Kết quả Hub được kiểm tra riêng bằng TC-04 và smoke Hub4, không suy ra từ P2P.
 
 | Phần | Trước | Sau | Nguồn đối chiếu |
 |---|---|---|---|
@@ -10,7 +10,7 @@ TV1/EXTP đã có baseline kỹ thuật trước và source snapshot sau; TV3 re
 | Config chung | Có ENABLE_NOTIFICATION và URL Notification | Dùng cờ/URL đã có, không thêm biến | common/config.py không đổi |
 | Kiểm thử | E2EP ba app và harness riêng | Harness bật thêm process; test client/TC-03/TC-06 mới | source_changes và full_suite.xml |
 | Quan hệ nội bộ P2P | 2 | 3 | TC-03, GET/log thực tế |
-| Hub | Chưa có baseline E2EH được review | Chờ EXTH của TV2 | Không ghi 0 dòng khi chưa đo |
+| Hub | Baseline E2EH 78716ca, hai route LMS/Finance | Thêm Notification trong hub/router.py, hub/routes.json và hub/transformers.py | [Diff](../evidence/TC-04/diff_hub.txt), [review](../evidence/github_sync_20261203/run.json) |
 
 Backend P2P thay đúng 2 tệp: services/academic/app.py bỏ chặn cấu hình bốn app; services/academic/p2p_client.py thêm mapping và ACK Notification. Không thay công thức Finance, DTO event hay app cũ tại đích. Dữ liệu thông báo lấy từ event đã có; chỉ nói đã ghi nhận yêu cầu, không nói học phí thành công.
 

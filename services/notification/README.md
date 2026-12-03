@@ -1,29 +1,19 @@
-# Notification service
+# Notification — dịch vụ thông báo giả lập
 
-TV3 owns this mock destination service (NOT01). It accepts only `channel=mock`
-and stores `SIMULATED` notifications locally; it does not send email or SMS.
-
-## API
+**Chủ trì:** TV3 / NOT01. Dịch vụ đã có SQLite bền vững và test, dùng `channel=mock`, lưu trạng thái `SIMULATED`; không gửi email hoặc SMS thật.
 
 - `GET /health`
 - `POST /notify`
 - `GET /notifications?event_id=...&registration_id=...`
 
-A new notification returns `201`; a matching replay returns `200` with the
-existing record. Reusing an event with different content, or reusing a
-registration ID for a different event, returns `409 EVENT_CONFLICT`. Invalid
-payloads and non-mock channels return `422 VALIDATION_ERROR`.
+Thông báo mới trả 201; nhận lặp đúng nội dung trả 200 và bản ghi cũ. Trùng event khác nội dung hoặc trùng registration cho event khác trả 409/EVENT_CONFLICT. Payload sai hoặc channel khác mock trả 422/VALIDATION_ERROR. Payload theo [API contract](../../docs/API_CONTRACT.md).
 
-## Configuration and local run
-
-The SQLite file is selected by `NOTIFICATION_DB_PATH`, then `DEMO_DATA_DIR` or
-`RUNTIME_DIR`, then the active profile under `runtime/`.
-
-From the project root in PowerShell:
+DB ưu tiên `NOTIFICATION_DB_PATH`, rồi `DEMO_DATA_DIR`/`RUNTIME_DIR`; nếu không nạp cấu hình thì dùng `runtime/default/notification.db`. Helper profile đặt đường dẫn riêng thống nhất cho cả cụm:
 
 ```powershell
-$env:NOTIFICATION_DB_PATH = "runtime/default/notification.db"
-python -m uvicorn services.notification.app:app --host 127.0.0.1 --port 8004
+. ./common/Set-DemoProfile.ps1 -Profile p2p_4app
+./.venv/Scripts/python.exe -m uvicorn services.notification.app:app --host 127.0.0.1 --port 8004
+./.venv/Scripts/python.exe -m pytest tests/test_notification.py -q
 ```
 
-Run the NOT01 tests with `python -m pytest -q tests/test_notification.py`.
+Notification đã được ghép vào P2P 4-app. Tích hợp qua Hub thuộc EXTH của TV2 và vẫn chờ triển khai; NOT01 hoàn thành không có nghĩa Hub 4-app đã chạy.

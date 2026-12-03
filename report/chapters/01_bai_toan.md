@@ -1,6 +1,8 @@
 # Chương 1. Bài toán, mục tiêu và phạm vi
 
-Chủ trì: TV1 / REP01. Bản thảo nội dung độc lập ngày 01/12/2026, chờ review. Chương này xác định bài toán và phương pháp; không phải kết quả nghiệm thu toàn hệ thống.
+> Phần TV1 đã chốt kỹ thuật ngày 02/12; không cần ký hình thức. Hub4/EXTH đã kiểm chứng sau PR #22; phần đối soát/CMP01 cuối còn chờ TV3. Xem [quyết định](../../docs/CHOT_KY_THUAT_TV1.md).
+
+Chủ trì: TV1 / REP01. Nội dung TV1 cập nhật ngày 02/12/2026 để bàn giao REP01 trước hạn 06/12; đã chốt kỹ thuật theo ủy quyền TV1 ngày 02/12; CMP01 tiếp tục so sánh cuối bốn cấu hình. Chương này xác định bài toán và phương pháp; không phải kết quả nghiệm thu toàn hệ thống.
 
 ## 1.1. Bối cảnh và bài toán
 
@@ -51,15 +53,21 @@ Nhóm chọn Python 3.12, FastAPI, HTTP đồng bộ, SQLite, pytest và Postman
 
 ## 1.6. Trạng thái bằng chứng và giới hạn hiện tại
 
-Ngày 01/12, phần độc lập TV1 đã có Academic, config và hai client; TV2 đã có LMS/Hub/mapper, TV3 đã cung cấp seed và tài liệu. Test HTTP thật hiện kiểm tra PARTIAL khi Finance không chạy và FAILED khi Hub không chạy. Finance, Notification, logger bền vững và E2E chung còn cần bàn giao/nghiệm thu. Vì vậy chưa công bố baseline SUCCESS, số liệu sau mở rộng hoặc kết luận so sánh cuối cùng.
+Hai baseline P2P/Hub đã chạy thật với Academic, LMS, Finance và logger Hub. Bản merge có 180 test và 50 assertion Newman đạt; lượt cài sạch riêng cho TV1 tiếp tục có 180 test đạt cùng sáu ca HTTP, gồm hai baseline, P2P bốn app, Finance dừng ở P2P và lỗi Hub/LMS trong baseline Hub. [Lượt sạch](../../evidence/tv1_until_0612_20261202/clean_run/run.json).
 
-![P2P baseline — thiết kế đối chiếu code, chưa nghiệm thu đủ ba ứng dụng](../../docs/diagrams/arch_p2p_3app.png)
+![P2P ba ứng dụng đã kiểm chứng](../../docs/diagrams/arch_p2p_3app_verified.png)
 
-Sơ đồ [ba ứng dụng](../../docs/diagrams/arch_p2p_3app.mmd) thể hiện hai lời gọi đã có trong client và đánh dấu Finance còn chờ. Sơ đồ [bốn ứng dụng dự kiến](../../docs/diagrams/arch_p2p_4app_design.mmd) chỉ là thiết kế để chuẩn bị REP01; adapter Notification sẽ bổ sung sau khi lưu baseline E2EP. Sơ đồ cuối và nhận xét phải đối chiếu EXTP/CMP01 trước khi chốt chương.
+![P2P bốn ứng dụng đã kiểm chứng](../../docs/diagrams/arch_p2p_4app_verified.png)
+
+Hai sơ đồ dùng [nguồn ba app](../../docs/diagrams/arch_p2p_3app_verified.mmd) và [nguồn bốn app](../../docs/diagrams/arch_p2p_4app_verified.mmd), có hai/ba quan hệ trực tiếp từ Academic; caller không được đếm. Finance tự tính tiền; Notification chỉ lưu thông báo mock. Hình _design và hình Finance còn chờ ở giai đoạn trước được giữ làm lịch sử, không dùng làm hình kết quả hiện tại.
+
+Nguồn P2P trước EXTP được giữ trong gói baseline 01/12; nguồn Hub trước EXTH được định danh ở commit 78716ca. [Đối chiếu baseline TV1](../../evidence/tv1_until_0612_20261202/baseline_compare.json) cho thấy cùng nghiệp vụ tạo dữ liệu ghi danh/hóa đơn tương đương; hai lượt có UUID riêng và được liên kết trong từng kiến trúc. Đây chưa thay CMP01 so sánh đủ bốn cấu hình.
+
+Hub đã có route Notification và TC-04 bốn app sau PR #22. TC-05/07 bốn app và CMP01 còn chờ TV2/TV3. Lượt sạch mới dùng một máy/venv mới, được agent thực hiện theo yêu cầu TV1; không nhận là ba thành viên đã tự chạy hoặc đã ký M05. Không có retry/replay tự động, rollback phân tán, HA hoặc bằng chứng benchmark.
 
 ## Tài liệu tham khảo
 
-[1] IBM, *What is enterprise application integration?*, truy cập 01/12/2026: https://www.ibm.com/think/topics/enterprise-application-integration. Sử dụng cho bối cảnh EAI; các quy tắc đăng ký và phạm vi demo do nhóm xác định tại [API contract](../../docs/API_CONTRACT.md) và [phân tích yêu cầu](../../docs/PHAN_TICH_YEU_CAU_CHU_DE_5.md).
+[1] IBM, *What is enterprise application integration?*, đối chiếu lại 02/12/2026: https://www.ibm.com/think/topics/enterprise-application-integration. Sử dụng cho bối cảnh EAI; các quy tắc đăng ký và phạm vi demo do nhóm xác định tại [API contract](../../docs/API_CONTRACT.md) và [phân tích yêu cầu](../../docs/PHAN_TICH_YEU_CAU_CHU_DE_5.md).
 
 ## Liên kết bằng chứng P2P đã thực hiện
 

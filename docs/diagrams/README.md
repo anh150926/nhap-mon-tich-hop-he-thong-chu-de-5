@@ -1,22 +1,17 @@
-# docs/diagrams
+# Sơ đồ kiến trúc
 
-**Chủ trì:** TV1: P2P; TV2: Hub; TV3: sequence. **Mã việc:** REP01, REP02, REP03.
+TV1 phụ trách P2P/REP01; TV2 phụ trách Hub/REP02; TV3 phụ trách sequence/REP03.
 
-TV1 đã tạo hai sơ đồ gốc cùng nguồn Mermaid, SVG vector và PNG ngày 01/12/2026:
+| Bộ tệp | Vai trò hiện tại |
+|---|---|
+| arch_p2p_3app_verified.mmd/.svg/.png | P2P baseline ba ứng dụng đã kiểm chứng; dùng trong chương 1 |
+| arch_p2p_4app_verified.mmd/.svg/.png | P2P mở rộng Notification đã kiểm chứng; dùng trong chương 1 |
+| arch_p2p_3app.mmd/.svg/.png | Lịch sử thiết kế baseline trước khi Finance được bàn giao |
+| arch_p2p_4app_design.mmd/.svg/.png | Lịch sử thiết kế Notification trước EXTP |
+| arch_hub_and_spoke.md/.svg/.png | Nguồn Mermaid và hình Hub của TV2 trước PR #22; nét đứt giữ thiết kế lịch sử. Hub4 hiện đã có TC-04, không dùng nhãn cũ làm trạng thái triển khai hiện tại |
 
-| Tệp gốc | Nội dung | Trạng thái |
-|---|---|---|
-| arch_p2p_3app.mmd | Academic gọi trực tiếp LMS/Finance; cổng và endpoint khớp client baseline | Finance còn chờ FIN01; chưa xác nhận ba app SUCCESS |
-| arch_p2p_4app_design.mmd | Dự kiến thêm Academic→Notification sau baseline | Thiết kế chuẩn bị REP01; chưa triển khai EXTP, chưa đạt TC-03 |
+Hình verified đã đối chiếu client và TC-01/03; các bộ lịch sử không thay trạng thái code hiện tại. Giữ nguồn cùng ảnh xuất để sửa và tái dựng khi cần. Số quan hệ trong demo P2P là 2 trước và 3 sau mở rộng; không đếm response thành quan hệ mới.
 
-Tệp .svg và .png có cùng tên gốc. Mũi tên là request nghiệp vụ; không vẽ response thành quan hệ mới. DB nằm trong từng thành phần, không phải DB chung. Nét đứt/nhãn ở Finance/Notification cho biết còn chờ triển khai/nghiệm thu.
+`render_p2p.py` tạo các bộ P2P từ mô hình bằng Python/Pillow và Arial hoặc DejaVu Sans. Đây là công cụ dựng hình, không phải dependency backend. Chạy lại script có thể tái tạo cả hình lịch sử và hình verified; không tự lấy nhãn trên hình lịch sử làm kết quả nghiệm thu hiện tại.
 
-`render_p2p.py` dùng một mô hình để ghi Mermaid và vẽ SVG/PNG bằng Python + Pillow (công cụ tác giả, không phải dependency backend). Chạy `python docs/diagrams/render_p2p.py` trên máy có Pillow và Arial hoặc DejaVu Sans. Đây là sơ đồ do nhóm dựng, không sao chép hình từ tài liệu ngoài. Nếu sửa Mermaid riêng, cần dựng lại các bản ảnh tương ứng trước ghép báo cáo.
-
-Sơ đồ Hub và sequence do TV2/TV3 bàn giao riêng. Trước chốt báo cáo, đối chiếu sơ đồ cuối với baseline/diff mở rộng và kết quả CMP01.
-
-Các tệp khung không chứng minh đầu việc đã hoàn thành. Contract chính nằm ở [API_CONTRACT.md](../../docs/API_CONTRACT.md).
-
-## Hình đã chạy kiểm tra kỹ thuật
-
-arch_p2p_3app_verified và arch_p2p_4app_verified có đủ .mmd/.svg/.png, sinh bằng render_p2p.py. Hình cũ _design giữ làm lịch sử thiết kế. Hình mới khớp TC-01/03 và 2/3 quan hệ chuyển tiếp; dùng cổng mặc định khi trình bày, các test thực tế dùng cổng tạm trong run.json. Reviewer và M03/M04 vẫn chờ xác nhận.
+Sơ đồ Hub cuối và sequence tiếp tục theo REP02/REP03; phần chưa hoàn thành của TV2/TV3 giữ nguyên. Xem [TV1 đến 06/12](../TV1_DEN_0612.md) và [API contract](../API_CONTRACT.md).
