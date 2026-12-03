@@ -1,12 +1,14 @@
 # TC-02 — Kết quả kiểm thử Baseline Hub-and-Spoke (3 ứng dụng)
 
+> E2EH đã chốt kỹ thuật ngày 02/12 theo [quyết định](../../docs/CHOT_KY_THUAT_TV1.md). Môi trường/ID/commit bên dưới là metadata lượt TV2 cung cấp; không thay bằng môi trường của lượt kiểm tra lại. Snapshot bản ghép trước EXTH nằm ở [baseline.json](../../evidence/baseline_3app/hub/20261202_merged/baseline.json).
+
 Chủ trì: TV2. Mã việc: E2EH. Cấu hình/tình huống: `ARCH=HUB`, `ENABLE_NOTIFICATION=0`, `DEMO_PROFILE=hub_3app`.
 
 **Trạng thái: Đạt (PASSED).** Tham chiếu `docs/TEST_MATRIX.md` và `docs/API_CONTRACT.md`.
 
 - **Phiên bản/snapshot:** Commit `4903930` (nhánh `develop`), lưu baseline tại `evidence/baseline_3app/hub/`.
 - **Môi trường/Python/dependencies:** Windows (`win32`), Python `3.15.0`, `pytest 9.2.0`, `anyio 4.16.0`, `fastapi`, `uvicorn`, `httpx`, SQLite độc lập (`academic.db`, `lms.db`, `finance.db`, `hub_logs.db`).
-- **Người chạy/reviewer/thời điểm:** Người chạy: TV2 | Reviewer: TV1/TV3 (chờ xác nhận PR) | Thời điểm: `2026-12-02`.
+- **Người chạy/reviewer/thời điểm:** Người chạy: TV2 | Reviewer được phân công E2EH: TV3; kết quả đã chốt kỹ thuật theo hồ sơ hiện hành | Thời điểm: `2026-12-02`.
 - **Input, event_id/registration_id:** Chạy 3 ca hợp lệ trong `data/test_cases.json` (`valid_registrations[0..2]`, gồm ca 3 tín chỉ `1.500.000 VND` và ca 4 tín chỉ `2.200.000 VND`).
   - Ca 1: `event_id = 24fc7c90-548d-4f61-ae28-8b93f7535e2f`, `registration_id = 5adac23f-3c8e-4037-9ccc-703f934490cc`
   - Ca 2: `event_id = f8369a93-6cbb-4a93-9977-2e38b751d813`, `registration_id = 7dcd4653-a3d0-4a7e-bd07-32438c538c50`

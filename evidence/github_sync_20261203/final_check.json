@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "remote_branch_count": 28,
+  "unmerged_legacy_only": [
+    "feat/lms-service"
+  ],
+  "open_prs": 0,
+  "pr_22_merged": true,
+  "local_head": "bccd04e328399af95f0d599f27ec1c9ca892679d",
+  "remote_develop": "a690e7ea7e1d56b6ae6518308791feb63704017b",
+  "local_ahead_behind": "2\t0",
+  "preserved_local_work_paths": 424,
+  "intentionally_synchronized_paths": [
+    "README.md",
+    "docs/API_CONTRACT.md",
+    "docs/BO_SUNG_TV2.md",
+    "docs/BO_SUNG_TV3.md",
+    "docs/CHOT_KY_THUAT_TV1.md",
+    "docs/MERGE_REVIEW_20261202.md",
+    "docs/PROJECT_STRUCTURE.json",
+    "docs/REVIEW_TV1_DEN_0612.md",
+    "docs/TEST_MATRIX.md",
+    "docs/TV1_DEN_0612.md",
+    "docs/TV1_DEN_0812.md",
+    "hub/README.md",
+    "plan/IMPLEMENTATION_PLAN.csv",
+    "plan/IMPLEMENTATION_PLAN.md",
+    "plan/IMPLEMENTATION_PLAN.xlsx",
+    "plan/SCHEDULE_ANALYSIS.json",
+    "plan/SCHEDULE_ANALYSIS.md"
+  ],
+  "csv_md_xlsx_consistent": true,
+  "native_workbook_features_preserved": true,
+  "broken_doc_links": [],
+  "index_empty": true,
+  "conflicts": false
+}

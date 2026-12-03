@@ -1,0 +1,74 @@
+{
+  "academic": [
+    {
+      "registration_id": "ebcb1211-bec8-459a-8f6d-b9fc111d0526",
+      "event_id": "fa69cbd3-7981-4929-a571-b6d9339a6354",
+      "student_id": "SV004",
+      "course_code": "THHT01",
+      "semester": "2026-1",
+      "occurred_at": "2026-12-03T12:43:10.873505+00:00",
+      "integration_status": "PARTIAL",
+      "deliveries": [
+        {
+          "target": "lms",
+          "status": "SUCCESS",
+          "http_status": 201,
+          "error": null,
+          "duration_ms": 17
+        },
+        {
+          "target": "finance",
+          "status": "FAILED",
+          "http_status": null,
+          "error": "TIMEOUT",
+          "duration_ms": 2016
+        },
+        {
+          "target": "notification",
+          "status": "SUCCESS",
+          "http_status": 201,
+          "error": null,
+          "duration_ms": 26
+        }
+      ],
+      "event": {
+        "event_id": "fa69cbd3-7981-4929-a571-b6d9339a6354",
+        "registration_id": "ebcb1211-bec8-459a-8f6d-b9fc111d0526",
+        "occurred_at": "2026-12-03T12:43:10.873505+00:00",
+        "event_type": "COURSE_REGISTERED",
+        "payload": {
+          "student_id": "SV004",
+          "course_code": "THHT01",
+          "semester": "2026-1",
+          "student_name": "Sinh viên giả lập 04",
+          "credits": 3,
+          "notification_recipient": "sv04@demo.example"
+        }
+      }
+    }
+  ],
+  "lms": [
+    {
+      "enrollment_id": "a79f5ac1-dbb2-418f-881e-1d7c42d7eb46",
+      "event_id": "fa69cbd3-7981-4929-a571-b6d9339a6354",
+      "registration_id": "ebcb1211-bec8-459a-8f6d-b9fc111d0526",
+      "learner_code": "SV004",
+      "class_id": "THHT01",
+      "full_name": "Sinh viên giả lập 04",
+      "semester": "2026-1",
+      "status": "ENROLLED"
+    }
+  ],
+  "notification": [
+    {
+      "notification_id": "22c4680c-f173-4a51-b5ab-a26f50972871",
+      "event_id": "fa69cbd3-7981-4929-a571-b6d9339a6354",
+      "registration_id": "ebcb1211-bec8-459a-8f6d-b9fc111d0526",
+      "recipient": "sv04@demo.example",
+      "channel": "mock",
+      "content": "Đã ghi nhận yêu cầu đăng ký THHT01, kỳ 2026-1.",
+      "status": "SIMULATED",
+      "created_at": "2026-12-03T12:43:13.051735+00:00"
+    }
+  ]
+}

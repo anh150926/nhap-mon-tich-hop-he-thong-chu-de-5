@@ -1,0 +1,38 @@
+{
+  "academic": [
+    {
+      "registration_id": "4b0e2b0f-fc7f-4311-8573-24fa79ec6ae5",
+      "event_id": "43a756d4-dc07-47cb-b700-4645eca1c975",
+      "student_id": "SV002",
+      "course_code": "THHT02",
+      "semester": "2026-1",
+      "occurred_at": "2026-12-02T17:45:18.666256+00:00",
+      "integration_status": "FAILED",
+      "deliveries": [
+        {
+          "target": "hub",
+          "status": "FAILED",
+          "http_status": null,
+          "error": "CONNECTION_ERROR",
+          "duration_ms": 2067
+        }
+      ],
+      "event": {
+        "event_id": "43a756d4-dc07-47cb-b700-4645eca1c975",
+        "registration_id": "4b0e2b0f-fc7f-4311-8573-24fa79ec6ae5",
+        "occurred_at": "2026-12-02T17:45:18.666256+00:00",
+        "event_type": "COURSE_REGISTERED",
+        "payload": {
+          "student_id": "SV002",
+          "course_code": "THHT02",
+          "semester": "2026-1",
+          "student_name": "Sinh viên giả lập 02",
+          "credits": 3,
+          "notification_recipient": "sv02@demo.example"
+        }
+      }
+    }
+  ],
+  "lms": [],
+  "finance": []
+}

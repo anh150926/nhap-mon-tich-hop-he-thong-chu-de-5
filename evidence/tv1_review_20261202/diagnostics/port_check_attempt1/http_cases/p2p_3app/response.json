@@ -1,0 +1,24 @@
+{
+  "http_status": 201,
+  "body": {
+    "event_id": "8f0f02b6-f925-4cb4-b109-81d426e5c9b8",
+    "registration_id": "dd3a9a5f-f187-48dc-8855-3d57c5ce1304",
+    "integration_status": "SUCCESS",
+    "deliveries": [
+      {
+        "target": "lms",
+        "status": "SUCCESS",
+        "http_status": 201,
+        "error": null,
+        "duration_ms": 8
+      },
+      {
+        "target": "finance",
+        "status": "SUCCESS",
+        "http_status": 201,
+        "error": null,
+        "duration_ms": 24
+      }
+    ]
+  }
+}

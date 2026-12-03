@@ -1,0 +1,41 @@
+{
+  "started_at": "2026-12-02T18:09:32.847026+00:00",
+  "status": "unpacked_checks_passed",
+  "archive": "D:\\Thực hành tích hợp hệ thống\\outputs\\tv1_reaudit_20261203\\chu_de_05_TV1_REVIEW_DRAFT.zip",
+  "checks_requested": true,
+  "final_acceptance": false,
+  "submitted": false,
+  "group_m05_accepted": false,
+  "hub4_accepted": false,
+  "stage": "reconciling_evidence",
+  "artifact": {
+    "kind": "draft",
+    "files": 864,
+    "blockers": [
+      "FINAL01 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "REP02 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "EXTH chưa được xác nhận Hoàn thành trong kế hoạch",
+      "REP03 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "CMP01 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "FAILH chưa được xác nhận Hoàn thành trong kế hoạch",
+      "M05 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "GUIDE01 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "ENV01 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "Thiếu báo cáo PDF cuối"
+    ],
+    "sha256": "2c3fa53c8c0beff31ea8ee439daa16a8811724b3365eac132d5a04b86a2a1bf9",
+    "final_acceptance": false
+  },
+  "extraction_hashes_match": true,
+  "fresh_venv": true,
+  "independent_evidence_validation": true,
+  "pytest": {
+    "passed": 228,
+    "failed": 0,
+    "skipped": 0,
+    "required_cases_present": true
+  },
+  "http_cases": 6,
+  "source_unchanged_during_checks": true,
+  "finished_at": "2026-12-02T18:13:50.762140+00:00"
+}

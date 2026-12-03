@@ -1,0 +1,10 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:18002/health"
+  },
+  "response": {
+    "status_code": 200,
+    "body": "{\"status\":\"ok\",\"service\":\"lms\"}"
+  }
+}

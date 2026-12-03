@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-03",
+  "work_deadline": "2026-12-08",
+  "owned_total": 12,
+  "owned_completed": 10,
+  "owned_awaiting": [
+    "PACK01",
+    "SUB01"
+  ],
+  "independent_preparation_completed": true,
+  "reviews_total": 9,
+  "reviews_completed": 5,
+  "reviews_awaiting": [
+    "EXTH",
+    "CMP01",
+    "FINAL01",
+    "QA01"
+  ],
+  "shared_total": 6,
+  "shared_completed": [
+    "M01",
+    "M02",
+    "M03"
+  ],
+  "shared_partial": [
+    "M04",
+    "M05"
+  ],
+  "shared_personal_preparation": [
+    "M06"
+  ],
+  "deadline_basis": "User requests TV1 work through 08/12; submission channel not provided",
+  "draft": {
+    "path": "D:\\Thực hành tích hợp hệ thống\\outputs\\tv1_until_0812_20261203\\chu_de_05_TV1_DRAFT.zip",
+    "sha256": "018678d7b1187605a2eafb1e8cf7fc6fb61d40f3e2bcf5fe516d1c3876735626",
+    "files": 797,
+    "verified_from_zip": true,
+    "snapshot_before_post_run_records": true,
+    "manifest_hashes_verified": true,
+    "runtime_source_files_match_workspace": 87
+  },
+  "verification": {
+    "path": "evidence/tv1_until_0812_20261203/unpacked/verification.json",
+    "fresh_venv": true,
+    "pytest_passed": 209,
+    "real_http_cases": 6,
+    "newman_rerun": false,
+    "group_m05_accepted": false,
+    "hub4_accepted": false
+  },
+  "final_package_readiness": {
+    "package_prerequisites_ready": false,
+    "blockers": [
+      "FINAL01 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "REP02 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "EXTH chưa được xác nhận Hoàn thành trong kế hoạch",
+      "REP03 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "CMP01 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "FAILH chưa được xác nhận Hoàn thành trong kế hoạch",
+      "M05 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "GUIDE01 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "ENV01 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "Thiếu báo cáo PDF cuối"
+    ],
+    "final_acceptance": false
+  },
+  "submission": {
+    "status": "not_submitted",
+    "channel": null,
+    "receipt": null
+  },
+  "official_deadline_claimed": false,
+  "form_required": false,
+  "third_party_signatures_claimed": false,
+  "staged": false,
+  "committed": false,
+  "pushed": false,
+  "final_checks": {
+    "protected_prior_files": 697,
+    "prior_files_unchanged": true,
+    "future_tv2_tv3_artifacts_unchanged": true,
+    "raw_prior_evidence_unchanged": true,
+    "local_markdown_links_valid": true,
+    "all_six_cases_ports_closed": true,
+    "plan": {
+      "tasks_updated": [
+        "PACK01",
+        "SUB01"
+      ],
+      "status_dates_owners_dependencies_unchanged": true,
+      "formulas_styles_native_features_preserved": true,
+      "csv_markdown_xlsx_match": true,
+      "completed_tasks": 25
+    }
+  }
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "case": "p2p_3app",
+    "profile": "p2p_3app",
+    "status": "passed",
+    "cleanup": {
+      "processes_exited": true,
+      "errors": []
+    },
+    "error": null
+  },
+  {
+    "case": "hub_3app",
+    "profile": "hub_3app",
+    "status": "passed",
+    "cleanup": {
+      "processes_exited": true,
+      "errors": []
+    },
+    "error": null
+  },
+  {
+    "case": "p2p_4app",
+    "profile": "p2p_4app",
+    "status": "passed",
+    "cleanup": {
+      "processes_exited": true,
+      "errors": []
+    },
+    "error": null
+  },
+  {
+    "case": "p2p_finance_down",
+    "profile": "p2p_4app",
+    "status": "passed",
+    "cleanup": {
+      "processes_exited": true,
+      "errors": []
+    },
+    "error": null
+  },
+  {
+    "case": "hub_baseline_down",
+    "profile": "hub_3app",
+    "status": "passed",
+    "cleanup": {
+      "processes_exited": true,
+      "errors": []
+    },
+    "error": null
+  },
+  {
+    "case": "hub_baseline_lms_down",
+    "profile": "hub_3app",
+    "status": "passed",
+    "cleanup": {
+      "processes_exited": true,
+      "errors": []
+    },
+    "error": null
+  }
+]

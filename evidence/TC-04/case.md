@@ -12,3 +12,8 @@ Chủ trì: TV2. Mã việc: EXTH. Cấu hình: `ARCH=HUB`, `ENABLE_NOTIFICATION
 - `registration_id`: `8e70e02f-9301-4d30-a805-85b03f77c1ce`
 - Kết quả thực tế: Academic trả `201`, `integration_status = SUCCESS`, Hub định tuyến đủ 3 đích (`lms`, `finance`, `notification` đều `201/SUCCESS`), `GET /logs` ghi nhận 3 bản ghi, `GET /notifications` có 1 bản ghi `SIMULATED`, không sửa code nghiệp vụ của Academic/LMS/Finance.
 - Bằng chứng đính kèm: `before.json`, `request.json`, `response.json`, `after.json`, `logs.txt`, `diff_hub.txt`.
+
+
+## Review kỹ thuật sau ghép 03/12
+
+TV1 là reviewer EXTH theo kế hoạch hiện hành. PR #22 đã merge; ca Hub4 chạy lại trong venv mới, ba đích và log được đối soát. Ghi chú chờ TV3 phía trên thuộc hồ sơ gốc của TV2 trước review; không đổi ID/thời điểm hay các JSON nguồn. [Rà soát sau ghép](../deep_sync_20261203/unpacked/verification.json).
