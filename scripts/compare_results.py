@@ -1,19 +1,333 @@
 """Đọc API theo ID để đối soát; tách số quan hệ gọi khỏi số HTTP request, không đọc chéo DB.
-Chủ trì TV3; mã việc CMP01. Chỉ là khung, chưa thực thi demo.
+
+Chủ trì: TV3. Mã việc: CMP01.
 """
+from __future__ import annotations
+
 import argparse
+import json
+import os
 import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+
+PROFILES: dict[str, tuple[str, bool]] = {
+    "p2p_3app": ("P2P", False),
+    "hub_3app": ("HUB", False),
+    "p2p_4app": ("P2P", True),
+    "hub_4app": ("HUB", True),
+}
+
+SERVICE_OFFSETS: dict[str, int] = {
+    "hub": 0,
+    "academic": 1,
+    "lms": 2,
+    "finance": 3,
+    "notification": 4,
+}
+
+
+def build_service_urls(base_port: int = 8000) -> dict[str, str]:
+    """Xác định URL các dịch vụ từ biến môi trường hoặc base_port."""
+    urls: dict[str, str] = {}
+    for name, offset in SERVICE_OFFSETS.items():
+        env_url = os.environ.get(f"{name.upper()}_URL") or os.environ.get(f"{name.upper()}_BASE_URL")
+        urls[name] = env_url.rstrip("/") if env_url else f"http://127.0.0.1:{base_port + offset}"
+    return urls
+
+
+def fetch_json(url: str, timeout: float = 3.0) -> dict[str, Any]:
+    """Gọi HTTP GET lấy JSON từ API; không truy cập trực tiếp SQLite."""
+    req = urllib.request.Request(url, method="GET")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", errors="replace")
+        raise RuntimeError(f"HTTP {exc.code} khi gọi {url}: {body}") from exc
+    except (urllib.error.URLError, OSError, ValueError) as exc:
+        raise RuntimeError(f"Không thể đọc API {url}: {exc}") from exc
+
+
+def _build_query(event_id: str | None = None, registration_id: str | None = None) -> str:
+    params: dict[str, str] = {}
+    if event_id:
+        params["event_id"] = event_id
+    if registration_id:
+        params["registration_id"] = registration_id
+    return f"?{urllib.parse.urlencode(params)}" if params else ""
+
+
+def compute_connection_summary(arch: str, notification_enabled: bool) -> dict[str, Any]:
+    """Tính số quan hệ tích hợp, số HTTP request nghiệp vụ và đối chiếu mô hình đủ cặp."""
+    business_apps_n = 4 if notification_enabled else 3
+    if arch == "P2P":
+        relationships = ["Academic -> LMS", "Academic -> Finance"]
+        if notification_enabled:
+            relationships.append("Academic -> Notification")
+    elif arch == "HUB":
+        relationships = ["Academic -> Hub", "Hub -> LMS", "Hub -> Finance"]
+        if notification_enabled:
+            relationships.append("Hub -> Notification")
+    else:
+        raise ValueError(f"Kiến trúc không hợp lệ: {arch}")
+
+    return {
+        "architecture": arch,
+        "notification_enabled": notification_enabled,
+        "business_apps_n": business_apps_n,
+        "integration_relationships_count": len(relationships),
+        "integration_relationships": relationships,
+        "business_http_requests_per_registration": len(relationships),
+        "excluded_from_business_count": [
+            "Postman/client -> Academic",
+            "GET /health",
+            "GET reconciliation queries (/registrations, /enrollments, /invoices, /notifications, /logs)",
+            "HTTP responses",
+        ],
+        "theoretical_models": {
+            "demo_single_source_p2p_formula": "N - 1",
+            "demo_single_source_p2p_value": business_apps_n - 1,
+            "full_mesh_p2p_undirected_formula": "N * (N - 1) / 2",
+            "full_mesh_p2p_undirected_value": business_apps_n * (business_apps_n - 1) // 2,
+            "hub_channels_formula": "N",
+            "hub_channels_value": business_apps_n,
+            "assumption": (
+                "N là số ứng dụng nghiệp vụ (không tính Hub). Demo một nguồn (Academic) "
+                "tăng tuyến tính N-1, khác mô hình lý thuyết đủ mọi cặp N(N-1)/2."
+            ),
+        },
+    }
+
+
+def reconcile_records(
+    *,
+    profile: str,
+    registrations: list[dict[str, Any]],
+    enrollments: list[dict[str, Any]],
+    invoices: list[dict[str, Any]],
+    notifications: list[dict[str, Any]] | None = None,
+    hub_logs: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Đối soát dữ liệu giữa các ứng dụng theo registration_id và event_id."""
+    arch, notif_enabled = PROFILES[profile]
+    enroll_by_event = {str(item["event_id"]): item for item in enrollments if item.get("event_id")}
+    invoice_by_event = {str(item["event_id"]): item for item in invoices if item.get("event_id")}
+    notif_by_event = {
+        str(item["event_id"]): item for item in (notifications or []) if item.get("event_id")
+    }
+
+    logs_by_event: dict[str, list[dict[str, Any]]] = {}
+    for entry in hub_logs or []:
+        ev_id = str(entry.get("event_id", ""))
+        if ev_id:
+            logs_by_event.setdefault(ev_id, []).append(entry)
+
+    comparisons: list[dict[str, Any]] = []
+    reg_event_ids: set[str] = set()
+
+    for reg in registrations:
+        ev_id = str(reg.get("event_id", ""))
+        reg_id = str(reg.get("registration_id", ""))
+        if ev_id:
+            reg_event_ids.add(ev_id)
+
+        discrepancies: list[str] = []
+        lms_item = enroll_by_event.get(ev_id)
+        fin_item = invoice_by_event.get(ev_id)
+        not_item = notif_by_event.get(ev_id) if notif_enabled else None
+        ev_logs = logs_by_event.get(ev_id, []) if arch == "HUB" else []
+
+        if lms_item is None:
+            discrepancies.append("Thiếu bản ghi LMS theo event_id")
+        else:
+            if lms_item.get("registration_id") != reg_id:
+                discrepancies.append("LMS lệch registration_id")
+            if lms_item.get("learner_code") != reg.get("student_id"):
+                discrepancies.append("LMS lệch student_id/learner_code")
+            if lms_item.get("class_id") != reg.get("course_code"):
+                discrepancies.append("LMS lệch course_code/class_id")
+            if lms_item.get("semester") != reg.get("semester"):
+                discrepancies.append("LMS lệch semester")
+
+        if fin_item is None:
+            discrepancies.append("Thiếu hóa đơn Finance theo event_id")
+        else:
+            if fin_item.get("registration_id") != reg_id:
+                discrepancies.append("Finance lệch registration_id")
+            if fin_item.get("payer_id") != reg.get("student_id"):
+                discrepancies.append("Finance lệch student_id/payer_id")
+            if fin_item.get("course_ref") != reg.get("course_code"):
+                discrepancies.append("Finance lệch course_code/course_ref")
+            if fin_item.get("semester") != reg.get("semester"):
+                discrepancies.append("Finance lệch semester")
+            credits = fin_item.get("credits")
+            unit_price = fin_item.get("unit_price")
+            amount = fin_item.get("amount")
+            if (
+                isinstance(credits, int)
+                and isinstance(unit_price, int)
+                and amount != credits * unit_price
+            ):
+                discrepancies.append("Finance sai công thức amount != credits * unit_price")
+
+        if notif_enabled:
+            if not_item is None:
+                discrepancies.append("Thiếu thông báo Notification theo event_id")
+            else:
+                if not_item.get("registration_id") != reg_id:
+                    discrepancies.append("Notification lệch registration_id")
+                if not_item.get("status") != "SIMULATED":
+                    discrepancies.append("Notification không ở trạng thái SIMULATED")
+
+        if arch == "HUB":
+            expected_targets = {"lms", "finance"}
+            if notif_enabled:
+                expected_targets.add("notification")
+            logged_targets = {str(item.get("target")) for item in ev_logs}
+            missing_targets = sorted(expected_targets - logged_targets)
+            if missing_targets:
+                discrepancies.append(f"Hub /logs thiếu target: {', '.join(missing_targets)}")
+
+        comparisons.append(
+            {
+                "registration_id": reg_id,
+                "event_id": ev_id,
+                "student_id": reg.get("student_id"),
+                "course_code": reg.get("course_code"),
+                "semester": reg.get("semester"),
+                "integration_status": reg.get("integration_status"),
+                "matched": len(discrepancies) == 0,
+                "discrepancies": discrepancies,
+                "targets_present": {
+                    "lms": lms_item is not None,
+                    "finance": fin_item is not None,
+                    "notification": (not_item is not None) if notif_enabled else None,
+                    "hub_logs_count": len(ev_logs) if arch == "HUB" else None,
+                },
+            }
+        )
+
+    orphan_lms = sorted(set(enroll_by_event) - reg_event_ids)
+    orphan_finance = sorted(set(invoice_by_event) - reg_event_ids)
+    orphan_notification = sorted(set(notif_by_event) - reg_event_ids) if notif_enabled else []
+
+    matched_count = sum(1 for c in comparisons if c["matched"])
+    return {
+        "profile": profile,
+        "summary": {
+            "total_registrations": len(registrations),
+            "matched_registrations": matched_count,
+            "mismatched_registrations": len(comparisons) - matched_count,
+            "orphan_event_ids": {
+                "lms": orphan_lms,
+                "finance": orphan_finance,
+                "notification": orphan_notification,
+            },
+        },
+        "connection_analysis": compute_connection_summary(arch, notif_enabled),
+        "comparisons": comparisons,
+    }
+
+
+def fetch_and_reconcile(
+    *,
+    profile: str,
+    base_port: int = 8000,
+    event_id: str | None = None,
+    registration_id: str | None = None,
+    timeout: float = 3.0,
+) -> dict[str, Any]:
+    """Đọc dữ liệu qua HTTP GET API của từng dịch vụ và đối soát."""
+    arch, notif_enabled = PROFILES[profile]
+    urls = build_service_urls(base_port)
+    query = _build_query(event_id=event_id, registration_id=registration_id)
+
+    registrations = fetch_json(f"{urls['academic']}/registrations{query}", timeout=timeout).get("items", [])
+    enrollments = fetch_json(f"{urls['lms']}/enrollments{query}", timeout=timeout).get("items", [])
+    invoices = fetch_json(f"{urls['finance']}/invoices{query}", timeout=timeout).get("items", [])
+
+    notifications: list[dict[str, Any]] | None = None
+    if notif_enabled:
+        notifications = fetch_json(f"{urls['notification']}/notifications{query}", timeout=timeout).get("items", [])
+
+    hub_logs: list[dict[str, Any]] | None = None
+    if arch == "HUB":
+        log_query = _build_query(event_id=event_id)
+        hub_logs = fetch_json(f"{urls['hub']}/logs{log_query}", timeout=timeout).get("items", [])
+
+    result = reconcile_records(
+        profile=profile,
+        registrations=registrations,
+        enrollments=enrollments,
+        invoices=invoices,
+        notifications=notifications,
+        hub_logs=hub_logs,
+    )
+    result["source_urls"] = {
+        "academic": urls["academic"],
+        "lms": urls["lms"],
+        "finance": urls["finance"],
+        **({"notification": urls["notification"]} if notif_enabled else {}),
+        **({"hub": urls["hub"]} if arch == "HUB" else {}),
+    }
+    return result
 
 
 def main() -> None:
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8")
+
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--profile', choices=('p2p_3app','p2p_4app','hub_3app','hub_4app'), default='p2p_3app')
-    parser.parse_args()
-    raise NotImplementedError('TV3/CMP01: script mới là khung; cần triển khai trước khi chạy demo.')
+    parser.add_argument(
+        "--profile",
+        choices=tuple(PROFILES.keys()),
+        default="p2p_3app",
+        help="Cấu hình kiến trúc cần đối soát qua API.",
+    )
+    parser.add_argument("--base-port", type=int, default=8000, help="Cổng gốc của cụm dịch vụ.")
+    parser.add_argument("--event-id", default=None, help="Lọc theo event_id cụ thể.")
+    parser.add_argument("--registration-id", default=None, help="Lọc theo registration_id cụ thể.")
+    parser.add_argument("--timeout", type=float, default=3.0, help="Timeout mỗi lần gọi GET API (giây).")
+    parser.add_argument("--output", default=None, help="Đường dẫn lưu kết quả JSON đối soát.")
+    parser.add_argument(
+        "--strict",
+        action="store_true",
+        help="Thoát mã lỗi khác 0 nếu phát hiện sai lệch hoặc bản ghi mồ côi.",
+    )
+    args = parser.parse_args()
+
+    try:
+        report = fetch_and_reconcile(
+            profile=args.profile,
+            base_port=args.base_port,
+            event_id=args.event_id,
+            registration_id=args.registration_id,
+            timeout=args.timeout,
+        )
+    except RuntimeError as exc:
+        raise SystemExit(str(exc))
+
+    rendered = json.dumps(report, indent=2, ensure_ascii=False)
+    if args.output:
+        out_path = Path(args.output)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(rendered + "\n", encoding="utf-8")
+
+    print(rendered)
+
+    if args.strict:
+        summary = report["summary"]
+        orphans = summary["orphan_event_ids"]
+        has_orphans = any(bool(v) for v in orphans.values())
+        if summary["mismatched_registrations"] > 0 or has_orphans:
+            raise SystemExit("Phát hiện sai lệch dữ liệu khi đối soát.")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
