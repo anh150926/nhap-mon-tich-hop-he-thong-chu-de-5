@@ -21,17 +21,24 @@ MODULES = {"academic": "services.academic.app:app", "lms": "services.lms.app:app
 
 
 class P2PCluster(AbstractContextManager):
-    def __init__(self, directory: Path, seed_file: Path | None = None, notification: bool = False):
+    def __init__(self, directory: Path, seed_file: Path | None = None, notification: bool = False,
+                 architecture: str = "P2P"):
+        if architecture not in {"P2P", "HUB"}:
+            raise ValueError("architecture must be P2P or HUB")
         self.directory = Path(directory).resolve()
         self.directory.mkdir(parents=True, exist_ok=True)
         self.seed_file = seed_file or ROOT / "data/seed_data.json"
         self.notification = notification
-        self.profile = "p2p_4app" if notification else "p2p_3app"
+        self.architecture = architecture
+        self.profile = f"{architecture.lower()}_{'4app' if notification else '3app'}"
         self.modules = dict(MODULES)
         self.endpoints = dict(ENDPOINTS)
         if notification:
             self.modules["notification"] = "services.notification.app:app"
             self.endpoints["notification"] = "/notifications"
+        if architecture == "HUB":
+            self.modules["hub"] = "hub.app:app"
+            self.endpoints["hub"] = "/logs"
         self.processes = {}
         self.reservations = {}
         self.urls = {}
@@ -48,7 +55,7 @@ class P2PCluster(AbstractContextManager):
                 sock.bind(("127.0.0.1", 0))
                 self.reservations[name] = sock
                 self.urls[name] = f"http://127.0.0.1:{sock.getsockname()[1]}"
-            self.env = dict(os.environ, ARCH="P2P", ENABLE_NOTIFICATION="1" if self.notification else "0", DEMO_PROFILE=self.profile,
+            self.env = dict(os.environ, ARCH=self.architecture, ENABLE_NOTIFICATION="1" if self.notification else "0", DEMO_PROFILE=self.profile,
                             DEMO_DATA_DIR=str(self.directory), RUNTIME_DIR=str(self.directory),
                             SEED_FILE=str(self.seed_file), ACADEMIC_SEMESTERS="2026-1,2026-2",
                             TARGET_TIMEOUT_SECONDS="2", HUB_TARGET_TIMEOUT="2", HUB_TIMEOUT_SECONDS="8",
@@ -57,7 +64,10 @@ class P2PCluster(AbstractContextManager):
                 self.env.update({f"{name.upper()}_URL": url, f"{name.upper()}_BASE_URL": url})
             for name in self.modules:
                 self.env[f"{name.upper()}_DB_PATH"] = str(self.directory / f"{name}.db")
-            for name in (["lms", "finance", "notification", "academic"] if self.notification else ["lms", "finance", "academic"]):
+            self.env["HUB_LOG_DB_PATH"] = str(self.directory / "hub_logs.db")
+            order = ["lms", "finance"] + (["notification"] if self.notification else [])
+            order += (["hub"] if self.architecture == "HUB" else []) + ["academic"]
+            for name in order:
                 self.start_service(name)
             return self
         except BaseException:
