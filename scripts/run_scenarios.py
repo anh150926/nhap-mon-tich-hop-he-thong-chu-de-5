@@ -43,7 +43,7 @@ def main() -> int:
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--profile", choices=("p2p_3app", "hub_3app", "p2p_4app", "both"), default="both")
+    parser.add_argument("--profile", choices=("p2p_3app", "hub_3app", "p2p_4app", "hub_4app", "both"), default="both")
     parser.add_argument("--output", type=Path, default=None, help="evidence output directory")
     parser.add_argument("--timeout", type=float, default=180, help="maximum seconds per profile")
     args = parser.parse_args()

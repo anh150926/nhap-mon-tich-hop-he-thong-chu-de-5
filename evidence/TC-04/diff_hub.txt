@@ -1,0 +1,97 @@
+diff --git a/hub/router.py b/hub/router.py
+index 7d97e04..4097508 100644
+--- a/hub/router.py
++++ b/hub/router.py
+@@ -29,6 +29,7 @@ REQUIRED_BASELINE_TARGETS = {"lms", "finance"}
+ TARGET_ACK_RULES: dict[str, dict[str, str]] = {
+     "lms": {"id_field": "enrollment_id", "status": "ENROLLED"},
+     "finance": {"id_field": "invoice_id", "status": "CREATED"},
++    "notification": {"id_field": "notification_id", "status": "SIMULATED"},
+ }
+ 
+ # Bộ nhớ đệm dùng tạm khi hub/logger.py của TV3 còn ở trạng thái khung (NotImplementedError)
+@@ -84,15 +85,25 @@ def _validate_routes(
+     return active_routes
+ 
+ 
++def _is_notification_enabled() -> bool:
++    raw = os.getenv("ENABLE_NOTIFICATION", "0").strip().lower()
++    return raw in {"1", "true", "yes", "on"}
++
++
+ def load_routes(event_type: str, routes_path: Path = ROUTES_FILE) -> list[dict[str, Any]]:
+     with open(routes_path, "r", encoding="utf-8") as f:
+         data = json.load(f)
+     routes_by_event = data.get("routes", {})
+     raw_routes = routes_by_event.get(event_type, []) if isinstance(routes_by_event, dict) else []
+-    active = [r for r in raw_routes if r.get("enabled", False)]
++    notification_enabled = _is_notification_enabled()
++    active = [
++        r
++        for r in raw_routes
++        if r.get("enabled", False)
++        and (str(r.get("target", "")).strip() != "notification" or notification_enabled)
++    ]
+     return _validate_routes(active, require_baseline=(event_type == "COURSE_REGISTERED"))
+ 
+-
+ def _validate_target_ack(
+     target: str,
+     resp: httpx.Response,
+diff --git a/hub/routes.json b/hub/routes.json
+index 0f64ed6..f6b936d 100644
+--- a/hub/routes.json
++++ b/hub/routes.json
+@@ -13,7 +13,13 @@
+         "endpoint": "/invoices",
+         "mapper": "map_finance_payload",
+         "enabled": true
++      },
++      {
++        "target": "notification",
++        "endpoint": "/notify",
++        "mapper": "map_notification_payload",
++        "enabled": true
+       }
+     ]
+   }
+-}
++}
+\ No newline at end of file
+diff --git a/hub/transformers.py b/hub/transformers.py
+index b70a10a..cb1ecb7 100644
+--- a/hub/transformers.py
++++ b/hub/transformers.py
+@@ -56,7 +56,31 @@ def map_finance_payload(event: dict[str, object]) -> dict[str, object]:
+     }
+ 
+ 
++def map_notification_payload(event: dict[str, object]) -> dict[str, object]:
++    """Ánh xạ canonical event sang schema Notification (channel='mock', semester nằm trong content)."""
++    event_id = _require_non_empty_str(event, "event_id")
++    registration_id = _require_non_empty_str(event, "registration_id")
++    payload = event.get("payload")
++    if not isinstance(payload, dict):
++        raise ValueError("Thiếu payload sự kiện")
++
++    student_id = _require_non_empty_str(payload, "student_id")
++    student_name = _require_non_empty_str(payload, "student_name")
++    course_code = _require_non_empty_str(payload, "course_code")
++    semester = _require_non_empty_str(payload, "semester")
++    recipient = _require_non_empty_str(payload, "notification_recipient")
++
++    return {
++        "event_id": event_id,
++        "registration_id": registration_id,
++        "recipient": recipient,
++        "channel": "mock",
++        "content": f"Sinh viên {student_name} ({student_id}) đã đăng ký môn {course_code} học kỳ {semester}.",
++    }
++
++
+ MAPPERS = {
+     "map_lms_payload": map_lms_payload,
+     "map_finance_payload": map_finance_payload,
++    "map_notification_payload": map_notification_payload,
+ }
+\ No newline at end of file

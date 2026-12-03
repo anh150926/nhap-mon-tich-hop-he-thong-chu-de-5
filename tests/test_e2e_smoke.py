@@ -7,9 +7,9 @@ import urllib.request
 
 def test_demo_profile_health_smoke(demo_cluster):
     services = ["academic", "lms", "finance"]
-    if demo_cluster.profile == "hub_3app":
+    if demo_cluster.profile.startswith("hub_"):
         services.insert(0, "hub")
-    if demo_cluster.profile == "p2p_4app":
+    if demo_cluster.profile.endswith("_4app"):
         services.append("notification")
 
     outcomes = {service: demo_cluster.health(service) for service in services}
@@ -41,6 +41,6 @@ def test_demo_profile_health_smoke(demo_cluster):
     assert registration["status_code"] == 201, f"Registration smoke failed: {registration}"
     assert registration["body"]["integration_status"] == "SUCCESS", registration
     assert demo_cluster.event_id and demo_cluster.registration_id
-    expected = {"lms", "finance"} | ({"notification"} if demo_cluster.profile == "p2p_4app" else set())
+    expected = {"lms", "finance"} | ({"notification"} if demo_cluster.profile.endswith("_4app") else set())
     assert {item["target"] for item in registration["body"]["deliveries"]} == expected
     assert all(item["status"] == "SUCCESS" for item in registration["body"]["deliveries"])
