@@ -1,10 +1,10 @@
 # Bảng đối chiếu số quan hệ tích hợp và HTTP request
 
 **Chủ trì:** TV3 (`CMP01`) | **Kiểm tra chéo:** TV1
-**Trạng thái:** Khung bảng đã chuẩn hóa; **chưa có số liệu nghiệm thu thực tế** (chờ hoàn tất `E2EP`, `E2EH`, `EXTP`, `EXTH`).
+**Trạng thái:** Đã chạy đối soát qua HTTP thật trên bốn cấu hình ngày 03/12/2026 trong lượt review TV1. Bảng dưới ghi một đăng ký thành công trên mỗi cụm mới; [biên bản và regression](../evidence/cmp01_review_20261203/review.json). Chưa thay nghiệm thu toàn bộ báo cáo/cài sạch của nhóm.
 
 > [!IMPORTANT]
-> Không biến số dự kiến từ thiết kế thành số đo thực nghiệm. Các cột **Thực tế triển khai** và **Bằng chứng** chỉ điền sau khi chạy đối soát qua API (`scripts/compare_results.py`) trên 4 cấu hình thật.
+> Không biến số dự kiến từ thiết kế thành số đo thực nghiệm. Các cột thực tế bên dưới đã đối chiếu phản hồi API, delivery và access log; số quan hệ theo cấu trúc gọi được tách khỏi số request quan sát trong một lượt không retry.
 
 ---
 
@@ -12,8 +12,8 @@
 
 | Bản demo | Số ứng dụng nghiệp vụ (`N`) | Quan hệ P2P dự kiến | Quan hệ Hub dự kiến | Thực tế P2P | Thực tế Hub | Phiên bản / Bằng chứng |
 |---|---:|---:|---:|---|---|---|
-| **3 app** (Academic, LMS, Finance) | 3 | **2** (`Academic→LMS`, `Academic→Finance`) | **3** (`Academic→Hub`, `Hub→LMS`, `Hub→Finance`) | Chưa xác minh | Chưa xác minh | Chưa có (`TC-01`, `TC-02`) |
-| **4 app** (+ Notification) | 4 | **3** (thêm `Academic→Notification`) | **4** (thêm `Hub→Notification`) | Chưa xác minh | Chưa xác minh | Chưa có (`TC-03`, `TC-04`) |
+| **3 app** (Academic, LMS, Finance) | 3 | **2** (`Academic→LMS`, `Academic→Finance`) | **3** (`Academic→Hub`, `Hub→LMS`, `Hub→Finance`) | **2** | **3** | [P2P3](../evidence/cmp01_review_20261203/http/p2p_3app/run.json), [Hub3](../evidence/cmp01_review_20261203/http/hub_3app/run.json) |
+| **4 app** (+ Notification) | 4 | **3** (thêm `Academic→Notification`) | **4** (thêm `Hub→Notification`) | **3** | **4** | [P2P4](../evidence/cmp01_review_20261203/http/p2p_4app/run.json), [Hub4](../evidence/cmp01_review_20261203/http/hub_4app/run.json) |
 
 ---
 

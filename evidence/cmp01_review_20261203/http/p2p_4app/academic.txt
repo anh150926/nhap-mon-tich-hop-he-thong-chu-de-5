@@ -1,0 +1,12 @@
+INFO:     Started server process [22068]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:64789 (Press CTRL+C to quit)
+INFO:     127.0.0.1:64833 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64833 - "GET /registrations HTTP/1.1" 200 OK
+{"timestamp": "2026-12-03T15:37:04.777718+00:00", "level": "INFO", "logger": "academic.p2p", "event_id": "25d9063b-053b-44c9-b49e-fefece16fa3f", "message": "delivery={'target': 'lms', 'status': 'SUCCESS', 'http_status': 201, 'error': None, 'duration_ms': 9}"}
+{"timestamp": "2026-12-03T15:37:04.812907+00:00", "level": "INFO", "logger": "academic.p2p", "event_id": "25d9063b-053b-44c9-b49e-fefece16fa3f", "message": "delivery={'target': 'finance', 'status': 'SUCCESS', 'http_status': 201, 'error': None, 'duration_ms': 36}"}
+{"timestamp": "2026-12-03T15:37:04.844488+00:00", "level": "INFO", "logger": "academic.p2p", "event_id": "25d9063b-053b-44c9-b49e-fefece16fa3f", "message": "delivery={'target': 'notification', 'status': 'SUCCESS', 'http_status': 201, 'error': None, 'duration_ms': 23}"}
+INFO:     127.0.0.1:64833 - "POST /registrations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64833 - "GET /registrations?event_id=25d9063b-053b-44c9-b49e-fefece16fa3f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64840 - "GET /registrations?event_id=25d9063b-053b-44c9-b49e-fefece16fa3f&registration_id=9e149538-890b-40fb-824e-de880ec338ec HTTP/1.1" 200 OK

@@ -1,5 +1,7 @@
 # Bài tập lớn — Nhập môn Tích hợp Hệ thống (RIPT1305)
 
+> Bổ sung CMP01 ngày 03/12: đã nhập phần triển khai TV3, review và chạy lại bốn cấu hình qua HTTP thật. Bản review đạt **250 test**, kiểm tra được bảng quan hệ P2P 2/3 và Hub 3/4; [kết quả và các bản sửa](evidence/cmp01_review_20261203/review.json), [bảng đối soát](report/connection_counts.md). Các số liệu/ghi chú kế hoạch trước lượt CMP01 bên dưới là lịch sử; lần merge này chưa sửa trạng thái Excel/CSV hoặc chốt toàn dự án.
+
 > Rà soát sâu sau EXTH ngày 03/12: bản ZIP giải nén trong venv mới đạt **235 test và bảy ca HTTP**, gồm Hub4; đối chiếu độc lập JUnit, dữ liệu, cleanup, cổng và hash nguồn. [Kết quả](evidence/deep_sync_20261203/unpacked/verification.json). Các lượt cũ bên dưới giữ đúng số liệu lịch sử; chưa chốt PACK01/SUB01 hoặc nghiệm thu toàn nhóm.
 
 > Đồng bộ GitHub 03/12: EXTH đã merge qua [PR #22](https://github.com/anh150926/nhap-mon-tich-hop-he-thong-chu-de-5/pull/22). Bản ghép với phần TV1 đạt **232 test**; Hub4/TC-04 và smoke được kiểm tra riêng. [Kết quả](evidence/github_sync_20261203/run.json). Các kết quả cài sạch/ZIP bên dưới thuộc lượt trước, chưa thay bằng chứng kiểm tra lại gói sau EXTH.

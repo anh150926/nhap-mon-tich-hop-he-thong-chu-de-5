@@ -1,0 +1,9 @@
+INFO:     Started server process [9036]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:64668 (Press CTRL+C to quit)
+INFO:     127.0.0.1:64684 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64684 - "GET /enrollments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64707 - "POST /enrollments HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64684 - "GET /enrollments?event_id=66322e28-e717-4c95-a597-daf607bfb586 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64712 - "GET /enrollments?event_id=66322e28-e717-4c95-a597-daf607bfb586&registration_id=e6689298-af26-4be0-a318-77377714a1d4 HTTP/1.1" 200 OK

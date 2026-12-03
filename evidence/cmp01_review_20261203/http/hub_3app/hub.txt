@@ -1,0 +1,9 @@
+INFO:     Started server process [23092]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:64721 (Press CTRL+C to quit)
+INFO:     127.0.0.1:64759 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64759 - "GET /logs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64771 - "POST /events/register HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64759 - "GET /logs?event_id=8d6990be-f8a5-48b9-9642-297fd7694dc6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64782 - "GET /logs?event_id=8d6990be-f8a5-48b9-9642-297fd7694dc6 HTTP/1.1" 200 OK

@@ -1,0 +1,63 @@
+{
+  "profile": "p2p_3app",
+  "summary": {
+    "validation_errors": [],
+    "total_registrations": 1,
+    "matched_registrations": 1,
+    "mismatched_registrations": 0,
+    "orphan_event_ids": {
+      "lms": [],
+      "finance": [],
+      "notification": []
+    }
+  },
+  "connection_analysis": {
+    "architecture": "P2P",
+    "notification_enabled": false,
+    "business_apps_n": 3,
+    "integration_relationships_count": 2,
+    "integration_relationships": [
+      "Academic -> LMS",
+      "Academic -> Finance"
+    ],
+    "business_http_requests_per_registration": 2,
+    "excluded_from_business_count": [
+      "Postman/client -> Academic",
+      "GET /health",
+      "GET reconciliation queries (/registrations, /enrollments, /invoices, /notifications, /logs)",
+      "HTTP responses"
+    ],
+    "theoretical_models": {
+      "demo_single_source_p2p_formula": "N - 1",
+      "demo_single_source_p2p_value": 2,
+      "full_mesh_p2p_undirected_formula": "N * (N - 1) / 2",
+      "full_mesh_p2p_undirected_value": 3,
+      "hub_channels_formula": "N",
+      "hub_channels_value": 3,
+      "assumption": "N là số ứng dụng nghiệp vụ (không tính Hub). Demo một nguồn (Academic) tăng tuyến tính N-1, khác mô hình lý thuyết đủ mọi cặp N(N-1)/2."
+    }
+  },
+  "comparisons": [
+    {
+      "registration_id": "e6689298-af26-4be0-a318-77377714a1d4",
+      "event_id": "66322e28-e717-4c95-a597-daf607bfb586",
+      "student_id": "SV001",
+      "course_code": "THHT01",
+      "semester": "2026-1",
+      "integration_status": "SUCCESS",
+      "matched": true,
+      "discrepancies": [],
+      "targets_present": {
+        "lms": true,
+        "finance": true,
+        "notification": null,
+        "hub_logs_count": null
+      }
+    }
+  ],
+  "source_urls": {
+    "academic": "http://127.0.0.1:64667",
+    "lms": "http://127.0.0.1:64668",
+    "finance": "http://127.0.0.1:64669"
+  }
+}
