@@ -64,6 +64,7 @@ def test_reconcile_records_matches_3app_and_4app() -> None:
         "registration_id": "reg-1",
         "recipient": "sv01@demo.example",
         "channel": "mock",
+        "content": "SV001 THHT01 2026-1",
         "status": "SIMULATED",
     }
     hub_logs = [

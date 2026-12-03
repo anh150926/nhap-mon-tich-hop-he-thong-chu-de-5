@@ -115,11 +115,33 @@ def reconcile_records(
 ) -> dict[str, Any]:
     """Đối soát dữ liệu giữa các ứng dụng theo registration_id và event_id."""
     arch, notif_enabled = PROFILES[profile]
-    enroll_by_event = {str(item["event_id"]): item for item in enrollments if item.get("event_id")}
-    invoice_by_event = {str(item["event_id"]): item for item in invoices if item.get("event_id")}
-    notif_by_event = {
-        str(item["event_id"]): item for item in (notifications or []) if item.get("event_id")
-    }
+    validation_errors: list[str] = []
+    if not registrations:
+        validation_errors.append("Không có đăng ký trong phạm vi đối soát")
+
+    def index_records(records, service):
+        indexed = {}
+        for item in records:
+            event_id = item.get("event_id")
+            registration_id = item.get("registration_id")
+            if not isinstance(event_id, str) or not event_id.strip():
+                validation_errors.append(f"{service} có bản ghi thiếu event_id")
+                continue
+            if not isinstance(registration_id, str) or not registration_id.strip():
+                validation_errors.append(f"{service} có bản ghi thiếu registration_id")
+            if event_id in indexed:
+                validation_errors.append(f"{service} có nhiều bản ghi cùng event_id: {event_id}")
+            indexed[event_id] = item
+        return indexed
+
+    enroll_by_event = index_records(enrollments, "LMS")
+    invoice_by_event = index_records(invoices, "Finance")
+    notif_by_event = index_records(notifications or [], "Notification")
+    seed_path = Path(os.environ.get("SEED_FILE") or Path(__file__).resolve().parents[1] / "data/seed_data.json")
+    seed = json.loads(seed_path.read_text(encoding="utf-8"))
+    courses = {item["course_code"]: item for item in seed["courses"]}
+    students = {item["student_id"]: item for item in seed["students"]}
+    rates = {(item["course_code"], item["semester"]): item for item in seed["tuition_rates"]}
 
     logs_by_event: dict[str, list[dict[str, Any]]] = {}
     for entry in hub_logs or []:
@@ -137,6 +159,15 @@ def reconcile_records(
             reg_event_ids.add(ev_id)
 
         discrepancies: list[str] = []
+        if not ev_id or not reg_id:
+            discrepancies.append("Academic thiếu event_id/registration_id")
+        if reg.get("integration_status") != "SUCCESS":
+            discrepancies.append("Academic chưa ở trạng thái SUCCESS")
+        expected_course = courses.get(reg.get("course_code"))
+        expected_rate = rates.get((reg.get("course_code"), reg.get("semester")))
+        expected_student = students.get(reg.get("student_id"))
+        if expected_course is None or expected_rate is None or expected_student is None:
+            discrepancies.append("Không đối chiếu được đăng ký với seed hiện hành")
         lms_item = enroll_by_event.get(ev_id)
         fin_item = invoice_by_event.get(ev_id)
         not_item = notif_by_event.get(ev_id) if notif_enabled else None
@@ -168,12 +199,15 @@ def reconcile_records(
             credits = fin_item.get("credits")
             unit_price = fin_item.get("unit_price")
             amount = fin_item.get("amount")
-            if (
-                isinstance(credits, int)
-                and isinstance(unit_price, int)
-                and amount != credits * unit_price
-            ):
+            if not (type(credits) is int and credits > 0 and type(unit_price) is int
+                    and unit_price >= 0 and type(amount) is int and amount >= 0):
+                discrepancies.append("Finance thiếu/sai kiểu credits, unit_price hoặc amount")
+            elif amount != credits * unit_price:
                 discrepancies.append("Finance sai công thức amount != credits * unit_price")
+            if expected_course and credits != expected_course["credits"]:
+                discrepancies.append("Finance lệch credits so với catalog")
+            if expected_rate and unit_price != expected_rate["unit_price"]:
+                discrepancies.append("Finance lệch unit_price so với seed")
 
         if notif_enabled:
             if not_item is None:
@@ -183,6 +217,13 @@ def reconcile_records(
                     discrepancies.append("Notification lệch registration_id")
                 if not_item.get("status") != "SIMULATED":
                     discrepancies.append("Notification không ở trạng thái SIMULATED")
+                if expected_student and not_item.get("recipient") != expected_student.get("notification_recipient", expected_student.get("email")):
+                    discrepancies.append("Notification sai người nhận")
+                if not_item.get("channel") != "mock":
+                    discrepancies.append("Notification sai channel")
+                content = not_item.get("content", "")
+                if not isinstance(content, str) or any(str(reg.get(key, "")) not in content for key in ("course_code", "semester")):
+                    discrepancies.append("Notification thiếu/sai nội dung đăng ký")
 
         if arch == "HUB":
             expected_targets = {"lms", "finance"}
@@ -192,6 +233,10 @@ def reconcile_records(
             missing_targets = sorted(expected_targets - logged_targets)
             if missing_targets:
                 discrepancies.append(f"Hub /logs thiếu target: {', '.join(missing_targets)}")
+            if logged_targets - expected_targets:
+                discrepancies.append("Hub /logs có target ngoài cấu hình")
+            if any(item.get("status") != "SUCCESS" for item in ev_logs):
+                discrepancies.append("Hub /logs có lần chuyển tiếp thất bại")
 
         comparisons.append(
             {
@@ -220,6 +265,7 @@ def reconcile_records(
     return {
         "profile": profile,
         "summary": {
+            "validation_errors": validation_errors,
             "total_registrations": len(registrations),
             "matched_registrations": matched_count,
             "mismatched_registrations": len(comparisons) - matched_count,
@@ -325,7 +371,7 @@ def main() -> None:
         summary = report["summary"]
         orphans = summary["orphan_event_ids"]
         has_orphans = any(bool(v) for v in orphans.values())
-        if summary["mismatched_registrations"] > 0 or has_orphans:
+        if summary["validation_errors"] or summary["mismatched_registrations"] > 0 or has_orphans:
             raise SystemExit("Phát hiện sai lệch dữ liệu khi đối soát.")
 
 

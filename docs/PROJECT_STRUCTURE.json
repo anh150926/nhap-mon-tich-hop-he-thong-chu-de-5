@@ -1358,6 +1358,22 @@
       "kind": "unit test cấu hình/HTTP/logger"
     },
     {
+      "path": "tests/test_compare_results.py",
+      "owner": "TV3",
+      "tasks": [
+        "CMP01"
+      ],
+      "kind": "kiểm thử đối soát CMP01"
+    },
+    {
+      "path": "tests/test_compare_review.py",
+      "owner": "TV1",
+      "tasks": [
+        "CMP01"
+      ],
+      "kind": "kiểm thử đối soát CMP01"
+    },
+    {
       "path": "tests/test_e2e_hub.py",
       "owner": "TV2",
       "tasks": [

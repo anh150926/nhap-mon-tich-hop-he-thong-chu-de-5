@@ -1,0 +1,68 @@
+{
+  "status": "technical_checks_passed",
+  "member_original_commit": "425a687",
+  "base_develop": "fd9914f",
+  "pytest": {
+    "passed": 250,
+    "failed": 0,
+    "skipped": 0
+  },
+  "profiles": [
+    {
+      "profile": "p2p_3app",
+      "status": "passed",
+      "relationships": 2,
+      "observed_business_posts": 2,
+      "cleanup": {
+        "processes_exited": true,
+        "errors": []
+      }
+    },
+    {
+      "profile": "hub_3app",
+      "status": "passed",
+      "relationships": 3,
+      "observed_business_posts": 3,
+      "cleanup": {
+        "processes_exited": true,
+        "errors": []
+      }
+    },
+    {
+      "profile": "p2p_4app",
+      "status": "passed",
+      "relationships": 3,
+      "observed_business_posts": 3,
+      "cleanup": {
+        "processes_exited": true,
+        "errors": []
+      }
+    },
+    {
+      "profile": "hub_4app",
+      "status": "passed",
+      "relationships": 4,
+      "observed_business_posts": 4,
+      "cleanup": {
+        "processes_exited": true,
+        "errors": []
+      }
+    }
+  ],
+  "code_sha256": {
+    "scripts/compare_results.py": "365a6acd1869caa7185e0576ed31de36f3859341d27b09729cdba114851c908b",
+    "tests/test_compare_results.py": "3f22de8f67372744c9471d48bb6d98e2640934bde884bb5ba68bcdc532cf4de7",
+    "tests/test_compare_review.py": "40da18c6448f69c0eea2d8f5bf17c58f60d205dc9516452bc1ff5c7bb6788cf5"
+  },
+  "corrections": [
+    "strict rejects empty scope",
+    "reject duplicate or identifier-less target records",
+    "validate Finance types and seed amounts",
+    "validate Notification recipient/channel/content",
+    "reject failed Hub delivery logs"
+  ],
+  "request_count_method": "Count actual POST access-log entries at Hub and targets for one fresh successful registration. Exclude Academic ingress and all GETs.",
+  "whole_project_complete": false,
+  "plan_status_update_performed": false,
+  "member_contribution_history_preserved": true
+}
