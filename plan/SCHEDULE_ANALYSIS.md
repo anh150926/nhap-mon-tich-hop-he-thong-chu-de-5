@@ -1,6 +1,6 @@
 # Phân tích phụ thuộc và tiến độ
 
-Ngày rà soát: 2026-12-03. Nguồn: IMPLEMENTATION_PLAN.csv.
+Ngày rà soát: 2026-12-04. Nguồn: IMPLEMENTATION_PLAN.csv.
 
 Theo dõi theo nhiệm vụ, người phụ trách, sản phẩm và ngày mục tiêu. Điều kiện đủ đầu vào không thay cho việc thực hiện, kiểm thử và review của chính đầu việc.
 
@@ -8,9 +8,9 @@ Theo dõi theo nhiệm vụ, người phụ trách, sản phẩm và ngày mục
 | --- | --- | --- | --- |
 | TV1 | 12 | 10 | 0 |
 | TV2 | 9 | 5 | 0 |
-| TV3 | 12 | 8 | 0 |
+| TV3 | 12 | 9 | 0 |
 
-Tổng 40 việc; 26 Hoàn thành, gồm cả việc cá nhân và mốc chung.
+Tổng 40 việc; 27 Hoàn thành, gồm cả việc cá nhân và mốc chung.
 
 | Mã | Chủ trì | Review | Ưu tiên | Trạng thái | BĐ mục tiêu | HT mục tiêu | Chờ bắt đầu | Chờ nghiệm thu |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -38,8 +38,8 @@ Tổng 40 việc; 26 Hoàn thành, gồm cả việc cá nhân và mốc chung.
 | M03 | ALL | ALL | P0 | Hoàn thành | 2026-12-03 | 2026-12-03 | — | — |
 | EXTP | TV1 | TV3 | P0 | Hoàn thành | 2026-12-04 | 2026-12-04 | — | — |
 | EXTH | TV2 | TV1 | P0 | Hoàn thành | 2026-12-04 | 2026-12-04 | — | — |
-| CMP01 | TV3 | TV1 | P1 | Chưa bắt đầu | 2026-12-03 | 2026-12-04 | — | — |
-| M04 | ALL | ALL | P0 | Đang xử lý | 2026-12-04 | 2026-12-04 | CMP01 | CMP01 |
+| CMP01 | TV3 | TV1 | P1 | Hoàn thành | 2026-12-03 | 2026-12-04 | — | — |
+| M04 | ALL | ALL | P0 | Đang xử lý | 2026-12-04 | 2026-12-04 | — | — |
 | FAILP | TV1 | TV3 | P1 | Hoàn thành | 2026-12-05 | 2026-12-05 | — | — |
 | FAILH | TV2 | TV3 | P0 | Chưa bắt đầu | 2026-12-05 | 2026-12-05 | — | — |
 | ENV01 | TV2 | TV3 | P1 | Chưa bắt đầu | 2026-12-04 | 2026-12-05 | — | — |
@@ -47,7 +47,7 @@ Tổng 40 việc; 26 Hoàn thành, gồm cả việc cá nhân và mốc chung.
 | OPT01 | ALL | ALL | P2 | Chưa bắt đầu | 2026-12-06 | 2026-12-06 | M06 | M06 |
 | REP01 | TV1 | TV2 | P1 | Hoàn thành | 2026-12-05 | 2026-12-06 | — | — |
 | REP02 | TV2 | TV3 | P1 | Chưa bắt đầu | 2026-12-05 | 2026-12-06 | — | — |
-| REP03 | TV3 | TV2 | P1 | Chưa bắt đầu | 2026-12-05 | 2026-12-06 | — | CMP01, FAILH |
+| REP03 | TV3 | TV2 | P1 | Chưa bắt đầu | 2026-12-05 | 2026-12-06 | — | FAILH |
 | M05 | ALL | ALL | P0 | Đang xử lý | 2026-12-06 | 2026-12-06 | GUIDE01, FAILH, ENV01 | GUIDE01, FAILH, ENV01 |
 | FINAL01 | TV3 | TV1 | P0 | Chưa bắt đầu | 2026-12-06 | 2026-12-07 | — | REP02, REP03, M05 |
 | QA01 | TV2 | TV1 | P1 | Chưa bắt đầu | 2026-12-06 | 2026-12-07 | — | REP02, REP03, M05 |
