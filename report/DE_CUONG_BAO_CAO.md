@@ -1,8 +1,8 @@
 # Đề cương báo cáo Chủ đề 05
 # So sánh kiến trúc Point-to-Point và Hub-and-Spoke trong EAI
 
-**Phiên bản rà soát:** DOC01 cập nhật sau merge ngày 02/12/2026; chủ trì TV3, reviewer TV1 còn chờ xác nhận.
-**Trạng thái:** Đề cương đã đối chiếu yêu cầu/contract ngày 02/12; chưa phải báo cáo kết quả cuối. Bằng chứng hiện có ở docs/MERGE_REVIEW_20261202.md; checklist nghiệm thu đến 03/12 ở docs/NGHIEM_THU_DEN_0312.md.
+**Phiên bản rà soát:** DOC01 đã chốt kỹ thuật; cập nhật ghi chú đồng bộ ngày 04/12/2026. Chủ trì TV3, review TV1 theo kế hoạch. Các bảng khung bên dưới là đề cương, không tự thay kết quả thực nghiệm.
+**Trạng thái:** Xem [hồ sơ hiện hành 04/12](../docs/TV1_DEN_0812.md) và [quy cách trình bày](QUY_CACH_BAO_CAO.md). Đề cương đã đối chiếu yêu cầu/contract ngày 02/12; chưa phải báo cáo kết quả cuối. Bằng chứng hiện có ở docs/MERGE_REVIEW_20261202.md; checklist nghiệm thu đến 03/12 ở docs/NGHIEM_THU_DEN_0312.md.
 
 > [!IMPORTANT]
 > **Quy tắc bất biến:** Không ghi trạng thái/ảnh/đường dẫn dự kiến như kết quả đã kiểm chứng.
@@ -146,7 +146,7 @@ Client → POST /registrations (Academic)
 - **PARTIAL:** Ít nhất một đích thành công và có đích lỗi.
 - **FAILED:** Tất cả đích lỗi hoặc không kết nối được Hub (HUB mode).
 - **Idempotency:** Cùng `event_id` + cùng payload → 200 + bản ghi cũ. Cùng `event_id` + payload khác → 409 EVENT_CONFLICT.
-- **Timeout:** 2 s mỗi lời gọi đích; Academic chờ Hub tối đa 8 s (tối đa 3 đích × 2 s, cộng dự phòng; không đếm Hub là đích nghiệp vụ thứ tư).
+- **Timeout:** 2 s mỗi lời gọi đích; Academic đặt connect/read timeout 8 s cho lời gọi Hub (tối đa 3 đích × 2 s, cộng dự phòng; không đếm Hub là đích nghiệp vụ thứ tư). Đây là timeout connect/read, không phải cận thời gian tuyệt đối của toàn bộ giao dịch.
 - **Không tự retry/replay/rollback** trong phạm vi demo.
 
 ---
@@ -372,9 +372,9 @@ Nhóm đã tự kiểm tra bằng cách: *(điền cách nhóm đã làm, ví d�
 | # | Sản phẩm | File/Thư mục | Trạng thái |
 |---|---|---|---|
 | 1 | Báo cáo | `report/BAO_CAO_CHU_DE_5.md` → PDF | Chưa hoàn thiện |
-| 2 | Source code + seed data | `services/`, `hub/`, `data/seed_data.json` | Hai baseline, P2P mở rộng và Hub mở rộng đã kiểm tra; đối soát/báo cáo cuối còn chờ |
+| 2 | Source code + seed data | `services/`, `hub/`, `data/seed_data.json` | Hai baseline, hai bản mở rộng và CMP01 đã kiểm tra; báo cáo cuối còn chờ |
 | 3 | Hướng dẫn cài đặt/chạy lại | `README.md` + `docs/HUONG_DAN_BAT_DAU.md` | Đang soạn |
-| 4 | Bằng chứng kiểm thử | `evidence/TC-01/` đến `TC-10/` | TC-01/02/03/06/08/09 đã có bằng chứng theo phạm vi; TC-04/05/07/10 còn chờ |
+| 4 | Bằng chứng kiểm thử | `evidence/TC-01/` đến `TC-10/` | TC-01/02/03/04/06/08/09 đã có bằng chứng theo phạm vi; TC-05/07 và TC-10 toàn nhóm còn chờ |
 
 ### Phụ lục B — Checklist trước nộp cuối
 

@@ -1,8 +1,8 @@
 # Chương 1. Bài toán, mục tiêu và phạm vi
 
-> Phần TV1 đã chốt kỹ thuật ngày 02/12; không cần ký hình thức. Hub4/EXTH đã kiểm chứng sau PR #22; phần đối soát/CMP01 cuối còn chờ TV3. Xem [quyết định](../../docs/CHOT_KY_THUAT_TV1.md).
+> Phần TV1 đã chốt kỹ thuật ngày 02/12; không cần ký hình thức. Hub4/EXTH đã kiểm chứng sau PR #22; CMP01 đã được review qua bốn cấu hình ngày 03/12. Xem [quyết định](../../docs/CHOT_KY_THUAT_TV1.md).
 
-Chủ trì: TV1 / REP01. Nội dung TV1 cập nhật ngày 02/12/2026 để bàn giao REP01 trước hạn 06/12; đã chốt kỹ thuật theo ủy quyền TV1 ngày 02/12; CMP01 tiếp tục so sánh cuối bốn cấu hình. Chương này xác định bài toán và phương pháp; không phải kết quả nghiệm thu toàn hệ thống.
+Chủ trì: TV1 / REP01. Phần TV1 chốt kỹ thuật ngày 02/12 trước hạn 06/12; cập nhật đối chiếu ngày 04/12 sau khi CMP01 đã review đủ bốn cấu hình. Chương này xác định bài toán và phương pháp; không phải kết quả nghiệm thu toàn hệ thống.
 
 ## 1.1. Bối cảnh và bài toán
 
@@ -53,7 +53,7 @@ Nhóm chọn Python 3.12, FastAPI, HTTP đồng bộ, SQLite, pytest và Postman
 
 ## 1.6. Trạng thái bằng chứng và giới hạn hiện tại
 
-Hai baseline P2P/Hub đã chạy thật với Academic, LMS, Finance và logger Hub. Bản merge có 180 test và 50 assertion Newman đạt; lượt cài sạch riêng cho TV1 tiếp tục có 180 test đạt cùng sáu ca HTTP, gồm hai baseline, P2P bốn app, Finance dừng ở P2P và lỗi Hub/LMS trong baseline Hub. [Lượt sạch](../../evidence/tv1_until_0612_20261202/clean_run/run.json).
+Ngày 04/12/2026, suite local đạt 280 test và bảy ca HTTP đều đạt, gồm đủ bốn cấu hình, Finance dừng ở P2P4 và Hub/LMS dừng trong baseline Hub. Các receipt giữ request/response, dữ liệu và kiểm tra cleanup/đóng cổng; [hồ sơ kiểm chứng](../../evidence/deep_source_review_20261204/README.md). Newman 50/50 thuộc lượt ngày 02/12, không phải kết quả chạy lại ngày 04/12. Lượt kiểm tra trên một máy không thay M05 toàn nhóm.
 
 ![P2P ba ứng dụng đã kiểm chứng](../../docs/diagrams/arch_p2p_3app_verified.png)
 
@@ -63,7 +63,7 @@ Hai sơ đồ dùng [nguồn ba app](../../docs/diagrams/arch_p2p_3app_verified.
 
 Nguồn P2P trước EXTP được giữ trong gói baseline 01/12; nguồn Hub trước EXTH được định danh ở commit 78716ca. [Đối chiếu baseline TV1](../../evidence/tv1_until_0612_20261202/baseline_compare.json) cho thấy cùng nghiệp vụ tạo dữ liệu ghi danh/hóa đơn tương đương; hai lượt có UUID riêng và được liên kết trong từng kiến trúc. Đây chưa thay CMP01 so sánh đủ bốn cấu hình.
 
-Hub đã có route Notification và TC-04 bốn app sau PR #22. TC-05/07 bốn app và CMP01 còn chờ TV2/TV3. Lượt sạch mới dùng một máy/venv mới, được agent thực hiện theo yêu cầu TV1; không nhận là ba thành viên đã tự chạy hoặc đã ký M05. Không có retry/replay tự động, rollback phân tán, HA hoặc bằng chứng benchmark.
+Hub đã có route Notification và TC-04 bốn app sau PR #22. TC-05/07 bốn app còn chờ TV2; CMP01 đã có đối soát và review bốn cấu hình. Lượt sạch mới dùng một máy/venv mới, được agent thực hiện theo yêu cầu TV1; không nhận là ba thành viên đã tự chạy hoặc đã ký M05. Không có retry/replay tự động, rollback phân tán, HA hoặc bằng chứng benchmark.
 
 ## Tài liệu tham khảo
 

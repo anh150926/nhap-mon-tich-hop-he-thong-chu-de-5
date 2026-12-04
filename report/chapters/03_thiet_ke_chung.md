@@ -85,7 +85,7 @@ Mỗi dịch vụ đích dùng tên trường nghiệp vụ riêng; tầng tích
 * **Chống trùng lặp (Idempotency) hai tầng:**
   * Tại `Academic` (`TC-09`): Trùng `(student_id, course_code, semester)` trả `409 REGISTRATION_EXISTS` kèm ID cũ, không phát lại sự kiện.
   * Tại dịch vụ đích (`TC-08`): Cùng `event_id` + cùng payload → `200` + bản ghi cũ (không tăng số dòng DB); cùng `event_id` khác payload hoặc trùng `registration_id` khác `event_id` → `409 EVENT_CONFLICT`.
-* **Timeout và chính sách HTTP:** Timeout `2s` cho mỗi lời gọi đích (`TARGET_TIMEOUT_SECONDS`, `HUB_TARGET_TIMEOUT`); `Academic` chờ `Hub` tối đa `8s` (`HUB_TIMEOUT_SECONDS >= 3 * target + 1`). Tắt chuyển hướng (`allow_redirects=False`) và **không tự retry, replay hay rollback** trong phạm vi demo.
+* **Timeout và chính sách HTTP:** Timeout `2s` cho mỗi lời gọi đích (`TARGET_TIMEOUT_SECONDS`, `HUB_TARGET_TIMEOUT`); `Academic` đặt connect/read timeout `8s` cho lời gọi `Hub` (`HUB_TIMEOUT_SECONDS >= 3 * target + 1`). Các giá trị này là timeout connect/read của thư viện, không phải cận trên tuyệt đối cho toàn bộ giao dịch. Tắt chuyển hướng (`allow_redirects=False`) và **không tự retry, replay hay rollback** trong phạm vi demo.
 
 ---
 
@@ -93,4 +93,4 @@ Mỗi dịch vụ đích dùng tên trường nghiệp vụ riêng; tầng tích
 
 * **Bảng đã đưa vào chương:** Bảng thành phần ứng dụng (3.1), bảng dữ liệu seed (3.2), bảng tóm tắt API Contract (3.3), bảng mapping schema (3.4).
 * **Nguồn nội bộ đã đọc:** `docs/API_CONTRACT.md`, `report/DE_CUONG_BAO_CAO.md`, `data/seed_data.json`, `data/test_cases.json`, `common/config.py`, `common/http_client.py`, `services/academic/*`, `hub/*`, `services/lms/*`.
-* **Bằng chứng chờ chốt sau nghiệm thu thực tế:** Cập nhật nếu `API_CONTRACT.md` có điều chỉnh sau khi chạy `E2EP`/`E2EH` và `EXTP`/`EXTH`.
+* **Ghi chú đồng bộ 04/12:** E2EP/E2EH và EXTP/EXTH đã có bằng chứng. REP02 vẫn là bản thảo của TV2 cần hoàn thiện/review; nếu contract thay đổi tiếp, cập nhật tất cả bảng/client/test liên quan.

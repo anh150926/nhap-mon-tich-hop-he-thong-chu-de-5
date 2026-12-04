@@ -1,7 +1,7 @@
 # Chương 4. Triển khai hai kiến trúc và mở rộng
 
 **Chủ trì:** TV2 (`REP02`) tổng hợp; TV1 cung cấp phần P2P (`report/contributions/p2p_implementation.md`); TV3 cung cấp Sequence Diagram (`REP03`).  
-**Trạng thái:** Bản thảo triển khai bám sát mã nguồn đã hoàn thiện (`CFG01`, `ACA01`, `CLI01`, `HUB01`, `MAP01`, `LMS01`) và thiết kế mở rộng; các số liệu diff thực tế và hình Sequence Diagram sẽ được chốt sau khi hoàn tất `E2EP`/`E2EH`, `EXTP`/`EXTH` và `REP03`.
+**Trạng thái cập nhật 04/12:** Bản thảo thuộc REP02 của TV2, còn cần chủ trì/reviewer hoàn thiện. E2EP/E2EH, EXTP/EXTH và CMP01 đã có bằng chứng; diff thực tế đã sẵn. Phần P2P TV1 đã bàn giao tại contributions/p2p_implementation.md; biểu đồ tuần tự còn chờ REP03 của TV3. Không dùng trạng thái bản thảo để suy các module đã nghiệm thu vẫn chưa triển khai.
 
 ---
 
@@ -19,7 +19,7 @@ Trong chế độ Point-to-Point (`ARCH=P2P`, `ENABLE_NOTIFICATION=0`), ứng d�
 - **Mức độ gắn kết (Coupling):** Chặt — `Academic` phải đọc cấu hình địa chỉ URL của cả `LMS` và `Finance`, đồng thời chứa trực tiếp mã nguồn ánh xạ schema của từng đích.
 - **Số quan hệ tích hợp (3 app):** **2** quan hệ (`Academic → LMS`, `Academic → Finance`).
 
-*(Ghi chú ghép nối: đối chiếu và bổ sung chi tiết triển khai `p2p_client.py` từ `report/contributions/p2p_implementation.md` của TV1 sau khi chốt `E2EP`.)*
+*(Ghi chú ghép nối: E2EP đã chốt; TV2 nhận nội dung `report/contributions/p2p_implementation.md` đã bàn giao để hoàn thiện REP02.)*
 
 ---
 
@@ -48,7 +48,7 @@ Trong chế độ Hub-and-Spoke (`ARCH=HUB`, `ENABLE_NOTIFICATION=0`), **Integra
    - Gọi `hub/transformers.py` (`map_lms_payload`, `map_finance_payload`) để chuyển đổi sang schema từng đích.
    - Gửi HTTP tuần tự tới `LMS` (`8002`) và `Finance` (`8003`) với timeout `HUB_TARGET_TIMEOUT = 2s`, kiểm tra ACK từng đích (`enrollment_id`/`ENROLLED`, `invoice_id`/`CREATED`).
    - Ghi nhật ký điều phối tập trung qua `record_delivery()` (`hub/logger.py` — `LOG01`).
-3. `Hub` tổng hợp `integration_status` và trả phản hồi về `hub_client.py` (`200` cho `SUCCESS`/`PARTIAL`, `502` cho `FAILED`). `hub_client.py` xác thực lại cấu trúc `deliveries` rồi cập nhật `academic.db` (nếu Hub không phản hồi thì trả `503` / `FAILED`).
+3. `Hub` tổng hợp `integration_status` và trả phản hồi về `hub_client.py` (`200` cho `SUCCESS`/`PARTIAL`, `502` cho `FAILED`). `hub_client.py` xác thực ID, cấu trúc `deliveries` và trạng thái, rồi trả kết quả cho Academic; `services/academic/app.py` gọi repository lưu kết quả vào `academic.db`. Nếu không nhận được phản hồi từ Hub do lỗi kết nối/timeout, Academic trả `503` / `FAILED`.
 
 - **Mức độ gắn kết (Coupling):** Lỏng — `Academic` chỉ biết duy nhất `HUB_URL`; `common/config.py` bỏ qua hoàn toàn địa chỉ các dịch vụ đích khi `ARCH=HUB`, và `hub_client.py` không import `p2p_client`.
 - **Số quan hệ tích hợp (3 app):** **3** quan hệ (`Academic → Hub`, `Hub → LMS`, `Hub → Finance`).
@@ -91,7 +91,7 @@ Danh sách 4 biểu đồ tuần tự cần đưa vào mục này:
 | **Integration Hub** | Không có trong kiến trúc | Cần sửa (thêm route, mapper, kiểm tra ACK) |
 | **Notification trong luồng mở rộng** | Dùng lại dịch vụ NOT01 đã có | Dùng lại dịch vụ NOT01 đã có |
 
-Bảng được đối chiếu theo patch EXTP và EXTH tại [bảng thay đổi thực tế](../../docs/P2P_VS_HUB_CHANGE_DIFF.md). Đếm quan hệ không thay cho CMP01 đối soát dữ liệu bốn cấu hình; phần đó vẫn chờ TV3.
+Bảng được đối chiếu theo patch EXTP và EXTH tại [bảng thay đổi thực tế](../../docs/P2P_VS_HUB_CHANGE_DIFF.md). CMP01 đã có [đối soát dữ liệu bốn cấu hình](../connection_counts.md) và TV1 review đạt; đếm quan hệ vẫn được tách khỏi kiểm chứng dữ liệu nghiệp vụ.
 
 ---
 
@@ -102,6 +102,6 @@ Bảng được đối chiếu theo patch EXTP và EXTH tại [bảng thay đổ
   - Bảng 4.1 — So sánh phạm vi thay đổi khi mở rộng từ 3 lên 4 ứng dụng giữa P2P và Hub (mục 4.6).
 - **Nguồn nội bộ đã đọc:** `report/DE_CUONG_BAO_CAO.md`, `docs/API_CONTRACT.md`, `common/config.py`, `services/academic/app.py`, `services/academic/hub_client.py`, `hub/app.py`, `hub/router.py`, `hub/transformers.py`, `services/lms/repository.py`.
 - **Đầu vào chờ bổ sung trước khi chốt bản cuối:**
-  - Chi tiết triển khai P2P từ `report/contributions/p2p_implementation.md` (TV1).
+  - Ghép chi tiết P2P đã có tại `report/contributions/p2p_implementation.md` (TV1).
   - 4 Sequence Diagram (TV3 / `REP03`).
-  - Bảng diff thực tế (`docs/P2P_VS_HUB_CHANGE_DIFF.md`) và bằng chứng `TC-01`–`TC-04` sau khi hoàn tất `E2EP`/`E2EH` và `EXTP`/`EXTH`.
+  - Ghép bảng diff thực tế (`docs/P2P_VS_HUB_CHANGE_DIFF.md`) và bằng chứng `TC-01`–`TC-04` đã có; REP02 chưa chuyển Hoàn thành chỉ từ việc cập nhật các ghi chú này.

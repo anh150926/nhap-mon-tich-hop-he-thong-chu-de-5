@@ -1,6 +1,6 @@
 # Chương 2. EAI, hai kiến trúc và tiêu chí so sánh
 
-> Phần TV1 đã chốt kỹ thuật ngày 02/12; không cần ký hình thức. Hub4/EXTH đã kiểm chứng sau PR #22; phần đối soát/CMP01 cuối còn chờ TV3. Xem [quyết định](../../docs/CHOT_KY_THUAT_TV1.md).
+> Phần TV1 đã chốt kỹ thuật ngày 02/12; không cần ký hình thức. Hub4/EXTH đã kiểm chứng sau PR #22; CMP01 đã được review qua bốn cấu hình ngày 03/12. Xem [quyết định](../../docs/CHOT_KY_THUAT_TV1.md).
 
 Chủ trì: TV1 / REP01. Nội dung TV1 được đối chiếu lại ngày 02/12/2026; đã chốt kỹ thuật phần REP01 theo ủy quyền TV1 ngày 02/12. Công thức dưới đây là suy luận từ mô hình được định nghĩa; không phải số liệu thực nghiệm sau mở rộng.
 
@@ -67,7 +67,7 @@ Timeout mặc định của P2P và Hub–đích là 2 giây; Academic chờ Hub
 | Lỗi một phần/SPOF | Health, response, log, dữ liệu trước/sau | Hub ngừng không đồng nghĩa mọi ứng dụng sập |
 | Khả năng tái lập | Cài sạch, lệnh thật, DB/cổng riêng từng ca | Số test pass không xác nhận test TODO hoặc ca chưa chạy |
 
-Chương 5 nhận dữ liệu từ các ca thực tế. [Bàn giao TV1 đến 06/12](../../docs/TV1_DEN_0612.md) và [đối chiếu hai baseline](../../evidence/tv1_until_0612_20261202/baseline_compare.json) ghi kết quả đã có; EXTH/CMP01 bốn app còn chờ nên chưa kết luận so sánh mở rộng cuối. Không dùng số mũi tên để kết luận kiến trúc nhanh/chậm.
+Chương 5 nhận dữ liệu từ các ca thực tế. [Bàn giao TV1 đến 06/12](../../docs/TV1_DEN_0612.md) và [đối chiếu hai baseline](../../evidence/tv1_until_0612_20261202/baseline_compare.json) ghi kết quả đã có; EXTH/CMP01 bốn app đã có bằng chứng tại [bảng đối soát](../connection_counts.md); báo cáo cuối còn chờ REP02/REP03/FINAL01. Không dùng số mũi tên để kết luận kiến trúc nhanh/chậm.
 
 ## Tài liệu tham khảo
 
