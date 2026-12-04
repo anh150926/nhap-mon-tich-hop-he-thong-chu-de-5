@@ -1,0 +1,20 @@
+flowchart LR
+    C["Caller"] --> A["Academic :8001<br/>DB riêng; hub_client"]
+    H["Integration Hub · :8000<br/>Router & Transformer<br/>Log DB riêng"]
+    A -->|"POST /events/register"| H
+    L["LMS · :8002<br/>Ghi danh ENROLLED<br/>DB riêng"]
+    H -->|"POST /enrollments"| L
+    F["Finance · :8003<br/>Finance tự tính học phí<br/>DB riêng"]
+    H -->|"POST /invoices"| F
+    N["Notification · :8004<br/>Mock · SIMULATED<br/>DB riêng"]
+    H -->|"POST /notify"| N
+
+    classDef client fill:#f1f5f9,stroke:#64748b,stroke-width:1.5px,color:#1e293b,rx:8,ry:8
+    classDef academic fill:#eff6ff,stroke:#3b82f6,stroke-width:1.5px,color:#1e3a8a,rx:8,ry:8
+    classDef hub fill:#f5f3ff,stroke:#8b5cf6,stroke-width:1.5px,color:#4c1d95,rx:8,ry:8
+    classDef target fill:#ecfdf5,stroke:#10b981,stroke-width:1.5px,color:#065f46,rx:8,ry:8
+
+    class C client
+    class A academic
+    class H hub
+    class L,F,N target
