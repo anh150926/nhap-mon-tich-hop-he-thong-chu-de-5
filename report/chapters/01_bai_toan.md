@@ -63,7 +63,7 @@ Hai sơ đồ dùng [nguồn ba app](../../docs/diagrams/arch_p2p_3app_verified.
 
 Nguồn P2P trước EXTP được giữ trong gói baseline 01/12; nguồn Hub trước EXTH được định danh ở commit 78716ca. [Đối chiếu baseline TV1](../../evidence/tv1_until_0612_20261202/baseline_compare.json) cho thấy cùng nghiệp vụ tạo dữ liệu ghi danh/hóa đơn tương đương; hai lượt có UUID riêng và được liên kết trong từng kiến trúc. Đây chưa thay CMP01 so sánh đủ bốn cấu hình.
 
-Hub đã có route Notification và TC-04 bốn app sau PR #22. TC-05/07 bốn app còn chờ TV2; CMP01 đã có đối soát và review bốn cấu hình. Lượt sạch mới dùng một máy/venv mới, được agent thực hiện theo yêu cầu TV1; không nhận là ba thành viên đã tự chạy hoặc đã ký M05. Không có retry/replay tự động, rollback phân tán, HA hoặc bằng chứng benchmark.
+Hub đã có route Notification và TC-04 bốn app sau PR #22. CMP01 đã đối soát và được review trên bốn cấu hình. TV2 đã bàn giao FAILH TC-05/07; hai ca Hub4 nằm trong lượt tích hợp ngày 04/12 đạt 282 test, không lỗi hoặc bỏ qua ([kết quả](../../evidence/git_sync_20261204/run.json)). Đây là một lượt kiểm chứng tích hợp, không thay cho từng thành viên tự chạy cross-check M05. Không có retry/replay tự động, rollback phân tán, HA hoặc bằng chứng benchmark.
 
 ## Tài liệu tham khảo
 

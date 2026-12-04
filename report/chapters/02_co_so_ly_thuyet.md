@@ -67,7 +67,7 @@ Timeout mặc định của P2P và Hub–đích là 2 giây; Academic chờ Hub
 | Lỗi một phần/SPOF | Health, response, log, dữ liệu trước/sau | Hub ngừng không đồng nghĩa mọi ứng dụng sập |
 | Khả năng tái lập | Cài sạch, lệnh thật, DB/cổng riêng từng ca | Số test pass không xác nhận test TODO hoặc ca chưa chạy |
 
-Chương 5 nhận dữ liệu từ các ca thực tế. [Bàn giao TV1 đến 06/12](../../docs/TV1_DEN_0612.md) và [đối chiếu hai baseline](../../evidence/tv1_until_0612_20261202/baseline_compare.json) ghi kết quả đã có; EXTH/CMP01 bốn app đã có bằng chứng tại [bảng đối soát](../connection_counts.md); báo cáo cuối còn chờ REP02/REP03/FINAL01. Không dùng số mũi tên để kết luận kiến trúc nhanh/chậm.
+Chương 5 sử dụng dữ liệu từ các ca thực tế. [Bàn giao TV1 đến 06/12](../../docs/TV1_DEN_0612.md) và [đối chiếu hai baseline](../../evidence/tv1_until_0612_20261202/baseline_compare.json) ghi các kết quả tương ứng; EXTH/CMP01 bốn app có bằng chứng tại [bảng đối soát](../connection_counts.md). Bản ghép hiện là dự thảo FINAL01; cần hoàn tất M05 và review trước khi phát hành bản cuối. Không dùng số mũi tên để kết luận kiến trúc nhanh/chậm.
 
 ## Tài liệu tham khảo
 
