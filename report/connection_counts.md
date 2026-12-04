@@ -54,3 +54,7 @@ python scripts/compare_results.py --profile hub_4app
 ```
 
 Script chỉ đọc qua HTTP `GET` API của từng dịch vụ, không truy cập chéo SQLite DB.
+
+## 5. Liên kết tổng hợp REP03
+
+[Chương 5](chapters/05_kiem_thu_so_sanh.md#54-quan-hệ-tích-hợp-và-số-post) tổng hợp lại số cạnh và POST nghiệp vụ; [sequence diagram](../docs/diagrams/sequence_p2p_vs_hub.mmd) mô tả luồng TC-01–07. Giữ các số đo, access log và mô hình lý thuyết CMP01 ở trên làm nguồn đối chiếu. Hub chỉ ghi 2/3 downstream deliveries; POST Academic→Hub vẫn được tính vào 3/4 POST nghiệp vụ nội bộ.

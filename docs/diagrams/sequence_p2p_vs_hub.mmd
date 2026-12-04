@@ -1,0 +1,88 @@
+%% REP03 sequence diagram; opt blocks show separately evidenced scenarios
+sequenceDiagram
+    autonumber
+    actor Client
+    participant A as Academic
+    participant H as Hub
+    participant L as LMS
+    participant F as Finance
+    participant N as Notification
+
+    opt TC-01: P2P 3-app success
+        Client->>A: POST /registrations
+        A->>L: POST /enrollments
+        L-->>A: 201 ENROLLED
+        A->>F: POST /invoices
+        F-->>A: 201 CREATED
+        A-->>Client: 201 SUCCESS
+    end
+
+    opt TC-02: Hub 3-app success
+        Client->>A: POST /registrations
+        A->>H: POST /events/register
+        H->>L: POST /enrollments
+        L-->>H: 201 ENROLLED
+        H->>F: POST /invoices
+        F-->>H: 201 CREATED
+        H-->>A: SUCCESS; 2 deliveries
+        A-->>Client: 201 SUCCESS
+    end
+
+    opt TC-03: P2P 4-app success
+        Client->>A: POST /registrations
+        A->>L: POST /enrollments
+        L-->>A: 201 ENROLLED
+        A->>F: POST /invoices
+        F-->>A: 201 CREATED
+        A->>N: POST /notify
+        N-->>A: 201 SIMULATED
+        A-->>Client: 201 SUCCESS
+    end
+
+    opt TC-04: Hub 4-app success
+        Client->>A: POST /registrations
+        A->>H: POST /events/register
+        H->>L: POST /enrollments
+        L-->>H: 201 ENROLLED
+        H->>F: POST /invoices
+        F-->>H: 201 CREATED
+        H->>N: POST /notify
+        N-->>H: 201 SIMULATED
+        H-->>A: SUCCESS; 3 downstream deliveries
+        A-->>Client: 201 SUCCESS
+    end
+
+    opt TC-06: P2P 4-app, Finance unavailable
+        Client->>A: POST /registrations
+        A->>L: POST /enrollments
+        L-->>A: 201 ENROLLED
+        A->>F: POST /invoices
+        F--xA: timeout / connection failure
+        A->>N: POST /notify
+        N-->>A: 201 SIMULATED
+        A-->>Client: 200 PARTIAL
+        Note over A,N: No automatic retry or rollback; successful records remain
+    end
+
+    opt TC-05: Hub unavailable (SPOF)
+        Client->>A: POST /registrations
+        A->>H: POST /events/register
+        H--xA: connection failure
+        Note over L,N: Downstream apps remain healthy; no new delivery reaches them
+        A-->>Client: 503 FAILED
+        Note over A: Academic retains registration as FAILED; no automatic replay
+    end
+
+    opt TC-07: Hub 4-app, Finance unavailable
+        Client->>A: POST /registrations
+        A->>H: POST /events/register
+        H->>L: POST /enrollments
+        L-->>H: 201 ENROLLED
+        H->>F: POST /invoices
+        F--xH: timeout
+        H->>N: POST /notify
+        N-->>H: 201 SIMULATED
+        H-->>A: PARTIAL; 3 delivery results
+        A-->>Client: 200 PARTIAL
+        Note over H,N: Hub logs SUCCESS / FAILED / SUCCESS; no retry or rollback
+    end
