@@ -14,4 +14,4 @@ Hình verified đã đối chiếu client và TC-01/03; các bộ lịch sử kh
 
 `render_p2p.py` tạo các bộ P2P từ mô hình bằng Python/Pillow và Arial hoặc DejaVu Sans. Đây là công cụ dựng hình, không phải dependency backend. Chạy lại script có thể tái tạo cả hình lịch sử và hình verified; không tự lấy nhãn trên hình lịch sử làm kết quả nghiệm thu hiện tại.
 
-Sơ đồ Hub cuối và sequence tiếp tục theo REP02/REP03; phần chưa hoàn thành của TV2/TV3 giữ nguyên. Xem [TV1 đến 06/12](../TV1_DEN_0612.md) và [API contract](../API_CONTRACT.md).
+Sơ đồ Hub cuối và sequence tiếp tục theo REP02/REP03; phần chưa hoàn thành của TV2/TV3 giữ nguyên. Xem [TV1 đến 08/12](../TV1_DEN_0812.md) và [API contract](../API_CONTRACT.md).

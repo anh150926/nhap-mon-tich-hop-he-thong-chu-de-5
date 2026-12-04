@@ -1577,6 +1577,107 @@
         "M05"
       ],
       "kind": "TV1 verified delivery; see TV1_DEN_0612.md"
+    },
+    {
+      "path": "docs/BAN_GIAO_CHO_TV2_TV3.md",
+      "owner": "TV1",
+      "tasks": [
+        "PACK01",
+        "SUB01"
+      ],
+      "kind": "Đầu vào còn chờ và tiêu chí giao nhận TV2/TV3"
+    },
+    {
+      "path": "report/BAO_CAO_CHU_DE_5_TV1_DRAFT.docx",
+      "owner": "TV1",
+      "tasks": [
+        "REP01"
+      ],
+      "kind": "Bản Word TV1 Times New Roman 13, bảng trắng chữ đen, đủ phần đầu và phụ lục"
+    },
+    {
+      "path": "report/QUY_CACH_BAO_CAO.md",
+      "owner": "TV1",
+      "tasks": [
+        "REP01"
+      ],
+      "kind": "Quy cách trình bày bắt buộc khi TV2/TV3 ghép báo cáo"
+    },
+    {
+      "path": "report/build_tv1_report.py",
+      "owner": "TV1",
+      "tasks": [
+        "REP01"
+      ],
+      "kind": "Công cụ dựng bản Word TV1, dependency soạn thảo riêng"
+    },
+    {
+      "path": "report/images/p2p_3app_report.png",
+      "owner": "TV1",
+      "tasks": [
+        "REP01"
+      ],
+      "kind": "Sơ đồ P2P ba app cho bản Word, chữ Times New Roman"
+    },
+    {
+      "path": "report/images/p2p_4app_report.png",
+      "owner": "TV1",
+      "tasks": [
+        "REP01"
+      ],
+      "kind": "Sơ đồ P2P bốn app cho bản Word, chữ Times New Roman"
+    },
+    {
+      "path": "docs/RA_SOAT_DONG_BO_TV1_20261204.md",
+      "owner": "TV1",
+      "tasks": [
+        "PACK01"
+      ],
+      "kind": "Rà soát bổ sung và đối chiếu đồng bộ source/báo cáo/kế hoạch/gói bàn giao"
+    },
+    {
+      "path": "tests/test_deep_review.py",
+      "owner": "TV1",
+      "tasks": [],
+      "kind": "regression tái hiện lỗi rà soát sâu"
+    },
+    {
+      "path": "docs/RA_SOAT_SAU_TOAN_BO_20261204.md",
+      "owner": "TV1",
+      "tasks": [],
+      "kind": "phát hiện, sửa và giới hạn nghiệm thu"
+    },
+    {
+      "path": "report/assets/ptit_logo.png",
+      "owner": "TV1",
+      "tasks": [
+        "REP01"
+      ],
+      "kind": "report cover asset"
+    },
+    {
+      "path": "report/assets/ript_logo.png",
+      "owner": "TV1",
+      "tasks": [
+        "REP01"
+      ],
+      "kind": "report cover asset"
+    },
+    {
+      "path": "report/assets/cover_frame_reference.png",
+      "owner": "TV1",
+      "tasks": [
+        "REP01"
+      ],
+      "kind": "report cover asset"
+    },
+    {
+      "path": "report/assets/SOURCES.md",
+      "owner": "TV1",
+      "tasks": [
+        "REP01"
+      ],
+      "kind": "report cover asset"
     }
   ]
 }

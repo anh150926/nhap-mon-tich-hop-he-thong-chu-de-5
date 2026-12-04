@@ -1,6 +1,6 @@
 # Ghép nối Academic, LMS, Finance và Hub
 
-Cập nhật 03/12/2026, theo [API contract hiện hành](API_CONTRACT.md). Academic/common/client, LMS, Finance, Notification, Hub/logger và runner đã có code/test. Kết quả và giới hạn: [rà soát hiện tại](RA_SOAT_BO_SUNG_TV1_20261202.md).
+Cập nhật 04/12/2026, theo [API contract hiện hành](API_CONTRACT.md). Academic/common/client, LMS, Finance, Notification, Hub/logger và runner đã có code/test. Kết quả và giới hạn: [hồ sơ hiện hành 04/12](../evidence/tv1_ready_20261204/README.md).
 
 | Profile | Cấu hình | Trạng thái |
 |---|---|---|
@@ -48,4 +48,4 @@ Gửi `data/examples/registration_request.json` đến Academic `POST /registrat
 
 Chỉ chạy folder phù hợp trên profile sạch; xem [hướng dẫn Postman](../postman/README.md). Không chạy toàn collection để thay việc bật/tắt dịch vụ giữa các ca.
 
-CMP01/FAILH, môi trường/hướng dẫn bàn giao cuối và báo cáo còn thiếu tiếp tục do TV2/TV3 thực hiện theo kế hoạch. Baseline đã có không cần làm lại; EXTH/TC-04 đã đạt; FAILH và M05 chỉ chốt khi đủ sản phẩm tương ứng.
+CMP01 đã review đạt qua đủ bốn cấu hình. FAILH, môi trường/hướng dẫn bàn giao cuối và báo cáo còn thiếu tiếp tục do TV2/TV3 thực hiện theo kế hoạch. Baseline đã có không cần làm lại; EXTH/TC-04 đã đạt; FAILH và M05 chỉ chốt khi đủ sản phẩm tương ứng. Xem [đầu vào còn chờ](BAN_GIAO_CHO_TV2_TV3.md).

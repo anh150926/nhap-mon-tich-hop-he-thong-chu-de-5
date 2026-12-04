@@ -1,5 +1,7 @@
 # Review kỹ thuật do TV1 phụ trách đến 06/12
 
+> Hồ sơ lịch sử theo ngày ghi trong tài liệu. Trạng thái hiện hành ngày 04/12: EXTH và CMP01 đã review đạt; TV1 xong 10/12 việc chủ trì và 7/9 review. Xem [TV1 đến 08/12](TV1_DEN_0812.md) và [đầu vào còn chờ](BAN_GIAO_CHO_TV2_TV3.md); không dùng ghi chú chờ cũ bên dưới làm trạng thái hiện tại.
+
 > Cập nhật đồng bộ 03/12: [PR #22](https://github.com/anh150926/nhap-mon-tich-hop-he-thong-chu-de-5/pull/22) đã đưa EXTH/Notification qua Hub vào develop. TV1 review kỹ thuật đạt: 184 test trên nhánh, smoke Hub4 1/1 và 232 test trên bản ghép với phần TV1. Các đoạn có ngày/lượt chạy trước bên dưới được giữ làm lịch sử; EXTH không còn là đầu vào thiếu. CMP01, FAILH, báo cáo cuối và kiểm tra toàn nhóm vẫn cần hoàn thiện. [Bằng chứng](../evidence/github_sync_20261203/run.json).
 
 > Rà soát bổ sung mới nhất: **193 test và sáu ca HTTP thật đạt**, gồm 13 regression controller; xem [RA_SOAT_BO_SUNG_TV1_20261202.md](RA_SOAT_BO_SUNG_TV1_20261202.md). Số 180 trong các phần mô tả lượt trước giữ làm lịch sử.

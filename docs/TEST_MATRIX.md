@@ -1,6 +1,6 @@
 # Ma trận kiểm thử và bằng chứng — Chủ đề 05
 
-**Cập nhật hiện hành: 03/12/2026.** Các ca đã có sản phẩm được chốt kỹ thuật theo [quyết định](CHOT_KY_THUAT_TV1.md); không ghi người khác đã ký hoặc đã tự chạy. Kết quả gần nhất trước lượt đồng bộ là 193 test và sáu ca HTTP; các số liệu 180/162 trong hồ sơ có ngày là kết quả lịch sử của chính lượt đó.
+**Cập nhật hiện hành: 04/12/2026.** Các ca đã có sản phẩm được chốt kỹ thuật theo [quyết định](CHOT_KY_THUAT_TV1.md); không ghi người khác đã ký hoặc đã tự chạy. Lượt kiểm chứng source sau sửa ngày 04/12 đạt 280 test và bảy ca HTTP, gồm Hub4; kết quả đúng ZIP/venv mới nằm ngoài source trong thư mục bàn giao; [hồ sơ kiểm chứng](../evidence/deep_source_review_20261204/README.md). Các số 193/180/162 và sáu ca HTTP trong hồ sơ có ngày là kết quả lịch sử. TC-05/07 bốn app và M05 toàn nhóm vẫn chờ đúng phần việc.
 Mỗi người viết test phần mình; TV3 cung cấp fixture/khung chạy và tổng hợp, không làm thay toàn bộ kiểm thử.
 
 ---
@@ -90,7 +90,7 @@ Mỗi thư mục `evidence/TC-NN/` nên có:
 | TC-09 (Hub) | Hub 3-app | Đạt; thuộc E2EH | Sai/trùng không tăng dữ liệu đích | TV2 / TV3 | [Case](../evidence/TC-09/hub/case.md) |
 | TC-10 | Một môi trường của phần TV1 | TV1 đã kiểm tra; toàn nhóm chưa xong | Hub4 đã chạy trong venv mới của TV1; còn thiếu lượt chạy ba thành viên độc lập | ALL / TV3 tổng hợp | [Phần TV1](../evidence/TC-10/TV1/case.md) |
 
-Người chủ trì/reviewer trong bảng là phân công; lượt agent kiểm tra theo ủy quyền TV1 không được ghi thành chữ ký hay lượt chạy của TV2/TV3. [Rà soát hiện hành](RA_SOAT_BO_SUNG_TV1_20261202.md).
+Người chủ trì/reviewer trong bảng là phân công; lượt agent kiểm tra theo ủy quyền TV1 không được ghi thành chữ ký hay lượt chạy của TV2/TV3. [Rà soát hiện hành 04/12](../evidence/deep_source_review_20261204/README.md); kết quả cũ giữ theo ngày tạo.
 
 ---
 

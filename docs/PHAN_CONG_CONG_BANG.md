@@ -47,7 +47,7 @@ Người chủ trì sửa lỗi module mình; reviewer kiểm tra lại các ca 
 
 ## 6. Chạy chéo và chốt nộp
 
-Mục tiêu GUIDE01 ngày 05/12, cài sạch M05 ngày 06/12, chốt báo cáo/gói và tập bảo vệ ngày 07/12; 08/12 là dự phòng/nộp theo hạn xác nhận. Các ngày là mục tiêu kế hoạch, có thể làm sớm; dự báo hiện tại xem [phân tích phụ thuộc và tiến độ](../plan/SCHEDULE_ANALYSIS.md).
+Mục tiêu GUIDE01 ngày 05/12, cài sạch M05 ngày 06/12, chốt báo cáo/gói và tập bảo vệ ngày 07/12. Hạn hoàn thiện/nộp là 08/12/2026 theo thông báo TV1 ngày 04/12 về lịch thi sớm; có thể nộp sớm khi đủ điều kiện. TV1 tự nộp theo kênh giảng viên. Giữ ngày mục tiêu từng việc để đối chiếu; dự báo hiện tại xem [phân tích phụ thuộc và tiến độ](../plan/SCHEDULE_ANALYSIS.md).
 
 Mỗi người phải chạy được hai kiến trúc, mở rộng và ít nhất một tình huống lỗi trên môi trường mình; ghi đúng số máy và kết quả. Khi tập bảo vệ, giải thích phần của hai bạn, số kết nối, mapping và trạng thái dữ liệu khi Finance/Hub dừng.
 

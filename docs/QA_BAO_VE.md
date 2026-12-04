@@ -1,6 +1,6 @@
 # Chuẩn bị bảo vệ — Chủ đề 05 (QA01)
 
-**Chủ trì:** TV2 (`QA01`); cả nhóm luyện tập và ký xác nhận ở mốc `M06`. Hiện tại chưa có xác nhận mọi thành viên đã giải thích được toàn hệ thống.
+**Chủ trì:** TV2 (`QA01`); cả nhóm luyện tập và ghi kết quả thực tế ở mốc `M06`. Hiện tại chưa có xác nhận mọi thành viên đã giải thích được toàn hệ thống.
 
 ---
 
@@ -10,7 +10,7 @@
 * **Nhánh P2P (`ARCH=P2P`):** `Academic` gọi `services/academic/p2p_client.py` để gửi HTTP trực tiếp và tuần tự tới từng dịch vụ đích (`LMS:8002`, `Finance:8003`, và sau mở rộng là `Notification:8004`).
   * **Mapping nằm ở ứng dụng nguồn (`Academic`):** chính `p2p_client.py` phải biết URL và tự biến đổi dữ liệu sang schema riêng của từng đích (`learner_code`/`class_id` cho LMS, `payer_id`/`course_ref` cho Finance).
 * **Nhánh Hub-and-Spoke (`ARCH=HUB`):** `Academic` gọi `services/academic/hub_client.py` gửi **một sự kiện chuẩn (`COURSE_REGISTERED`)** duy nhất tới `Integration Hub` (cổng `8000`, endpoint `POST /events/register`). `Hub` đọc `hub/routes.json`, gọi tuần tự từng đích, ghi log điều phối tập trung (`hub/logger.py`) và trả kết quả tổng hợp về `Academic`.
-  * **Mapping nằm tập trung ở `Integration Hub`:** cụ thể trong `hub/transformers.py` (`map_lms_payload`, `map_finance_payload`, và sau mở rộng là mapper Notification). `Academic` hoàn toàn không biết URL hay schema của các dịch vụ đích.
+  * **Mapping nằm tập trung ở `Integration Hub`:** cụ thể trong `hub/transformers.py` (`map_lms_payload`, `map_finance_payload`, và sau mở rộng là mapper Notification đã triển khai). `Academic` hoàn toàn không biết URL hay schema của các dịch vụ đích.
 
 ---
 
@@ -28,7 +28,7 @@
 
 ## 3. Finance lỗi thì dữ liệu nào đã lưu, `PARTIAL` nghĩa là gì?
 
-* **Dữ liệu khi Finance dừng:** TC-06 là P2P bốn app đã có bằng chứng; TC-07 là Hub bốn app còn chờ EXTH/FAILH. Khi Notification bật, kỳ vọng có ba kết quả đích:
+* **Dữ liệu khi Finance dừng:** TC-06 là P2P bốn app đã có bằng chứng; TC-07 là Hub bốn app còn chờ FAILH (EXTH/TC-04 đã đạt). Khi Notification bật, kỳ vọng có ba kết quả đích:
   1. **`Academic` (`academic.db`):** Đã lưu bản ghi đăng ký ngay từ bước `PENDING`, sau đó cập nhật `integration_status = "PARTIAL"` cùng mảng `deliveries` (LMS SUCCESS, Finance FAILED/CONNECTION_ERROR và Notification SUCCESS khi bật).
   2. **`LMS` (`lms.db`):** Đã lưu thành công bản ghi ghi danh (`status = "ENROLLED"`, `201`), vì lỗi ở `Finance` không chặn và không rollback các đích khác.
   3. **`Finance` (`finance.db`):** Không có hóa đơn nào được tạo.
@@ -44,7 +44,7 @@
 
 * **Ảnh hưởng khi `Integration Hub` dừng (`TC-05`):**
   * Toàn bộ luồng tích hợp của nhánh **Hub-and-Spoke (`ARCH=HUB`)** bị gián đoạn — đây là nhược điểm **Single Point of Failure (SPOF — Điểm lỗi đơn)** của kiến trúc Hub.
-  * Khi client gửi `POST /registrations` tới `Academic`: bản ghi vẫn được lưu ở `academic.db` (không mất đơn đăng ký gốc), `hub_client` gặp `CONNECTION_ERROR` và cập nhật trạng thái thành `FAILED`, trả về client mã HTTP **`503`** với `deliveries` ghi lỗi ở `target: "hub"`.
+  * Khi client gửi `POST /registrations` tới `Academic`: bản ghi vẫn được lưu ở `academic.db` (không mất đơn đăng ký gốc), `hub_client` trả delivery `CONNECTION_ERROR`; `app.py` gọi repository cập nhật trạng thái thành `FAILED`, trả về client mã HTTP **`503`** với `deliveries` ghi lỗi ở `target: "hub"`.
   * **Không ảnh hưởng** đến các bản ghi đã lưu trước đó trong `Academic`, `LMS`, `Finance` và **không ảnh hưởng** đến nhánh P2P (`ARCH=P2P`).
 * **Trạng thái `/health` của các ứng dụng đích:**
   * `GET /health` của `Academic` (`8001`), `LMS` (`8002`), `Finance` (`8003`), `Notification` (`8004`) **vẫn trả `200 OK` bình thường** vì mỗi dịch vụ chạy tiến trình và SQLite độc lập. Riêng `Hub` (`8000`) không phản hồi kết nối.
@@ -54,14 +54,14 @@
 ## 5. Thêm `Notification` sửa tệp/config nào? Đưa bằng chứng baseline/diff.
 
 * **Ở P2P (`EXTP` — phải sửa trực tiếp ứng dụng nguồn `Academic`):**
-  * Phải sửa code và cấu hình trong `Academic` (`services/academic/p2p_client.py`, cấu hình URL/flag `ENABLE_NOTIFICATION` của `Academic`, `app.py`) để thêm hàm ánh xạ payload Notification và lời gọi HTTP tới cổng `8004`.
-* **Thiết kế dự kiến ở Hub-and-Spoke (`EXTH`, chưa triển khai trong các nhánh ghép ngày 02/12):**
+  * Phải bổ sung adapter trực tiếp trong `services/academic/p2p_client.py` và bật cấu hình URL/flag `ENABLE_NOTIFICATION` của Academic; phạm vi tệp thay đổi đối chiếu theo patch EXTP để thêm hàm ánh xạ payload Notification và lời gọi HTTP tới cổng `8004`.
+* **Ở Hub-and-Spoke (`EXTH`, đã ghép và kiểm chứng ngày 03/12):**
   * **Không sửa bất kỳ tệp nào trong `services/academic/`**, vì sự kiện canonical `COURSE_REGISTERED` đã mang sẵn trường `notification_recipient` ngay từ baseline.
   * Chỉ sửa phía Hub: thêm hàm ánh xạ trong `hub/transformers.py`, thêm route `notification` trong `hub/routes.json` và quy tắc kiểm tra ACK cho `notification` trong `hub/router.py`.
 * **Bằng chứng đã có và phần còn chờ:**
   * Hai baseline đã có hồ sơ kỹ thuật tại `evidence/baseline_3app/p2p/` và `evidence/baseline_3app/hub/`; lượt kiểm tra bản ghép mới tại `evidence/merge_review_20261202/`.
-  * Bảng diff số tệp/dòng thay đổi: `docs/P2P_VS_HUB_CHANGE_DIFF.md` (`Chưa chốt`).
-  * P2P mở rộng đã có `evidence/TC-03/` và `evidence/tv1_final_review/20261201/extension/`; Hub TC-04 chưa chạy, không suy ra từ số test baseline.
+  * Bảng diff số tệp/dòng thay đổi: [P2P_VS_HUB_CHANGE_DIFF.md](P2P_VS_HUB_CHANGE_DIFF.md) (đã có đối chiếu thực tế).
+  * P2P mở rộng đã có `evidence/TC-03/` và `evidence/tv1_final_review/20261201/extension/`; Hub đã có `evidence/TC-04/` và lượt HTTP Hub4 riêng; không suy ra từ số test baseline.
 
 ---
 
