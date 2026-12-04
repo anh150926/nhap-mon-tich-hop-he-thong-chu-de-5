@@ -1,0 +1,23 @@
+{
+  "profile": "hub_3app",
+  "event_id": "0eb01a22-e378-4d42-9f12-8a67549ef192",
+  "registration_id": "95ab2b78-497c-4e8c-9ff6-a8feab651f19",
+  "health": {
+    "hub": {
+      "status_code": 200,
+      "body": "{\"status\":\"ok\",\"service\":\"hub\"}"
+    },
+    "academic": {
+      "status_code": 200,
+      "body": "{\"status\":\"ok\",\"service\":\"academic\",\"arch\":\"HUB\"}"
+    },
+    "lms": {
+      "status_code": 200,
+      "body": "{\"status\":\"ok\",\"service\":\"lms\"}"
+    },
+    "finance": {
+      "status_code": 200,
+      "body": "{\"status\":\"ok\",\"service\":\"finance\"}"
+    }
+  }
+}

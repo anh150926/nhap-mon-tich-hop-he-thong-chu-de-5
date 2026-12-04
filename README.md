@@ -2,6 +2,8 @@
 
 > Đồng bộ Git 04/12: đã nhận FAILH, ENV01, GUIDE01 và phần REP02, đồng thời chia phần TV1 thành năm commit. Bản ghép đạt **282 test** trong venv mới và pip check đạt. [Chi tiết hợp nhất và kết quả kiểm tra](docs/GIT_SYNC_20261204.md). Các số liệu tiến độ bên dưới giữ theo kế hoạch đã cung cấp; nhận sản phẩm không thay xác nhận review/nghiệm thu của nhóm.
 
+> Sau bàn giao QA01 của TV2: TV1 đã review tài liệu, chỉnh lệnh/diễn giải và kiểm chứng bằng 6 test tập trung cùng 4 smoke profile đạt; xem [biên bản QA01](docs/REVIEW_QA01_TV1_20261204.md). REP03 cũng đã ghép. Kết quả review không thay M05/M06 hoặc lượt tự luyện của từng người.
+
 **Chủ đề 05:** So sánh Point-to-Point và Hub-and-Spoke trong EAI, qua nghiệp vụ đăng ký học phần. Giảng viên chỉ định đề tài; nhóm tự chốt phạm vi và phân công, không có bước đăng ký Form.
 
 Trạng thái đồng bộ ngày **04/12/2026**. Hạn hoàn thiện **08/12/2026** theo thông báo TV1; TV1 tự nộp. [Phân tích chi tiết TV1](docs/TV1_DEN_0812.md), [đầu vào chờ TV2/TV3](docs/BAN_GIAO_CHO_TV2_TV3.md), [hồ sơ kiểm tra](evidence/deep_source_review_20261204/README.md).
@@ -15,10 +17,10 @@ Rà soát và đồng bộ bổ sung theo yêu cầu TV1: [các điểm đã s�
 | Phạm vi | Trạng thái hiện tại |
 |---|---|
 | Việc TV1 chủ trì đến 08/12 | Hoàn thành 10/12; PACK01/SUB01 đã chuẩn bị độc lập, chờ đầu vào và nộp thực tế |
-| Review chéo của TV1 đến 08/12 | Đã làm 7/9; FINAL01/QA01 còn chờ sản phẩm tương ứng |
+| Review chéo của TV1 đến 08/12 | Đã review kỹ thuật 8/9 sản phẩm, gồm tài liệu QA01; FINAL01 còn chờ báo cáo cuối. QA01/M05/M06 vẫn cần nghiệm thu phần tự chạy/giải thích của nhóm |
 | Toàn kế hoạch | 27/40 dòng Hoàn thành; chưa hoàn thành toàn bộ dự án |
 | Cấu hình đã kiểm chứng | P2P 3-app, Hub 3-app, P2P 4-app, Hub 4-app; kèm các ca lỗi đã ghi nhận |
-| Phần để TV2/TV3 tiếp tục | Review các đầu vào mới; REP03/FINAL01, QA01 và các mốc nhóm còn thiếu |
+| Phần để TV2/TV3 tiếp tục | TV2 review chéo REP03 đã ghép; FINAL01/PDF cuối và phần tự chạy/luyện bảo vệ của nhóm còn chờ |
 
 Rà soát 04/12: **280 test và bảy ca HTTP đạt**, source hash khớp và các cổng kiểm thử đã đóng; [kết quả](evidence/deep_source_review_20261204/verification/run.json). Suite và bảy ca HTTP có log riêng trong cùng lượt xác minh. Kiểm tra bổ sung toàn bộ fixture trên bốn cấu hình đạt 20 đăng ký hợp lệ, 24 đầu vào lỗi và 4 yêu cầu trùng; không cộng chúng vào số test pytest. Xem [phát hiện và sửa lỗi](docs/RA_SOAT_SAU_TOAN_BO_20261204.md). Kiểm tra gói giải nén/venv mới được lưu trong thư mục bàn giao ngoài source. Newman 50/50 thuộc lượt ghép 02/12; các kết quả cũ giữ nguyên trong [hồ sơ bằng chứng](evidence/README.md).
 

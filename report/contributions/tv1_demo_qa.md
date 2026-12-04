@@ -1,5 +1,7 @@
 # TV1 — phần chuẩn bị demo và trả lời bảo vệ
 
+> Cập nhật QA01 ngày 04/12 sau khi nhận bàn giao TV2: FAILH Hub4 và REP03 đã ghép; tài liệu QA01 đã được [TV1 review](../../docs/REVIEW_QA01_TV1_20261204.md). Các ghi chú ngày 02/12 bên dưới là lịch sử. M05/M06, FINAL01/PDF và gói cuối vẫn cần đầu vào/kiểm chứng tương ứng; không suy ra từ số test của một máy.
+
 > Lượt rà soát công cụ mới: 193 test/sáu ca HTTP thật đạt; xem [biên bản](../../docs/RA_SOAT_BO_SUNG_TV1_20261202.md). Số 180/162 trước đó thuộc các lượt lịch sử, không sửa bằng chứng cũ.
 
 **Bản cập nhật TV1 02/12/2026:** 180 test ở bản merge và venv mới; bản merge có 50 assertion Newman đạt. [Bàn giao đến 06/12](../../docs/TV1_DEN_0612.md); số liệu 162 ngày 01/12 là lịch sử.
@@ -15,12 +17,12 @@
 7. Bật Finance lại có đủ hóa đơn không? Không. Test khôi phục xác nhận invoices vẫn rỗng; POST đăng ký trùng trả 409, không phát lại. Gửi bù tự động không thuộc phạm vi hiện tại.
 8. Vì sao chưa gọi exactly-once? Khóa cục bộ và chống lặp không tạo giao dịch phân tán; lỗi giữa lưu và gửi hoặc ghi kết quả có thể để PENDING/partial. DUP01 đã có kiểm tra cả ba đích, reviewer theo kế hoạch là TV2; không suy ra exactly-once.
 9. Thêm Notification sửa gì ở P2P? Hai tệp backend Academic, không đổi event schema hoặc nghiệp vụ đích; xem [patch](../../evidence/tv1_final_review/20261201/extension/integration_changes.patch). EXTH phải do TV2 đưa diff riêng, không đoán thay.
-10. Đâu là điều chưa chốt? FAILH bốn app, M05 toàn nhóm, báo cáo và gói cuối còn chờ. CMP01 đã đối soát bốn cấu hình và TV1 review đạt. Phần TV1 đã được chốt kỹ thuật theo ủy quyền ngày 02/12; thủ tục Form/chữ ký không phải cổng chặn. Hub4 có bằng chứng riêng; venv mới trên một máy không chứng minh ba thành viên đã tự chạy.
+10. Đâu là điều chưa chốt? M05 toàn nhóm, FINAL01/PDF và gói cuối còn chờ. FAILH bốn app, REP03 và tài liệu QA01 đã ghép; TV1 đã review tài liệu QA01, CMP01 đã đối soát bốn cấu hình và review đạt. Phần TV1 đã được chốt kỹ thuật theo ủy quyền ngày 02/12; thủ tục Form/chữ ký không phải cổng chặn. Hub4 có bằng chứng riêng; venv mới trên một máy không chứng minh ba thành viên đã tự chạy.
 
 
 ## Chuẩn bị cá nhân đến 08/12
 
-Đây là kịch bản tự luyện của TV1 cho QA01/M06, không ghi là ba thành viên đã bảo vệ. Dùng bốn cấu hình hiện có; Hub4/EXTH đã có TC-04. Kịch bản lỗi FAILH bốn app vẫn chờ TV2 hoàn thiện.
+Đây là kịch bản tự luyện của TV1 cho QA01/M06, không ghi là ba thành viên đã bảo vệ. Dùng bốn cấu hình hiện có; Hub4/EXTH có TC-04, FAILH Hub4 đã có TC-05/07. Xem lệnh Hub4 mới ở [QA01](../../docs/QA_BAO_VE.md); công cụ TV1 bên dưới vẫn giữ ca Hub baseline riêng và không thay TC-05/07 bốn app.
 
 | Bước | Thực hiện / Nội dung giải thích | Kết quả cần đối chiếu |
 |---|---|---|

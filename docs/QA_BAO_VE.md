@@ -3,6 +3,8 @@
 **Chủ trì:** TV2 (`QA01`, reviewer: TV1); cả nhóm luyện tập và xác nhận kết quả thực tế ở mốc `M06`.
 **Trạng thái:** Đã cập nhật khớp mã nguồn và bằng chứng mới nhất trên `develop` (`E2EP`/`E2EH`, `EXTP`/`EXTH`, `FAILP`/`FAILH`, `DUP01`, `CMP01`, `ENV01`, `REP02`); chưa đánh dấu hoàn tất `M06` cho tới khi cả 3 thành viên tự chạy demo và giải thích chéo xong.
 
+**Review TV1 ngày 04/12:** Đã nhận và review phần tài liệu QA01 do TV2 bàn giao; xem [kết quả review và kiểm chứng](REVIEW_QA01_TV1_20261204.md). Việc đọc code/chạy test theo ủy quyền TV1 không thay lượt tự luyện của từng thành viên; bảng M06 cuối tài liệu giữ trạng thái thực tế.
+
 ---
 
 ## 1. Giải thích một đăng ký đi qua P2P và Hub; mapping nằm ở đâu?
@@ -10,7 +12,7 @@
 - **Luồng chung tại `Academic` (cổng `8001`):** Client gửi `POST /registrations` (`student_id`, `course_code`, `semester`). `Academic` kiểm tra danh mục riêng (`students`, `courses`, `semesters`), sinh `registration_id` và `event_id` (UUID), lưu bản ghi trạng thái `PENDING` vào `academic.db` bằng transaction `BEGIN IMMEDIATE` rồi mới điều phối tích hợp.
 - **Nhánh P2P (`ARCH=P2P`):** `Academic` gọi `services/academic/p2p_client.py` để gửi HTTP trực tiếp và tuần tự tới từng dịch vụ đích (`LMS:8002`, `Finance:8003`, và khi `ENABLE_NOTIFICATION=1` là `Notification:8004`).
   - **Coupling & Mapping:** Gắn kết chặt — **mapping nằm ở ứng dụng nguồn (`Academic`)**. Chính `p2p_client.py` giữ cấu hình URL và tự biến đổi dữ liệu sang schema riêng từng đích (`learner_code`/`class_id` cho LMS, `payer_id`/`course_ref` cho Finance, `recipient`/`channel`/`content` cho Notification).
-- **Nhánh Hub-and-Spoke (`ARCH=HUB`):** `Academic` gọi `services/academic/hub_client.py` gửi **một sự kiện chuẩn (`COURSE_REGISTERED`)** duy nhất tới `Integration Hub` (cổng `8000`, `POST /events/register`, timeout `8s`). `Hub` đọc `hub/routes.json`, gọi tuần tự từng đích (timeout `2s/đích`), kiểm tra ACK, ghi log điều phối tập trung (`hub/logger.py`, `hub_logs.db`) và trả kết quả tổng hợp về `Academic`.
+- **Nhánh Hub-and-Spoke (`ARCH=HUB`):** `Academic` gọi `services/academic/hub_client.py` gửi **một sự kiện chuẩn (`COURSE_REGISTERED`)** duy nhất tới `Integration Hub` (cổng `8000`, `POST /events/register`, timeout mặc định `8s`). `Hub` đọc `hub/routes.json`, gọi tuần tự từng đích (timeout mặc định `2s/đích`), kiểm tra ACK, ghi log điều phối tập trung (`hub/logger.py`, `hub_logs.db`) và trả kết quả tổng hợp về `Academic`. Các giá trị timeout thay đổi qua cấu hình; thời gian chờ Hub phải đủ ngân sách cho các đích.
   - **Coupling & Mapping:** Gắn kết lỏng — **mapping nằm tập trung ở `Integration Hub`** trong `hub/transformers.py` (`map_lms_payload`, `map_finance_payload`, `map_notification_payload`). `Academic` chỉ biết duy nhất `HUB_URL`.
 
 ---
@@ -23,7 +25,7 @@
   - *Kết luận trung thực:* Ở mô hình 1 nguồn phát quy mô nhỏ, Hub **không** giảm số quan hệ tích hợp và không tự động nhanh hơn P2P (vì thêm 1 bước trung gian). Giá trị của Hub trong demo nằm ở **tách rời phụ thuộc (decoupling)** — `Academic` không phải sửa code khi thêm đích — và **tập trung hóa** định tuyến, ánh xạ, ghi log.
 - **Trong mô hình đủ cặp (Full Mesh — mọi ứng dụng đều giao tiếp với nhau):**
   - **P2P:** Số kết nối tăng theo bậc hai $\frac{N(N-1)}{2}$ cặp vô hướng (hoặc $N(N-1)$ kênh có hướng). Ví dụ: 4 ứng dụng = 6 cặp; 10 ứng dụng = 45 cặp.
-  - **Hub-and-Spoke:** Số kết nối tăng tuyến tính theo $N$ (mỗi ứng dụng nối 1 kênh vào Hub). Khi $N$ lớn, Hub giảm mạnh độ phức tạp kết nối và chi phí bảo trì.
+  - **Hub-and-Spoke:** Nếu đếm một liên kết hai chiều như một kênh, có $N$ kênh ứng dụng–Hub; nếu tách riêng từng chiều gửi/nhận thì có $2N$ cạnh có hướng. Cần dùng cùng quy ước khi so với full mesh. Mô hình này tăng tuyến tính; demo một nguồn vẫn đếm $N$ cạnh gọi theo luồng đã nêu, không dùng $2N$ thay cho kết quả demo.
 
 ---
 
@@ -87,11 +89,12 @@
 
 | Bước | Kịch bản demo | Cách chạy / Kiểm chứng nhanh | Kết quả bắt buộc phải giải thích được |
 |---|---|---|---|
-| 1 | Kiểm tra môi trường sạch (`ENV01`) | `.\.venv\Scripts\python.exe -m pip check` và `.\.venv\Scripts\python.exe -m pytest -q` | Toàn bộ test pass trên venv khóa phiên bản (`requirements.txt`). |
+| 1 | Kiểm tra môi trường (`ENV01`) | Nếu cần xác minh cài sạch, tạo venv mới và cài `requirements.txt` theo [README](../README.md#41-cài-môi-trường); sau đó chạy `.\.venv\Scripts\python.exe -m pip check` và `.\.venv\Scripts\python.exe -m pytest -q` | `pip check` kiểm tương thích dependency đã cài; chỉ gọi là cài sạch khi có bằng chứng tạo/cài venv mới. Test đạt không thay lượt chạy của các thành viên khác. |
 | 2 | Baseline 3 app: `P2P` vs `Hub` (`TC-01`, `TC-02`) | `.\.venv\Scripts\python.exe scripts/run_scenarios.py --profile both` | Cùng nghiệp vụ; trong mỗi đăng ký, các ứng dụng phải giữ khớp `registration_id` và `event_id` (các lượt chạy độc lập sinh UUID riêng). `Finance` tự tính tiền; P2P 2 quan hệ, Hub 3 quan hệ. |
 | 3 | Mở rộng 4 app: `P2P4` vs `Hub4` (`TC-03`, `TC-04`) | `.\.venv\Scripts\python.exe scripts/run_scenarios.py --profile p2p_4app`; tiếp theo `.\.venv\Scripts\python.exe scripts/run_scenarios.py --profile hub_4app` | `Notification` trả `SIMULATED`; P2P phải sửa `Academic` (3 quan hệ), Hub chỉ sửa trong `hub/` (4 quan hệ). |
 | 4 | Chống trùng & lũy đẳng (`TC-08`, `TC-09`) | Gửi lặp cùng `POST /registrations` (nhận `409`) và chạy `.\.venv\Scripts\python.exe -m pytest tests/test_idempotency.py -q` | Phân biệt chống trùng nghiệp vụ ở `Academic` (`409`) và idempotency theo `event_id` ở đích (`200` / `409`); suite DUP01 dùng TestClient trong tiến trình. |
 | 5 | Ca lỗi một phần `Finance` dừng trong Hub4 (`TC-07`; đối chiếu P2P4 riêng tại `TC-06`) | `.\.venv\Scripts\python.exe -m pytest tests/test_e2e_hub_failh.py -k tc07 -q` | Test khởi động cụm thật và dừng riêng Finance; `Academic` trả `200`/`PARTIAL`; `LMS` & `Notification` vẫn lưu; bật lại `Finance` không tự gửi bù. Lệnh này không chạy ca P2P `TC-06`. |
+| 5a | Ca Finance dừng trong P2P4 (`TC-06`) | `.\.venv\Scripts\python.exe -m pytest tests/test_e2e_p2p_extension.py::test_finance_down_still_delivers_lms_notification_and_no_auto_replay -q` | Cụm P2P4 thật; Finance lỗi không ngăn LMS/Notification; giữ PARTIAL, không rollback/phát lại sau khôi phục. |
 | 6 | Ca lỗi điểm lỗi đơn `Hub` dừng (`TC-05`) | `.\.venv\Scripts\python.exe -m pytest tests/test_e2e_hub_failh.py -k tc05 -q` | Test khởi động cụm thật và dừng riêng Hub; `Academic` trả `503`/`FAILED` (`target: "hub"`); 3 đích vẫn `/health` `200 OK` và không phát sinh bản ghi mới. |
 | 7 | Mở đối chiếu tài liệu & sơ đồ | Mở `docs/P2P_VS_HUB_CHANGE_DIFF.md`, `report/connection_counts.md` và 4 sơ đồ verified trong `docs/diagrams/` | Chỉ ra được đúng file đổi khi mở rộng và giới hạn kết luận của mô hình 1 nguồn phát. |
 
@@ -106,7 +109,7 @@
 - **Tóm tắt ý tự luyện đã bàn giao (10 câu trong `tv1_demo_qa.md`):**
   - Giải thích rõ luồng `Caller → Academic` (`PENDING`, 2 UUID), vì sao P2P có $N-1$ quan hệ (2/3) còn Hub có $N$ quan hệ (3/4) và không suy ra mạng đủ cặp.
   - Khẳng định `Finance` tự tính học phí, `Notification` chỉ ở mức `SIMULATED`, `TC-06` cho `PARTIAL` không rollback và bật lại `Finance` không tự gửi bù.
-  - Tự giải thích được phần ngoài module (kiến trúc Hub, `EXTH`, giới hạn `exactly-once`) và chạy được kịch bản `run_scenarios.py` + `verify_tv1_delivery.py`.
+  - Cần tự giải thích phần ngoài module (kiến trúc Hub, `EXTH`, giới hạn `exactly-once`) và chạy kịch bản `scripts/run_scenarios.py` + `tools/verify_tv1_delivery.py`; kết quả kiểm công cụ không phải xác nhận TV1 đã hoàn thành buổi bảo vệ.
 
 ### 9.2. TV2 (chủ trì Hub, `LMS`, `EXTH`, `FAILH`, `ENV01`, `REP02`, `QA01`)
 - **Trọng tâm chuyên sâu:**
