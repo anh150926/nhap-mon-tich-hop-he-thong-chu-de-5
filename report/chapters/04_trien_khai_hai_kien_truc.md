@@ -1,7 +1,7 @@
 # Chương 4. Triển khai hai kiến trúc và mở rộng
 
 **Chủ trì:** TV2 (`REP02`) tổng hợp; TV1 cung cấp phần P2P (`report/contributions/p2p_implementation.md`); TV3 cung cấp Sequence Diagram (`REP03`).  
-**Trạng thái:** Đã rà soát và cập nhật khớp với mã nguồn triển khai (`E2EP`/`E2EH`, `EXTP`/`EXTH`, `FAILH`), bảng diff thực tế (`docs/P2P_VS_HUB_CHANGE_DIFF.md`) và hai sơ đồ Hub đã kiểm chứng (`arch_hub_3app_verified`, `arch_hub_4app_verified`); chỉ còn chờ TV3 bổ sung 4 Sequence Diagram ở mục 4.5 (`REP03`).
+**Trạng thái:** Đã rà soát và cập nhật khớp với mã nguồn triển khai (`E2EP`/`E2EH`, `EXTP`/`EXTH`, `FAILH`), bảng diff thực tế (`docs/P2P_VS_HUB_CHANGE_DIFF.md`) và hai sơ đồ Hub đã kiểm chứng (`arch_hub_3app_verified`, `arch_hub_4app_verified`); nguồn Mermaid REP03 tại mục 4.5 đã mô tả bảy kịch bản thành công và lỗi.
 
 ---
 
@@ -72,17 +72,9 @@ Trong chế độ Hub-and-Spoke (`ARCH=HUB`, `ENABLE_NOTIFICATION=0`), **Integra
 
 ---
 
-## 4.5. Sequence Diagram — TV3 cung cấp
+## 4.5. Sequence diagram — TV3/REP03
 
-*(Chờ TV3 hoàn thiện ở `REP03` và nhúng hình từ `docs/sequence/` hoặc `docs/diagrams/` sau khi đối chiếu với luồng chạy thật.)*
-
-Danh sách 4 biểu đồ tuần tự cần đưa vào mục này:
-1. Luồng đăng ký thành công P2P (baseline 3 app) — `TC-01`.
-2. Luồng đăng ký thành công Hub-and-Spoke (baseline 3 app) — `TC-02`.
-3. Luồng lỗi một phần P2P khi `Finance` dừng (`PARTIAL`) — `TC-06`.
-4. Luồng điểm lỗi đơn (SPOF) khi `Integration Hub` dừng (`503 FAILED`) — `TC-05`.
-
----
+Nguồn Mermaid: [sequence_p2p_vs_hub.mmd](../../docs/diagrams/sequence_p2p_vs_hub.mmd). Sơ đồ thể hiện luồng thành công P2P/Hub 3-app và 4-app, P2P Finance dừng (TC-06), Hub dừng (TC-05), Hub Finance dừng (TC-07). Các nhánh bám theo case/evidence; sơ đồ trình tự nghiệp vụ không phải benchmark.
 
 ## 4.6. So sánh phạm vi thay đổi khi mở rộng
 
@@ -105,5 +97,4 @@ Bảng được đối chiếu theo patch EXTP và EXTH tại [bảng thay đổ
   - Hình 4.2 — Sơ đồ kiến trúc Hub-and-Spoke mở rộng 4 ứng dụng (`docs/diagrams/arch_hub_4app_verified.png`, nguồn `.svg`/`.mmd`, mục 4.4).
   - Bảng 4.1 — So sánh phạm vi thay đổi khi mở rộng từ 3 lên 4 ứng dụng giữa P2P và Hub (mục 4.6).
 - **Nguồn nội bộ và bằng chứng đã đối chiếu:** `report/DE_CUONG_BAO_CAO.md`, `docs/API_CONTRACT.md`, `docs/P2P_VS_HUB_CHANGE_DIFF.md`, `common/config.py`, `services/academic/app.py`, `services/academic/hub_client.py`, `hub/app.py`, `hub/router.py`, `hub/transformers.py`, `services/lms/repository.py`, `evidence/TC-05`, `evidence/TC-07`.
-- **Đầu vào chờ bổ sung trước khi chốt bản cuối:**
-  - 4 Sequence Diagram từ TV3 (`REP03`, mục 4.5).
+- **Nguồn sequence diagram REP03:** [sequence_p2p_vs_hub.mmd](../../docs/diagrams/sequence_p2p_vs_hub.mmd), mục 4.5; cần đưa hình vào bản báo cáo cuối khi dựng FINAL01.
