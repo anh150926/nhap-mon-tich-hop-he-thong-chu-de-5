@@ -14,6 +14,9 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from common.config import resolve_service_url
 
 PROFILES: dict[str, tuple[str, bool]] = {
     "p2p_3app": ("P2P", False),
@@ -35,8 +38,7 @@ def build_service_urls(base_port: int = 8000) -> dict[str, str]:
     """Xác định URL các dịch vụ từ biến môi trường hoặc base_port."""
     urls: dict[str, str] = {}
     for name, offset in SERVICE_OFFSETS.items():
-        env_url = os.environ.get(f"{name.upper()}_URL") or os.environ.get(f"{name.upper()}_BASE_URL")
-        urls[name] = env_url.rstrip("/") if env_url else f"http://127.0.0.1:{base_port + offset}"
+        urls[name] = resolve_service_url(name, default_url=f"http://127.0.0.1:{base_port + offset}")
     return urls
 
 
@@ -45,7 +47,10 @@ def fetch_json(url: str, timeout: float = 3.0) -> dict[str, Any]:
     req = urllib.request.Request(url, method="GET")
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return json.loads(resp.read().decode("utf-8"))
+            body = json.loads(resp.read().decode("utf-8"))
+            if not isinstance(body, dict):
+                raise ValueError("JSON response phải là một object")
+            return body
     except urllib.error.HTTPError as exc:
         body = exc.read().decode("utf-8", errors="replace")
         raise RuntimeError(f"HTTP {exc.code} khi gọi {url}: {body}") from exc
@@ -120,8 +125,11 @@ def reconcile_records(
         validation_errors.append("Không có đăng ký trong phạm vi đối soát")
 
     def index_records(records, service):
-        indexed = {}
+        indexed, registration_ids = {}, set()
         for item in records:
+            if not isinstance(item, dict):
+                validation_errors.append(f"{service} có bản ghi không phải JSON object")
+                continue
             event_id = item.get("event_id")
             registration_id = item.get("registration_id")
             if not isinstance(event_id, str) or not event_id.strip():
@@ -129,16 +137,23 @@ def reconcile_records(
                 continue
             if not isinstance(registration_id, str) or not registration_id.strip():
                 validation_errors.append(f"{service} có bản ghi thiếu registration_id")
+            elif registration_id in registration_ids:
+                validation_errors.append(f"{service} có nhiều bản ghi cùng registration_id: {registration_id}")
+            else:
+                registration_ids.add(registration_id)
             if event_id in indexed:
                 validation_errors.append(f"{service} có nhiều bản ghi cùng event_id: {event_id}")
             indexed[event_id] = item
         return indexed
 
+    index_records(registrations, "Academic")
     enroll_by_event = index_records(enrollments, "LMS")
     invoice_by_event = index_records(invoices, "Finance")
     notif_by_event = index_records(notifications or [], "Notification")
-    seed_path = Path(os.environ.get("SEED_FILE") or Path(__file__).resolve().parents[1] / "data/seed_data.json")
-    seed = json.loads(seed_path.read_text(encoding="utf-8"))
+    seed_path = Path(os.environ.get("SEED_FILE") or ROOT / "data/seed_data.json")
+    if not seed_path.is_absolute():
+        seed_path = ROOT / seed_path
+    seed = json.loads(seed_path.read_text(encoding="utf-8-sig"))
     courses = {item["course_code"]: item for item in seed["courses"]}
     students = {item["student_id"]: item for item in seed["students"]}
     rates = {(item["course_code"], item["semester"]): item for item in seed["tuition_rates"]}
@@ -153,8 +168,10 @@ def reconcile_records(
     reg_event_ids: set[str] = set()
 
     for reg in registrations:
-        ev_id = str(reg.get("event_id", ""))
-        reg_id = str(reg.get("registration_id", ""))
+        if not isinstance(reg, dict):
+            continue  # index_records already recorded the malformed source record.
+        ev_id = reg.get("event_id") if isinstance(reg.get("event_id"), str) else ""
+        reg_id = reg.get("registration_id") if isinstance(reg.get("registration_id"), str) else ""
         if ev_id:
             reg_event_ids.add(ev_id)
 
@@ -176,6 +193,12 @@ def reconcile_records(
         if lms_item is None:
             discrepancies.append("Thiếu bản ghi LMS theo event_id")
         else:
+            if not isinstance(lms_item.get("enrollment_id"), str) or not lms_item["enrollment_id"].strip():
+                discrepancies.append("LMS thiếu enrollment_id hợp lệ")
+            if lms_item.get("status") != "ENROLLED":
+                discrepancies.append("LMS chưa ở trạng thái ENROLLED")
+            if expected_student and lms_item.get("full_name") != expected_student["student_name"]:
+                discrepancies.append("LMS lệch student_name/full_name")
             if lms_item.get("registration_id") != reg_id:
                 discrepancies.append("LMS lệch registration_id")
             if lms_item.get("learner_code") != reg.get("student_id"):
@@ -188,6 +211,12 @@ def reconcile_records(
         if fin_item is None:
             discrepancies.append("Thiếu hóa đơn Finance theo event_id")
         else:
+            if not isinstance(fin_item.get("invoice_id"), str) or not fin_item["invoice_id"].strip():
+                discrepancies.append("Finance thiếu invoice_id hợp lệ")
+            if fin_item.get("status") != "CREATED":
+                discrepancies.append("Finance chưa ở trạng thái CREATED")
+            if fin_item.get("currency") != "VND":
+                discrepancies.append("Finance sai currency")
             if fin_item.get("registration_id") != reg_id:
                 discrepancies.append("Finance lệch registration_id")
             if fin_item.get("payer_id") != reg.get("student_id"):
@@ -200,7 +229,7 @@ def reconcile_records(
             unit_price = fin_item.get("unit_price")
             amount = fin_item.get("amount")
             if not (type(credits) is int and credits > 0 and type(unit_price) is int
-                    and unit_price >= 0 and type(amount) is int and amount >= 0):
+                    and unit_price > 0 and type(amount) is int and amount > 0):
                 discrepancies.append("Finance thiếu/sai kiểu credits, unit_price hoặc amount")
             elif amount != credits * unit_price:
                 discrepancies.append("Finance sai công thức amount != credits * unit_price")
@@ -213,6 +242,8 @@ def reconcile_records(
             if not_item is None:
                 discrepancies.append("Thiếu thông báo Notification theo event_id")
             else:
+                if not isinstance(not_item.get("notification_id"), str) or not not_item["notification_id"].strip():
+                    discrepancies.append("Notification thiếu notification_id hợp lệ")
                 if not_item.get("registration_id") != reg_id:
                     discrepancies.append("Notification lệch registration_id")
                 if not_item.get("status") != "SIMULATED":
@@ -293,18 +324,25 @@ def fetch_and_reconcile(
     urls = build_service_urls(base_port)
     query = _build_query(event_id=event_id, registration_id=registration_id)
 
-    registrations = fetch_json(f"{urls['academic']}/registrations{query}", timeout=timeout).get("items", [])
-    enrollments = fetch_json(f"{urls['lms']}/enrollments{query}", timeout=timeout).get("items", [])
-    invoices = fetch_json(f"{urls['finance']}/invoices{query}", timeout=timeout).get("items", [])
+    def items(url):
+        body = fetch_json(url, timeout=timeout)
+        records = body.get("items") if isinstance(body, dict) else None
+        if not isinstance(records, list) or any(not isinstance(record, dict) for record in records):
+            raise RuntimeError(f"API {url} phải trả items là danh sách JSON object")
+        return records
+
+    registrations = items(f"{urls['academic']}/registrations{query}")
+    enrollments = items(f"{urls['lms']}/enrollments{query}")
+    invoices = items(f"{urls['finance']}/invoices{query}")
 
     notifications: list[dict[str, Any]] | None = None
     if notif_enabled:
-        notifications = fetch_json(f"{urls['notification']}/notifications{query}", timeout=timeout).get("items", [])
+        notifications = items(f"{urls['notification']}/notifications{query}")
 
     hub_logs: list[dict[str, Any]] | None = None
     if arch == "HUB":
         log_query = _build_query(event_id=event_id)
-        hub_logs = fetch_json(f"{urls['hub']}/logs{log_query}", timeout=timeout).get("items", [])
+        hub_logs = items(f"{urls['hub']}/logs{log_query}")
 
     result = reconcile_records(
         profile=profile,

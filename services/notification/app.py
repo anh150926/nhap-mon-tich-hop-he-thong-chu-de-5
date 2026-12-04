@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, Query, Request
@@ -34,8 +35,12 @@ def _default_db_path() -> str:
 
 def create_app(db_path: str | None = None) -> FastAPI:
     resolved_db_path = db_path or _default_db_path()
-    initialize_database(resolved_db_path)
-    app = FastAPI(title="Notification Service", version="0.1.0")
+    @asynccontextmanager
+    async def lifespan(_: FastAPI):
+        initialize_database(resolved_db_path)
+        yield
+
+    app = FastAPI(title="Notification Service", version="0.1.0", lifespan=lifespan)
 
     @app.exception_handler(RequestValidationError)
     async def validation_error_handler(request: Request, exc: RequestValidationError) -> JSONResponse:

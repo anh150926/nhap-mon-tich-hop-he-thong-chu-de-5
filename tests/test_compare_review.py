@@ -10,10 +10,10 @@ from scripts import compare_results as compare
 def valid_data():
     reg = dict(event_id="e", registration_id="r", student_id="SV001", course_code="THHT01",
                semester="2026-1", integration_status="SUCCESS")
-    lms = dict(event_id="e", registration_id="r", learner_code="SV001", class_id="THHT01", semester="2026-1")
+    lms = dict(enrollment_id="l", event_id="e", registration_id="r", learner_code="SV001", class_id="THHT01", semester="2026-1", full_name="Sinh viên giả lập 01", status="ENROLLED")
     fin = dict(event_id="e", registration_id="r", payer_id="SV001", course_ref="THHT01", semester="2026-1",
-               credits=3, unit_price=500000, amount=1500000)
-    noti = dict(event_id="e", registration_id="r", recipient="sv01@demo.example", channel="mock",
+               invoice_id="f", credits=3, unit_price=500000, amount=1500000, currency="VND", status="CREATED")
+    noti = dict(notification_id="n", event_id="e", registration_id="r", recipient="sv01@demo.example", channel="mock",
                 content="SV001 THHT01 2026-1", status="SIMULATED")
     logs = [dict(event_id="e", target=target, status="SUCCESS") for target in ("lms", "finance", "notification")]
     return dict(profile="hub_4app", registrations=[reg], enrollments=[lms], invoices=[fin], notifications=[noti], hub_logs=logs)

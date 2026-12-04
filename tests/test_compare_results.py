@@ -41,6 +41,8 @@ def test_reconcile_records_matches_3app_and_4app() -> None:
     }
     enroll = {
         "enrollment_id": "enr-1",
+        "full_name": "Sinh viên giả lập 01",
+        "status": "ENROLLED",
         "event_id": "evt-1",
         "registration_id": "reg-1",
         "learner_code": "SV001",
@@ -49,6 +51,8 @@ def test_reconcile_records_matches_3app_and_4app() -> None:
     }
     invoice = {
         "invoice_id": "inv-1",
+        "status": "CREATED",
+        "currency": "VND",
         "event_id": "evt-1",
         "registration_id": "reg-1",
         "payer_id": "SV001",
