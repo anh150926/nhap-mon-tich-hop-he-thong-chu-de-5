@@ -4,6 +4,8 @@
 
 Hạn hoàn thiện 08/12 theo thông báo TV1. Giữ phân công trong kế hoạch; bảng này chuẩn bị giao nhận, không xác nhận người khác đã làm. **CMP01 đã có sản phẩm và review đạt**, không làm lại.
 
+**Cập nhật nhận QA01 ngày 04/12:** Tài liệu TV2 đã ghép qua PR #35 và lên main qua PR #36; TV1 đã đối chiếu/sửa và kiểm chứng theo [biên bản review](REVIEW_QA01_TV1_20261204.md). REP03 đã ghép qua PR #33; phần review chéo vẫn do TV2 phụ trách. Các bảng dưới giữ tiêu chí bàn giao; không coi các đầu vào đã ghép là yêu cầu viết lại và không coi merge là hoàn thành M05/M06.
+
 ## TV2
 
 | Mã / Hạn / Reviewer | Sản phẩm cần bàn giao | Tiêu chí kiểm tra trước ghép |
@@ -11,14 +13,14 @@ Hạn hoàn thiện 08/12 theo thông báo TV1. Giữ phân công trong kế ho�
 | FAILH / 05/12 / TV3 | Test Hub4, evidence/TC-05 và TC-07 | TC-05: ARCH=HUB, Notification bật, dừng đúng Hub của cụm; Academic 503/FAILED, LMS/Finance/Notification vẫn health và không có bản ghi mới. TC-07: cụm sạch riêng, Finance dừng → PARTIAL, LMS/Notification ghi đúng hai ID, Hub log từng delivery. Giữ request/response, snapshot trước/sau, health/log/cleanup và trạng thái sau khôi phục; không tự gửi bù |
 | ENV01 / 05/12 / TV3 | requirements, Python/dependency versions, log cài sạch | Pin phiên bản thực sự chạy; venv mới/pip check/bốn cấu hình. packages.json của TV1 là tham khảo, không nhận là máy TV2 |
 | REP02 / 06/12 / TV3 | Chương 3–4, sơ đồ Hub, phần P2P nhận từ TV1 | Tên trường/cổng/HTTP khớp contract; Hub4/diff có nguồn riêng; Finance tính tiền, Hub không tính hộ |
-| QA01 / 07/12 / TV1 | docs/QA_BAO_VE.md, checklist tập demo | Coupling/mapping/2–3 và 3–4 quan hệ/lỗi một phần/SPOF/giới hạn khôi phục khớp demo; có phần tự trả lời từng người |
+| QA01 / 07/12 / TV1 | Đã nhận docs/QA_BAO_VE.md và checklist tập demo; review tài liệu đạt sau sửa | [Biên bản TV1](REVIEW_QA01_TV1_20261204.md); giữ chờ phần tự chạy/giải thích của từng thành viên và các phụ thuộc nghiệm thu nhóm |
 
 ## TV3
 
 | Mã / Hạn / Reviewer | Sản phẩm cần bàn giao | Tiêu chí kiểm tra trước ghép |
 |---|---|---|
 | GUIDE01 / 05/12 / TV2 | README/Postman/hướng dẫn chạy cuối | Cài → profile → start → đăng ký → GET đối soát → stop/reset; đủ P2P3/Hub3/P2P4/Hub4 và ca lỗi. Lệnh PowerShell chạy thật, xử lý cổng bận; env Postman không thay env server |
-| REP03 / 06/12 / TV2 | Chương 5–6, sequence, bảng kết quả/giới hạn | Dùng CMP01 đã review, chờ FAILH cho TC-05/07; tách unit/TestClient/HTTP và một máy/M05. Không cộng số test nhiều lượt hoặc suy Hub luôn nhanh hơn |
+| REP03 / 06/12 / TV2 | Chương 5–6, sequence, bảng kết quả/giới hạn đã ghép qua PR #33 | TV2 review bản đã ghép: dùng CMP01 và FAILH TC-05/07 hiện có; tách unit/TestClient/HTTP và một máy/M05. Không cộng số test nhiều lượt hoặc suy Hub luôn nhanh hơn |
 | FINAL01 / 07/12 / TV1 | Báo cáo Markdown và PDF thật | Đủ sáu chương/hình/bảng/nguồn/giới hạn/phần AI đúng thực tế. Render xem mọi trang, tiếng Việt rõ, hình/bảng không cắt. Tên trường/cổng/số liệu khớp source/evidence; đủ REP01/02/03 và M05 |
 
 Finance/Notification/logger/runner đã có sản phẩm, không phải khung cần viết lại. [Đối soát CMP01](../report/connection_counts.md), [nội dung P2P TV1](../report/contributions/p2p_implementation.md), [tự luyện TV1](../report/contributions/tv1_demo_qa.md) đã sẵn để ghép.

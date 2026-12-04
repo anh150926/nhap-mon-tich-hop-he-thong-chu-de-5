@@ -1,0 +1,9 @@
+INFO:     Started server process [23812]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18001 (Press CTRL+C to quit)
+INFO:     127.0.0.1:53889 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53890 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53909 - "GET /health HTTP/1.1" 200 OK
+{"timestamp": "2026-12-04T14:15:06.726813+00:00", "level": "INFO", "logger": "academic.hub", "event_id": "8099b8ef-4246-4fb3-9fab-2849e14f2750", "message": "hub_status=SUCCESS"}
+INFO:     127.0.0.1:53913 - "POST /registrations HTTP/1.1" 201 Created
