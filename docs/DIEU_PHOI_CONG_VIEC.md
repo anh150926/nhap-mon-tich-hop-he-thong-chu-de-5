@@ -1,6 +1,8 @@
 # Điều phối ưu tiên, làm song song và thay đổi tiến độ
 
-Áp dụng cho Chủ đề 05, nhóm TV1/TV2/TV3. Đây là quy tắc kế hoạch; không xác nhận việc đã hoàn thành. Mốc 08/12/2026 là nội bộ, cần xác minh hạn giảng viên. Nguồn theo dõi chính: `plan/IMPLEMENTATION_PLAN.xlsx`.
+> Cập nhật ưu tiên ngày 02/12 theo chỉ đạo người dùng: chốt kỹ thuật bằng sản phẩm/test/bằng chứng, không dùng Form/chữ ký hình thức làm cổng chặn. [CHOT_KY_THUAT_TV1.md](CHOT_KY_THUAT_TV1.md) thay các yêu cầu xin xác nhận trước đây; owner/reviewer giữ để phân công, không ghi người khác đã ký.
+
+Áp dụng cho Chủ đề 05, nhóm TV1/TV2/TV3. Đây là quy tắc kế hoạch; không xác nhận việc đã hoàn thành. Hạn hoàn thiện/nộp 08/12/2026 theo thông báo TV1 ngày 04/12 về lịch thi sớm; chưa có giờ/kênh nộp cụ thể. TV1 tự nộp. Nguồn theo dõi chính: `plan/IMPLEMENTATION_PLAN.xlsx`.
 
 ## 1. Đọc đúng mức ưu tiên
 
@@ -17,8 +19,7 @@ Mỗi dòng có **Lý do ưu tiên** và **Nếu bị trễ**. Không dùng mộ
 ## 2. Tách điều kiện bắt đầu và điều kiện nghiệm thu
 
 - **Chờ để bắt đầu (FS):** đầu vào cần được nghiệm thu trước khi bắt đầu. Chẳng hạn code dùng chung cần contract ổn định.
-- **Chờ để nghiệm thu:** chỉ được làm trước lượng **Giờ chuẩn bị** đã chỉ định; phần hoàn thiện còn lại và review phải đợi đầu vào thật. Đây không phải quyền làm hết việc rồi ghi kết quả đoán trước.
-- **Giờ chuẩn bị** nằm trong **Giờ chủ trì**, không được cộng lần nữa. Giờ review được tính riêng cho người review.
+- **Chờ để nghiệm thu:** có thể chuẩn bị phần độc lập; phần kết quả cuối và review phải đợi đầu vào thật. Đây không phải quyền làm hết việc rồi ghi kết quả đoán trước.
 - Các cột giai đoạn và ngày bắt đầu mục tiêu chỉ để nhóm/theo dõi, không có nghĩa phải làm lần lượt hết giai đoạn trước mới sang giai đoạn sau.
 
 Ví dụ: có API contract thì TV2 viết mapper ngay, không cần Hub Router hoàn thành. Client có thể viết với stub theo contract, nhưng E2E phải gọi service thật. Có thể viết lý thuyết/khung báo cáo sớm; phần kết quả, sơ đồ cuối và nhận xét chỉ hoàn thiện sau evidence thật.
@@ -53,28 +54,15 @@ Song song là nhiều người làm các việc độc lập, hoặc chuyển sa
 
 **Khi dự báo vượt dự phòng:** bỏ OPT01, giảm tiện ích/trang trí, bảo vệ phần đề yêu cầu và kiểm thử/chạy bản giải nén. Báo nhóm để chỉnh công việc còn lại, rà lịch học và người hỗ trợ. Không tự dời hạn giảng viên, bỏ bằng chứng, hoặc ghi hoàn thành khi chưa chạy.
 
-## 6. Công sức và sức chứa
+## 6. Phối hợp thực hiện
 
-Tổng hợp Excel tính giờ chủ trì + review chéo + giờ công việc chung; mỗi thành viên đều tham gia code, tích hợp, test, review và tài liệu. Một dòng có reviewer chính; các góp ý thêm có thể làm trong checklist nhóm. Giờ review đã được dự trù, không coi là công việc miễn phí. TV1 (nhóm trưởng) chủ trì thêm API01 để chịu trách nhiệm contract và thiết kế tích hợp chung. TV2 nhận review ACA01 (0,75 giờ), CLI01 (0,25 giờ) và REP03 (0,5 giờ). ACA01 thêm 0,25 giờ review để đối chiếu contract do TV1 thiết kế với validation, ID và trạng thái Academic. Tổng TV1 là 31,25 giờ, TV2 và TV3 cùng 29,75 giờ; nhóm trưởng nhỉnh khoảng 5,04% so với từng bạn. Tổng nhóm là 90,75 người-giờ, tăng 0,25 giờ review; phạm vi tính năng giữ nguyên.
+Mỗi thành viên thực hiện đúng nhiệm vụ được giao và tự phối hợp với người review. Khi thiếu đầu vào, tiếp tục phần độc lập hoặc hỗ trợ việc đang chặn theo thống nhất của nhóm. Theo dõi bằng sản phẩm, bằng chứng, trạng thái và hạn mục tiêu.
 
-Mô phỏng mặc định **4 giờ/người/ngày**, có cả review/họp, tính tất cả ngày lịch trong giai đoạn. Đây là giả định chưa có lịch học/nghỉ riêng; phải chốt ở M01, không phải yêu cầu mỗi người luôn làm đủ bốn giờ. Nếu khả dụng chỉ 3–3,5 giờ, chạy lại mô phỏng và xử lý rủi ro sớm, không cố nén các việc cùng người vào một thời điểm.
+## 7. Dùng Excel và báo cáo tiến độ
 
-Giờ hiện tại là ước lượng nền, chưa phải giờ đã làm. Khi đã triển khai một phần, cần ước lượng phần còn lại và ghi rõ thay đổi; không lấy “Đang xử lý” mặc định là đã xong 50%. Rà tải mỗi ngày ngắn và tại M03; người đang rảnh hỗ trợ đầu việc đang chặn để giữ tải phù hợp; TV1 dự kiến nhỉnh hơn mỗi bạn khoảng 5,04%, không dồn mọi lỗi phát sinh cho nhóm trưởng.
+- `KeHoachChiTiet`: nhiệm vụ, người phụ trách/review, hạn, trạng thái, phụ thuộc, sản phẩm và bằng chứng.
+- `TongHopPhanCong`: số việc theo thành viên và trạng thái; ngày rà soát B2 dùng để đếm việc quá hạn.
+- `DieuPhoiTienDo`: điều kiện bắt đầu/nghiệm thu theo trạng thái đầu vào, công việc có thể song song và phương án khi trễ.
+- [Phân tích phụ thuộc và tiến độ](../plan/SCHEDULE_ANALYSIS.md): tổng hợp từ CSV, không thay trạng thái thực tế.
 
-## 7. Dùng Excel và báo cáo mô phỏng
-
-- `KeHoachChiTiet`: dữ liệu việc, review, mục tiêu, FS, đầu vào nghiệm thu, phần chuẩn bị, lý do ưu tiên, song song, phương án khi trễ và hai ngày thực tế.
-- `TongHopPhanCong`: công thức tổng hợp công sức; không sửa tay các ô kết quả. Ngày rà soát B2 chỉ dùng cho đếm quá hạn.
-- `DieuPhoiTienDo`: trạng thái sẵn sàng cập nhật theo sheet chính; ngày dự báo/tải/kịch bản là **snapshot mô phỏng**, không tự xếp lại khi đổi giờ/ưu tiên/dependency. Đổi dependency thì cần đồng bộ cả cột readiness khi tái phát hành workbook.
-- [Báo cáo phân tích lịch](../plan/SCHEDULE_ANALYSIS.md): kết quả chi tiết từ dữ liệu CSV và giả định khả dụng, gồm xong sớm, tăng giờ công và chờ bàn giao.
-
-Sau khi đồng bộ Excel/CSV, có thể chạy:
-
-```powershell
-python scripts/analyze_plan.py
-python scripts/analyze_plan.py --daily-hours 3.5
-python scripts/analyze_plan.py --adjust HUB01=2 --output-dir plan/scenarios/hub_plus_2h
-python scripts/analyze_plan.py --wait HUB01=1 --output-dir plan/scenarios/hub_wait_1day
-```
-
-Script không đổi Excel, trạng thái, ngày mục tiêu, commit hoặc push. Mô hình xếp lịch theo quy tắc ưu tiên và sức chứa, không chứng minh lịch tối ưu hay tính đường găng CPM. Cột dư địa chỉ đo khoảng còn đến mục tiêu của chính việc. Tăng giờ công khác chờ bàn giao: chờ có thể làm nhánh phụ thuộc trễ nhưng không tạo thêm giờ lao động. Kết quả là tình huống giả định, không được đưa vào chương kết quả demo như số liệu thực nghiệm hệ thống.
+Sau khi đồng bộ Excel/CSV, chạy `python scripts/analyze_plan.py`. Script không đổi Excel, trạng thái, ngày mục tiêu, commit hoặc push.

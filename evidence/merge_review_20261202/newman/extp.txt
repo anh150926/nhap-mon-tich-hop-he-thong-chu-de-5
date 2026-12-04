@@ -1,0 +1,64 @@
+newman
+
+Chủ đề 05 — P2P — baseline ba ứng dụng và smoke
+
+□ EXTP — TC-03 P2P bốn ứng dụng
+└ 01 academic health
+  GET http://127.0.0.1:52382/health [200 OK, 174B, 24ms]
+  √  academic ready
+
+└ 02 lms health
+  GET http://127.0.0.1:52383/health [200 OK, 156B, 9ms]
+  √  lms ready
+
+└ 03 finance health
+  GET http://127.0.0.1:52384/health [200 OK, 160B, 7ms]
+  √  finance ready
+
+└ 04 notification health
+  GET http://127.0.0.1:52386/health [200 OK, 165B, 7ms]
+  √  notification ready
+
+└ 05 TC-03 create registration
+  POST http://127.0.0.1:52382/registrations [201 Created, 550B, 241ms]
+  √  Three deliveries and correct aggregate
+
+└ 06 Reconcile academic
+  GET http://127.0.0.1:52382/registrations?event_id=6d867566-461e-4bbc-ade6-5835b779baee [200 OK, 1.05kB, 12ms]
+  √  Correct receipt and linked IDs
+
+└ 07 Reconcile lms
+  GET http://127.0.0.1:52383/enrollments?event_id=6d867566-461e-4bbc-ade6-5835b779baee [200 OK, 424B, 14ms]
+  √  Correct receipt and linked IDs
+
+└ 08 Reconcile finance
+  GET http://127.0.0.1:52384/invoices?event_id=6d867566-461e-4bbc-ade6-5835b779baee [200 OK, 492B, 9ms]
+  √  Correct receipt and linked IDs
+
+└ 09 Reconcile notification
+  GET http://127.0.0.1:52386/notifications?event_id=6d867566-461e-4bbc-ade6-5835b779baee [200 OK, 492B, 15ms]
+  √  Correct receipt and linked IDs
+
+└ 10 Duplicate remains 409
+  POST http://127.0.0.1:52382/registrations [409 Conflict, 358B, 9ms]
+  √  Duplicate must not dispatch again
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                10 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                10 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                10 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 926ms                                      │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 2.75kB (approx)                           │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 34ms [min: 7ms, max: 241ms, s.d.: 68ms] │
+└────────────────────────────────────────────────────────────────┘

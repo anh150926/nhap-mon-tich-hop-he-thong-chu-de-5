@@ -1,0 +1,6412 @@
+{
+  "collection": {
+    "item": [
+      {
+        "id": "c1f83520-8a54-4b60-b94f-25eccfc23063",
+        "name": "P2P baseline 3 app — TC-01 + TC-09",
+        "description": {
+          "content": "TV1/E2EP: run on three real services with fresh isolated DBs. No Notification or Hub.",
+          "type": "text/plain"
+        },
+        "item": [
+          {
+            "id": "5ae059d0-ce68-47c0-8595-6992054325e4",
+            "name": "01 academic health",
+            "request": {
+              "url": {
+                "path": [
+                  "health"
+                ],
+                "host": [
+                  "{{academic_url}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "76fd8440-2058-4f68-b94a-6ffe2d12baa1",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"academic health\", function () {",
+                    "  pm.response.to.have.status(200);",
+                    "  pm.expect(pm.response.json().service).to.eql(\"academic\");",
+                    "  pm.expect(pm.response.json().arch).to.eql(\"P2P\");",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "7f95b285-58dc-4450-a913-700c4c3857f5",
+            "name": "02 lms health",
+            "request": {
+              "url": {
+                "path": [
+                  "health"
+                ],
+                "host": [
+                  "{{lms_url}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "7a07700f-4f84-4771-9d2c-37be623b0335",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"lms health\", function () {",
+                    "  pm.response.to.have.status(200);",
+                    "  pm.expect(pm.response.json().service).to.eql(\"lms\");",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "f11696a5-aad5-4c92-9cd0-c9077d4fa312",
+            "name": "03 finance health",
+            "request": {
+              "url": {
+                "path": [
+                  "health"
+                ],
+                "host": [
+                  "{{finance_url}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "b9c51649-abd1-44b2-9ed7-2d1aa39154fb",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"finance health\", function () {",
+                    "  pm.response.to.have.status(200);",
+                    "  pm.expect(pm.response.json().service).to.eql(\"finance\");",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "1fa63e9a-9154-4f9d-bb96-6999db246074",
+            "name": "04 academic before: empty isolated DB",
+            "request": {
+              "url": {
+                "path": [
+                  "registrations"
+                ],
+                "host": [
+                  "{{academic_url}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "24799ad6-9bf3-4a0f-8224-27d4c6a13f91",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"Fresh isolated baseline\", function () {",
+                    "  pm.response.to.have.status(200);",
+                    "  pm.expect(pm.response.json().items).to.be.an(\"array\").that.is.empty;",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "10ee0034-28db-4984-8c69-b1743a64787b",
+            "name": "05 lms before: empty isolated DB",
+            "request": {
+              "url": {
+                "path": [
+                  "enrollments"
+                ],
+                "host": [
+                  "{{lms_url}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "4fde11a7-1826-47cb-9e22-b67c492a2237",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"Fresh isolated baseline\", function () {",
+                    "  pm.response.to.have.status(200);",
+                    "  pm.expect(pm.response.json().items).to.be.an(\"array\").that.is.empty;",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "753a9561-0543-4b4d-856c-8e9fe3b97158",
+            "name": "06 finance before: empty isolated DB",
+            "request": {
+              "url": {
+                "path": [
+                  "invoices"
+                ],
+                "host": [
+                  "{{finance_url}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "9100a5e3-06f2-45f1-b268-915f7efd6a8f",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"Fresh isolated baseline\", function () {",
+                    "  pm.response.to.have.status(200);",
+                    "  pm.expect(pm.response.json().items).to.be.an(\"array\").that.is.empty;",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "59317edf-ca27-425a-a45b-8f36075bb97c",
+            "name": "07 TC-01 create registration",
+            "request": {
+              "url": {
+                "path": [
+                  "registrations"
+                ],
+                "host": [
+                  "{{academic_url}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "method": "POST",
+              "body": {
+                "mode": "raw",
+                "raw": "{\"student_id\": \"{{p2p_student_id}}\", \"course_code\": \"{{p2p_course_code}}\", \"semester\": \"{{p2p_semester}}\"}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "44f04b56-56ec-42c6-99e8-fb717e8c9ea6",
+                  "type": "text/javascript",
+                  "exec": [
+                    "const b = pm.response.json();",
+                    "pm.test(\"201 SUCCESS and two real target receipts\", function () {",
+                    "  pm.response.to.have.status(201);",
+                    "  pm.expect(b.integration_status).to.eql(\"SUCCESS\");",
+                    "  pm.expect(b.event_id).to.be.a(\"string\").and.not.empty;",
+                    "  pm.expect(b.registration_id).to.be.a(\"string\").and.not.empty;",
+                    "  pm.expect(b.deliveries.map(d => d.target).sort()).to.eql([\"finance\", \"lms\"]);",
+                    "  b.deliveries.forEach(d => {",
+                    "    pm.expect(d.status).to.eql(\"SUCCESS\"); pm.expect(d.http_status).to.eql(201);",
+                    "    pm.expect(d.error).to.eql(null);",
+                    "  });",
+                    "});",
+                    "pm.collectionVariables.set(\"p2p_event_id\", b.event_id);",
+                    "pm.collectionVariables.set(\"p2p_registration_id\", b.registration_id);"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "ff3f3a7d-1627-44c3-8916-7e291feb04db",
+            "name": "08 TC-01 reconcile academic by event_id",
+            "request": {
+              "url": {
+                "path": [
+                  "registrations"
+                ],
+                "host": [
+                  "{{academic_url}}"
+                ],
+                "query": [
+                  {
+                    "key": "event_id",
+                    "value": "{{p2p_event_id}}"
+                  }
+                ],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "deb0467d-6ccd-4b94-b848-13119324c76f",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"academic: same IDs and correct business data\", function () {",
+                    "  pm.response.to.have.status(200);",
+                    "  const items = pm.response.json().items;",
+                    "  pm.expect(items).to.have.lengthOf(1);",
+                    "  const r = items[0];",
+                    "  pm.expect(r.event_id).to.eql(pm.collectionVariables.get(\"p2p_event_id\"));",
+                    "  pm.expect(r.registration_id).to.eql(pm.collectionVariables.get(\"p2p_registration_id\"));",
+                    "  pm.expect(r.semester).to.eql(pm.variables.get(\"p2p_semester\"));",
+                    "  pm.expect(r.student_id).to.eql(pm.variables.get(\"p2p_student_id\"));",
+                    "  pm.expect(r.course_code).to.eql(pm.variables.get(\"p2p_course_code\"));",
+                    "  pm.expect(r.integration_status).to.eql(\"SUCCESS\");",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "9bbb1209-f11f-4c4a-85a1-914d4c7533e6",
+            "name": "09 TC-01 reconcile lms by event_id",
+            "request": {
+              "url": {
+                "path": [
+                  "enrollments"
+                ],
+                "host": [
+                  "{{lms_url}}"
+                ],
+                "query": [
+                  {
+                    "key": "event_id",
+                    "value": "{{p2p_event_id}}"
+                  }
+                ],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "e4f7b36c-aef7-439f-a6bd-c45af314a6df",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"lms: same IDs and correct business data\", function () {",
+                    "  pm.response.to.have.status(200);",
+                    "  const items = pm.response.json().items;",
+                    "  pm.expect(items).to.have.lengthOf(1);",
+                    "  const r = items[0];",
+                    "  pm.expect(r.event_id).to.eql(pm.collectionVariables.get(\"p2p_event_id\"));",
+                    "  pm.expect(r.registration_id).to.eql(pm.collectionVariables.get(\"p2p_registration_id\"));",
+                    "  pm.expect(r.semester).to.eql(pm.variables.get(\"p2p_semester\"));",
+                    "  pm.expect(r.learner_code).to.eql(pm.variables.get(\"p2p_student_id\"));",
+                    "  pm.expect(r.class_id).to.eql(pm.variables.get(\"p2p_course_code\"));",
+                    "  pm.expect(r.full_name).to.eql(pm.variables.get(\"p2p_student_name\"));",
+                    "  pm.expect(r.status).to.eql(\"ENROLLED\");",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "440d0d99-c58a-47b8-b5cf-1160d5327ba0",
+            "name": "10 TC-01 reconcile finance by event_id",
+            "request": {
+              "url": {
+                "path": [
+                  "invoices"
+                ],
+                "host": [
+                  "{{finance_url}}"
+                ],
+                "query": [
+                  {
+                    "key": "event_id",
+                    "value": "{{p2p_event_id}}"
+                  }
+                ],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "a76f05bc-10f6-4568-97a9-8e8d28f77501",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"finance: same IDs and correct business data\", function () {",
+                    "  pm.response.to.have.status(200);",
+                    "  const items = pm.response.json().items;",
+                    "  pm.expect(items).to.have.lengthOf(1);",
+                    "  const r = items[0];",
+                    "  pm.expect(r.event_id).to.eql(pm.collectionVariables.get(\"p2p_event_id\"));",
+                    "  pm.expect(r.registration_id).to.eql(pm.collectionVariables.get(\"p2p_registration_id\"));",
+                    "  pm.expect(r.semester).to.eql(pm.variables.get(\"p2p_semester\"));",
+                    "  pm.expect(r.payer_id).to.eql(pm.variables.get(\"p2p_student_id\"));",
+                    "  pm.expect(r.course_ref).to.eql(pm.variables.get(\"p2p_course_code\"));",
+                    "  pm.expect(r.credits).to.eql(Number(pm.variables.get(\"p2p_credits\")));",
+                    "  pm.expect(r.unit_price).to.eql(Number(pm.variables.get(\"p2p_unit_price\")));",
+                    "  pm.expect(r.amount).to.eql(Number(pm.variables.get(\"p2p_amount\")));",
+                    "  pm.expect(r.currency).to.eql(\"VND\"); pm.expect(r.status).to.eql(\"CREATED\");",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "2308089d-12c6-4d76-a2b8-a903deeb1f09",
+            "name": "11 TC-09 duplicate does not dispatch",
+            "request": {
+              "url": {
+                "path": [
+                  "registrations"
+                ],
+                "host": [
+                  "{{academic_url}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "method": "POST",
+              "body": {
+                "mode": "raw",
+                "raw": "{\"student_id\": \"{{p2p_student_id}}\", \"course_code\": \"{{p2p_course_code}}\", \"semester\": \"{{p2p_semester}}\"}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "11d56914-1e5b-41da-95d5-6f155c3e1b4c",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"409 duplicate retains IDs\", function () {",
+                    "  pm.response.to.have.status(409);",
+                    "  const b = pm.response.json();",
+                    "  pm.expect(b.error.code).to.eql(\"REGISTRATION_EXISTS\");",
+                    "  pm.expect(b.event_id).to.eql(pm.collectionVariables.get(\"p2p_event_id\"));",
+                    "  pm.expect(b.registration_id).to.eql(pm.collectionVariables.get(\"p2p_registration_id\"));",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "182e2a95-ee61-4af5-8e84-8ca196de2831",
+            "name": "12 TC-09 TC-INVALID-01",
+            "request": {
+              "url": {
+                "path": [
+                  "registrations"
+                ],
+                "host": [
+                  "{{academic_url}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "method": "POST",
+              "body": {
+                "mode": "raw",
+                "raw": "{\"student_id\": \"SV999\", \"course_code\": \"THHT01\", \"semester\": \"2026-1\"}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "58703528-1d0f-413e-bc6e-a27fdb51defd",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"422 rejected before dispatch\", function () {",
+                    "  pm.response.to.have.status(422);",
+                    "  pm.expect(pm.response.json().error.code).to.eql(\"VALIDATION_ERROR\");",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "c0906c89-5cf0-4e92-8dbc-4a75e655de6f",
+            "name": "13 TC-09 TC-INVALID-02",
+            "request": {
+              "url": {
+                "path": [
+                  "registrations"
+                ],
+                "host": [
+                  "{{academic_url}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "method": "POST",
+              "body": {
+                "mode": "raw",
+                "raw": "{\"student_id\": \"SV001\", \"course_code\": \"KHONG_TON_TAI\", \"semester\": \"2026-1\"}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "e05bc857-0d17-4ab5-a7d6-b162be371007",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"422 rejected before dispatch\", function () {",
+                    "  pm.response.to.have.status(422);",
+                    "  pm.expect(pm.response.json().error.code).to.eql(\"VALIDATION_ERROR\");",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "b595c3ae-c058-4351-8d95-c406c3f5aa6d",
+            "name": "14 TC-09 TC-INVALID-03",
+            "request": {
+              "url": {
+                "path": [
+                  "registrations"
+                ],
+                "host": [
+                  "{{academic_url}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "method": "POST",
+              "body": {
+                "mode": "raw",
+                "raw": "{\"student_id\": \"SV001\", \"course_code\": \"THHT01\", \"semester\": \"2099-9\"}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "9e6d03ae-294f-4141-8ff5-6dbac9d2a313",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"422 rejected before dispatch\", function () {",
+                    "  pm.response.to.have.status(422);",
+                    "  pm.expect(pm.response.json().error.code).to.eql(\"VALIDATION_ERROR\");",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "1164a180-5ba8-49ee-96b0-68e9983a525f",
+            "name": "15 TC-09 TC-INVALID-04",
+            "request": {
+              "url": {
+                "path": [
+                  "registrations"
+                ],
+                "host": [
+                  "{{academic_url}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "method": "POST",
+              "body": {
+                "mode": "raw",
+                "raw": "{\"course_code\": \"THHT01\", \"semester\": \"2026-1\"}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "5d11e9f5-0d68-4e53-81ec-d8de6d2d2e45",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"422 rejected before dispatch\", function () {",
+                    "  pm.response.to.have.status(422);",
+                    "  pm.expect(pm.response.json().error.code).to.eql(\"VALIDATION_ERROR\");",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "6ae2ef6e-49bf-4e82-975a-39cb63fce45b",
+            "name": "16 TC-09 TC-INVALID-05",
+            "request": {
+              "url": {
+                "path": [
+                  "registrations"
+                ],
+                "host": [
+                  "{{academic_url}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "method": "POST",
+              "body": {
+                "mode": "raw",
+                "raw": "{\"student_id\": \"SV001\", \"semester\": \"2026-1\"}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "8d37a6f1-4fdc-4482-b96e-8e0e61282c83",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"422 rejected before dispatch\", function () {",
+                    "  pm.response.to.have.status(422);",
+                    "  pm.expect(pm.response.json().error.code).to.eql(\"VALIDATION_ERROR\");",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "4237c4d1-d265-4935-940d-8ab9f09134c7",
+            "name": "17 TC-09 TC-INVALID-06",
+            "request": {
+              "url": {
+                "path": [
+                  "registrations"
+                ],
+                "host": [
+                  "{{academic_url}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "method": "POST",
+              "body": {
+                "mode": "raw",
+                "raw": "{}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "fd784c34-25b7-4d0e-b4e1-bacc0c0aa830",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"422 rejected before dispatch\", function () {",
+                    "  pm.response.to.have.status(422);",
+                    "  pm.expect(pm.response.json().error.code).to.eql(\"VALIDATION_ERROR\");",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "67a9e412-fc5d-4077-8041-d165bdc7ecbd",
+            "name": "18 TC-09 academic: no added rows",
+            "request": {
+              "url": {
+                "path": [
+                  "registrations"
+                ],
+                "host": [
+                  "{{academic_url}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "b9817269-fa54-48d3-a1da-9f05fbf72677",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"Duplicate/invalid input did not add persisted rows\", function () {",
+                    "  pm.response.to.have.status(200);",
+                    "  const items = pm.response.json().items;",
+                    "  pm.expect(items).to.have.lengthOf(1);",
+                    "  pm.expect(items[0].event_id).to.eql(pm.collectionVariables.get(\"p2p_event_id\"));",
+                    "  pm.expect(items[0].registration_id).to.eql(pm.collectionVariables.get(\"p2p_registration_id\"));",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "08677cb9-4cbe-4ab0-89e1-e0fd668c6e3d",
+            "name": "19 TC-09 lms: no added rows",
+            "request": {
+              "url": {
+                "path": [
+                  "enrollments"
+                ],
+                "host": [
+                  "{{lms_url}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "f89eb54b-a2dc-465f-9b2d-66f64ace4075",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"Duplicate/invalid input did not add persisted rows\", function () {",
+                    "  pm.response.to.have.status(200);",
+                    "  const items = pm.response.json().items;",
+                    "  pm.expect(items).to.have.lengthOf(1);",
+                    "  pm.expect(items[0].event_id).to.eql(pm.collectionVariables.get(\"p2p_event_id\"));",
+                    "  pm.expect(items[0].registration_id).to.eql(pm.collectionVariables.get(\"p2p_registration_id\"));",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "8c8285f3-b609-42c3-ad41-fd48005a4726",
+            "name": "20 TC-09 finance: no added rows",
+            "request": {
+              "url": {
+                "path": [
+                  "invoices"
+                ],
+                "host": [
+                  "{{finance_url}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "34073654-9376-4cdc-9349-c2ebf72f4349",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"Duplicate/invalid input did not add persisted rows\", function () {",
+                    "  pm.response.to.have.status(200);",
+                    "  const items = pm.response.json().items;",
+                    "  pm.expect(items).to.have.lengthOf(1);",
+                    "  pm.expect(items[0].event_id).to.eql(pm.collectionVariables.get(\"p2p_event_id\"));",
+                    "  pm.expect(items[0].registration_id).to.eql(pm.collectionVariables.get(\"p2p_registration_id\"));",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "event": []
+      },
+      {
+        "id": "4514fe2b-ee09-4776-b083-5cbf94034fd3",
+        "name": "Academic smoke — không thay baseline E2EP",
+        "item": [
+          {
+            "id": "68ac2694-2580-47f9-a2b1-595fa2ffc0ad",
+            "name": "01 Academic health",
+            "request": {
+              "url": {
+                "path": [
+                  "health"
+                ],
+                "host": [
+                  "{{academic_url}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "e15cdd89-97cf-427d-992b-190251e3875e",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"Academic P2P health\", function () {",
+                    "    pm.response.to.have.status(200);",
+                    "    pm.expect(pm.response.json().service).to.eql(\"academic\");",
+                    "    pm.expect(pm.response.json().arch).to.eql(\"P2P\");",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "dd24b3f7-8dfa-46e0-af15-d1bc1b6a42bc",
+            "name": "02 LMS health",
+            "request": {
+              "url": {
+                "path": [
+                  "health"
+                ],
+                "host": [
+                  "{{lms_url}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "2c66d540-41f8-47b5-8851-e246210466f7",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"LMS health\", function () {",
+                    "    pm.response.to.have.status(200);",
+                    "    pm.expect(pm.response.json().service).to.eql(\"lms\");",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "a496ba01-e979-40ed-b7d2-9d3b34a4b338",
+            "name": "03 Create a fresh registration",
+            "request": {
+              "url": {
+                "path": [
+                  "registrations"
+                ],
+                "host": [
+                  "{{academic_url}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "method": "POST",
+              "body": {
+                "mode": "raw",
+                "raw": "{\"student_id\":\"{{smoke_student_id}}\",\"course_code\":\"{{smoke_course_code}}\",\"semester\":\"{{smoke_semester}}\"}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "03fb87f0-3768-4f92-8ea8-0041437b858e",
+                  "type": "text/javascript",
+                  "exec": [
+                    "const body = pm.response.json();",
+                    "pm.test(\"New registration has contract result\", function () {",
+                    "    pm.expect([201, 200, 502]).to.include(pm.response.code);",
+                    "    pm.expect([\"SUCCESS\", \"PARTIAL\", \"FAILED\"]).to.include(body.integration_status);",
+                    "    pm.expect(body.event_id).to.match(/^[0-9a-f-]{36}$/i);",
+                    "    pm.expect(body.registration_id).to.match(/^[0-9a-f-]{36}$/i);",
+                    "    pm.expect(body.deliveries.map(d => d.target)).to.eql([\"lms\", \"finance\"]);",
+                    "    const expectedHttp = {SUCCESS: 201, PARTIAL: 200, FAILED: 502};",
+                    "    pm.expect(pm.response.code).to.eql(expectedHttp[body.integration_status]);",
+                    "});",
+                    "if (body.event_id && body.registration_id) {",
+                    "    pm.collectionVariables.set(\"smoke_event_id\", body.event_id);",
+                    "    pm.collectionVariables.set(\"smoke_registration_id\", body.registration_id);",
+                    "    pm.collectionVariables.set(\"smoke_status\", body.integration_status);",
+                    "}"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "b0c8d0f4-564d-414d-af64-91cb951ec71f",
+            "name": "04 Read Academic by event ID",
+            "request": {
+              "url": {
+                "path": [
+                  "registrations"
+                ],
+                "host": [
+                  "{{academic_url}}"
+                ],
+                "query": [
+                  {
+                    "key": "event_id",
+                    "value": "{{smoke_event_id}}"
+                  }
+                ],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "c0981b95-e362-4c93-b032-7a5be8a26098",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"One persisted registration matches event and status\", function () {",
+                    "    pm.response.to.have.status(200);",
+                    "    const items = pm.response.json().items;",
+                    "    pm.expect(items).to.have.lengthOf(1);",
+                    "    pm.expect(items[0].registration_id).to.eql(pm.collectionVariables.get(\"smoke_registration_id\"));",
+                    "    pm.expect(items[0].integration_status).to.eql(pm.collectionVariables.get(\"smoke_status\"));",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "de705014-af21-432b-b6d5-051a9e541c7c",
+            "name": "05 Read LMS by registration ID",
+            "request": {
+              "url": {
+                "path": [
+                  "enrollments"
+                ],
+                "host": [
+                  "{{lms_url}}"
+                ],
+                "query": [
+                  {
+                    "key": "registration_id",
+                    "value": "{{smoke_registration_id}}"
+                  }
+                ],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "604cf0bb-0229-4c94-87cd-012bbe5bdf2c",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"LMS has one matching enrollment\", function () {",
+                    "    pm.response.to.have.status(200);",
+                    "    const items = pm.response.json().items;",
+                    "    pm.expect(items).to.have.lengthOf(1);",
+                    "    pm.expect(items[0].event_id).to.eql(pm.collectionVariables.get(\"smoke_event_id\"));",
+                    "    pm.expect(items[0].learner_code).to.eql(pm.variables.get(\"smoke_student_id\"));",
+                    "    pm.expect(items[0].class_id).to.eql(pm.variables.get(\"smoke_course_code\"));",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "38a90db9-2ff6-4e94-b583-5f4fb331d05c",
+            "name": "06 Duplicate registration",
+            "request": {
+              "url": {
+                "path": [
+                  "registrations"
+                ],
+                "host": [
+                  "{{academic_url}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "method": "POST",
+              "body": {
+                "mode": "raw",
+                "raw": "{\"student_id\":\"{{smoke_student_id}}\",\"course_code\":\"{{smoke_course_code}}\",\"semester\":\"{{smoke_semester}}\"}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "335e4328-4575-4335-bfcb-ff7fd45a5e1c",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"Duplicate returns original IDs and 409\", function () {",
+                    "    pm.response.to.have.status(409);",
+                    "    const body = pm.response.json();",
+                    "    pm.expect(body.error.code).to.eql(\"REGISTRATION_EXISTS\");",
+                    "    pm.expect(body.event_id).to.eql(pm.collectionVariables.get(\"smoke_event_id\"));",
+                    "    pm.expect(body.registration_id).to.eql(pm.collectionVariables.get(\"smoke_registration_id\"));",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "b2ba85f5-6d41-48a8-8f31-564f0013f21f",
+            "name": "07 Invalid student",
+            "request": {
+              "url": {
+                "path": [
+                  "registrations"
+                ],
+                "host": [
+                  "{{academic_url}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "method": "POST",
+              "body": {
+                "mode": "raw",
+                "raw": "{\"student_id\":\"SV999\",\"course_code\":\"{{smoke_course_code}}\",\"semester\":\"{{smoke_semester}}\"}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "56df2b39-61f2-4756-935c-85558e08c922",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"Unknown student is rejected before dispatch\", function () {",
+                    "    pm.response.to.have.status(422);",
+                    "    pm.expect(pm.response.json().error.code).to.eql(\"VALIDATION_ERROR\");",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "event": []
+      },
+      {
+        "id": "79c734e9-eab0-4559-bde8-dda0f130caf1",
+        "name": "EXTP — TC-03 P2P bốn ứng dụng",
+        "description": {
+          "content": "Run with P2P four-app profile on fresh data. Finance must be healthy. Baseline source snapshot is stored separately.",
+          "type": "text/plain"
+        },
+        "item": [
+          {
+            "id": "e2f05f3d-e354-47bd-8b4a-caf993d1ceb8",
+            "name": "01 academic health",
+            "request": {
+              "url": {
+                "path": [
+                  "health"
+                ],
+                "host": [
+                  "{{academic_url}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "a5cf8e03-07d8-448b-8fb1-d62f3b207b61",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"academic ready\", function () {",
+                    "  pm.response.to.have.status(200); pm.expect(pm.response.json().service).to.eql(\"academic\");",
+                    "});"
+                  ],
+                  "_lastExecutionId": "fe8de28c-6109-43b2-860f-1bfe35e63639"
+                }
+              }
+            ]
+          },
+          {
+            "id": "e319a2ba-55ff-4dc6-87b3-dd6e214d35b2",
+            "name": "02 lms health",
+            "request": {
+              "url": {
+                "path": [
+                  "health"
+                ],
+                "host": [
+                  "{{lms_url}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "1ac86704-0bf7-4719-956c-fd528a918ddc",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"lms ready\", function () {",
+                    "  pm.response.to.have.status(200); pm.expect(pm.response.json().service).to.eql(\"lms\");",
+                    "});"
+                  ],
+                  "_lastExecutionId": "e0206c86-5eb5-499b-bb3b-2363dd81f1ce"
+                }
+              }
+            ]
+          },
+          {
+            "id": "cf8937de-acd0-49b2-bae8-1313bec8105e",
+            "name": "03 finance health",
+            "request": {
+              "url": {
+                "path": [
+                  "health"
+                ],
+                "host": [
+                  "{{finance_url}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "f9981ab1-dd70-4b60-adc9-987c76ba20be",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"finance ready\", function () {",
+                    "  pm.response.to.have.status(200); pm.expect(pm.response.json().service).to.eql(\"finance\");",
+                    "});"
+                  ],
+                  "_lastExecutionId": "3d92f7ed-dda9-474d-84bb-5a3559d1618c"
+                }
+              }
+            ]
+          },
+          {
+            "id": "51edd0bc-8ddf-4e4b-a9fd-1b46ad0ce946",
+            "name": "04 notification health",
+            "request": {
+              "url": {
+                "path": [
+                  "health"
+                ],
+                "host": [
+                  "{{notification_url}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "95f8f7a9-b567-406f-be7d-dabb5624cfc6",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"notification ready\", function () {",
+                    "  pm.response.to.have.status(200); pm.expect(pm.response.json().service).to.eql(\"notification\");",
+                    "});"
+                  ],
+                  "_lastExecutionId": "20cd8ead-fdea-4adb-99a5-b5cf45fd9572"
+                }
+              }
+            ]
+          },
+          {
+            "id": "380caf9f-99ac-47d6-8bdb-1bd7823adee2",
+            "name": "05 TC-03 create registration",
+            "request": {
+              "url": {
+                "path": [
+                  "registrations"
+                ],
+                "host": [
+                  "{{academic_url}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "method": "POST",
+              "body": {
+                "mode": "raw",
+                "raw": "{\"student_id\": \"SV002\", \"course_code\": \"THHT02\", \"semester\": \"2026-1\"}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "87156b68-bbe3-44da-899a-34d70cd36dcc",
+                  "type": "text/javascript",
+                  "exec": [
+                    "const b=pm.response.json();",
+                    "pm.test(\"Three deliveries and correct aggregate\", function () {",
+                    "  pm.response.to.have.status(201); pm.expect(b.integration_status).to.eql(\"SUCCESS\");",
+                    "  pm.expect(b.deliveries.map(d=>d.target)).to.eql([\"lms\",\"finance\",\"notification\"]);",
+                    "  b.deliveries.forEach(d=>{",
+                    "    const down=false && d.target===\"finance\";",
+                    "    pm.expect(d.status).to.eql(down ? \"FAILED\" : \"SUCCESS\");",
+                    "    if(down) { pm.expect([\"CONNECTION_ERROR\",\"TIMEOUT\"]).to.include(d.error); pm.expect(d.http_status).to.eql(null); }",
+                    "    else { pm.expect(d.http_status).to.eql(201); pm.expect(d.error).to.eql(null); }",
+                    "  });",
+                    "  pm.expect(b.event_id).to.be.a(\"string\").and.not.empty;",
+                    "  pm.expect(b.registration_id).to.be.a(\"string\").and.not.empty;",
+                    "});",
+                    "pm.collectionVariables.set(\"extp_event_id\",b.event_id);",
+                    "pm.collectionVariables.set(\"extp_registration_id\",b.registration_id);"
+                  ],
+                  "_lastExecutionId": "be812d56-61fb-440f-9c43-146fc9cb0a72"
+                }
+              }
+            ]
+          },
+          {
+            "id": "14625319-149e-4f6b-93f9-1bfb40b7c461",
+            "name": "06 Reconcile academic",
+            "request": {
+              "url": {
+                "path": [
+                  "registrations"
+                ],
+                "host": [
+                  "{{academic_url}}"
+                ],
+                "query": [
+                  {
+                    "key": "event_id",
+                    "value": "{{extp_event_id}}"
+                  }
+                ],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "3b442549-a651-4ee9-a3e2-d519a2376e09",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"Correct receipt and linked IDs\",function(){",
+                    "  pm.response.to.have.status(200); const rows=pm.response.json().items; pm.expect(rows).to.have.lengthOf(1);",
+                    "  const r=rows[0]; pm.expect(r.event_id).to.eql(pm.collectionVariables.get(\"extp_event_id\"));",
+                    "  pm.expect(r.registration_id).to.eql(pm.collectionVariables.get(\"extp_registration_id\"));",
+                    "  pm.expect(r.integration_status).to.eql(\"SUCCESS\"); pm.expect(r.student_id).to.eql(\"SV002\");",
+                    "});"
+                  ],
+                  "_lastExecutionId": "a45fa159-4b52-4600-9a08-eff98cab773f"
+                }
+              }
+            ]
+          },
+          {
+            "id": "8f261a87-3897-4530-9bf1-285afdddf6e3",
+            "name": "07 Reconcile lms",
+            "request": {
+              "url": {
+                "path": [
+                  "enrollments"
+                ],
+                "host": [
+                  "{{lms_url}}"
+                ],
+                "query": [
+                  {
+                    "key": "event_id",
+                    "value": "{{extp_event_id}}"
+                  }
+                ],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "0d99eaca-6292-4449-88c3-589cef05c59d",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"Correct receipt and linked IDs\",function(){",
+                    "  pm.response.to.have.status(200); const rows=pm.response.json().items; pm.expect(rows).to.have.lengthOf(1);",
+                    "  const r=rows[0]; pm.expect(r.event_id).to.eql(pm.collectionVariables.get(\"extp_event_id\"));",
+                    "  pm.expect(r.registration_id).to.eql(pm.collectionVariables.get(\"extp_registration_id\"));",
+                    "  pm.expect(r.learner_code).to.eql(\"SV002\"); pm.expect(r.class_id).to.eql(\"THHT02\"); pm.expect(r.status).to.eql(\"ENROLLED\");",
+                    "});"
+                  ],
+                  "_lastExecutionId": "595415b3-e0a9-4bb0-a562-14531d5470e8"
+                }
+              }
+            ]
+          },
+          {
+            "id": "ed7a4603-ed0f-44e0-bf40-c6abe1a27738",
+            "name": "08 Reconcile finance",
+            "request": {
+              "url": {
+                "path": [
+                  "invoices"
+                ],
+                "host": [
+                  "{{finance_url}}"
+                ],
+                "query": [
+                  {
+                    "key": "event_id",
+                    "value": "{{extp_event_id}}"
+                  }
+                ],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "a90c335e-90a4-4a04-95e9-ee102b975c16",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"Correct receipt and linked IDs\",function(){",
+                    "  pm.response.to.have.status(200); const rows=pm.response.json().items; pm.expect(rows).to.have.lengthOf(1);",
+                    "  const r=rows[0]; pm.expect(r.event_id).to.eql(pm.collectionVariables.get(\"extp_event_id\"));",
+                    "  pm.expect(r.registration_id).to.eql(pm.collectionVariables.get(\"extp_registration_id\"));",
+                    "  pm.expect(r.amount).to.eql(1500000); pm.expect(r.unit_price).to.eql(500000); pm.expect(r.currency).to.eql(\"VND\");",
+                    "});"
+                  ],
+                  "_lastExecutionId": "4cbd7885-ea7b-4eed-a10f-81312c4b8e98"
+                }
+              }
+            ]
+          },
+          {
+            "id": "a3e421da-8b04-4205-bc82-d876dc0f81ae",
+            "name": "09 Reconcile notification",
+            "request": {
+              "url": {
+                "path": [
+                  "notifications"
+                ],
+                "host": [
+                  "{{notification_url}}"
+                ],
+                "query": [
+                  {
+                    "key": "event_id",
+                    "value": "{{extp_event_id}}"
+                  }
+                ],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "08cfa85d-f917-4ad2-9fea-2794e51dd452",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"Correct receipt and linked IDs\",function(){",
+                    "  pm.response.to.have.status(200); const rows=pm.response.json().items; pm.expect(rows).to.have.lengthOf(1);",
+                    "  const r=rows[0]; pm.expect(r.event_id).to.eql(pm.collectionVariables.get(\"extp_event_id\"));",
+                    "  pm.expect(r.registration_id).to.eql(pm.collectionVariables.get(\"extp_registration_id\"));",
+                    "  pm.expect(r.recipient).to.eql(\"sv02@demo.example\"); pm.expect(r.channel).to.eql(\"mock\"); pm.expect(r.status).to.eql(\"SIMULATED\"); pm.expect(r.content).to.eql(\"Đã ghi nhận yêu cầu đăng ký THHT02, kỳ 2026-1.\");",
+                    "});"
+                  ],
+                  "_lastExecutionId": "c9ac355c-0e36-444a-97dc-675a0987d0c4"
+                }
+              }
+            ]
+          },
+          {
+            "id": "df77e534-6d08-45f1-8061-ed83aa0ffa83",
+            "name": "10 Duplicate remains 409",
+            "request": {
+              "url": {
+                "path": [
+                  "registrations"
+                ],
+                "host": [
+                  "{{academic_url}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "method": "POST",
+              "body": {
+                "mode": "raw",
+                "raw": "{\"student_id\": \"SV002\", \"course_code\": \"THHT02\", \"semester\": \"2026-1\"}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "31f94a9e-96ed-4e48-84cb-a1f960e6dff2",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"Duplicate must not dispatch again\",function(){",
+                    "  pm.response.to.have.status(409); const b=pm.response.json();",
+                    "  pm.expect(b.error.code).to.eql(\"REGISTRATION_EXISTS\");",
+                    "  pm.expect(b.event_id).to.eql(pm.collectionVariables.get(\"extp_event_id\"));",
+                    "});"
+                  ],
+                  "_lastExecutionId": "cc9b1e54-bbee-4904-a8d3-7b59605c2725"
+                }
+              }
+            ]
+          }
+        ],
+        "event": []
+      },
+      {
+        "id": "ab14c7c4-657b-47c1-91da-eb0bd5b6f526",
+        "name": "FAILP — TC-06 Finance dừng",
+        "description": {
+          "content": "Run with P2P four-app profile on fresh data. Finance must be stopped before this folder; restart/check no auto replay afterwards.",
+          "type": "text/plain"
+        },
+        "item": [
+          {
+            "id": "d3d40156-225d-4880-989c-c9d2fad94d87",
+            "name": "01 academic health",
+            "request": {
+              "url": {
+                "path": [
+                  "health"
+                ],
+                "host": [
+                  "{{academic_url}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "3f26a3ac-cf1b-4905-b064-92fc1bcf061b",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"academic ready\", function () {",
+                    "  pm.response.to.have.status(200); pm.expect(pm.response.json().service).to.eql(\"academic\");",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "1d5ace22-7cb4-4a5a-9aef-61dedcfa712f",
+            "name": "02 lms health",
+            "request": {
+              "url": {
+                "path": [
+                  "health"
+                ],
+                "host": [
+                  "{{lms_url}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "47c19167-2422-4fa0-aad9-f6e3834e0d06",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"lms ready\", function () {",
+                    "  pm.response.to.have.status(200); pm.expect(pm.response.json().service).to.eql(\"lms\");",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "bc79db7f-7c6a-4d59-9066-e59d83ed7b76",
+            "name": "03 notification health",
+            "request": {
+              "url": {
+                "path": [
+                  "health"
+                ],
+                "host": [
+                  "{{notification_url}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "ec68ba52-24c9-45e3-958b-8b01dd1f52b1",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"notification ready\", function () {",
+                    "  pm.response.to.have.status(200); pm.expect(pm.response.json().service).to.eql(\"notification\");",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "13c41051-e80a-4dd8-9f24-32b1621a5853",
+            "name": "04 TC-06 create registration",
+            "request": {
+              "url": {
+                "path": [
+                  "registrations"
+                ],
+                "host": [
+                  "{{academic_url}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "method": "POST",
+              "body": {
+                "mode": "raw",
+                "raw": "{\"student_id\": \"SV004\", \"course_code\": \"THHT01\", \"semester\": \"2026-1\"}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "fb6c45f5-d610-4a2c-a1a1-ce9a0456fcb7",
+                  "type": "text/javascript",
+                  "exec": [
+                    "const b=pm.response.json();",
+                    "pm.test(\"Three deliveries and correct aggregate\", function () {",
+                    "  pm.response.to.have.status(200); pm.expect(b.integration_status).to.eql(\"PARTIAL\");",
+                    "  pm.expect(b.deliveries.map(d=>d.target)).to.eql([\"lms\",\"finance\",\"notification\"]);",
+                    "  b.deliveries.forEach(d=>{",
+                    "    const down=true && d.target===\"finance\";",
+                    "    pm.expect(d.status).to.eql(down ? \"FAILED\" : \"SUCCESS\");",
+                    "    if(down) { pm.expect([\"CONNECTION_ERROR\",\"TIMEOUT\"]).to.include(d.error); pm.expect(d.http_status).to.eql(null); }",
+                    "    else { pm.expect(d.http_status).to.eql(201); pm.expect(d.error).to.eql(null); }",
+                    "  });",
+                    "  pm.expect(b.event_id).to.be.a(\"string\").and.not.empty;",
+                    "  pm.expect(b.registration_id).to.be.a(\"string\").and.not.empty;",
+                    "});",
+                    "pm.collectionVariables.set(\"failp_event_id\",b.event_id);",
+                    "pm.collectionVariables.set(\"failp_registration_id\",b.registration_id);"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "c043261d-343e-4cbd-986d-6cb802421e45",
+            "name": "05 Reconcile academic",
+            "request": {
+              "url": {
+                "path": [
+                  "registrations"
+                ],
+                "host": [
+                  "{{academic_url}}"
+                ],
+                "query": [
+                  {
+                    "key": "event_id",
+                    "value": "{{failp_event_id}}"
+                  }
+                ],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "e11c7da7-13d9-4b10-9b6e-f46b35011de0",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"Correct receipt and linked IDs\",function(){",
+                    "  pm.response.to.have.status(200); const rows=pm.response.json().items; pm.expect(rows).to.have.lengthOf(1);",
+                    "  const r=rows[0]; pm.expect(r.event_id).to.eql(pm.collectionVariables.get(\"failp_event_id\"));",
+                    "  pm.expect(r.registration_id).to.eql(pm.collectionVariables.get(\"failp_registration_id\"));",
+                    "  pm.expect(r.integration_status).to.eql(\"PARTIAL\"); pm.expect(r.student_id).to.eql(\"SV004\");",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "b35449b2-51bf-4a1e-800c-d6be9fa55a45",
+            "name": "06 Reconcile lms",
+            "request": {
+              "url": {
+                "path": [
+                  "enrollments"
+                ],
+                "host": [
+                  "{{lms_url}}"
+                ],
+                "query": [
+                  {
+                    "key": "event_id",
+                    "value": "{{failp_event_id}}"
+                  }
+                ],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "a0a9dac1-f4b4-4a22-8aea-d772a2c12cf7",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"Correct receipt and linked IDs\",function(){",
+                    "  pm.response.to.have.status(200); const rows=pm.response.json().items; pm.expect(rows).to.have.lengthOf(1);",
+                    "  const r=rows[0]; pm.expect(r.event_id).to.eql(pm.collectionVariables.get(\"failp_event_id\"));",
+                    "  pm.expect(r.registration_id).to.eql(pm.collectionVariables.get(\"failp_registration_id\"));",
+                    "  pm.expect(r.learner_code).to.eql(\"SV004\"); pm.expect(r.class_id).to.eql(\"THHT01\"); pm.expect(r.status).to.eql(\"ENROLLED\");",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "a6b435fb-e5bf-4814-a415-29b3192b009d",
+            "name": "07 Reconcile notification",
+            "request": {
+              "url": {
+                "path": [
+                  "notifications"
+                ],
+                "host": [
+                  "{{notification_url}}"
+                ],
+                "query": [
+                  {
+                    "key": "event_id",
+                    "value": "{{failp_event_id}}"
+                  }
+                ],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "a8798069-23de-4140-a342-d9639c050aaf",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"Correct receipt and linked IDs\",function(){",
+                    "  pm.response.to.have.status(200); const rows=pm.response.json().items; pm.expect(rows).to.have.lengthOf(1);",
+                    "  const r=rows[0]; pm.expect(r.event_id).to.eql(pm.collectionVariables.get(\"failp_event_id\"));",
+                    "  pm.expect(r.registration_id).to.eql(pm.collectionVariables.get(\"failp_registration_id\"));",
+                    "  pm.expect(r.recipient).to.eql(\"sv04@demo.example\"); pm.expect(r.channel).to.eql(\"mock\"); pm.expect(r.status).to.eql(\"SIMULATED\"); pm.expect(r.content).to.eql(\"Đã ghi nhận yêu cầu đăng ký THHT01, kỳ 2026-1.\");",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "d5eb2aeb-a06e-4d8c-914d-19ffdc0c9f7b",
+            "name": "08 Duplicate remains 409",
+            "request": {
+              "url": {
+                "path": [
+                  "registrations"
+                ],
+                "host": [
+                  "{{academic_url}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "method": "POST",
+              "body": {
+                "mode": "raw",
+                "raw": "{\"student_id\": \"SV004\", \"course_code\": \"THHT01\", \"semester\": \"2026-1\"}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "81c32c36-58bc-470c-beda-5c5565173675",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"Duplicate must not dispatch again\",function(){",
+                    "  pm.response.to.have.status(409); const b=pm.response.json();",
+                    "  pm.expect(b.error.code).to.eql(\"REGISTRATION_EXISTS\");",
+                    "  pm.expect(b.event_id).to.eql(pm.collectionVariables.get(\"failp_event_id\"));",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "event": []
+      }
+    ],
+    "event": [],
+    "variable": [
+      {
+        "type": "string",
+        "value": "http://127.0.0.1:8001",
+        "key": "academic_url"
+      },
+      {
+        "type": "string",
+        "value": "http://127.0.0.1:8002",
+        "key": "lms_url"
+      },
+      {
+        "type": "string",
+        "value": "http://127.0.0.1:8003",
+        "key": "finance_url"
+      },
+      {
+        "type": "string",
+        "value": "http://127.0.0.1:8004",
+        "key": "notification_url"
+      },
+      {
+        "type": "string",
+        "value": "http://127.0.0.1:8000",
+        "key": "hub_url"
+      },
+      {
+        "type": "string",
+        "value": "",
+        "key": "event_id"
+      },
+      {
+        "type": "string",
+        "value": "SV005",
+        "key": "smoke_student_id"
+      },
+      {
+        "type": "string",
+        "value": "THHT02",
+        "key": "smoke_course_code"
+      },
+      {
+        "type": "string",
+        "value": "2026-2",
+        "key": "smoke_semester"
+      },
+      {
+        "type": "string",
+        "value": "",
+        "key": "smoke_event_id"
+      },
+      {
+        "type": "string",
+        "value": "",
+        "key": "smoke_registration_id"
+      },
+      {
+        "type": "string",
+        "value": "SV001",
+        "key": "p2p_student_id"
+      },
+      {
+        "type": "string",
+        "value": "Sinh viên giả lập 01",
+        "key": "p2p_student_name"
+      },
+      {
+        "type": "string",
+        "value": "THHT01",
+        "key": "p2p_course_code"
+      },
+      {
+        "type": "string",
+        "value": "2026-1",
+        "key": "p2p_semester"
+      },
+      {
+        "type": "string",
+        "value": "3",
+        "key": "p2p_credits"
+      },
+      {
+        "type": "string",
+        "value": "500000",
+        "key": "p2p_unit_price"
+      },
+      {
+        "type": "string",
+        "value": "1500000",
+        "key": "p2p_amount"
+      },
+      {
+        "type": "string",
+        "value": "",
+        "key": "p2p_event_id"
+      },
+      {
+        "type": "string",
+        "value": "",
+        "key": "p2p_registration_id"
+      }
+    ],
+    "info": {
+      "_postman_id": "e72b2b2f-8b2e-4db4-97f3-809fa89729d3",
+      "name": "Chủ đề 05 — P2P — baseline ba ứng dụng và smoke",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+      "description": {
+        "content": "TV1: baseline 3 app, EXTP 4 app and FAILP Finance outage. Run the corresponding folder with matching server configuration and isolated new data; keep before/after snapshots. Technical results await assigned reviewers; Hub extension belongs to TV2.",
+        "type": "text/plain"
+      }
+    }
+  },
+  "environment": {
+    "_": {
+      "postman_variable_scope": "environment"
+    },
+    "id": "69776d89-cea7-4a8b-8b19-847ed8d84fdf",
+    "name": "p2p_4app — môi trường mẫu",
+    "values": [
+      {
+        "type": "any",
+        "value": "http://127.0.0.1:64360",
+        "key": "academic_url"
+      },
+      {
+        "type": "any",
+        "value": "http://127.0.0.1:64361",
+        "key": "lms_url"
+      },
+      {
+        "type": "any",
+        "value": "http://127.0.0.1:64362",
+        "key": "finance_url"
+      },
+      {
+        "type": "any",
+        "value": "http://127.0.0.1:64364",
+        "key": "notification_url"
+      },
+      {
+        "type": "any",
+        "value": "http://127.0.0.1:8000",
+        "key": "hub_url"
+      },
+      {
+        "type": "any",
+        "value": "P2P",
+        "key": "arch"
+      },
+      {
+        "type": "any",
+        "value": "1",
+        "key": "enable_notification"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "event_id"
+      }
+    ]
+  },
+  "globals": {
+    "id": "29a60baf-d510-400d-96b5-e34ac9f972b0",
+    "values": []
+  },
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 10,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 10,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 10,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 10,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 10,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 10,
+        "pending": 0,
+        "failed": 0
+      },
+      "testScripts": {
+        "total": 10,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 0,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "responseAverage": 38.5,
+      "responseMin": 9,
+      "responseMax": 265,
+      "responseSd": 75.6415890896007,
+      "dnsAverage": 0,
+      "dnsMin": 0,
+      "dnsMax": 0,
+      "dnsSd": 0,
+      "firstByteAverage": 0,
+      "firstByteMin": 0,
+      "firstByteMax": 0,
+      "firstByteSd": 0,
+      "started": 1796140418150,
+      "completed": 1796140419042
+    },
+    "executions": [
+      {
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 10,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "f4a09aa1-cd89-41d7-a948-39c171b17a77",
+          "httpRequestId": "0b2eafe3-f539-40db-a473-7a6a13e07907"
+        },
+        "item": {
+          "id": "e2f05f3d-e354-47bd-8b4a-caf993d1ceb8",
+          "name": "01 academic health",
+          "request": {
+            "url": {
+              "path": [
+                "health"
+              ],
+              "host": [
+                "{{academic_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "a5cf8e03-07d8-448b-8fb1-d62f3b207b61",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"academic ready\", function () {",
+                  "  pm.response.to.have.status(200); pm.expect(pm.response.json().service).to.eql(\"academic\");",
+                  "});"
+                ],
+                "_lastExecutionId": "fe8de28c-6109-43b2-860f-1bfe35e63639"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "64360",
+            "path": [
+              "health"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "5423f5e8-6f66-4ea4-915c-93c95735fe7e",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:64360",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "ff74afca-44d6-4042-bcc8-19cb16fcd02f",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "date",
+              "value": "Tue, 01 Dec 2026 15:53:38 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "49"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              111,
+              107,
+              34,
+              44,
+              34,
+              115,
+              101,
+              114,
+              118,
+              105,
+              99,
+              101,
+              34,
+              58,
+              34,
+              97,
+              99,
+              97,
+              100,
+              101,
+              109,
+              105,
+              99,
+              34,
+              44,
+              34,
+              97,
+              114,
+              99,
+              104,
+              34,
+              58,
+              34,
+              80,
+              50,
+              80,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 23,
+          "responseSize": 49
+        },
+        "id": "e2f05f3d-e354-47bd-8b4a-caf993d1ceb8",
+        "assertions": [
+          {
+            "assertion": "academic ready",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "f7ae88bc-8861-44b2-b56e-f79d8152ffae",
+          "length": 10,
+          "cycles": 1,
+          "position": 1,
+          "iteration": 0,
+          "httpRequestId": "d7a45431-ec3f-460d-a881-ea6d69c7c7c8"
+        },
+        "item": {
+          "id": "e319a2ba-55ff-4dc6-87b3-dd6e214d35b2",
+          "name": "02 lms health",
+          "request": {
+            "url": {
+              "path": [
+                "health"
+              ],
+              "host": [
+                "{{lms_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "1ac86704-0bf7-4719-956c-fd528a918ddc",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"lms ready\", function () {",
+                  "  pm.response.to.have.status(200); pm.expect(pm.response.json().service).to.eql(\"lms\");",
+                  "});"
+                ],
+                "_lastExecutionId": "e0206c86-5eb5-499b-bb3b-2363dd81f1ce"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "64361",
+            "path": [
+              "health"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "e4e0a885-5a66-4a9c-99a1-cbd08c8ae328",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:64361",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "8911b5ad-906f-4344-88f4-0ed5ecd557b6",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "date",
+              "value": "Tue, 01 Dec 2026 15:53:37 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "31"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              111,
+              107,
+              34,
+              44,
+              34,
+              115,
+              101,
+              114,
+              118,
+              105,
+              99,
+              101,
+              34,
+              58,
+              34,
+              108,
+              109,
+              115,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 10,
+          "responseSize": 31
+        },
+        "id": "e319a2ba-55ff-4dc6-87b3-dd6e214d35b2",
+        "assertions": [
+          {
+            "assertion": "lms ready",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "8e69075f-3cc7-4a48-b882-9a2b2e43479b",
+          "length": 10,
+          "cycles": 1,
+          "position": 2,
+          "iteration": 0,
+          "httpRequestId": "0274795e-2b5e-43c1-8656-1bf27c521299"
+        },
+        "item": {
+          "id": "cf8937de-acd0-49b2-bae8-1313bec8105e",
+          "name": "03 finance health",
+          "request": {
+            "url": {
+              "path": [
+                "health"
+              ],
+              "host": [
+                "{{finance_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "f9981ab1-dd70-4b60-adc9-987c76ba20be",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"finance ready\", function () {",
+                  "  pm.response.to.have.status(200); pm.expect(pm.response.json().service).to.eql(\"finance\");",
+                  "});"
+                ],
+                "_lastExecutionId": "3d92f7ed-dda9-474d-84bb-5a3559d1618c"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "64362",
+            "path": [
+              "health"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "e3c595e0-a90a-4530-a880-b711cd2af472",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:64362",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "287bf9af-08f8-4292-a514-6f84edd8e710",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "date",
+              "value": "Tue, 01 Dec 2026 15:53:37 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "35"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              111,
+              107,
+              34,
+              44,
+              34,
+              115,
+              101,
+              114,
+              118,
+              105,
+              99,
+              101,
+              34,
+              58,
+              34,
+              102,
+              105,
+              110,
+              97,
+              110,
+              99,
+              101,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 9,
+          "responseSize": 35
+        },
+        "id": "cf8937de-acd0-49b2-bae8-1313bec8105e",
+        "assertions": [
+          {
+            "assertion": "finance ready",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "6400f958-65fc-4c98-8194-31cd4c6fb9e7",
+          "length": 10,
+          "cycles": 1,
+          "position": 3,
+          "iteration": 0,
+          "httpRequestId": "d2ccd4f3-0de7-46c8-889b-a0dac94281e4"
+        },
+        "item": {
+          "id": "51edd0bc-8ddf-4e4b-a9fd-1b46ad0ce946",
+          "name": "04 notification health",
+          "request": {
+            "url": {
+              "path": [
+                "health"
+              ],
+              "host": [
+                "{{notification_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "95f8f7a9-b567-406f-be7d-dabb5624cfc6",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"notification ready\", function () {",
+                  "  pm.response.to.have.status(200); pm.expect(pm.response.json().service).to.eql(\"notification\");",
+                  "});"
+                ],
+                "_lastExecutionId": "20cd8ead-fdea-4adb-99a5-b5cf45fd9572"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "64364",
+            "path": [
+              "health"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "693b9edb-6709-4964-9608-e8ec434b95e7",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:64364",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "3682fb22-f484-4569-a8a0-76a6283f2473",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "date",
+              "value": "Tue, 01 Dec 2026 15:53:37 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "40"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              111,
+              107,
+              34,
+              44,
+              34,
+              115,
+              101,
+              114,
+              118,
+              105,
+              99,
+              101,
+              34,
+              58,
+              34,
+              110,
+              111,
+              116,
+              105,
+              102,
+              105,
+              99,
+              97,
+              116,
+              105,
+              111,
+              110,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 9,
+          "responseSize": 40
+        },
+        "id": "51edd0bc-8ddf-4e4b-a9fd-1b46ad0ce946",
+        "assertions": [
+          {
+            "assertion": "notification ready",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "8e31acd2-b0d0-488a-82e8-d7545eb2b9ca",
+          "length": 10,
+          "cycles": 1,
+          "position": 4,
+          "iteration": 0,
+          "httpRequestId": "e0f67bb2-f274-4261-8e0e-980c30615898"
+        },
+        "item": {
+          "id": "380caf9f-99ac-47d6-8bdb-1bd7823adee2",
+          "name": "05 TC-03 create registration",
+          "request": {
+            "url": {
+              "path": [
+                "registrations"
+              ],
+              "host": [
+                "{{academic_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\": \"SV002\", \"course_code\": \"THHT02\", \"semester\": \"2026-1\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "87156b68-bbe3-44da-899a-34d70cd36dcc",
+                "type": "text/javascript",
+                "exec": [
+                  "const b=pm.response.json();",
+                  "pm.test(\"Three deliveries and correct aggregate\", function () {",
+                  "  pm.response.to.have.status(201); pm.expect(b.integration_status).to.eql(\"SUCCESS\");",
+                  "  pm.expect(b.deliveries.map(d=>d.target)).to.eql([\"lms\",\"finance\",\"notification\"]);",
+                  "  b.deliveries.forEach(d=>{",
+                  "    const down=false && d.target===\"finance\";",
+                  "    pm.expect(d.status).to.eql(down ? \"FAILED\" : \"SUCCESS\");",
+                  "    if(down) { pm.expect([\"CONNECTION_ERROR\",\"TIMEOUT\"]).to.include(d.error); pm.expect(d.http_status).to.eql(null); }",
+                  "    else { pm.expect(d.http_status).to.eql(201); pm.expect(d.error).to.eql(null); }",
+                  "  });",
+                  "  pm.expect(b.event_id).to.be.a(\"string\").and.not.empty;",
+                  "  pm.expect(b.registration_id).to.be.a(\"string\").and.not.empty;",
+                  "});",
+                  "pm.collectionVariables.set(\"extp_event_id\",b.event_id);",
+                  "pm.collectionVariables.set(\"extp_registration_id\",b.registration_id);"
+                ],
+                "_lastExecutionId": "be812d56-61fb-440f-9c43-146fc9cb0a72"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "64360",
+            "path": [
+              "registrations"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "8cf6de71-edda-44b2-9025-e17ccc64e1f1",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:64360",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "70",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"student_id\": \"SV002\", \"course_code\": \"THHT02\", \"semester\": \"2026-1\"}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "517831f0-1a1b-4173-a6ec-495844a94063",
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "date",
+              "value": "Tue, 01 Dec 2026 15:53:38 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "419"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              118,
+              101,
+              110,
+              116,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              55,
+              54,
+              48,
+              97,
+              49,
+              97,
+              56,
+              100,
+              45,
+              49,
+              57,
+              97,
+              99,
+              45,
+              52,
+              52,
+              57,
+              101,
+              45,
+              98,
+              98,
+              97,
+              52,
+              45,
+              48,
+              54,
+              49,
+              100,
+              98,
+              54,
+              55,
+              52,
+              51,
+              50,
+              50,
+              99,
+              34,
+              44,
+              34,
+              114,
+              101,
+              103,
+              105,
+              115,
+              116,
+              114,
+              97,
+              116,
+              105,
+              111,
+              110,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              100,
+              101,
+              56,
+              53,
+              97,
+              51,
+              98,
+              49,
+              45,
+              99,
+              99,
+              100,
+              53,
+              45,
+              52,
+              56,
+              100,
+              52,
+              45,
+              56,
+              49,
+              55,
+              55,
+              45,
+              55,
+              53,
+              54,
+              100,
+              50,
+              48,
+              56,
+              101,
+              102,
+              101,
+              49,
+              53,
+              34,
+              44,
+              34,
+              105,
+              110,
+              116,
+              101,
+              103,
+              114,
+              97,
+              116,
+              105,
+              111,
+              110,
+              95,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              83,
+              85,
+              67,
+              67,
+              69,
+              83,
+              83,
+              34,
+              44,
+              34,
+              100,
+              101,
+              108,
+              105,
+              118,
+              101,
+              114,
+              105,
+              101,
+              115,
+              34,
+              58,
+              91,
+              123,
+              34,
+              116,
+              97,
+              114,
+              103,
+              101,
+              116,
+              34,
+              58,
+              34,
+              108,
+              109,
+              115,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              83,
+              85,
+              67,
+              67,
+              69,
+              83,
+              83,
+              34,
+              44,
+              34,
+              104,
+              116,
+              116,
+              112,
+              95,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              50,
+              48,
+              49,
+              44,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              44,
+              34,
+              100,
+              117,
+              114,
+              97,
+              116,
+              105,
+              111,
+              110,
+              95,
+              109,
+              115,
+              34,
+              58,
+              50,
+              52,
+              125,
+              44,
+              123,
+              34,
+              116,
+              97,
+              114,
+              103,
+              101,
+              116,
+              34,
+              58,
+              34,
+              102,
+              105,
+              110,
+              97,
+              110,
+              99,
+              101,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              83,
+              85,
+              67,
+              67,
+              69,
+              83,
+              83,
+              34,
+              44,
+              34,
+              104,
+              116,
+              116,
+              112,
+              95,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              50,
+              48,
+              49,
+              44,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              44,
+              34,
+              100,
+              117,
+              114,
+              97,
+              116,
+              105,
+              111,
+              110,
+              95,
+              109,
+              115,
+              34,
+              58,
+              51,
+              54,
+              125,
+              44,
+              123,
+              34,
+              116,
+              97,
+              114,
+              103,
+              101,
+              116,
+              34,
+              58,
+              34,
+              110,
+              111,
+              116,
+              105,
+              102,
+              105,
+              99,
+              97,
+              116,
+              105,
+              111,
+              110,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              83,
+              85,
+              67,
+              67,
+              69,
+              83,
+              83,
+              34,
+              44,
+              34,
+              104,
+              116,
+              116,
+              112,
+              95,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              50,
+              48,
+              49,
+              44,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              44,
+              34,
+              100,
+              117,
+              114,
+              97,
+              116,
+              105,
+              111,
+              110,
+              95,
+              109,
+              115,
+              34,
+              58,
+              51,
+              52,
+              125,
+              93,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 265,
+          "responseSize": 419
+        },
+        "id": "380caf9f-99ac-47d6-8bdb-1bd7823adee2",
+        "assertions": [
+          {
+            "assertion": "Three deliveries and correct aggregate",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "bc811bd5-da16-413d-a257-f2a6c32c9719",
+          "length": 10,
+          "cycles": 1,
+          "position": 5,
+          "iteration": 0,
+          "httpRequestId": "e1e106ae-d533-48ea-9f0c-a49ab4ab4daa"
+        },
+        "item": {
+          "id": "14625319-149e-4f6b-93f9-1bfb40b7c461",
+          "name": "06 Reconcile academic",
+          "request": {
+            "url": {
+              "path": [
+                "registrations"
+              ],
+              "host": [
+                "{{academic_url}}"
+              ],
+              "query": [
+                {
+                  "key": "event_id",
+                  "value": "{{extp_event_id}}"
+                }
+              ],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "3b442549-a651-4ee9-a3e2-d519a2376e09",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Correct receipt and linked IDs\",function(){",
+                  "  pm.response.to.have.status(200); const rows=pm.response.json().items; pm.expect(rows).to.have.lengthOf(1);",
+                  "  const r=rows[0]; pm.expect(r.event_id).to.eql(pm.collectionVariables.get(\"extp_event_id\"));",
+                  "  pm.expect(r.registration_id).to.eql(pm.collectionVariables.get(\"extp_registration_id\"));",
+                  "  pm.expect(r.integration_status).to.eql(\"SUCCESS\"); pm.expect(r.student_id).to.eql(\"SV002\");",
+                  "});"
+                ],
+                "_lastExecutionId": "a45fa159-4b52-4600-9a08-eff98cab773f"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "64360",
+            "path": [
+              "registrations"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [
+              {
+                "key": "event_id",
+                "value": "760a1a8d-19ac-449e-bba4-061db674322c"
+              }
+            ],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "8777ad98-1f6b-4a7b-bb76-e0b3a191db51",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:64360",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "f8081747-1f6c-4e3e-a922-3eb897063476",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "date",
+              "value": "Tue, 01 Dec 2026 15:53:38 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "919"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              116,
+              101,
+              109,
+              115,
+              34,
+              58,
+              91,
+              123,
+              34,
+              114,
+              101,
+              103,
+              105,
+              115,
+              116,
+              114,
+              97,
+              116,
+              105,
+              111,
+              110,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              100,
+              101,
+              56,
+              53,
+              97,
+              51,
+              98,
+              49,
+              45,
+              99,
+              99,
+              100,
+              53,
+              45,
+              52,
+              56,
+              100,
+              52,
+              45,
+              56,
+              49,
+              55,
+              55,
+              45,
+              55,
+              53,
+              54,
+              100,
+              50,
+              48,
+              56,
+              101,
+              102,
+              101,
+              49,
+              53,
+              34,
+              44,
+              34,
+              101,
+              118,
+              101,
+              110,
+              116,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              55,
+              54,
+              48,
+              97,
+              49,
+              97,
+              56,
+              100,
+              45,
+              49,
+              57,
+              97,
+              99,
+              45,
+              52,
+              52,
+              57,
+              101,
+              45,
+              98,
+              98,
+              97,
+              52,
+              45,
+              48,
+              54,
+              49,
+              100,
+              98,
+              54,
+              55,
+              52,
+              51,
+              50,
+              50,
+              99,
+              34,
+              44,
+              34,
+              115,
+              116,
+              117,
+              100,
+              101,
+              110,
+              116,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              83,
+              86,
+              48,
+              48,
+              50,
+              34,
+              44,
+              34,
+              99,
+              111,
+              117,
+              114,
+              115,
+              101,
+              95,
+              99,
+              111,
+              100,
+              101,
+              34,
+              58,
+              34,
+              84,
+              72,
+              72,
+              84,
+              48,
+              50,
+              34,
+              44,
+              34,
+              115,
+              101,
+              109,
+              101,
+              115,
+              116,
+              101,
+              114,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              34,
+              44,
+              34,
+              111,
+              99,
+              99,
+              117,
+              114,
+              114,
+              101,
+              100,
+              95,
+              97,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              48,
+              49,
+              84,
+              49,
+              53,
+              58,
+              53,
+              51,
+              58,
+              51,
+              56,
+              46,
+              52,
+              52,
+              51,
+              54,
+              48,
+              55,
+              43,
+              48,
+              48,
+              58,
+              48,
+              48,
+              34,
+              44,
+              34,
+              105,
+              110,
+              116,
+              101,
+              103,
+              114,
+              97,
+              116,
+              105,
+              111,
+              110,
+              95,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              83,
+              85,
+              67,
+              67,
+              69,
+              83,
+              83,
+              34,
+              44,
+              34,
+              100,
+              101,
+              108,
+              105,
+              118,
+              101,
+              114,
+              105,
+              101,
+              115,
+              34,
+              58,
+              91,
+              123,
+              34,
+              116,
+              97,
+              114,
+              103,
+              101,
+              116,
+              34,
+              58,
+              34,
+              108,
+              109,
+              115,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              83,
+              85,
+              67,
+              67,
+              69,
+              83,
+              83,
+              34,
+              44,
+              34,
+              104,
+              116,
+              116,
+              112,
+              95,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              50,
+              48,
+              49,
+              44,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              44,
+              34,
+              100,
+              117,
+              114,
+              97,
+              116,
+              105,
+              111,
+              110,
+              95,
+              109,
+              115,
+              34,
+              58,
+              50,
+              52,
+              125,
+              44,
+              123,
+              34,
+              116,
+              97,
+              114,
+              103,
+              101,
+              116,
+              34,
+              58,
+              34,
+              102,
+              105,
+              110,
+              97,
+              110,
+              99,
+              101,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              83,
+              85,
+              67,
+              67,
+              69,
+              83,
+              83,
+              34,
+              44,
+              34,
+              104,
+              116,
+              116,
+              112,
+              95,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              50,
+              48,
+              49,
+              44,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              44,
+              34,
+              100,
+              117,
+              114,
+              97,
+              116,
+              105,
+              111,
+              110,
+              95,
+              109,
+              115,
+              34,
+              58,
+              51,
+              54,
+              125,
+              44,
+              123,
+              34,
+              116,
+              97,
+              114,
+              103,
+              101,
+              116,
+              34,
+              58,
+              34,
+              110,
+              111,
+              116,
+              105,
+              102,
+              105,
+              99,
+              97,
+              116,
+              105,
+              111,
+              110,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              83,
+              85,
+              67,
+              67,
+              69,
+              83,
+              83,
+              34,
+              44,
+              34,
+              104,
+              116,
+              116,
+              112,
+              95,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              50,
+              48,
+              49,
+              44,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              44,
+              34,
+              100,
+              117,
+              114,
+              97,
+              116,
+              105,
+              111,
+              110,
+              95,
+              109,
+              115,
+              34,
+              58,
+              51,
+              52,
+              125,
+              93,
+              44,
+              34,
+              101,
+              118,
+              101,
+              110,
+              116,
+              34,
+              58,
+              123,
+              34,
+              101,
+              118,
+              101,
+              110,
+              116,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              55,
+              54,
+              48,
+              97,
+              49,
+              97,
+              56,
+              100,
+              45,
+              49,
+              57,
+              97,
+              99,
+              45,
+              52,
+              52,
+              57,
+              101,
+              45,
+              98,
+              98,
+              97,
+              52,
+              45,
+              48,
+              54,
+              49,
+              100,
+              98,
+              54,
+              55,
+              52,
+              51,
+              50,
+              50,
+              99,
+              34,
+              44,
+              34,
+              114,
+              101,
+              103,
+              105,
+              115,
+              116,
+              114,
+              97,
+              116,
+              105,
+              111,
+              110,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              100,
+              101,
+              56,
+              53,
+              97,
+              51,
+              98,
+              49,
+              45,
+              99,
+              99,
+              100,
+              53,
+              45,
+              52,
+              56,
+              100,
+              52,
+              45,
+              56,
+              49,
+              55,
+              55,
+              45,
+              55,
+              53,
+              54,
+              100,
+              50,
+              48,
+              56,
+              101,
+              102,
+              101,
+              49,
+              53,
+              34,
+              44,
+              34,
+              111,
+              99,
+              99,
+              117,
+              114,
+              114,
+              101,
+              100,
+              95,
+              97,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              48,
+              49,
+              84,
+              49,
+              53,
+              58,
+              53,
+              51,
+              58,
+              51,
+              56,
+              46,
+              52,
+              52,
+              51,
+              54,
+              48,
+              55,
+              43,
+              48,
+              48,
+              58,
+              48,
+              48,
+              34,
+              44,
+              34,
+              101,
+              118,
+              101,
+              110,
+              116,
+              95,
+              116,
+              121,
+              112,
+              101,
+              34,
+              58,
+              34,
+              67,
+              79,
+              85,
+              82,
+              83,
+              69,
+              95,
+              82,
+              69,
+              71,
+              73,
+              83,
+              84,
+              69,
+              82,
+              69,
+              68,
+              34,
+              44,
+              34,
+              112,
+              97,
+              121,
+              108,
+              111,
+              97,
+              100,
+              34,
+              58,
+              123,
+              34,
+              115,
+              116,
+              117,
+              100,
+              101,
+              110,
+              116,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              83,
+              86,
+              48,
+              48,
+              50,
+              34,
+              44,
+              34,
+              99,
+              111,
+              117,
+              114,
+              115,
+              101,
+              95,
+              99,
+              111,
+              100,
+              101,
+              34,
+              58,
+              34,
+              84,
+              72,
+              72,
+              84,
+              48,
+              50,
+              34,
+              44,
+              34,
+              115,
+              101,
+              109,
+              101,
+              115,
+              116,
+              101,
+              114,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              34,
+              44,
+              34,
+              115,
+              116,
+              117,
+              100,
+              101,
+              110,
+              116,
+              95,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              83,
+              105,
+              110,
+              104,
+              32,
+              118,
+              105,
+              195,
+              170,
+              110,
+              32,
+              103,
+              105,
+              225,
+              186,
+              163,
+              32,
+              108,
+              225,
+              186,
+              173,
+              112,
+              32,
+              48,
+              50,
+              34,
+              44,
+              34,
+              99,
+              114,
+              101,
+              100,
+              105,
+              116,
+              115,
+              34,
+              58,
+              51,
+              44,
+              34,
+              110,
+              111,
+              116,
+              105,
+              102,
+              105,
+              99,
+              97,
+              116,
+              105,
+              111,
+              110,
+              95,
+              114,
+              101,
+              99,
+              105,
+              112,
+              105,
+              101,
+              110,
+              116,
+              34,
+              58,
+              34,
+              115,
+              118,
+              48,
+              50,
+              64,
+              100,
+              101,
+              109,
+              111,
+              46,
+              101,
+              120,
+              97,
+              109,
+              112,
+              108,
+              101,
+              34,
+              125,
+              125,
+              125,
+              93,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 10,
+          "responseSize": 919
+        },
+        "id": "14625319-149e-4f6b-93f9-1bfb40b7c461",
+        "assertions": [
+          {
+            "assertion": "Correct receipt and linked IDs",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "f221a6eb-8d44-44c9-b3d4-0b3870f56172",
+          "length": 10,
+          "cycles": 1,
+          "position": 6,
+          "iteration": 0,
+          "httpRequestId": "bf2fc483-5596-417a-a037-3889657b08a8"
+        },
+        "item": {
+          "id": "8f261a87-3897-4530-9bf1-285afdddf6e3",
+          "name": "07 Reconcile lms",
+          "request": {
+            "url": {
+              "path": [
+                "enrollments"
+              ],
+              "host": [
+                "{{lms_url}}"
+              ],
+              "query": [
+                {
+                  "key": "event_id",
+                  "value": "{{extp_event_id}}"
+                }
+              ],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "0d99eaca-6292-4449-88c3-589cef05c59d",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Correct receipt and linked IDs\",function(){",
+                  "  pm.response.to.have.status(200); const rows=pm.response.json().items; pm.expect(rows).to.have.lengthOf(1);",
+                  "  const r=rows[0]; pm.expect(r.event_id).to.eql(pm.collectionVariables.get(\"extp_event_id\"));",
+                  "  pm.expect(r.registration_id).to.eql(pm.collectionVariables.get(\"extp_registration_id\"));",
+                  "  pm.expect(r.learner_code).to.eql(\"SV002\"); pm.expect(r.class_id).to.eql(\"THHT02\"); pm.expect(r.status).to.eql(\"ENROLLED\");",
+                  "});"
+                ],
+                "_lastExecutionId": "595415b3-e0a9-4bb0-a562-14531d5470e8"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "64361",
+            "path": [
+              "enrollments"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [
+              {
+                "key": "event_id",
+                "value": "760a1a8d-19ac-449e-bba4-061db674322c"
+              }
+            ],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "09c46fc5-36a0-4f36-8c0d-f0bce5b4d12f",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:64361",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "0593a643-4670-431f-85c7-6f9bbd0ecfae",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "date",
+              "value": "Tue, 01 Dec 2026 15:53:38 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "298"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              116,
+              101,
+              109,
+              115,
+              34,
+              58,
+              91,
+              123,
+              34,
+              101,
+              110,
+              114,
+              111,
+              108,
+              108,
+              109,
+              101,
+              110,
+              116,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              97,
+              49,
+              101,
+              100,
+              57,
+              50,
+              53,
+              49,
+              45,
+              102,
+              48,
+              100,
+              102,
+              45,
+              52,
+              54,
+              101,
+              49,
+              45,
+              98,
+              50,
+              102,
+              48,
+              45,
+              49,
+              102,
+              99,
+              97,
+              98,
+              97,
+              56,
+              56,
+              56,
+              48,
+              56,
+              50,
+              34,
+              44,
+              34,
+              101,
+              118,
+              101,
+              110,
+              116,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              55,
+              54,
+              48,
+              97,
+              49,
+              97,
+              56,
+              100,
+              45,
+              49,
+              57,
+              97,
+              99,
+              45,
+              52,
+              52,
+              57,
+              101,
+              45,
+              98,
+              98,
+              97,
+              52,
+              45,
+              48,
+              54,
+              49,
+              100,
+              98,
+              54,
+              55,
+              52,
+              51,
+              50,
+              50,
+              99,
+              34,
+              44,
+              34,
+              114,
+              101,
+              103,
+              105,
+              115,
+              116,
+              114,
+              97,
+              116,
+              105,
+              111,
+              110,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              100,
+              101,
+              56,
+              53,
+              97,
+              51,
+              98,
+              49,
+              45,
+              99,
+              99,
+              100,
+              53,
+              45,
+              52,
+              56,
+              100,
+              52,
+              45,
+              56,
+              49,
+              55,
+              55,
+              45,
+              55,
+              53,
+              54,
+              100,
+              50,
+              48,
+              56,
+              101,
+              102,
+              101,
+              49,
+              53,
+              34,
+              44,
+              34,
+              108,
+              101,
+              97,
+              114,
+              110,
+              101,
+              114,
+              95,
+              99,
+              111,
+              100,
+              101,
+              34,
+              58,
+              34,
+              83,
+              86,
+              48,
+              48,
+              50,
+              34,
+              44,
+              34,
+              99,
+              108,
+              97,
+              115,
+              115,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              84,
+              72,
+              72,
+              84,
+              48,
+              50,
+              34,
+              44,
+              34,
+              102,
+              117,
+              108,
+              108,
+              95,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              83,
+              105,
+              110,
+              104,
+              32,
+              118,
+              105,
+              195,
+              170,
+              110,
+              32,
+              103,
+              105,
+              225,
+              186,
+              163,
+              32,
+              108,
+              225,
+              186,
+              173,
+              112,
+              32,
+              48,
+              50,
+              34,
+              44,
+              34,
+              115,
+              101,
+              109,
+              101,
+              115,
+              116,
+              101,
+              114,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              69,
+              78,
+              82,
+              79,
+              76,
+              76,
+              69,
+              68,
+              34,
+              125,
+              93,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 16,
+          "responseSize": 298
+        },
+        "id": "8f261a87-3897-4530-9bf1-285afdddf6e3",
+        "assertions": [
+          {
+            "assertion": "Correct receipt and linked IDs",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "17396d12-32a1-43d4-acfd-54262f2d18dd",
+          "length": 10,
+          "cycles": 1,
+          "position": 7,
+          "iteration": 0,
+          "httpRequestId": "1e797e33-bffa-4326-be92-82c2fbcf4d0b"
+        },
+        "item": {
+          "id": "ed7a4603-ed0f-44e0-bf40-c6abe1a27738",
+          "name": "08 Reconcile finance",
+          "request": {
+            "url": {
+              "path": [
+                "invoices"
+              ],
+              "host": [
+                "{{finance_url}}"
+              ],
+              "query": [
+                {
+                  "key": "event_id",
+                  "value": "{{extp_event_id}}"
+                }
+              ],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "a90c335e-90a4-4a04-95e9-ee102b975c16",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Correct receipt and linked IDs\",function(){",
+                  "  pm.response.to.have.status(200); const rows=pm.response.json().items; pm.expect(rows).to.have.lengthOf(1);",
+                  "  const r=rows[0]; pm.expect(r.event_id).to.eql(pm.collectionVariables.get(\"extp_event_id\"));",
+                  "  pm.expect(r.registration_id).to.eql(pm.collectionVariables.get(\"extp_registration_id\"));",
+                  "  pm.expect(r.amount).to.eql(1500000); pm.expect(r.unit_price).to.eql(500000); pm.expect(r.currency).to.eql(\"VND\");",
+                  "});"
+                ],
+                "_lastExecutionId": "4cbd7885-ea7b-4eed-a10f-81312c4b8e98"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "64362",
+            "path": [
+              "invoices"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [
+              {
+                "key": "event_id",
+                "value": "760a1a8d-19ac-449e-bba4-061db674322c"
+              }
+            ],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "665fe4cd-1f2c-44b7-a0ad-863e8ea230ce",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:64362",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "33071906-0260-4e66-a784-aa0c75f84139",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "date",
+              "value": "Tue, 01 Dec 2026 15:53:38 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "366"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              116,
+              101,
+              109,
+              115,
+              34,
+              58,
+              91,
+              123,
+              34,
+              105,
+              110,
+              118,
+              111,
+              105,
+              99,
+              101,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              56,
+              48,
+              57,
+              57,
+              48,
+              102,
+              54,
+              57,
+              45,
+              54,
+              100,
+              56,
+              50,
+              45,
+              52,
+              100,
+              97,
+              100,
+              45,
+              56,
+              50,
+              51,
+              57,
+              45,
+              100,
+              100,
+              102,
+              49,
+              48,
+              57,
+              54,
+              55,
+              53,
+              57,
+              98,
+              98,
+              34,
+              44,
+              34,
+              101,
+              118,
+              101,
+              110,
+              116,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              55,
+              54,
+              48,
+              97,
+              49,
+              97,
+              56,
+              100,
+              45,
+              49,
+              57,
+              97,
+              99,
+              45,
+              52,
+              52,
+              57,
+              101,
+              45,
+              98,
+              98,
+              97,
+              52,
+              45,
+              48,
+              54,
+              49,
+              100,
+              98,
+              54,
+              55,
+              52,
+              51,
+              50,
+              50,
+              99,
+              34,
+              44,
+              34,
+              114,
+              101,
+              103,
+              105,
+              115,
+              116,
+              114,
+              97,
+              116,
+              105,
+              111,
+              110,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              100,
+              101,
+              56,
+              53,
+              97,
+              51,
+              98,
+              49,
+              45,
+              99,
+              99,
+              100,
+              53,
+              45,
+              52,
+              56,
+              100,
+              52,
+              45,
+              56,
+              49,
+              55,
+              55,
+              45,
+              55,
+              53,
+              54,
+              100,
+              50,
+              48,
+              56,
+              101,
+              102,
+              101,
+              49,
+              53,
+              34,
+              44,
+              34,
+              112,
+              97,
+              121,
+              101,
+              114,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              83,
+              86,
+              48,
+              48,
+              50,
+              34,
+              44,
+              34,
+              99,
+              111,
+              117,
+              114,
+              115,
+              101,
+              95,
+              114,
+              101,
+              102,
+              34,
+              58,
+              34,
+              84,
+              72,
+              72,
+              84,
+              48,
+              50,
+              34,
+              44,
+              34,
+              99,
+              114,
+              101,
+              100,
+              105,
+              116,
+              115,
+              34,
+              58,
+              51,
+              44,
+              34,
+              115,
+              101,
+              109,
+              101,
+              115,
+              116,
+              101,
+              114,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              34,
+              44,
+              34,
+              117,
+              110,
+              105,
+              116,
+              95,
+              112,
+              114,
+              105,
+              99,
+              101,
+              34,
+              58,
+              53,
+              48,
+              48,
+              48,
+              48,
+              48,
+              44,
+              34,
+              97,
+              109,
+              111,
+              117,
+              110,
+              116,
+              34,
+              58,
+              49,
+              53,
+              48,
+              48,
+              48,
+              48,
+              48,
+              44,
+              34,
+              99,
+              117,
+              114,
+              114,
+              101,
+              110,
+              99,
+              121,
+              34,
+              58,
+              34,
+              86,
+              78,
+              68,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              67,
+              82,
+              69,
+              65,
+              84,
+              69,
+              68,
+              34,
+              44,
+              34,
+              99,
+              114,
+              101,
+              97,
+              116,
+              101,
+              100,
+              95,
+              97,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              48,
+              49,
+              84,
+              49,
+              53,
+              58,
+              53,
+              51,
+              58,
+              51,
+              56,
+              46,
+              54,
+              52,
+              48,
+              49,
+              50,
+              49,
+              43,
+              48,
+              48,
+              58,
+              48,
+              48,
+              34,
+              125,
+              93,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 15,
+          "responseSize": 366
+        },
+        "id": "ed7a4603-ed0f-44e0-bf40-c6abe1a27738",
+        "assertions": [
+          {
+            "assertion": "Correct receipt and linked IDs",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "497381f5-3b02-4f71-9cd3-d95058883567",
+          "length": 10,
+          "cycles": 1,
+          "position": 8,
+          "iteration": 0,
+          "httpRequestId": "eac35769-65e3-4ecb-9110-e1a06d72ae83"
+        },
+        "item": {
+          "id": "a3e421da-8b04-4205-bc82-d876dc0f81ae",
+          "name": "09 Reconcile notification",
+          "request": {
+            "url": {
+              "path": [
+                "notifications"
+              ],
+              "host": [
+                "{{notification_url}}"
+              ],
+              "query": [
+                {
+                  "key": "event_id",
+                  "value": "{{extp_event_id}}"
+                }
+              ],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "08cfa85d-f917-4ad2-9fea-2794e51dd452",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Correct receipt and linked IDs\",function(){",
+                  "  pm.response.to.have.status(200); const rows=pm.response.json().items; pm.expect(rows).to.have.lengthOf(1);",
+                  "  const r=rows[0]; pm.expect(r.event_id).to.eql(pm.collectionVariables.get(\"extp_event_id\"));",
+                  "  pm.expect(r.registration_id).to.eql(pm.collectionVariables.get(\"extp_registration_id\"));",
+                  "  pm.expect(r.recipient).to.eql(\"sv02@demo.example\"); pm.expect(r.channel).to.eql(\"mock\"); pm.expect(r.status).to.eql(\"SIMULATED\"); pm.expect(r.content).to.eql(\"Đã ghi nhận yêu cầu đăng ký THHT02, kỳ 2026-1.\");",
+                  "});"
+                ],
+                "_lastExecutionId": "c9ac355c-0e36-444a-97dc-675a0987d0c4"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "64364",
+            "path": [
+              "notifications"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [
+              {
+                "key": "event_id",
+                "value": "760a1a8d-19ac-449e-bba4-061db674322c"
+              }
+            ],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "74fbb7a8-e37f-47bb-8b87-40c2206cc124",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:64364",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "2d80f278-7214-4e4e-80c2-32cfaafd3528",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "date",
+              "value": "Tue, 01 Dec 2026 15:53:38 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "366"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              116,
+              101,
+              109,
+              115,
+              34,
+              58,
+              91,
+              123,
+              34,
+              110,
+              111,
+              116,
+              105,
+              102,
+              105,
+              99,
+              97,
+              116,
+              105,
+              111,
+              110,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              51,
+              51,
+              54,
+              56,
+              97,
+              97,
+              57,
+              100,
+              45,
+              100,
+              102,
+              53,
+              97,
+              45,
+              52,
+              102,
+              99,
+              51,
+              45,
+              98,
+              49,
+              98,
+              49,
+              45,
+              57,
+              49,
+              97,
+              100,
+              50,
+              98,
+              50,
+              57,
+              102,
+              98,
+              49,
+              98,
+              34,
+              44,
+              34,
+              101,
+              118,
+              101,
+              110,
+              116,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              55,
+              54,
+              48,
+              97,
+              49,
+              97,
+              56,
+              100,
+              45,
+              49,
+              57,
+              97,
+              99,
+              45,
+              52,
+              52,
+              57,
+              101,
+              45,
+              98,
+              98,
+              97,
+              52,
+              45,
+              48,
+              54,
+              49,
+              100,
+              98,
+              54,
+              55,
+              52,
+              51,
+              50,
+              50,
+              99,
+              34,
+              44,
+              34,
+              114,
+              101,
+              103,
+              105,
+              115,
+              116,
+              114,
+              97,
+              116,
+              105,
+              111,
+              110,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              100,
+              101,
+              56,
+              53,
+              97,
+              51,
+              98,
+              49,
+              45,
+              99,
+              99,
+              100,
+              53,
+              45,
+              52,
+              56,
+              100,
+              52,
+              45,
+              56,
+              49,
+              55,
+              55,
+              45,
+              55,
+              53,
+              54,
+              100,
+              50,
+              48,
+              56,
+              101,
+              102,
+              101,
+              49,
+              53,
+              34,
+              44,
+              34,
+              114,
+              101,
+              99,
+              105,
+              112,
+              105,
+              101,
+              110,
+              116,
+              34,
+              58,
+              34,
+              115,
+              118,
+              48,
+              50,
+              64,
+              100,
+              101,
+              109,
+              111,
+              46,
+              101,
+              120,
+              97,
+              109,
+              112,
+              108,
+              101,
+              34,
+              44,
+              34,
+              99,
+              104,
+              97,
+              110,
+              110,
+              101,
+              108,
+              34,
+              58,
+              34,
+              109,
+              111,
+              99,
+              107,
+              34,
+              44,
+              34,
+              99,
+              111,
+              110,
+              116,
+              101,
+              110,
+              116,
+              34,
+              58,
+              34,
+              196,
+              144,
+              195,
+              163,
+              32,
+              103,
+              104,
+              105,
+              32,
+              110,
+              104,
+              225,
+              186,
+              173,
+              110,
+              32,
+              121,
+              195,
+              170,
+              117,
+              32,
+              99,
+              225,
+              186,
+              167,
+              117,
+              32,
+              196,
+              145,
+              196,
+              131,
+              110,
+              103,
+              32,
+              107,
+              195,
+              189,
+              32,
+              84,
+              72,
+              72,
+              84,
+              48,
+              50,
+              44,
+              32,
+              107,
+              225,
+              187,
+              179,
+              32,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              46,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              83,
+              73,
+              77,
+              85,
+              76,
+              65,
+              84,
+              69,
+              68,
+              34,
+              44,
+              34,
+              99,
+              114,
+              101,
+              97,
+              116,
+              101,
+              100,
+              95,
+              97,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              48,
+              49,
+              84,
+              49,
+              53,
+              58,
+              53,
+              51,
+              58,
+              51,
+              56,
+              46,
+              54,
+              55,
+              54,
+              53,
+              50,
+              48,
+              43,
+              48,
+              48,
+              58,
+              48,
+              48,
+              34,
+              125,
+              93,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 19,
+          "responseSize": 366
+        },
+        "id": "a3e421da-8b04-4205-bc82-d876dc0f81ae",
+        "assertions": [
+          {
+            "assertion": "Correct receipt and linked IDs",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "2a425f9d-5080-413a-b59d-b1e552074c0e",
+          "length": 10,
+          "cycles": 1,
+          "position": 9,
+          "iteration": 0,
+          "httpRequestId": "45632f85-5837-4f46-b48b-1d94909d440d"
+        },
+        "item": {
+          "id": "df77e534-6d08-45f1-8061-ed83aa0ffa83",
+          "name": "10 Duplicate remains 409",
+          "request": {
+            "url": {
+              "path": [
+                "registrations"
+              ],
+              "host": [
+                "{{academic_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\": \"SV002\", \"course_code\": \"THHT02\", \"semester\": \"2026-1\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "31f94a9e-96ed-4e48-84cb-a1f960e6dff2",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Duplicate must not dispatch again\",function(){",
+                  "  pm.response.to.have.status(409); const b=pm.response.json();",
+                  "  pm.expect(b.error.code).to.eql(\"REGISTRATION_EXISTS\");",
+                  "  pm.expect(b.event_id).to.eql(pm.collectionVariables.get(\"extp_event_id\"));",
+                  "});"
+                ],
+                "_lastExecutionId": "cc9b1e54-bbee-4904-a8d3-7b59605c2725"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "64360",
+            "path": [
+              "registrations"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "61582c6f-08ac-4781-94da-1e44b203518b",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:64360",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "70",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"student_id\": \"SV002\", \"course_code\": \"THHT02\", \"semester\": \"2026-1\"}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "0a10770c-a76a-45de-98db-ddd6e8da7a81",
+          "status": "Conflict",
+          "code": 409,
+          "header": [
+            {
+              "key": "date",
+              "value": "Tue, 01 Dec 2026 15:53:38 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "226"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              123,
+              34,
+              99,
+              111,
+              100,
+              101,
+              34,
+              58,
+              34,
+              82,
+              69,
+              71,
+              73,
+              83,
+              84,
+              82,
+              65,
+              84,
+              73,
+              79,
+              78,
+              95,
+              69,
+              88,
+              73,
+              83,
+              84,
+              83,
+              34,
+              44,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              196,
+              144,
+              196,
+              131,
+              110,
+              103,
+              32,
+              107,
+              195,
+              189,
+              32,
+              196,
+              145,
+              195,
+              163,
+              32,
+              116,
+              225,
+              187,
+              147,
+              110,
+              32,
+              116,
+              225,
+              186,
+              161,
+              105,
+              59,
+              32,
+              107,
+              104,
+              195,
+              180,
+              110,
+              103,
+              32,
+              103,
+              225,
+              187,
+              173,
+              105,
+              32,
+              116,
+              195,
+              173,
+              99,
+              104,
+              32,
+              104,
+              225,
+              187,
+              163,
+              112,
+              32,
+              108,
+              225,
+              186,
+              167,
+              110,
+              32,
+              110,
+              225,
+              187,
+              175,
+              97,
+              46,
+              34,
+              125,
+              44,
+              34,
+              114,
+              101,
+              103,
+              105,
+              115,
+              116,
+              114,
+              97,
+              116,
+              105,
+              111,
+              110,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              100,
+              101,
+              56,
+              53,
+              97,
+              51,
+              98,
+              49,
+              45,
+              99,
+              99,
+              100,
+              53,
+              45,
+              52,
+              56,
+              100,
+              52,
+              45,
+              56,
+              49,
+              55,
+              55,
+              45,
+              55,
+              53,
+              54,
+              100,
+              50,
+              48,
+              56,
+              101,
+              102,
+              101,
+              49,
+              53,
+              34,
+              44,
+              34,
+              101,
+              118,
+              101,
+              110,
+              116,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              55,
+              54,
+              48,
+              97,
+              49,
+              97,
+              56,
+              100,
+              45,
+              49,
+              57,
+              97,
+              99,
+              45,
+              52,
+              52,
+              57,
+              101,
+              45,
+              98,
+              98,
+              97,
+              52,
+              45,
+              48,
+              54,
+              49,
+              100,
+              98,
+              54,
+              55,
+              52,
+              51,
+              50,
+              50,
+              99,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 9,
+          "responseSize": 226
+        },
+        "id": "df77e534-6d08-45f1-8061-ed83aa0ffa83",
+        "assertions": [
+          {
+            "assertion": "Duplicate must not dispatch again",
+            "skipped": false
+          }
+        ]
+      }
+    ],
+    "transfers": {
+      "responseTotal": 2749
+    },
+    "failures": [],
+    "error": null
+  }
+}

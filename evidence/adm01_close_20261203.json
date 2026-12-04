@@ -1,0 +1,31 @@
+{
+  "task": "ADM01",
+  "status": "Hoàn thành",
+  "decision_date": "2026-12-03",
+  "authorized_by": "TV1/user",
+  "user_clarification": "cái này tự chốt thôi nhé giảng viên chỉ chỉ định đề tài thôi",
+  "topic": "Chủ đề 05",
+  "topic_assignment": "Giảng viên chỉ định theo xác nhận người dùng",
+  "scope": "Nhóm tự chốt phạm vi; repo đã hoạt động.",
+  "evidence": [
+    "README.md",
+    "docs/API_CONTRACT.md",
+    "docs/CHOT_KY_THUAT_TV1.md"
+  ],
+  "supersedes": {
+    "decision_date": "2026-12-02",
+    "status": "Bỏ qua",
+    "reason": "Sửa cách hiểu: hoàn tất việc chốt đề tài/repo; không phát sinh thủ tục đăng ký Form."
+  },
+  "form_submission_required": false,
+  "form_submission_claimed": false,
+  "third_party_signatures_claimed": false,
+  "official_deadline_claimed": false,
+  "tv1_owned_completed": 10,
+  "project_completed_rows": 25,
+  "remaining_tv1_reviews": [
+    "EXTH",
+    "CMP01"
+  ],
+  "whole_project_complete": false
+}

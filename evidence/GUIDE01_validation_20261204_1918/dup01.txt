@@ -1,0 +1,51 @@
+===== DUP01 =====
+python.exe : C:\Users\ADMIN\OneDrive\Documents\btl nhập môn tích hợp hệ 
+thống\nhap-mon-tich-hop-he-thong-chu-de-5\.venv\Lib\site-packages\fastapi\testclient.py:1: 
+StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+At line:2 char:948
++ ... up01.txt'); & .\.venv\Scripts\python.exe scripts/run_dup01.py --outpu ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\ADMIN\...ttpx2` instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  from starlette.testclient import TestClient as TestClient  # noqa
+{
+  "task": "DUP01 / TC-08",
+  "transport": "in_process_testclient",
+  "timestamp_utc": "2026-12-04T12:25:00.738467+00:00",
+  "method": "FastAPI TestClient over destination HTTP routes; isolated temporary SQLite DBs",
+  "services": [
+    {
+      "service": "lms",
+      "before_count": 0,
+      "after_replay_count": 1,
+      "after_conflicts_count": 1,
+      "create_status": 201,
+      "replay_status": 200,
+      "event_conflict_status": 409,
+      "registration_conflict_status": 409
+    },
+    {
+      "service": "finance",
+      "before_count": 0,
+      "after_replay_count": 1,
+      "after_conflicts_count": 1,
+      "create_status": 201,
+      "replay_status": 200,
+      "event_conflict_status": 409,
+      "registration_conflict_status": 409
+    },
+    {
+      "service": "notification",
+      "before_count": 0,
+      "after_replay_count": 1,
+      "after_conflicts_count": 1,
+      "create_status": 201,
+      "replay_status": 200,
+      "event_conflict_status": 409,
+      "registration_conflict_status": 409
+    }
+  ],
+  "status": "passed"
+}
+exit_code=0

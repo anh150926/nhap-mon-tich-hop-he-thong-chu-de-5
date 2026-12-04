@@ -1,0 +1,35 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:18001/registrations",
+    "body": {
+      "student_id": "SV001",
+      "course_code": "THHT01",
+      "semester": "2026-1"
+    }
+  },
+  "response": {
+    "status_code": 201,
+    "body": {
+      "event_id": "a657c9d6-f101-4381-8462-b5316cb1f747",
+      "registration_id": "f221c731-f6d1-46fd-83cb-ae4e4b0de1a2",
+      "integration_status": "SUCCESS",
+      "deliveries": [
+        {
+          "target": "lms",
+          "status": "SUCCESS",
+          "http_status": 201,
+          "error": null,
+          "duration_ms": 26
+        },
+        {
+          "target": "finance",
+          "status": "SUCCESS",
+          "http_status": 201,
+          "error": null,
+          "duration_ms": 22
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,68 @@
+=== academic.log ===
+INFO:     Started server process [23836]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:63262 (Press CTRL+C to quit)
+INFO:     127.0.0.1:63300 - "GET /health HTTP/1.1" 200 OK
+{"timestamp": "2026-12-01T16:10:30.630589+00:00", "level": "INFO", "logger": "academic.p2p", "event_id": "049d9523-7319-46b0-aa6b-b1928e0c9dd9", "message": "delivery={'target': 'lms', 'status': 'SUCCESS', 'http_status': 201, 'error': None, 'duration_ms': 39}"}
+{"timestamp": "2026-12-01T16:10:30.643068+00:00", "level": "INFO", "logger": "academic.p2p", "event_id": "049d9523-7319-46b0-aa6b-b1928e0c9dd9", "message": "delivery={'target': 'finance', 'status': 'SUCCESS', 'http_status': 201, 'error': None, 'duration_ms': 12}"}
+INFO:     127.0.0.1:63300 - "POST /registrations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:63300 - "GET /registrations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63300 - "POST /registrations HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:63300 - "POST /registrations HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63300 - "GET /registrations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63300 - "POST /registrations HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63300 - "GET /registrations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63300 - "POST /registrations HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63300 - "GET /registrations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63300 - "POST /registrations HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63300 - "GET /registrations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63300 - "POST /registrations HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63300 - "GET /registrations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63300 - "POST /registrations HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63300 - "GET /registrations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63300 - "POST /registrations HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63300 - "GET /registrations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63300 - "POST /registrations HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63300 - "GET /registrations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63300 - "POST /registrations HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63300 - "GET /registrations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63300 - "GET /registrations HTTP/1.1" 200 OK
+
+=== finance.log ===
+INFO:     Started server process [16316]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:63264 (Press CTRL+C to quit)
+INFO:     127.0.0.1:63288 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63303 - "POST /invoices HTTP/1.1" 201 Created
+INFO:     127.0.0.1:63288 - "GET /invoices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63288 - "GET /invoices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63288 - "GET /invoices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63288 - "GET /invoices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63288 - "GET /invoices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63288 - "GET /invoices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63288 - "GET /invoices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63288 - "GET /invoices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63288 - "GET /invoices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63288 - "GET /invoices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63288 - "GET /invoices HTTP/1.1" 200 OK
+
+=== lms.log ===
+INFO:     Started server process [19380]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:63263 (Press CTRL+C to quit)
+INFO:     127.0.0.1:63276 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63302 - "POST /enrollments HTTP/1.1" 201 Created
+INFO:     127.0.0.1:63276 - "GET /enrollments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63276 - "GET /enrollments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63276 - "GET /enrollments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63276 - "GET /enrollments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63276 - "GET /enrollments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63276 - "GET /enrollments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63276 - "GET /enrollments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63276 - "GET /enrollments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63276 - "GET /enrollments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63276 - "GET /enrollments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63276 - "GET /enrollments HTTP/1.1" 200 OK

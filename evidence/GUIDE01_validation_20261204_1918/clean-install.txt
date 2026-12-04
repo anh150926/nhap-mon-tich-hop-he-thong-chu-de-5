@@ -1,0 +1,7 @@
+GUIDE01 clean installation verification (Windows, 2026-12-04)
+Python: 3.12.6
+A new temporary virtual environment was created and removed after verification.
+python -m venv: exit code 0
+python -m pip install --upgrade pip: exit code 0 (pip 26.3)
+python -m pip install -r requirements.txt: exit code 0; dependencies installed successfully.
+python -m pip check: No broken requirements found. (exit code 0)

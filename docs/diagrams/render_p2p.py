@@ -113,7 +113,35 @@ def render(expanded=False):
     (HERE/f'{name}.mmd').write_text('\n'.join(mmd)+'\n',encoding='utf-8')
 
 
+def render_verified(expanded=False):
+    """New figures for executed TV1 cases; preserve original proposal figures."""
+    canvas = Canvas()
+    canvas.text(64, 35, 'P2P · Bốn ứng dụng — EXTP' if expanded else 'P2P · Ba ứng dụng — E2EP', 32, BLUE, True)
+    canvas.text(64, 85, 'Đã kiểm chứng qua HTTP thật. Mỗi ứng dụng có DB và nghiệp vụ riêng.', 20, GRAY)
+    canvas.node((65, 170, 350, 88), ['Caller kiểm thử', 'POST /registrations'], GRAY, '#F7F9FB')
+    canvas.arrow([(240, 258), (240, 325)], GRAY)
+    canvas.node((65, 325, 350, 190), ['Academic · :8001', 'Validate → UUID → PENDING', 'p2p_client ánh xạ từng đích', 'SQLite Academic riêng'])
+    targets = [('L', 'LMS · :8002', 'POST /enrollments', 'Ghi danh ENROLLED', 145 if expanded else 180),
+               ('F', 'Finance · :8003', 'POST /invoices', 'Finance tự tính học phí', 330 if expanded else 410)]
+    if expanded:
+        targets.append(('N', 'Notification · :8004', 'POST /notify', 'Mock · SIMULATED', 515))
+    mmd = ['flowchart LR', '    C["Caller"] --> A["Academic :8001<br/>DB riêng; adapter P2P"]']
+    for index, (key, title, endpoint, note, y) in enumerate(targets):
+        source_y, end_y = (380, 425, 470)[index], y + 62
+        color, fill = (PURPLE, '#F5F1FB') if key == 'N' else (GREEN, '#EDF8F3')
+        canvas.arrow([(415, source_y), (650, source_y), (650, end_y), (820, end_y)], color)
+        canvas.text(665, end_y - 30, endpoint, 17, color)
+        canvas.node((820, y, 350, 125), [title, endpoint, note], color, fill)
+        mmd += [f'    {key}["{title}<br/>{note}<br/>DB riêng"]', f'    A -->|"{endpoint}"| {key}']
+    canvas.rect((65, 665, 1105, 69), '#F7F9FB', '#DCE4EC')
+    canvas.text(84, 677, f'Quan hệ chuyển tiếp nội bộ: {3 if expanded else 2}. Health, GET, caller và response không tính thêm.', 18, INK, True)
+    canvas.text(84, 707, 'Finance lỗi: không rollback; thông báo chỉ xác nhận đã ghi nhận yêu cầu, không xác nhận thanh toán.', 17, GRAY)
+    name = 'arch_p2p_4app_verified' if expanded else 'arch_p2p_3app_verified'
+    canvas.save(name)
+    (HERE / f'{name}.mmd').write_text('\n'.join(mmd) + '\n', encoding='utf-8')
+
+
 if __name__=='__main__':
-    render()
-    render(expanded=True)
-    print('Rendered two original P2P diagrams: Mermaid, SVG and PNG.')
+    render_verified()
+    render_verified(expanded=True)
+    print('Rendered verified P2P figures; preserved original design figures.')

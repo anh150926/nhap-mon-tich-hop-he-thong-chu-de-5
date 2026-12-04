@@ -1,0 +1,150 @@
+{
+  "date": "2026-12-04T19:53:08.645634+07:00",
+  "python": "3.12.6",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "tested_source_commit": "0f76c84",
+  "review_commit": "f0515a655d05974ed72d0424ed98d289887ae897",
+  "tests": {
+    "tests": 282,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "pip_check": true,
+  "clean_venv": true,
+  "structure": {
+    "files": 214,
+    "python": 75,
+    "json": 24
+  },
+  "source_hash_encoding": "SHA256 after CRLF-to-LF normalization",
+  "source_hashes": {
+    "common/__init__.py": "520b1a3e84838a3dbba808a0de158cc026460f39b54b3967b7d9e1481fcf2118",
+    "common/config.py": "9051f877a1a22c4974409a59c60c7477f23fa6b572704067f28e8e1cb0cf06ff",
+    "common/http_client.py": "dfda595fc9080cefb558873c12d2014824271c32ce70a56eb47b9a30cf7f8a8f",
+    "common/logger.py": "3863afb2ac40ada13ae063e3e44a2d9b47d922c129626ba42a4fb250a9176e04",
+    "docs/diagrams/render_p2p.py": "4a533e30daea22f166ce0508db7972968107545556be58dd37ea8d16e691c655",
+    "docs/review/probe_integration_gaps.py": "e6aee6f3c045d2db5afc58d9f3662061514584db90b3bbd466d23e27506f585f",
+    "evidence/deep_source_review_20261204/http_all_seed.py": "a75a52aefb881be1cdd78605a27fdcaaa7a49ff9917d18d9e82f59a221b286f1",
+    "hub/__init__.py": "59fe6ebf60ce72674fffba2eaa1b04ac3b3cb05a3fca2f118ebf6d186009fa1c",
+    "hub/app.py": "0b2df594687fee17cd30cefbdaee24ee3798de345cb003e0f661dec09e3af045",
+    "hub/logger.py": "a429dce5fa8f4bb7a51cdb0daa65dff7147850aebcbadffa594b6a3bc61519d2",
+    "hub/router.py": "5d79d29c1975c457fffe53958a9adb2938a8da27e60fc9a07f552d401ceafeda",
+    "hub/transformers.py": "b4dd9aee102404aa9df1ee7ba11f0b23ebff06c89d336a15afedebcbd705beb6",
+    "pytest.ini": "c809c969ec7e11b9ff37784e9c6fcc0b7c5148d168e18b05aed797e03fbd6ead",
+    "report/build_tv1_report.py": "a86d0a34124c44672bf63d63582c9867816d64294d3b5f7ffba17b4340ef02d5",
+    "requirements.txt": "e4accce9dda6e7be1d6bf391ad3d6b790f7a38343931cddbb34af0a148c0465d",
+    "scripts/analyze_plan.py": "2291f474be1f6526f61ac469db776c7978b41b9ecbddde29a4ac64367c35b0b2",
+    "scripts/benchmark_compare.py": "3295c1944d095cb81cb59d4ff540265ef0e21d924cdb9a8a19e029e0b37977f0",
+    "scripts/check_structure.py": "53a41e5c13ca7cf95cce871754fe614e6df0e471d75d7189f18af873ad65e1e6",
+    "scripts/compare_results.py": "47fa1a3654eed7918aa76784bcbe39e4ab506e426db58a9ffc58a242619f4d1e",
+    "scripts/reset_demo.py": "2c714050a6ddc9875a7ba42bf4695111dccdfe28e57d762bfb1e5ac881510562",
+    "scripts/run_cluster.py": "3ebd822bb933b1dbff522e91babe9e740e65a77d912b25c6de3d8dda98fff2b1",
+    "scripts/run_dup01.py": "d219335986f8f97f701bb36a9375423799c675b30d42e421f5d185792a172d2a",
+    "scripts/run_scenarios.py": "452a7b85c60a4d1c92bb1bd6b915a26bf73927e73f22f2a76b65f5d5814ddfbe",
+    "services/__init__.py": "c73d0adfdcde625f12e13a6e1c0f98a4aeb46d1f63c636afdf2b08b3005ddc0e",
+    "services/academic/__init__.py": "e5fcd2febc721d78dba144d0c3ca8bca927e995ea60dc56d7675538f90f03687",
+    "services/academic/app.py": "4b3f3fe66aa90d52dd923d2bb2680ac5c752889b7775cd979b4023b1cca1cd2d",
+    "services/academic/hub_client.py": "20ccaacb587fbc7da1cef51cd1088e6bf4962b9bd3a323fe41e806ebfdd0c013",
+    "services/academic/p2p_client.py": "c0831edb1fd79a9630599956de593c1fc608c7ad7e5c33d91b93973f30961553",
+    "services/academic/repository.py": "cbfaf5a3f5581dcbbeec33d74920be96cdeb1572036ee8ab7100dd4f77a1cd65",
+    "services/academic/schemas.py": "775d9120bc3c00b1f2dd18647cc9cbfc30246e55ed58cd8a2ab103102543c8c1",
+    "services/finance/__init__.py": "4e0b0c8ad3ce1bc5222cef6a6039392384cc8d9b2d8d4ba198643cb94956ab9b",
+    "services/finance/app.py": "3c7475f9ea2eb02002062bf9e0942e6eecf6c20a66f252169423e2bb77faba26",
+    "services/finance/billing.py": "724a06aebfe65796c71ea04f00a9f4eabe1b61324e53e2cd8bade09384ca696c",
+    "services/finance/repository.py": "aaaaa78901c2a6e94094e54bd57031994a84faa3e73b2f6153d9ba4114322c59",
+    "services/finance/schemas.py": "9ab74eb9231261505cd3eb8f09a2b76332dd63e2de92aa0063bdb3ffc79febdd",
+    "services/lms/__init__.py": "ee50c14c8d35830158fdbeffade835b2d3aadb57f62f6cdb958b7991fd5ffeb9",
+    "services/lms/app.py": "3b98277c30a2bdbf859ebc9859e37f9414d6db9f3cb114cc9f133e7e16c64a52",
+    "services/lms/repository.py": "ada22979fe15892b113db9924806a6216e86e1f2914e8022e59cc8d0df5f0b70",
+    "services/lms/schemas.py": "2cedbf916a194748fee5b9de6fa3c67e3309ad6abb8815949eb0d69087701385",
+    "services/notification/__init__.py": "4d2e34877287a66a3632903289e8b95b30067ec0fd5a8c402832f644d075d921",
+    "services/notification/app.py": "26bc5911fdbdb0acdd84e31c90d7a1806116b4bb0a580bb9cb680ee92188dafd",
+    "services/notification/repository.py": "b675a933c273b2d7cc781732a0d0238aa3678adc9e503c141c4c8639b56d7de4",
+    "services/notification/schemas.py": "066feb361e17826c6df68491e906bcf3b607481e2efb713bf9ff9314f85dd890",
+    "tests/conftest.py": "bdf00b11049bc2c117ddedc4baaace519808ffe977cd9411c672626dcff1df55",
+    "tests/p2p_support.py": "d514a36a5e499fe3ecb73dd2bfefe3e6450ddd1668e28f3eada2aaf9d178788d",
+    "tests/run_p2p_baseline.py": "d9d1778ada43583d0417f040a65d830ac308cd3b19e5302744134767e085033d",
+    "tests/test_academic.py": "27d8dff45bfd5cb3870dd64f0c7c9445033b69341d211553a26ed21ad370510a",
+    "tests/test_academic_http.py": "44f6934ee7359109659a8695e654432c87024b4f9df134877962d2253403cd81",
+    "tests/test_cluster_lifecycle.py": "4d8672dea44a30a137ddc61db0a4ffacef542d9e365005f140315b3a71580f45",
+    "tests/test_common.py": "96646f04bc300a80a90e843062b2f8e74ef2ddabb44a9180a1114268fd5de99e",
+    "tests/test_compare_results.py": "b25f72a6dc6524442467b89d2d281b24e3e34bd220e5a0d92a995d346c57dadb",
+    "tests/test_compare_review.py": "7cd5238851f96b3d24d49786eb661a45dfdd159975ed0f59dee12bf57160bec9",
+    "tests/test_deep_review.py": "3dd5907310b2f6847932e44306006a9dcfc96afe23b09163fcfb7632a7b734c6",
+    "tests/test_e2e_hub.py": "c9a288758aa36f7f6cf6d632282092c9fcb2d82a5a4b56f43d4958c8c311e484",
+    "tests/test_e2e_hub_exth.py": "855378267fab5255146f31ef7b09aa2f6fecde2b71b8db4c1add55bed05f5feb",
+    "tests/test_e2e_hub_failh.py": "76221549d36a6049781758d6e81f57d22b9cffe4845e96f484cef21786cd3649",
+    "tests/test_e2e_p2p.py": "ba42e6c13c8cb5ff9996cddddfc1a38e33c5f4f3b480566c23b0aff1be10154f",
+    "tests/test_e2e_p2p_extension.py": "6729b1bea73d66892444a2ee9bab01f287bf1847272839f611c50e906831952f",
+    "tests/test_e2e_smoke.py": "10a215ecab352a9f93d8a9d23b60315131ef439d7a0b05a3f57ede2aeb38991e",
+    "tests/test_finance.py": "a4774854850853ca2275ba476ac4415d79ba28c60d34f477512c8a4c16bc194f",
+    "tests/test_handoff_contract.py": "e560d29e5b8556fa18bad9a8d59721ca4ef58844d06339c42e1e4d4bf26d3c6c",
+    "tests/test_hub_client.py": "73f935ca10d2c62afec8583c1a398585af7090ebb9f054e6ccce4e767a824c5a",
+    "tests/test_hub_logger.py": "b387e5d59243349dd463d3652058122906e3f5254c127664c40530feb0cbc127",
+    "tests/test_idempotency.py": "0385c2791b3077b28e452d1e88a5745b46fde5b1026545693c4d26c65cacb58f",
+    "tests/test_lms.py": "9433324d247f9adc25ad7cfa92e284af9171453e5388502dfa00077709b904ec",
+    "tests/test_notification.py": "7680908480187ce7285971aef65e8f7e68dc482ce5f275aac494e2596274c400",
+    "tests/test_p2p_client.py": "2afa4def0da26544dd439c9a06bc82e61b07c58d324c8d36074d7f37979d468b",
+    "tests/test_p2p_runner.py": "ac1480b6833b7797ec3f2fb1941e0dd2bf3410b52918a6e752148a6e88e6a6f2",
+    "tests/test_package_submission.py": "7202b375f0bf4a351a62e6a219bcbdb33f85ff25c466cd274ecb8a6999c358de",
+    "tests/test_plan_schedule.py": "bb0278ac8c69e3e4c4ff80a1c42e9c7f718e3e2ab768d7733f25f2000e38764d",
+    "tests/test_transformers.py": "89ca40791911fb127abf3d1f4e8a499ee0641ce887c05137a98a280abb31b8e1",
+    "tests/test_tv1_delivery.py": "8be4d7aed1ed5e263e3cf9de765469944c23016e74d74a60843604be2b6286f6",
+    "tests/test_verify_package.py": "3459e1cbaa84ab4e17f65049359b20355ffda7bbdcd6f6038ac987ba918eb074",
+    "tools/__init__.py": "3a70e4f4adcded8b4a103333de52a1c12eb28a7b1ff0dbe672dd93dd5cd33542",
+    "tools/delivery_contract.py": "6e75d87e3b4f567dedf1a7bb5951b3264edc5368a67f23af6bde9425c1df66df",
+    "tools/package_submission.py": "3ba5bdc10f8d5b43b6632811d78520ae9b67509e5485316a7801e754dc7b1b76",
+    "tools/verify_package.py": "05012ca4fb14b8c607557180aecda1a8e3450c804f8ff9e479e625e54dc3d688",
+    "tools/verify_tv1_delivery.py": "18f555eb89c28bf36440ea7d3558c04b598ce959985c357d762ad5fcd9a616be"
+  },
+  "remote_tips_missing_from_integration": [],
+  "tv1_and_integration_commits": [
+    {
+      "sha": "3206f578417c4a401e3820bbdaec6dce4118eb8c",
+      "subject": "fix(tv1): validate configuration, reconciliation and service lifecycle"
+    },
+    {
+      "sha": "f3e452bd1d671ab334d56a613ad7cb95510f1f69",
+      "subject": "docs(plan): synchronize TV1 schedule and progress for December 4"
+    },
+    {
+      "sha": "4ce8260a3982e852b5561e1892005bd0ef66dd2c",
+      "subject": "docs(tv1): update API contract, guides and delivery review"
+    },
+    {
+      "sha": "ab9b1c9dee94304d13de878a521f3b06590367b4",
+      "subject": "docs(report): add TV1 Word draft, assets and report builder"
+    },
+    {
+      "sha": "f0688b0110a57b2db63a6b7f8c1899d008cf6782",
+      "subject": "test(tv1): archive December 4 review and verification evidence"
+    },
+    {
+      "sha": "75d4eac5718749e494c5bd103d9c0d743f19e4d9",
+      "subject": "merge(failh): integrate Hub outage and partial failure scenarios"
+    },
+    {
+      "sha": "868d4814a840f4ca6d69150431872549a86fcadf",
+      "subject": "merge(env01): integrate pinned environment and clean install evidence"
+    },
+    {
+      "sha": "37ab725743a486898e98f7274ce7410533c2cf30",
+      "subject": "merge(guide01): retain TV1 review and integrate setup, demo and validation guides"
+    },
+    {
+      "sha": "8bd1012e19d9295603f2578b147b92b91f9e44eb",
+      "subject": "merge(rep02): add Hub diagrams and chapters while preserving reviewed behavior"
+    },
+    {
+      "sha": "0f76c846dc702e746b3f348232d2020015c56057",
+      "subject": "merge(lms01): reconcile legacy branch using verified LMS v2 implementation"
+    },
+    {
+      "sha": "f0515a655d05974ed72d0424ed98d289887ae897",
+      "subject": "docs(sync): record merged branches and reconcile current delivery status"
+    }
+  ],
+  "pull_request": "https://github.com/anh150926/nhap-mon-tich-hop-he-thong-chu-de-5/pull/31",
+  "note": "Full suite includes two real Hub4 FAILH scenarios; no separate HTTP run is claimed. Original delivery snapshots and plan acceptance statuses are retained."
+}

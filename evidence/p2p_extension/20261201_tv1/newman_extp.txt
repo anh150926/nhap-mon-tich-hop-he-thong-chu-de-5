@@ -1,0 +1,67 @@
+newman
+
+Chủ đề 05 — P2P — baseline ba ứng dụng và smoke
+
+□ EXTP — TC-03 P2P bốn ứng dụng
+└ 01 academic health
+  GET http://127.0.0.1:64360/health [200 OK, 174B, 23ms]
+  √  academic ready
+
+└ 02 lms health
+  GET http://127.0.0.1:64361/health [200 OK, 156B, 10ms]
+  √  lms ready
+
+└ 03 finance health
+  GET http://127.0.0.1:64362/health [200 OK, 160B, 9ms]
+  √  finance ready
+
+└ 04 notification health
+  GET http://127.0.0.1:64364/health [200 OK, 165B, 9ms]
+  √  notification ready
+
+└ 05 TC-03 create registration
+  POST http://127.0.0.1:64360/registrations [201 Created, 550B, 265ms]
+  √  Three deliveries and correct aggregate
+
+└ 06 Reconcile academic
+  GET http://127.0.0.1:64360/registrations?event_id=760a1a8d-19ac-449e-bba4-061db674322c [200 OK, 1.05kB, 10ms]
+  √  Correct receipt and linked IDs
+
+└ 07 Reconcile lms
+  GET http://127.0.0.1:64361/enrollments?event_id=760a1a8d-19ac-449e-bba4-061db674322c [200 OK, 424B, 16ms]
+  √  Correct receipt and linked IDs
+
+└ 08 Reconcile finance
+  GET http://127.0.0.1:64362/invoices?event_id=760a1a8d-19ac-449e-bba4-061db674322c [200 OK, 492B, 15ms]
+  √  Correct receipt and linked IDs
+
+└ 09 Reconcile notification
+  GET http://127.0.0.1:64364/notifications?event_id=760a1a8d-19ac-449e-bba4-061db674322c [200 OK, 492B, 19ms]
+  √  Correct receipt and linked IDs
+
+└ 10 Duplicate remains 409
+  POST http://127.0.0.1:64360/registrations [409 Conflict, 358B, 9ms]
+  √  Duplicate must not dispatch again
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                10 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                10 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                10 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 892ms                                      │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 2.75kB (approx)                           │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 38ms [min: 9ms, max: 265ms, s.d.: 75ms] │
+└────────────────────────────────────────────────────────────────┘
+
+(node:904) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)

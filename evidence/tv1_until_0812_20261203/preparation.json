@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-03",
+  "work_deadline": "2026-12-08",
+  "owned": 12,
+  "reviews": 9,
+  "shared": 6,
+  "owned_completed": 10,
+  "reviews_completed": 5,
+  "review_waiting": [
+    "EXTH",
+    "CMP01",
+    "FINAL01",
+    "QA01"
+  ],
+  "package_final_pending": [
+    "FINAL01",
+    "M05",
+    "dependent team products"
+  ],
+  "submission": {
+    "status": "not_submitted",
+    "channel": null,
+    "receipt": null,
+    "group_m06_accepted": false
+  },
+  "package_preparation": "Implemented tools; actual unpacked verification will be recorded separately",
+  "third_party_signatures_required": false,
+  "form_submission_claimed": false
+}

@@ -1,0 +1,6 @@
+GUIDE01 project environment verification (Windows, 2026-12-04)
+Python: 3.12.6
+The repository .venv was created from scratch and used for the test runs.
+Confirmation install: pip install -r requirements.txt, exit code 0.
+pip check: No broken requirements found. (exit code 0)
+Dependency imports: imports: OK

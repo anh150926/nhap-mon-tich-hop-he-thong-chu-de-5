@@ -1,0 +1,48 @@
+=== academic.log ===
+INFO:     Started server process [24068]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:62745 (Press CTRL+C to quit)
+INFO:     127.0.0.1:62766 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62766 - "GET /registrations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62766 - "GET /health HTTP/1.1" 200 OK
+{"timestamp": "2026-12-02T17:59:14.785116+00:00", "level": "INFO", "logger": "academic.hub", "event_id": "97800ef6-773e-4be9-8e16-4d218df32ce4", "message": "hub_status=FAILED"}
+INFO:     127.0.0.1:62766 - "POST /registrations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62766 - "GET /registrations?event_id=97800ef6-773e-4be9-8e16-4d218df32ce4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62766 - "GET /registrations?event_id=97800ef6-773e-4be9-8e16-4d218df32ce4 HTTP/1.1" 200 OK
+
+=== finance.log ===
+INFO:     Started server process [17312]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:62743 (Press CTRL+C to quit)
+INFO:     127.0.0.1:62756 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62756 - "GET /invoices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62756 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62756 - "GET /invoices?event_id=97800ef6-773e-4be9-8e16-4d218df32ce4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62756 - "GET /invoices?event_id=97800ef6-773e-4be9-8e16-4d218df32ce4 HTTP/1.1" 200 OK
+
+=== hub.log ===
+INFO:     Started server process [13980]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:62744 (Press CTRL+C to quit)
+INFO:     127.0.0.1:62761 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62761 - "GET /logs HTTP/1.1" 200 OK
+INFO:     Started server process [14324]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:62744 (Press CTRL+C to quit)
+INFO:     127.0.0.1:62773 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62773 - "GET /logs?event_id=97800ef6-773e-4be9-8e16-4d218df32ce4 HTTP/1.1" 200 OK
+
+=== lms.log ===
+INFO:     Started server process [17196]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:62742 (Press CTRL+C to quit)
+INFO:     127.0.0.1:62751 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62751 - "GET /enrollments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62751 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62751 - "GET /enrollments?event_id=97800ef6-773e-4be9-8e16-4d218df32ce4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62751 - "GET /enrollments?event_id=97800ef6-773e-4be9-8e16-4d218df32ce4 HTTP/1.1" 200 OK

@@ -1,0 +1,200 @@
+{
+  "started_at": "2026-12-03T12:40:18.815310+00:00",
+  "status": "technical_checks_passed",
+  "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
+  "executable": "D:\\Thực hành tích hợp hệ thống\\Bài tập lơn nhập môn tích hợp hệ thống\\.venv\\Scripts\\python.exe",
+  "platform": "win32",
+  "machine_count": 1,
+  "independent_student_runs": false,
+  "group_m05_accepted": false,
+  "hub_4app_tested": true,
+  "reviewer_execution": "Codex under TV1 authorization; no formal signature required",
+  "source_sha256": {
+    "requirements.txt": "171bde4301d2c3924a42bf96ef05e21131fac73bad15435580903c58fe2e6ae7",
+    ".env.example": "71fdf7c17a0ee6c2964d419b684d4ef6edd0c0f7c17685270bfcffc5c1811fab",
+    "common/config.py": "8790f096167a49a9bb56f4777b58ceff4aa01869cdf6e59d26a40251315678e7",
+    "common/http_client.py": "c02fa844ce3f2d94a498de3454c2c34efdce071dbc3fd2f3661aa3466a31f0ef",
+    "common/logger.py": "dead011742f13056d82e55e7992a00fe63eedf4fb2ad43299324cbf0471a0934",
+    "common/__init__.py": "ed1932abfee56def1f70e4dd26a81849acbe7d5517d0a6534d8382db34a4f3e7",
+    "services/__init__.py": "326a9060608047abffdcc4e64d203358419b1e079969b72f7345d04fe5768a75",
+    "services/academic/app.py": "8d7e399ce0c9051bfe4b29a83a7ccb5ed90634e46a333b4a9a6d57f54f692ab7",
+    "services/academic/hub_client.py": "cd0e72ccb16b9b0935de8741d744a18c85b516710ec19675404fdacb1ec998da",
+    "services/academic/p2p_client.py": "f6d354ddbf384a72c13561814ce90109feb1ef49c6368ae7f447545c15fc1b75",
+    "services/academic/repository.py": "0619b274d51f8dcc03c4539f7685001e1047387ce337053090b412e7608e60cd",
+    "services/academic/schemas.py": "085337caf9e1614ebe136d09051ab3244e6eef2cae56aeb969b322496ebc0a95",
+    "services/academic/__init__.py": "01fbcdc6dce92f2d3b58a7fb66354249f98fb4a6152de32bb841d9c2b63a7917",
+    "services/finance/app.py": "a9b7b8dd1631d586c9c0254259053bb27e5c171573732b4af8f1b6dc6a86c8cf",
+    "services/finance/billing.py": "640fa2f20883b27fd10b45683afe90d8435740e3fa59ac9907e66644e1e162ff",
+    "services/finance/repository.py": "ddd95aa6e9974f424730418fe058b033705302e382552f33104b1a255d43faa3",
+    "services/finance/schemas.py": "cde1ef5e859b9c0a96bae3b91bab277f6167ca2a21b986513547c32ac4120818",
+    "services/finance/__init__.py": "80f5716c36d778d7431c27475ff9d230320dabb147c202566c29960542f003cf",
+    "services/lms/app.py": "69ff91f621f2d97d2978858d20ffd7d6d04807edc9c1251963a6de680771444e",
+    "services/lms/repository.py": "b5c5350d6a1c3163da3ef96474112cd02d25de88317651ac5710f5bef9efa652",
+    "services/lms/schemas.py": "a587ec2c141cf4b59e231cc4c7b3fbdebe4e4299a29799f0b459f3aff8a3099f",
+    "services/lms/__init__.py": "bbe10cd4d23834991aa3ed2376d1a56f7b676d7728456a1713320996fb05de47",
+    "services/notification/app.py": "f23ab2b88ee7791ba2596bae5ac32f9ef03d5183652dfa41cf86b7a9aed7fa84",
+    "services/notification/repository.py": "f5e6e253aadb1b2caebd3cf1af7f6e1212c53e01c72168ccf97269b34ac5268a",
+    "services/notification/schemas.py": "dbd1cdc2b6eb98a86d98173274b056b03e584bcbdb783852accbf03fe404aea5",
+    "services/notification/__init__.py": "ada6c7377ea9f48a3cda1419ec91a53aa1d6b4620343aa18c5d44091b55fc203",
+    "hub/app.py": "ef0e34611b169c999c5544a9d2970dd99b319c607fb311e6e7ca1fb9190a5182",
+    "hub/logger.py": "f5e3627fd68be56c737de620a0678018cb90d221b5cf444f13d72284baee25cd",
+    "hub/router.py": "5fa807dafe16ae98a4469b805c087ef0c2f46586ce96a663113106dccbc71a19",
+    "hub/routes.json": "7bbf30bf979a17b883a23ff61745dba92262110ac76558ad64e79e3b8c2612fc",
+    "hub/transformers.py": "89db8b05f2856a789dd0bb95bcee9c1a726cf030188614b115e9aeebcce7ef1a",
+    "hub/__init__.py": "ea953c2fb0dccec38c5df339747a59c3bda5a003cb8bf828369e4f2ddd2fecf0",
+    "scripts/analyze_plan.py": "c2c76feb4b5a7d57b1246947ea5a6f3cb38669d294ad942e0d2fb281fa5dd5fe",
+    "scripts/benchmark_compare.py": "48ab36f9c7685b249b2935bfed343096972a30dc27bf7bfb900504e0e6bb1e62",
+    "scripts/check_structure.py": "a325901391d64988bc5a4c6cbe0a3907334f6d1e4af3d26c99b39e1174147202",
+    "scripts/compare_results.py": "480feb362ad2ddeb5bbb6843d1f721a723289326f091564cd91249951010165f",
+    "scripts/reset_demo.py": "2b422940f58afa695eca81eda8e73f9a7e834e31cd408ac7dcba2d6526946d0d",
+    "scripts/run_cluster.py": "c544efc6c854b8f84216641f281d64f2e11a13916866e3e6a1921f62521dafb6",
+    "scripts/run_dup01.py": "813239bfa50162a23b14db674172c6cfe16d0e979804d312d9d8cd35068be559",
+    "scripts/run_scenarios.py": "c74cb34395985ae48ca1f5b9b291ba04800c77d7c3b5566941f65634ae46ff1a",
+    "tests/conftest.py": "3a75a804f8432c761775390e51d4e4eba656f8bf657306830e8332e63a8210f9",
+    "tests/p2p_support.py": "8966d5768c3aadf5e7a19129d302b39fefbcf5aa4fad4932f6bf7b1d3a89718b",
+    "tests/run_p2p_baseline.py": "a6f02aa4149706c6ddd54c80c19fbf1dc86777f2fcbdce363b7a267a0a479489",
+    "tests/test_academic.py": "9b212b115283fbdf1495994a73d3f76a946972c19fd46bd8386c6db5ebbbb0b0",
+    "tests/test_academic_http.py": "f763fcf4738141f77a938c1aba8403f75fc11ad4cef8b1f222e66ffc70fc4fa9",
+    "tests/test_cluster_lifecycle.py": "189385146c48d05a9ddfa5bdeebbdf56bb53d10031a387867b7dcffc6754ff02",
+    "tests/test_common.py": "be38ea02d1794e1b869dca6ea8313b51689930c27287384adbb60906c562c391",
+    "tests/test_e2e_hub.py": "8263f9cd38b9fc61b8dcfe828a23560fadfd65d6baa14e53e830a6791b4ff38d",
+    "tests/test_e2e_hub_exth.py": "2af36a66af1a2c7ef7e7b61f91a7d2e13492ca12d0200d8d66fee92eb54fbc28",
+    "tests/test_e2e_p2p.py": "4417f7e64aa105c16ce0732ada9f37a0e40155dfe7c4ed68dbf4a3c2a4f6862b",
+    "tests/test_e2e_p2p_extension.py": "187578549a71063e282111f33f92842e656602ed2882936d211242ea36244963",
+    "tests/test_e2e_smoke.py": "5daab28ffb473276e81fbdf672ac9bfc0232fc63c00498ecc96483c7021f46df",
+    "tests/test_finance.py": "0c6e9ad4d56a26963ea7a67436f3e522a1a13e538690abb2cc695295494657d1",
+    "tests/test_handoff_contract.py": "abc328c09ee902e84fb044c9d091f8d809d8a2cea98638235adeda3add0050d3",
+    "tests/test_hub_client.py": "ad51b9504dad6f03ccd946a241d6148877dc1052e542f4259159295fac6c3efe",
+    "tests/test_hub_logger.py": "2b0f1ee74972db6db9dc759361443ed0f186f7ce637e4df949b24f89b536df2c",
+    "tests/test_idempotency.py": "8b7eca50b143d420bea60fa5dd80e680dfd3125cb04fed1314e6fb8cfb41df2b",
+    "tests/test_lms.py": "4cb74202b741a4416b240365aa76e35a0d29c2433b0f45a4f63c7ee2a26a3247",
+    "tests/test_notification.py": "203b2758744284d3d582552617a55cfcf95079538a3e278ce52edf4179083208",
+    "tests/test_p2p_client.py": "57d060c48c73416f026a7bd685b3448d4c7cf3cdd5a580e9a1b902381665cbd9",
+    "tests/test_p2p_runner.py": "dc84f69dd039fddb5787b9725c0c82558717b68a45f42364a0da11991823c743",
+    "tests/test_package_submission.py": "21a674fa57d3b23010d99b7eb830f94148946173fd3a00baf511fad94ff00d91",
+    "tests/test_plan_schedule.py": "64a43095a061f6e23d4eb87595755de560230d30ed246befa99e318f89d4834e",
+    "tests/test_transformers.py": "0c76b3b15fa54db71b31895b3253fc2a746978aa674b50b3e1a17f5a4151fc1c",
+    "tests/test_tv1_delivery.py": "8be4d7aed1ed5e263e3cf9de765469944c23016e74d74a60843604be2b6286f6",
+    "tests/test_verify_package.py": "3459e1cbaa84ab4e17f65049359b20355ffda7bbdcd6f6038ac987ba918eb074",
+    "tools/delivery_contract.py": "6e75d87e3b4f567dedf1a7bb5951b3264edc5368a67f23af6bde9425c1df66df",
+    "tools/package_submission.py": "d3f994a89edef4608be2a28a48d22baba40d6e939ca420ef3c1135c5f0d64c13",
+    "tools/verify_package.py": "05012ca4fb14b8c607557180aecda1a8e3450c804f8ff9e479e625e54dc3d688",
+    "tools/verify_tv1_delivery.py": "18f555eb89c28bf36440ea7d3558c04b598ce959985c357d762ad5fcd9a616be",
+    "tools/__init__.py": "76a98f4f920f22b7d4fca74171d28cb4c59d56e73174302777aaaf396aeba9cb",
+    "data/seed_data.json": "719f193cd7d8c740bdab29f3b2b5d8778588942a1993eb7d6f9281b62ddd4d69",
+    "data/test_cases.json": "2705efe36c70eb807434b55eb4a959d0521eefa81f1379689486527e108db7d5",
+    "data/examples/academic_event.json": "db0592b52b44dbb51f402bd425587cd399bee030389f73c5ae5a65f50b3889ab",
+    "data/examples/finance_request.json": "5797baf089d181ec7c37bfe06765462961b124c99be24356a616d61f7d279250",
+    "data/examples/finance_response_created.json": "7c246f138512db2cb8032ff4985940fee3128850234b38f438f498cb828e354e",
+    "data/examples/hub_response_failed.json": "20593685aef027826dea14dddde7fbb262e23bbca96455a5372e353011ddcf4b",
+    "data/examples/hub_response_partial.json": "6e7a02b188c230550b06d200a13214b4c8754c1efa609cdd806859c16f9b525e",
+    "data/examples/hub_response_success.json": "e63cb0b96ca560543c71f70cb140451c95100a40356c041eab65b7a3ce61d191",
+    "data/examples/lms_request.json": "977e1e3453c52334ac4447ea49f11f70dee914f1a5bfb6c8b7ea06db9ebda2c1",
+    "data/examples/lms_response_created.json": "a3deda186cde8a68a970cfbd15a78e9579122d346e3be0cb09fb5c9c4aed617e",
+    "data/examples/registration_request.json": "535513f3e5f2ef18f8191c8d6ed934e50ea050155c4b4cefae44efeceba486e2",
+    "postman/hub.postman_collection.json": "b883019ce40dabc6de8b2409feba3412355117dcb7dd80701327c8a5eabe788d",
+    "postman/p2p.postman_collection.json": "8a66d6bd26c01552c640fb638c4c4b4f1261c96af7b6e7c00dff010954ce9aea",
+    "postman/environments/hub_3app.postman_environment.json": "6c85aea7ab4d871ac93a33091e83740c89c7ec20f4b014f54cf81c1c06f36122",
+    "postman/environments/hub_4app.postman_environment.json": "3d851ad0e4478145c5170e1d18e56f72cbe56afa86ca92865381bd074aeb1568",
+    "postman/environments/p2p_3app.postman_environment.json": "95fcc1c96d2a9192dc1aae823ab830b9a52db32dc88657e996b6348370115fb4",
+    "postman/environments/p2p_4app.postman_environment.json": "f4a2080592d1291390f1a87f9bdaf543a9f82b863add4a7075cb5862eea30140"
+  },
+  "packages": {
+    "fastapi": "0.165.0",
+    "uvicorn": "0.55.0",
+    "pytest": "9.2.0",
+    "httpx": "0.29.0",
+    "pydantic": "2.14.4",
+    "starlette": "1.10.0"
+  },
+  "pytest": {
+    "passed": 235,
+    "failed": 0,
+    "skipped": 0,
+    "required_cases_present": true,
+    "command": [
+      "D:\\Thực hành tích hợp hệ thống\\Bài tập lơn nhập môn tích hợp hệ thống\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "--junitxml",
+      "D:\\Thực hành tích hợp hệ thống\\Bài tập lơn nhập môn tích hợp hệ thống\\evidence\\deep_sync_20261203\\verification\\full_suite.xml",
+      "--evidence-dir",
+      "D:\\Thực hành tích hợp hệ thống\\Bài tập lơn nhập môn tích hợp hệ thống\\evidence\\deep_sync_20261203\\verification\\runner_smoke"
+    ]
+  },
+  "http_cases": [
+    {
+      "case": "p2p_3app",
+      "profile": "p2p_3app",
+      "status": "passed",
+      "cleanup": {
+        "processes_exited": true,
+        "errors": []
+      },
+      "error": null
+    },
+    {
+      "case": "hub_3app",
+      "profile": "hub_3app",
+      "status": "passed",
+      "cleanup": {
+        "processes_exited": true,
+        "errors": []
+      },
+      "error": null
+    },
+    {
+      "case": "p2p_4app",
+      "profile": "p2p_4app",
+      "status": "passed",
+      "cleanup": {
+        "processes_exited": true,
+        "errors": []
+      },
+      "error": null
+    },
+    {
+      "case": "hub_4app",
+      "profile": "hub_4app",
+      "status": "passed",
+      "cleanup": {
+        "processes_exited": true,
+        "errors": []
+      },
+      "error": null
+    },
+    {
+      "case": "p2p_finance_down",
+      "profile": "p2p_4app",
+      "status": "passed",
+      "cleanup": {
+        "processes_exited": true,
+        "errors": []
+      },
+      "error": null
+    },
+    {
+      "case": "hub_baseline_down",
+      "profile": "hub_3app",
+      "status": "passed",
+      "cleanup": {
+        "processes_exited": true,
+        "errors": []
+      },
+      "error": null
+    },
+    {
+      "case": "hub_baseline_lms_down",
+      "profile": "hub_3app",
+      "status": "passed",
+      "cleanup": {
+        "processes_exited": true,
+        "errors": []
+      },
+      "error": null
+    }
+  ],
+  "source_unchanged_during_run": true,
+  "finished_at": "2026-12-03T12:43:36.470849+00:00"
+}

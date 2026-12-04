@@ -19,6 +19,8 @@
 
 Hai ảnh không xác nhận hạn nộp 08/12/2026, không bắt buộc FastAPI/SQLite/pytest, số sinh viên giả lập, GitHub PR hay benchmark latency. Các nội dung này phải tách khỏi yêu cầu gốc.
 
+Cập nhật lịch ngày 04/12: TV1 thông báo giảng viên đẩy lịch thi sớm, hạn hoàn thiện/nộp là **08/12/2026**. Đây là thông tin bổ sung từ TV1, không suy ra từ hai ảnh; giờ và kênh nộp cụ thể chưa được cung cấp. TV1 tự nộp từ thư mục đã chuẩn bị.
+
 ## 2. Nhóm lựa chọn
 
 - Python 3.12 + FastAPI, HTTP/JSON đồng bộ, SQLite riêng cho từng tiến trình, Postman/pytest. Việc tách tiến trình/cổng/DB giúp chứng minh độc lập; không phải bộ công nghệ duy nhất được đề cho phép.
@@ -48,7 +50,7 @@ Tên khác nhau giữa các ứng dụng thể hiện schema không đồng nh�
 
 - **Coupling:** Hub giảm việc Academic phải biết endpoint/schema từng đích. Academic vẫn phụ thuộc contract và khả năng phản hồi của Hub; HTTP đồng bộ vẫn có phụ thuộc về thời điểm. P2P cũng có thể dùng adapter và hợp đồng ổn định để giảm phụ thuộc.
 - **Mở rộng:** phân biệt số quan hệ tích hợp và năng lực xử lý. Hub tập trung quản lý nhưng cũng có thể là nút thắt tải.
-- **Chi phí:** demo ghi nhận tệp/module/cấu hình phải thay và số giờ nhóm ước lượng; không suy ra chi phí thương mại bằng tiền từ vài dòng code.
+- **Chi phí:** demo ghi nhận tệp/module/cấu hình phải thay và phạm vi công việc thực tế; không suy ra chi phí thương mại bằng tiền từ vài dòng code.
 - **Quản trị:** demo có nhật ký Hub tập trung. P2P vẫn có thể tổng hợp trạng thái ở Academic; không khẳng định chỉ Hub mới quan sát được lỗi.
 - **SPOF:** Hub đơn lẻ dừng làm gián đoạn luồng đi qua Hub. Các ứng dụng đích có thể vẫn sống và tiếp tục chức năng độc lập. HA/redundancy hay broker là hướng cải tiến cần thiết kế riêng; thêm một broker đơn lẻ không mặc nhiên loại bỏ SPOF.
 
@@ -89,4 +91,4 @@ Mỗi đích chống lặp bằng mã định danh và ràng buộc unique. Cùn
 
 Ưu tiên P0/P1 là quyết định điều phối của nhóm, không thay phân loại yêu cầu đề. Các ứng dụng/client/mapper/logger có thể phát triển theo contract ở những nhánh độc lập; nghiệm thu E2E cần dịch vụ thật. Baseline được lưu riêng trong E2EP/E2EH trước khi mở rộng từng nhánh; M03 chỉ tổng hợp hai baseline. Mỗi nhánh có thể tiếp tục test lỗi khi đã sẵn sàng, không chờ mốc M04.
 
-Kế hoạch tách đầu vào để bắt đầu, đầu vào để nghiệm thu và phần chuẩn bị được phép làm sớm. Giờ review tính riêng để cân tải. Các kịch bản xong sớm/tăng giờ/chờ bàn giao là mô phỏng kế hoạch; không được dùng như kết quả thực nghiệm của hệ thống. Xem [điều phối](DIEU_PHOI_CONG_VIEC.md) và [phân tích lịch](../plan/SCHEDULE_ANALYSIS.md).
+Kế hoạch tách đầu vào để bắt đầu và đầu vào để nghiệm thu; có thể chuẩn bị phần độc lập khi chờ đầu vào thật. Các thành viên phối hợp theo nhiệm vụ, người review, sản phẩm và ngày mục tiêu, không theo giờ làm. Báo cáo phụ thuộc/tiến độ chỉ tổng hợp kế hoạch, không phải kết quả thực nghiệm của hệ thống. Xem [điều phối](DIEU_PHOI_CONG_VIEC.md) và [phân tích phụ thuộc/tiến độ](../plan/SCHEDULE_ANALYSIS.md).

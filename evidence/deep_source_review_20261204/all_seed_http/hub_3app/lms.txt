@@ -1,0 +1,24 @@
+INFO:     Started server process [11048]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:64382 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49620 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52517 - "POST /enrollments HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49620 - "GET /enrollments?event_id=d442954b-b080-4f0d-bd19-6e83d3b20a23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52520 - "POST /enrollments HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49620 - "GET /enrollments?event_id=a21263f6-ac5e-4b71-887f-8a4d691c67e0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52526 - "POST /enrollments HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49620 - "GET /enrollments?event_id=80bbc855-9bd3-4f92-a7e7-de0f4e902366 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52532 - "POST /enrollments HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49620 - "GET /enrollments?event_id=d55c1986-279e-40cd-933e-c710a505d4a6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52537 - "POST /enrollments HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49620 - "GET /enrollments?event_id=99ee881b-a3db-4b65-9937-ea928793fc1f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49620 - "GET /enrollments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49620 - "GET /enrollments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49620 - "GET /enrollments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49620 - "GET /enrollments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49620 - "GET /enrollments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49620 - "GET /enrollments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49620 - "GET /enrollments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49620 - "GET /enrollments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52546 - "GET /enrollments HTTP/1.1" 200 OK

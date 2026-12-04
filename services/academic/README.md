@@ -1,6 +1,6 @@
 # Academic — TV1
 
-Đã cài `ACA01`, baseline client `P2P01` và `CLI01`; cần reviewer xác nhận trước nghiệm thu. DB riêng, tự sinh UUID, không tính học phí và không đọc DB các dịch vụ khác.
+ACA01, P2P01 và CLI01 đã Hoàn thành theo [quyết định chốt](../../docs/CHOT_KY_THUAT_TV1.md). DB riêng, tự sinh UUID, không tính học phí và không đọc DB các dịch vụ khác.
 
 - `GET /health`: trạng thái dịch vụ và ARCH.
 - `POST /registrations`: chỉ nhận student_id/course_code/semester. Kiểm tra danh mục, lưu PENDING rồi gửi tích hợp; 201/SUCCESS, 200/PARTIAL, 502/FAILED; Hub không kết nối được/hết thời gian chờ trả 503/FAILED.
@@ -27,4 +27,4 @@ Kiểm tra:
 ./.venv/Scripts/python.exe -m pytest tests/test_academic.py tests/test_p2p_client.py tests/test_hub_client.py tests/test_academic_http.py -q
 ```
 
-Chưa có adapter Notification trong P2P; bật ENABLE_NOTIFICATION=1 ở P2P sẽ báo cấu hình chưa hỗ trợ, giữ EXTP cho sau baseline. HTTP smoke hiện chỉ có Academic/LMS/Hub thật và Finance không chạy; chưa thay baseline E2EP/E2EH có đủ ba ứng dụng. Khi Finance/Hub ngừng rồi chạy lại không có tự động gửi bù. Crash giữa lưu PENDING và lưu kết quả có thể để lại PENDING; không có replay tự động.
+EXTP đã thêm adapter /notify sau baseline đóng băng. ARCH=P2P và ENABLE_NOTIFICATION=1 gọi thêm Notification mock, kiểm tra notification_id/SIMULATED. Event gốc và công thức Finance không đổi; nội dung chỉ nói đã nhận yêu cầu. EXTP/FAILP đã chốt kỹ thuật; bằng chứng gốc ở evidence/p2p_extension/20261201_tv1 và evidence/tv1_final_review/20261201/extension. E2EP có sáu ca HTTP ba app tại tests/test_e2e_p2p.py và baseline đóng băng ở evidence/baseline_3app/p2p/20261201_tv1. Fixture E2E00 và baseline E2EH đã được ghép/kiểm chứng; Hub 4-app/EXTH đã có bằng chứng TC-04; ca lỗi Hub4 còn chờ FAILH. Khi Finance/Hub ngừng rồi chạy lại không có tự động gửi bù. Crash giữa lưu PENDING và lưu kết quả có thể để lại PENDING; không có replay tự động.

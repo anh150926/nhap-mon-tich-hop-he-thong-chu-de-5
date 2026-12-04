@@ -7,6 +7,31 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+SERVICE_PORTS = {"academic": 8001, "lms": 8002, "finance": 8003, "notification": 8004, "hub": 8000}
+
+
+def resolve_service_url(service: str, environ: dict[str, str] | None = None,
+                        default_url: str | None = None) -> str:
+    """Share URL/alias validation between senders and the reconciliation reader."""
+    env = os.environ if environ is None else environ
+    key, alias = f"{service.upper()}_URL", f"{service.upper()}_BASE_URL"
+    if key in env and alias in env and env[key].rstrip("/") != env[alias].rstrip("/"):
+        raise ValueError(f"{key} and {alias} disagree")
+    if default_url is None:
+        if service not in SERVICE_PORTS:
+            raise ValueError(f"Unknown service: {service}")
+        default_url = f"http://127.0.0.1:{SERVICE_PORTS[service]}"
+    url = env.get(alias, env.get(key, default_url)).rstrip("/")
+    parsed = urlsplit(url)
+    if (parsed.scheme not in ("http", "https") or not parsed.hostname or parsed.query
+            or parsed.fragment or parsed.username is not None or parsed.password is not None
+            or any(char.isspace() for char in url)):
+        raise ValueError(f"Invalid service URL: {key}")
+    try:
+        parsed.port
+    except ValueError as exc:
+        raise ValueError(f"Invalid port: {key}") from exc
+    return url
 
 
 def load_settings(environ: dict[str, str] | None = None) -> dict[str, object]:
@@ -28,21 +53,10 @@ def load_settings(environ: dict[str, str] | None = None) -> dict[str, object]:
         return path if path.is_absolute() else PROJECT_ROOT / path
 
     settings: dict[str, object] = {"arch": arch, "enable_notification": flag == "1"}
-    for service, port in (("academic", 8001), ("lms", 8002), ("finance", 8003), ("notification", 8004), ("hub", 8000)):
+    for service in SERVICE_PORTS:
         if arch == "HUB" and service not in ("academic", "hub"):
             continue  # Academic/HUB does not read or validate downstream addresses.
-        key, alias = f"{service.upper()}_URL", f"{service.upper()}_BASE_URL"
-        if key in env and alias in env and env[key].rstrip("/") != env[alias].rstrip("/"):
-            raise ValueError(f"{key} and {alias} disagree")
-        url = env.get(alias, env.get(key, f"http://127.0.0.1:{port}")).rstrip("/")
-        parsed = urlsplit(url)
-        if parsed.scheme not in ("http", "https") or not parsed.hostname or parsed.query or parsed.fragment or parsed.username or parsed.password:
-            raise ValueError(f"Invalid service URL: {key}")
-        try:
-            parsed.port
-        except ValueError as exc:
-            raise ValueError(f"Invalid port: {key}") from exc
-        settings[f"{service}_url"] = url
+        settings[f"{service}_url"] = resolve_service_url(service, env)
 
     target_timeout = positive_number("TARGET_TIMEOUT_SECONDS", "2")
     hub_target_timeout = positive_number("HUB_TARGET_TIMEOUT", "2")

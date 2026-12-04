@@ -1,0 +1,71 @@
+{
+  "academic": [
+    {
+      "registration_id": "6e971638-54f9-4df4-8a90-56bcaa9e38e8",
+      "event_id": "81a48691-5133-4d7d-b18a-523f094ede98",
+      "student_id": "SV001",
+      "course_code": "THHT01",
+      "semester": "2026-1",
+      "occurred_at": "2026-12-01T15:35:45.386082+00:00",
+      "integration_status": "SUCCESS",
+      "deliveries": [
+        {
+          "target": "lms",
+          "status": "SUCCESS",
+          "http_status": 201,
+          "error": null,
+          "duration_ms": 35
+        },
+        {
+          "target": "finance",
+          "status": "SUCCESS",
+          "http_status": 201,
+          "error": null,
+          "duration_ms": 22
+        }
+      ],
+      "event": {
+        "event_id": "81a48691-5133-4d7d-b18a-523f094ede98",
+        "registration_id": "6e971638-54f9-4df4-8a90-56bcaa9e38e8",
+        "occurred_at": "2026-12-01T15:35:45.386082+00:00",
+        "event_type": "COURSE_REGISTERED",
+        "payload": {
+          "student_id": "SV001",
+          "course_code": "THHT01",
+          "semester": "2026-1",
+          "student_name": "Sinh viên giả lập 01",
+          "credits": 3,
+          "notification_recipient": "sv01@demo.example"
+        }
+      }
+    }
+  ],
+  "lms": [
+    {
+      "enrollment_id": "a96fa662-a80a-4118-ab91-8100636ba695",
+      "event_id": "81a48691-5133-4d7d-b18a-523f094ede98",
+      "registration_id": "6e971638-54f9-4df4-8a90-56bcaa9e38e8",
+      "learner_code": "SV001",
+      "class_id": "THHT01",
+      "full_name": "Sinh viên giả lập 01",
+      "semester": "2026-1",
+      "status": "ENROLLED"
+    }
+  ],
+  "finance": [
+    {
+      "invoice_id": "e9b30c48-6140-42be-aa29-0c9078f35cd4",
+      "event_id": "81a48691-5133-4d7d-b18a-523f094ede98",
+      "registration_id": "6e971638-54f9-4df4-8a90-56bcaa9e38e8",
+      "payer_id": "SV001",
+      "course_ref": "THHT01",
+      "credits": 3,
+      "semester": "2026-1",
+      "unit_price": 500000,
+      "amount": 1500000,
+      "currency": "VND",
+      "status": "CREATED",
+      "created_at": "2026-12-01T15:35:45.585751+00:00"
+    }
+  ]
+}

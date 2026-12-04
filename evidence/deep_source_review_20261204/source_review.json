@@ -1,0 +1,81 @@
+{
+  "status": "deep_review_passed",
+  "plan": {
+    "rows": 40,
+    "completed": 27,
+    "tv1_owned_completed": 10,
+    "tv1_reviews_completed": 7,
+    "excel_csv_markdown_equal": true,
+    "formulas_preserved": 101,
+    "workbook_features_preserved": true,
+    "formula_error_cells": 0
+  },
+  "links": {
+    "files": 60,
+    "local_links": 372,
+    "missing": []
+  },
+  "report": {
+    "all_pages_visually_reviewed": true,
+    "reviewed_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "status": "report_format_checked",
+    "docx_sha256": "416653e6a3a0b9296bbb9e437fa8e80db9dc709ed2cce6ace76434854f8061c0",
+    "pages": 17,
+    "body_font": "Times New Roman",
+    "body_size": 13,
+    "table_text_size": 13,
+    "table_cells_white": 138,
+    "table_runs_black_and_tnr13": 138,
+    "title_size": 18,
+    "heading_sizes": [
+      16,
+      14,
+      13
+    ],
+    "toc_field_present": true,
+    "preface": true,
+    "references": 4,
+    "ai_as_reference": false,
+    "appendices": true,
+    "pdf_fonts": [
+      "/BCDEEE+TimesNewRomanPSMT",
+      "/BCDFEE+TimesNewRomanPSMT",
+      "/BCDGEE+TimesNewRomanPS-BoldMT",
+      "/BCDHEE+TimesNewRomanPS-BoldMT"
+    ],
+    "renderer": "Microsoft Word COM with Poppler; bundled LibreOffice unavailable",
+    "report_is_tv1_draft": true,
+    "final01_accepted": false
+  },
+  "verification": {
+    "pytest": {
+      "passed": 280,
+      "failed": 0,
+      "skipped": 0,
+      "required_cases_present": true
+    },
+    "http_cases": 7,
+    "hub_4app_tested": true,
+    "source_unchanged_during_checks": true
+  },
+  "final_acceptance": false,
+  "submitted": false
+}

@@ -1,0 +1,156 @@
+{
+  "before": {
+    "request": {
+      "method": "GET",
+      "path": "/notifications"
+    },
+    "response": {
+      "status_code": 200,
+      "body": {
+        "items": []
+      }
+    }
+  },
+  "created": {
+    "request": {
+      "method": "POST",
+      "path": "/notify",
+      "json": {
+        "event_id": "dup01-notification-event",
+        "registration_id": "dup01-notification-registration",
+        "recipient": "sv01@demo.example",
+        "channel": "mock",
+        "content": "Da ghi nhan yeu cau dang ky"
+      }
+    },
+    "response": {
+      "status_code": 201,
+      "body": {
+        "notification_id": "7bda7af1-fb5d-4118-8966-7ec4920b7015",
+        "event_id": "dup01-notification-event",
+        "registration_id": "dup01-notification-registration",
+        "recipient": "sv01@demo.example",
+        "channel": "mock",
+        "content": "Da ghi nhan yeu cau dang ky",
+        "status": "SIMULATED"
+      }
+    }
+  },
+  "replay": {
+    "request": {
+      "method": "POST",
+      "path": "/notify",
+      "json": {
+        "event_id": "dup01-notification-event",
+        "registration_id": "dup01-notification-registration",
+        "recipient": "sv01@demo.example",
+        "channel": "mock",
+        "content": "Da ghi nhan yeu cau dang ky"
+      }
+    },
+    "response": {
+      "status_code": 200,
+      "body": {
+        "notification_id": "7bda7af1-fb5d-4118-8966-7ec4920b7015",
+        "event_id": "dup01-notification-event",
+        "registration_id": "dup01-notification-registration",
+        "recipient": "sv01@demo.example",
+        "channel": "mock",
+        "content": "Da ghi nhan yeu cau dang ky",
+        "status": "SIMULATED"
+      }
+    }
+  },
+  "after_replay": {
+    "request": {
+      "method": "GET",
+      "path": "/notifications"
+    },
+    "response": {
+      "status_code": 200,
+      "body": {
+        "items": [
+          {
+            "notification_id": "7bda7af1-fb5d-4118-8966-7ec4920b7015",
+            "event_id": "dup01-notification-event",
+            "registration_id": "dup01-notification-registration",
+            "recipient": "sv01@demo.example",
+            "channel": "mock",
+            "content": "Da ghi nhan yeu cau dang ky",
+            "status": "SIMULATED"
+          }
+        ]
+      }
+    }
+  },
+  "event_payload_conflict": {
+    "request": {
+      "method": "POST",
+      "path": "/notify",
+      "json": {
+        "event_id": "dup01-notification-event",
+        "registration_id": "dup01-notification-registration",
+        "recipient": "changed-content",
+        "channel": "mock",
+        "content": "Da ghi nhan yeu cau dang ky"
+      }
+    },
+    "response": {
+      "status_code": 409,
+      "body": {
+        "error": {
+          "code": "EVENT_CONFLICT",
+          "message": "event_id already exists with different notification content",
+          "event_id": "dup01-notification-event",
+          "registration_id": "dup01-notification-registration"
+        }
+      }
+    }
+  },
+  "registration_id_conflict": {
+    "request": {
+      "method": "POST",
+      "path": "/notify",
+      "json": {
+        "event_id": "dup01-notification-event-other",
+        "registration_id": "dup01-notification-registration",
+        "recipient": "sv01@demo.example",
+        "channel": "mock",
+        "content": "Da ghi nhan yeu cau dang ky"
+      }
+    },
+    "response": {
+      "status_code": 409,
+      "body": {
+        "error": {
+          "code": "EVENT_CONFLICT",
+          "message": "registration_id already belongs to another event_id",
+          "event_id": "dup01-notification-event-other",
+          "registration_id": "dup01-notification-registration"
+        }
+      }
+    }
+  },
+  "after_conflicts": {
+    "request": {
+      "method": "GET",
+      "path": "/notifications"
+    },
+    "response": {
+      "status_code": 200,
+      "body": {
+        "items": [
+          {
+            "notification_id": "7bda7af1-fb5d-4118-8966-7ec4920b7015",
+            "event_id": "dup01-notification-event",
+            "registration_id": "dup01-notification-registration",
+            "recipient": "sv01@demo.example",
+            "channel": "mock",
+            "content": "Da ghi nhan yeu cau dang ky",
+            "status": "SIMULATED"
+          }
+        ]
+      }
+    }
+  }
+}

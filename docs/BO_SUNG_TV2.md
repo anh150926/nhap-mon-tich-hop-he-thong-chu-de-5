@@ -1,5 +1,13 @@
 # Bàn giao việc cần bổ sung cho TV2
 
+> Hồ sơ lịch sử đến 03/12. Trạng thái hiện hành ngày 04/12: CMP01 đã review đạt; 10/12 việc TV1 và 7/9 review đã xong. Hạn 08/12 theo thông báo TV1; TV1 tự nộp. Xem [TV1 hiện tại](TV1_DEN_0812.md) và [đầu vào còn chờ](BAN_GIAO_CHO_TV2_TV3.md). Các số liệu/quyết định bên dưới giữ theo thời điểm ghi nhận.
+
+> Cập nhật đồng bộ 03/12: [PR #22](https://github.com/anh150926/nhap-mon-tich-hop-he-thong-chu-de-5/pull/22) đã đưa EXTH/Notification qua Hub vào develop. TV1 review kỹ thuật đạt: 184 test trên nhánh, smoke Hub4 1/1 và 232 test trên bản ghép với phần TV1. Các đoạn có ngày/lượt chạy trước bên dưới được giữ làm lịch sử; EXTH không còn là đầu vào thiếu. CMP01, FAILH, báo cáo cuối và kiểm tra toàn nhóm vẫn cần hoàn thiện. [Bằng chứng](../evidence/github_sync_20261203/run.json).
+
+> **Hồ sơ lịch sử 01/12.** Trạng thái hiện hành ở [hướng dẫn hiện tại](HUONG_DAN_BAT_DAU.md) và [quyết định chốt](CHOT_KY_THUAT_TV1.md). Finding, số test, nhánh và yêu cầu review cũ bên dưới chỉ mô tả thời điểm ghi nhận; không dùng lại làm việc đang chờ. Các nhiệm vụ chưa hoàn thành tiếp tục theo kế hoạch.
+
+**Cập nhật sau bàn giao:** xem [review TV1 mới](REVIEW_TV1_MOC_0312.md). Nội dung bên dưới giữ lịch sử yêu cầu đầu tiên: bốn lỗi Hub/LMS đã sửa; Finance/Notification/logger và runner ban đầu đã có. Các điểm RUN01/E2E00/DUP01/DOC01 còn thiếu được ghi trong review mới, không suy từ checkbox cũ.
+
 Rà soát ngày 01/12/2026 trên các commit LMS/Hub đã merge vào develop e6dbcbd và working tree TV1. Không đổi phạm vi phân công hoặc giờ; các mục dưới là hoàn thiện LMS01/HUB01/MAP01/E2EH/ENV01 hiện có. Chưa sửa source Hub/LMS trong lần rà soát này.
 
 ## 1. Những phần đã có

@@ -1,6 +1,8 @@
 # Chương 1. Bài toán, mục tiêu và phạm vi
 
-Chủ trì: TV1 / REP01. Bản thảo nội dung độc lập ngày 01/12/2026, chờ review. Chương này xác định bài toán và phương pháp; không phải kết quả nghiệm thu toàn hệ thống.
+> Phần TV1 đã chốt kỹ thuật ngày 02/12; không cần ký hình thức. Hub4/EXTH đã kiểm chứng sau PR #22; CMP01 đã được review qua bốn cấu hình ngày 03/12. Xem [quyết định](../../docs/CHOT_KY_THUAT_TV1.md).
+
+Chủ trì: TV1 / REP01. Phần TV1 chốt kỹ thuật ngày 02/12 trước hạn 06/12; cập nhật đối chiếu ngày 04/12 sau khi CMP01 đã review đủ bốn cấu hình. Chương này xác định bài toán và phương pháp; không phải kết quả nghiệm thu toàn hệ thống.
 
 ## 1.1. Bối cảnh và bài toán
 
@@ -51,12 +53,24 @@ Nhóm chọn Python 3.12, FastAPI, HTTP đồng bộ, SQLite, pytest và Postman
 
 ## 1.6. Trạng thái bằng chứng và giới hạn hiện tại
 
-Ngày 01/12, phần độc lập TV1 đã có Academic, config và hai client; TV2 đã có LMS/Hub/mapper, TV3 đã cung cấp seed và tài liệu. Test HTTP thật hiện kiểm tra PARTIAL khi Finance không chạy và FAILED khi Hub không chạy. Finance, Notification, logger bền vững và E2E chung còn cần bàn giao/nghiệm thu. Vì vậy chưa công bố baseline SUCCESS, số liệu sau mở rộng hoặc kết luận so sánh cuối cùng.
+Ngày 04/12/2026, suite local đạt 280 test và bảy ca HTTP đều đạt, gồm đủ bốn cấu hình, Finance dừng ở P2P4 và Hub/LMS dừng trong baseline Hub. Các receipt giữ request/response, dữ liệu và kiểm tra cleanup/đóng cổng; [hồ sơ kiểm chứng](../../evidence/deep_source_review_20261204/README.md). Newman 50/50 thuộc lượt ngày 02/12, không phải kết quả chạy lại ngày 04/12. Lượt kiểm tra trên một máy không thay M05 toàn nhóm.
 
-![P2P baseline — thiết kế đối chiếu code, chưa nghiệm thu đủ ba ứng dụng](../../docs/diagrams/arch_p2p_3app.png)
+![P2P ba ứng dụng đã kiểm chứng](../../docs/diagrams/arch_p2p_3app_verified.png)
 
-Sơ đồ [ba ứng dụng](../../docs/diagrams/arch_p2p_3app.mmd) thể hiện hai lời gọi đã có trong client và đánh dấu Finance còn chờ. Sơ đồ [bốn ứng dụng dự kiến](../../docs/diagrams/arch_p2p_4app_design.mmd) chỉ là thiết kế để chuẩn bị REP01; adapter Notification sẽ bổ sung sau khi lưu baseline E2EP. Sơ đồ cuối và nhận xét phải đối chiếu EXTP/CMP01 trước khi chốt chương.
+![P2P bốn ứng dụng đã kiểm chứng](../../docs/diagrams/arch_p2p_4app_verified.png)
+
+Hai sơ đồ dùng [nguồn ba app](../../docs/diagrams/arch_p2p_3app_verified.mmd) và [nguồn bốn app](../../docs/diagrams/arch_p2p_4app_verified.mmd), có hai/ba quan hệ trực tiếp từ Academic; caller không được đếm. Finance tự tính tiền; Notification chỉ lưu thông báo mock. Hình _design và hình Finance còn chờ ở giai đoạn trước được giữ làm lịch sử, không dùng làm hình kết quả hiện tại.
+
+Nguồn P2P trước EXTP được giữ trong gói baseline 01/12; nguồn Hub trước EXTH được định danh ở commit 78716ca. [Đối chiếu baseline TV1](../../evidence/tv1_until_0612_20261202/baseline_compare.json) cho thấy cùng nghiệp vụ tạo dữ liệu ghi danh/hóa đơn tương đương; hai lượt có UUID riêng và được liên kết trong từng kiến trúc. Đây chưa thay CMP01 so sánh đủ bốn cấu hình.
+
+Hub đã có route Notification và TC-04 bốn app sau PR #22. TC-05/07 bốn app còn chờ TV2; CMP01 đã có đối soát và review bốn cấu hình. Lượt sạch mới dùng một máy/venv mới, được agent thực hiện theo yêu cầu TV1; không nhận là ba thành viên đã tự chạy hoặc đã ký M05. Không có retry/replay tự động, rollback phân tán, HA hoặc bằng chứng benchmark.
 
 ## Tài liệu tham khảo
 
-[1] IBM, *What is enterprise application integration?*, truy cập 01/12/2026: https://www.ibm.com/think/topics/enterprise-application-integration. Sử dụng cho bối cảnh EAI; các quy tắc đăng ký và phạm vi demo do nhóm xác định tại [API contract](../../docs/API_CONTRACT.md) và [phân tích yêu cầu](../../docs/PHAN_TICH_YEU_CAU_CHU_DE_5.md).
+[1] IBM, *What is enterprise application integration?*, đối chiếu lại 02/12/2026: https://www.ibm.com/think/topics/enterprise-application-integration. Sử dụng cho bối cảnh EAI; các quy tắc đăng ký và phạm vi demo do nhóm xác định tại [API contract](../../docs/API_CONTRACT.md) và [phân tích yêu cầu](../../docs/PHAN_TICH_YEU_CAU_CHU_DE_5.md).
+
+## Liên kết bằng chứng P2P đã thực hiện
+
+Ngày 01/12/2026, TV1 đã lưu baseline ba app trước và bản mở rộng bốn app sau. TC-03 có ba kết quả thành công, thông báo mock đúng người nhận; TC-06 có Finance lỗi, LMS/Notification vẫn thành công và hóa đơn không tự xuất hiện sau khôi phục. Đây là dữ liệu P2P, chưa thay đối chiếu Hub/CMP01 hoặc review. [Nguồn trước](../../evidence/baseline_3app/p2p/20261201_tv1/run.json), [nguồn sau](../../evidence/p2p_extension/20261201_tv1/run.json), [bảng thay đổi](../../docs/P2P_VS_HUB_CHANGE_DIFF.md).
+
+Hai quan hệ P2P trước mở rộng và ba quan hệ sau khớp mô hình một nguồn N−1. Không dùng số này làm kết quả thực nghiệm của mạng đủ cặp hoặc chứng minh Hub nhanh/chậm. Các giới hạn không rollback, không tự gửi bù và chưa kiểm chứng ba máy vẫn giữ nguyên.

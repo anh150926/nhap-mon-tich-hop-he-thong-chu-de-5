@@ -1,112 +1,51 @@
-# Hướng dẫn ghép nối Academic, LMS, Finance và Hub
+# Ghép nối Academic, LMS, Finance và Hub
 
-Phiên bản bàn giao TV1 ngày 01/12/2026. Dùng cùng [API contract](API_CONTRACT.md), không thay xác nhận review. Gói TV1 đang ở feature/tv1-foundation, chưa commit/push. Báo cáo rà soát và việc cần sửa: [TV2](BO_SUNG_TV2.md), [TV3](BO_SUNG_TV3.md).
+Cập nhật 04/12/2026, theo [API contract hiện hành](API_CONTRACT.md). Academic/common/client, LMS, Finance, Notification, Hub/logger và runner đã có code/test. Kết quả và giới hạn: [hồ sơ hiện hành 04/12](../evidence/tv1_ready_20261204/README.md).
 
-## 1. Trạng thái có thể chạy
-
-| Thành phần | Hiện có | Đầu vào/điểm nối |
+| Profile | Cấu hình | Trạng thái |
 |---|---|---|
-| Academic — TV1 | API, DB/catalog, P2P và Hub client, unit/HTTP smoke | Chỉ nhận student_id/course_code/semester; tự sinh hai UUID |
-| LMS — TV2 | API và repository; còn lỗi nhận trùng đồng thời cần sửa | POST /enrollments và GET theo ID |
-| Hub — TV2 | Router/mapper/API, fallback log tạm; còn việc siết validation/ACK | POST /events/register; GET /logs theo event_id |
-| Finance — TV3 | Chưa cài app/billing/repository | Bắt buộc cho baseline SUCCESS đủ ba app |
-| Notification — TV3 | Chưa cài service | Có thể cài service độc lập; chỉ thêm adapter/route sau baseline |
-| Logger/runner/fixture — TV3 | Còn khung | Log bền vững và chạy/reset cụm/health/DB tách profile |
+| p2p_3app | ARCH=P2P, ENABLE_NOTIFICATION=0 | Baseline ba ứng dụng đã kiểm chứng |
+| hub_3app | ARCH=HUB, ENABLE_NOTIFICATION=0 | Baseline qua Hub và log SQLite đã kiểm chứng |
+| p2p_4app | ARCH=P2P, ENABLE_NOTIFICATION=1 | Notification và ca Finance dừng đã kiểm chứng |
+| hub_4app | ARCH=HUB, ENABLE_NOTIFICATION=1 | EXTH/TC-04 đã kiểm chứng sau PR #22; có ba đích và ba delivery log |
 
-HTTP PARTIAL hiện có không phải baseline SUCCESS. Test có mock và dữ liệu mẫu không xác nhận các module chưa cài đã hoạt động.
+## Cấu hình khi chạy từng terminal
 
-## 2. Nạp cấu hình thống nhất cho mọi terminal
-
-Từ thư mục dự án, dot-source helper trong **từng terminal dịch vụ**:
+Dot-source cùng profile trong từng terminal trước khi khởi động service:
 
 ```powershell
 . ./common/Set-DemoProfile.ps1 -Profile p2p_3app
 ```
 
-Để dùng đường Hub, dùng `-Profile hub_3app`. Cùng profile thì mọi terminal dùng cùng thư mục runtime, nhưng mỗi service vẫn có DB riêng. Helper chỉ đặt môi trường của terminal hiện tại, không khởi chạy/kill/reset dịch vụ, không đọc `.env` và không tự tạo dữ liệu. Đổi profile sau khi đã start server không thay môi trường của tiến trình cũ; phải stop/start đúng service.
+Đổi profile thành `hub_3app`, `p2p_4app` hoặc `hub_4app` khi cần. Helper đặt URL và alias `*_URL`/`*_BASE_URL`, thư mục dữ liệu, các DB path và timeout; chỉ nạp môi trường, không start/stop/reset. Cấu hình đọc từ môi trường, `.env` không tự nạp.
 
-| Biến | Quy ước |
+| Dịch vụ | Lệnh chạy trong terminal đã nạp profile |
 |---|---|
-| ARCH, ENABLE_NOTIFICATION | Suy từ profile; Hub sở hữu cờ chọn route, Academic/HUB không giữ danh sách đích |
-| DEMO_PROFILE | Một trong p2p_3app/p2p_4app/hub_3app/hub_4app |
-| RUNTIME_DIR, DEMO_DATA_DIR | Cùng đường dẫn tuyệt đối runtime/<profile>; tránh Academic và LMS ghi khác thư mục |
-| *_URL, *_BASE_URL | Đặt cùng URL để tương thích Academic và Hub hiện tại |
-| ACADEMIC_DB_PATH, LMS_DB_PATH | Đường dẫn riêng đã được hai service hiện tại hỗ trợ |
-| FINANCE_DB_PATH, NOTIFICATION_DB_PATH | TV3 cần hỗ trợ khi cài service; không dùng một DB chung |
-| HUB_LOG_DB_PATH | Tên đường dẫn bàn giao cho LOG01 của TV3, mặc định hub_logs.db trong profile |
-| TARGET_TIMEOUT_SECONDS, HUB_TARGET_TIMEOUT | Mặc định 2; giữ bằng nhau khi so sánh P2P/Hub |
-| HUB_TIMEOUT_SECONDS | Mặc định 8; đủ ngân sách ba đích tuần tự và dự phòng |
-| SEED_FILE | File seed chung; mỗi app chỉ nhập phần dữ liệu mình sở hữu |
+| Academic | `./.venv/Scripts/python.exe -m uvicorn services.academic.app:app --host 127.0.0.1 --port 8001` |
+| LMS | `./.venv/Scripts/python.exe -m uvicorn services.lms.app:app --host 127.0.0.1 --port 8002` |
+| Finance | `./.venv/Scripts/python.exe -m uvicorn services.finance.app:create_app --factory --host 127.0.0.1 --port 8003` |
+| Notification, P2P/Hub 4-app | `./.venv/Scripts/python.exe -m uvicorn services.notification.app:app --host 127.0.0.1 --port 8004` |
+| Hub, Hub 3-app/4-app | `./.venv/Scripts/python.exe -m uvicorn hub.app:app --host 127.0.0.1 --port 8000` |
 
-Đã kiểm tra bốn profile và URL alias/đường dẫn Academic–LMS tại [profile_checks.json](../evidence/integration_review_20261201/profile_checks.json). Bốn profile cấu hình được không có nghĩa EXTP/EXTH đã triển khai.
+Các cổng trên là mặc định. Dùng runner khi cần cụm có cổng/runtime tách biệt; không trộn server chạy thủ công với runner trên cùng cổng.
 
-Nếu cần hai cụm song song để tránh ca tắt Finance/Hub ảnh hưởng nhau:
+## Chạy bằng runner đã ghép
 
 ```powershell
-. ./common/Set-DemoProfile.ps1 -Profile hub_3app -BasePort 18000
+./.venv/Scripts/python.exe scripts/run_scenarios.py --profile both
+./.venv/Scripts/python.exe scripts/run_scenarios.py --profile p2p_4app
 ```
 
-Hub/LMS/Academic/Finance/Notification lần lượt ở base+0/+2/+1/+3/+4; cần đổi --port của từng lệnh uvicorn theo cùng base. Giữ cùng profile ở hai cụm sẽ trùng DB: nếu thử song song P2P và Hub, dùng hai profile khác nhau; không chạy hai cụm cùng profile trên cùng DB.
+Scenarios tạo cụm tạm, gửi đăng ký thật, kiểm tra LMS/Finance và Notification khi bật, dừng/reset và ghi bằng chứng. E2E00 đã hoạt động; [chi tiết fixture](E2E00.md). Các ca lỗi phải dùng cụm riêng hoặc chạy tuần tự.
 
-## 3. Các lệnh start phần đã có
+## Payload và kết quả
 
-Nạp cùng profile ở mỗi terminal trước các lệnh sau. Mặc định BasePort=8000:
+Gửi `data/examples/registration_request.json` đến Academic `POST /registrations`. Academic tự sinh ID; các dịch vụ nhận cùng `registration_id`/`event_id`. Đăng ký mới đủ đích trả 201/SUCCESS; Finance lỗi ở P2P 4-app trả 200/PARTIAL nhưng LMS/Notification vẫn nhận. Sai đầu vào trả 422; trùng SV/môn/kỳ trả 409 và không gửi lại.
 
-```powershell
-# Terminal LMS
-./.venv/Scripts/python.exe -m uvicorn services.lms.app:app --host 127.0.0.1 --port 8002
+Đọc dữ liệu qua API của từng ứng dụng, không đọc chéo DB. `data/examples` là mẫu contract, không phải bằng chứng chạy thật. Snapshot baseline và diff P2P nằm trong [hồ sơ TC-01](../evidence/TC-01/case.md), [TC-03](../evidence/TC-03/case.md), [TC-06](../evidence/TC-06/case.md) và [baseline Hub](../evidence/TC-02/case.md).
 
-# Terminal Hub, chỉ cần khi thử hub_3app
-./.venv/Scripts/python.exe -m uvicorn hub.app:app --host 127.0.0.1 --port 8000
+## Postman và công việc tiếp theo
 
-# Terminal Academic
-./.venv/Scripts/python.exe -m uvicorn services.academic.app:app --host 127.0.0.1 --port 8001
-```
+Chỉ chạy folder phù hợp trên profile sạch; xem [hướng dẫn Postman](../postman/README.md). Không chạy toàn collection để thay việc bật/tắt dịch vụ giữa các ca.
 
-Trong P2P không cần start Hub. Finance/Notification hiện chưa có app nên chưa cung cấp lệnh start được xác nhận cho hai service này. Sau khi TV3 cài, bàn giao module ASGI cùng env/path và /health để RUN01 gọi; không sửa runner sang một tên module khác mà thiếu README.
-
-## 4. Payload/ACK để các bên dùng trực tiếp
-
-[data/examples](../data/examples/README.md) có canonical event và bảy mẫu bổ sung. Tất cả là ví dụ contract, **không phải response đã chạy**. ID trong request/ACK/envelope phải được giữ nguyên:
-
-| Tệp | Bên gửi → nhận | Ý nghĩa |
-|---|---|---|
-| registration_request.json | Caller → Academic | Đúng ba trường đầu vào |
-| academic_event.json | Academic → Hub | Canonical event có tên/tín chỉ/recipient ngay từ baseline |
-| lms_request.json | Academic P2P hoặc mapper Hub → LMS | learner_code/class_id/full_name |
-| finance_request.json | Academic P2P hoặc mapper Hub → Finance | payer_id/course_ref/credits; không gửi amount/unit_price |
-| lms_response_created.json | LMS → caller tích hợp | enrollment_id, hai ID, ENROLLED |
-| finance_response_created.json | Finance → caller tích hợp | invoice_id, hai ID, unit_price/amount/currency, CREATED |
-| hub_response_success/partial/failed.json | Hub → Academic | Envelope ID, trạng thái và deliveries |
-
-Hub trả HTTP 200 cho SUCCESS/PARTIAL, 502 cho FAILED. Academic đổi SUCCESS của đăng ký mới thành 201; PARTIAL thành 200; FAILED toàn đích thành 502. Không nhận được HTTP từ Hub thì Academic 503 với một delivery target=hub, không tự tạo kết quả từng đích.
-
-Delivery phải có đủ target/status/http_status/error/duration_ms. SUCCESS cần HTTP 2xx, error=null; TIMEOUT/CONNECTION_ERROR không có HTTP response nên http_status=null. Target thuộc routing của Hub; Academic kiểm tra envelope và tính nhất quán, không hard-code route hoặc bật Notification hộ Hub.
-
-`tests/test_handoff_contract.py` đối chiếu mẫu với model thật và mapper Hub, đồng thời kiểm tra adapter P2P cho cả ba học phần có cùng kết quả mapping mà không dùng chung code adapter.
-
-## 5. Kiểm tra nhanh bằng Postman/Newman
-
-Import `postman/p2p.postman_collection.json` và environment p2p_3app. Chạy folder **Academic smoke — không thay baseline E2EP** theo thứ tự 01→07. Folder có health, tạo đăng ký, đọc Academic/LMS theo ID, gửi trùng, gửi SV sai. Mặc định dùng SV005/THHT02/2026-2; cần bộ ba chưa tồn tại ở lần bắt đầu. Chạy lại trên DB cũ sẽ nhận 409 ở bước tạo mới; đổi bộ ba hoặc tạo môi trường kiểm thử sạch có kiểm soát, không xóa DB đang dùng để chữa test.
-
-Các ID được lưu vào biến collection smoke_event_id/smoke_registration_id; chúng khác biến event_id trống của environment nên tránh việc environment che mất ID vừa lấy. Postman environment không tự cấu hình server. Nếu đổi port bằng helper thì đổi URL environment tương ứng.
-
-Đã chạy Newman thực sự với Academic/LMS trên localhost, Finance không có dịch vụ: 7 request, 7 post-response test đạt. Xem [newman.txt](../evidence/integration_review_20261201/newman.txt) và [newman.json](../evidence/integration_review_20261201/newman.json). Không có GET hóa đơn trong smoke này nên không dùng nó thay nghiệm thu TC-01. Khi Finance sẵn sàng, TV1 bổ sung folder baseline/đối soát hóa đơn riêng.
-
-Nếu đã cài Newman, cú pháp chạy collection v2.1:
-
-```powershell
-newman run postman/p2p.postman_collection.json -e postman/environments/p2p_3app.postman_environment.json
-```
-
-Tham khảo [Newman](https://learning.postman.com/docs/collections/using-newman-cli/installing-running-newman) và [biến collection trong script](https://learning.postman.com/docs/tests-and-scripts/write-scripts/postman-sandbox-reference/pm-variables). Newman là công cụ kiểm thử collection v2.1, không thêm vào requirements Python của backend.
-
-## 6. Trình tự ghép nối để không chặn nhau
-
-1. TV2 xử lý các lỗi Hub/LMS đã tái hiện và review contract/config/client TV1. TV3 ưu tiên Finance + seed giá + test độc lập.
-2. TV1 nhận Finance thật để chạy P2P đủ ba app và lưu snapshot E2EP. TV2 ghép Finance/logger thật để chạy E2EH; baseline hai nhánh được chốt riêng.
-3. TV3 bàn giao runner/fixture/health/reset và logger bền vững; mỗi người tự viết assertion nhánh mình. Không dồn toàn bộ E2E cho TV3.
-4. TV3 cài Notification service độc lập. Sau baseline từng nhánh, TV1 thêm adapter P2P, TV2 thêm route/mapper Hub và lưu diff thực tế.
-5. Đối soát qua GET API, chạy lỗi một phần/Hub dừng theo cụm tách biệt hoặc tuần tự, rồi mới chốt báo cáo/cài sạch/đóng gói.
-
-Một nhánh đủ đầu vào được làm tiếp mà không chờ họp tổng hợp M03/M04; vẫn giữ reviewer và snapshot trước mở rộng. Bản ghép báo cáo dùng chương 1–2/contribution TV1, không suy số liệu thử nghiệm từ ảnh thiết kế hoặc số test pass.
+CMP01 đã review đạt qua đủ bốn cấu hình. FAILH, môi trường/hướng dẫn bàn giao cuối và báo cáo còn thiếu tiếp tục do TV2/TV3 thực hiện theo kế hoạch. Baseline đã có không cần làm lại; EXTH/TC-04 đã đạt; FAILH và M05 chỉ chốt khi đủ sản phẩm tương ứng. Xem [đầu vào còn chờ](BAN_GIAO_CHO_TV2_TV3.md).

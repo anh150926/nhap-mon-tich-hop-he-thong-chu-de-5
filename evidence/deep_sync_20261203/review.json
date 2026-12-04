@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "date": "2026-12-03",
+  "finished_at": "2026-12-03T19:52:43.858480+07:00",
+  "pytest": {
+    "passed": 235,
+    "failed": 0,
+    "skipped": 0,
+    "required_cases_present": true
+  },
+  "real_http_cases": 7,
+  "fresh_venv": true,
+  "hub_4app_tested": true,
+  "current_code_matches_tested_archive": true,
+  "csv_md_xlsx_all_40_rows_consistent": true,
+  "workbook_unchanged_this_review": true,
+  "local_head_unchanged": "bccd04e328399af95f0d599f27ec1c9ca892679d",
+  "index_empty": true,
+  "broken_local_links": [],
+  "exth_evidence_reviewer_aligned": "TV1 per plan; original TV2 evidence preserved",
+  "final_submission_accepted": false,
+  "remaining": [
+    "CMP01",
+    "FAILH",
+    "ENV01/GUIDE01",
+    "REP02/REP03/FINAL01",
+    "QA01",
+    "PACK01/SUB01"
+  ],
+  "workflow_simulation": "Updated to six topic branches, one existing-history PR and five new commits; see workflow_6branches.json. Earlier four-branch proof is retained as history.",
+  "pending_paths": 600
+}

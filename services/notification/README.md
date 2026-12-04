@@ -1,13 +1,19 @@
-# services/notification
+# Notification — dịch vụ thông báo giả lập
 
-**Chủ trì:** TV3. **Mã việc:** NOT01.
+**Chủ trì:** TV3 / NOT01. Dịch vụ đã có SQLite bền vững và test, dùng `channel=mock`, lưu trạng thái `SIMULATED`; không gửi email hoặc SMS thật.
 
-- `app.py`: tạo FastAPI, nhận/trả HTTP và health trên cổng 8004.
-- `schemas.py`: DTO/validation riêng.
-- `repository.py`: lưu/truy vấn SQLite, ràng buộc chống trùng.
+- `GET /health`
+- `POST /notify`
+- `GET /notifications?event_id=...&registration_id=...`
 
-Giữ schema độc lập; chỉ tương tác qua API, không đọc trực tiếp DB ứng dụng khác.
+Thông báo mới trả 201; nhận lặp đúng nội dung trả 200 và bản ghi cũ. Trùng event khác nội dung hoặc trùng registration cho event khác trả 409/EVENT_CONFLICT. Payload sai hoặc channel khác mock trả 422/VALIDATION_ERROR. Payload theo [API contract](../../docs/API_CONTRACT.md).
 
-Bắt đầu bằng contract và unit test theo ca đã ghi. Hàm `create_app()` hiện chủ động báo chưa cài đặt, không có endpoint trả thành công giả. DB/log được sinh khi triển khai runner/repository, không tạo DB rỗng để coi là đã hoàn thành.
+DB ưu tiên `NOTIFICATION_DB_PATH`, rồi `DEMO_DATA_DIR`/`RUNTIME_DIR`; nếu không nạp cấu hình thì dùng `runtime/default/notification.db`. Helper profile đặt đường dẫn riêng thống nhất cho cả cụm:
 
-Các tệp khung không chứng minh đầu việc đã hoàn thành. Contract chính nằm ở [API_CONTRACT.md](../../docs/API_CONTRACT.md).
+```powershell
+. ./common/Set-DemoProfile.ps1 -Profile p2p_4app
+./.venv/Scripts/python.exe -m uvicorn services.notification.app:app --host 127.0.0.1 --port 8004
+./.venv/Scripts/python.exe -m pytest tests/test_notification.py -q
+```
+
+Notification đã được ghép vào P2P 4-app. Tích hợp qua Hub thuộc EXTH của TV2 và vẫn chờ triển khai; NOT01 hoàn thành không có nghĩa Hub 4-app đã chạy.

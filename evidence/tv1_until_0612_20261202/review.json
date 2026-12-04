@@ -1,0 +1,61 @@
+{
+  "executor": "Codex under explicit TV1 request",
+  "student_signoff": "not_required_by_user",
+  "items": [
+    {
+      "id": "DOC01",
+      "owner": "TV3",
+      "status": "technical_review_passed",
+      "checks": "Ma trận/đề cương/Postman khớp yêu cầu; sửa nhầm reviewer TC-08 từ TV1 thành TV2 theo kế hoạch.",
+      "evidence": "docs/TEST_MATRIX.md; report/DE_CUONG_BAO_CAO.md"
+    },
+    {
+      "id": "LMS01",
+      "owner": "TV2",
+      "status": "technical_review_passed",
+      "checks": "Test validation/ID/idempotency/đồng thời đạt; P2P và Hub tạo enrollment thật.",
+      "tests": 5,
+      "evidence": "clean_run/full_suite.xml; clean_run/http_cases/p2p_3app/case.json"
+    },
+    {
+      "id": "NOT01",
+      "owner": "TV3",
+      "status": "technical_review_passed",
+      "checks": "Mock/persistence/strict payload/registration conflict và đồng thời đạt; P2P4 và Finance-down ghi Notification thật.",
+      "tests": 8,
+      "evidence": "clean_run/http_cases/p2p_4app/case.json; clean_run/http_cases/p2p_finance_down/case.json"
+    },
+    {
+      "id": "E2E00",
+      "owner": "TV3",
+      "status": "technical_review_passed",
+      "checks": "Runner smoke qua port/DB tạm, dọn và reset; fixture không tự chạy khi collection.",
+      "tests": 6,
+      "evidence": "clean_run/runner_smoke/; clean_run/full_suite.xml"
+    },
+    {
+      "id": "HUB01",
+      "owner": "TV2",
+      "status": "technical_review_passed",
+      "checks": "Canonical/ACK/validation/log đạt; LMS đích đầu lỗi vẫn tạo hóa đơn Finance; Hub dừng trả 503, đích còn health.",
+      "tests": 33,
+      "evidence": "clean_run/http_cases/hub_baseline_lms_down/case.json; clean_run/http_cases/hub_baseline_down/case.json"
+    },
+    {
+      "id": "EXTH",
+      "owner": "TV2",
+      "status": "awaiting_owner_delivery",
+      "checks": "routes.json chỉ có LMS/Finance; chưa có mapper/ACK/TC-04 cho Notification. Cần baseline diff giữ app cũ, route/mapper/ACK và bằng chứng Hub4.",
+      "evidence": "hub/routes.json; hub/transformers.py; hub/router.py"
+    },
+    {
+      "id": "CMP01",
+      "owner": "TV3",
+      "status": "awaiting_owner_delivery",
+      "checks": "compare_results.py còn NotImplementedError; connection_counts.md còn khung; chưa đối soát đủ Hub4. TV1 đã cung cấp JSON đối chiếu hai baseline.",
+      "evidence": "scripts/compare_results.py; report/connection_counts.md; baseline_compare.json"
+    }
+  ],
+  "technical_review_accepted": true,
+  "acceptance_reference": "acceptance.json"
+}

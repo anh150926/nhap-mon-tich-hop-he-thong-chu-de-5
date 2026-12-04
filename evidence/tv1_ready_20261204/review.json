@@ -1,0 +1,39 @@
+{
+  "review_date": "2026-12-04",
+  "local_suite": {
+    "passed": 250,
+    "failed": 0,
+    "skipped": 0,
+    "required_cases_present": true
+  },
+  "http_cases": 7,
+  "http_run_separate_from_local_suite": true,
+  "source_hashes_match": true,
+  "plan": {
+    "rows": 40,
+    "completed": 27,
+    "tv1_owned_completed": 10,
+    "tv1_reviews_completed": 7,
+    "excel_csv_markdown_equal": true,
+    "formulas_preserved": 101,
+    "workbook_features_preserved": true,
+    "formula_error_cells": 0
+  },
+  "links": {
+    "checked": 114,
+    "missing": []
+  },
+  "final_blockers": [
+    "FINAL01 chưa được xác nhận Hoàn thành trong kế hoạch",
+    "REP02 chưa được xác nhận Hoàn thành trong kế hoạch",
+    "REP03 chưa được xác nhận Hoàn thành trong kế hoạch",
+    "FAILH chưa được xác nhận Hoàn thành trong kế hoạch",
+    "M05 chưa được xác nhận Hoàn thành trong kế hoạch",
+    "GUIDE01 chưa được xác nhận Hoàn thành trong kế hoạch",
+    "ENV01 chưa được xác nhận Hoàn thành trong kế hoạch",
+    "Thiếu báo cáo PDF cuối"
+  ],
+  "member_modules_unchanged": true,
+  "submitted": false,
+  "whole_project_complete": false
+}

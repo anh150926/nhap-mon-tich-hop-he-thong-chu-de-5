@@ -123,7 +123,7 @@
       "expected": {
         "http_status": 422,
         "error_code": "VALIDATION_ERROR",
-        "error_message": "Sinh viên không tồn tại trong hệ thống.",
+        "error_message": "Mã sinh viên, học phần hoặc kỳ học không có trong danh mục Academic.",
         "downstream_invoked": false
       }
     },
@@ -138,13 +138,13 @@
       "expected": {
         "http_status": 422,
         "error_code": "VALIDATION_ERROR",
-        "error_message": "Học phần không tồn tại trong hệ thống.",
+        "error_message": "Mã sinh viên, học phần hoặc kỳ học không có trong danh mục Academic.",
         "downstream_invoked": false
       }
     },
     {
       "case_id": "TC-INVALID-03",
-      "description": "Sai học kỳ: 2099-9 không mở đăng ký hoặc không có đơn giá.",
+      "description": "Sai học kỳ: 2099-9 nằm ngoài danh mục học kỳ mở đăng ký tại Academic.",
       "request": {
         "student_id": "SV001",
         "course_code": "THHT01",
@@ -153,7 +153,7 @@
       "expected": {
         "http_status": 422,
         "error_code": "VALIDATION_ERROR",
-        "error_message": "Học kỳ không hợp lệ hoặc chưa mở đăng ký.",
+        "error_message": "Mã sinh viên, học phần hoặc kỳ học không có trong danh mục Academic.",
         "downstream_invoked": false
       }
     },
@@ -167,7 +167,7 @@
       "expected": {
         "http_status": 422,
         "error_code": "VALIDATION_ERROR",
-        "error_message": "Thiếu thông tin bắt buộc: student_id.",
+        "error_message": "Cần student_id, course_code, semester hợp lệ; không nhận tín chỉ/giá từ client.",
         "downstream_invoked": false
       }
     },
@@ -181,7 +181,7 @@
       "expected": {
         "http_status": 422,
         "error_code": "VALIDATION_ERROR",
-        "error_message": "Thiếu thông tin bắt buộc: course_code.",
+        "error_message": "Cần student_id, course_code, semester hợp lệ; không nhận tín chỉ/giá từ client.",
         "downstream_invoked": false
       }
     },
@@ -192,7 +192,7 @@
       "expected": {
         "http_status": 422,
         "error_code": "VALIDATION_ERROR",
-        "error_message": "Dữ liệu yêu cầu không hợp lệ.",
+        "error_message": "Cần student_id, course_code, semester hợp lệ; không nhận tín chỉ/giá từ client.",
         "downstream_invoked": false
       }
     }
@@ -218,7 +218,7 @@
       "duplicate_expected": {
         "http_status": 409,
         "error_code": "REGISTRATION_EXISTS",
-        "error_message": "Sinh viên đã đăng ký học phần này trong học kỳ.",
+        "error_message": "Đăng ký đã tồn tại; không gửi tích hợp lần nữa.",
         "downstream_retransmitted": false
       }
     },
@@ -239,6 +239,25 @@
         "error_code": "EVENT_CONFLICT",
         "record_created": false,
         "description": "Cùng event_id nhưng nội dung khác trả về lỗi xung đột 409."
+      }
+    }
+  ],
+  "finance_error_cases": [
+    {
+      "case_id": "TC-FIN-PRICE-01",
+      "description": "Thiếu đơn giá ở tầng Finance (FIN01): POST /invoices với course_ref hoặc semester không có trong bảng tuition_rates.",
+      "request": {
+        "event_id": "b8d781a7-1000-4000-8000-000000000099",
+        "registration_id": "b8d781a7-2000-4000-8000-000000000099",
+        "payer_id": "SV001",
+        "course_ref": "THHT01",
+        "credits": 3,
+        "semester": "2099-9"
+      },
+      "expected": {
+        "http_status": 422,
+        "error_code": "PRICE_NOT_FOUND",
+        "invoice_created": false
       }
     }
   ]

@@ -1,18 +1,11 @@
-# TC-03 — khung ghi kết quả
+# TC-03 — mở rộng P2P bốn ứng dụng
 
-Chủ trì: TV1. Mã việc: EXTP. Cấu hình/tình huống: P2P, Notification=1.
+TV1 / EXTP. **Đạt kiểm tra kỹ thuật 01/12; EXTP đã chốt ngày 02/12 theo [quyết định](../../docs/CHOT_KY_THUAT_TV1.md).** Kết quả: 201/SUCCESS; thông báo SIMULATED đúng người nhận và hai ID; ba quan hệ.
 
-**Trạng thái: Chưa chạy.** Tham chiếu docs/TEST_MATRIX.md và API_CONTRACT.md.
+[Case thật](../../evidence/p2p_extension/20261201_tv1/TC-03/case.json), [request](../../evidence/p2p_extension/20261201_tv1/TC-03/request.json), [response](../../evidence/p2p_extension/20261201_tv1/TC-03/response.json), [before](../../evidence/p2p_extension/20261201_tv1/TC-03/before.json), [after](../../evidence/p2p_extension/20261201_tv1/TC-03/after.json), [log](../../evidence/p2p_extension/20261201_tv1/TC-03/logs.txt). [run.json](../../evidence/p2p_extension/20261201_tv1/run.json) ghi nguồn, hash, phiên bản và baseline trước; cleanup xác nhận tiến trình test đã thoát. Fixture chung E2E00 đã được ghép và chốt kỹ thuật; Hub 4-app/M05 toàn nhóm vẫn chờ phần còn thiếu.
 
-- Phiên bản/snapshot: Chưa ghi.
-- Môi trường/Python/dependencies: Chưa ghi.
-- Người chạy/reviewer/thời điểm: Chưa ghi.
-- Input, event_id/registration_id: Chưa ghi.
-- Điều kiện trước và dữ liệu before: Chưa ghi.
-- Bước thực hiện: Điền theo ca trong ma trận.
-- Kỳ vọng: Đối chiếu ma trận, không điền vào kết quả thật.
-- Kết quả thực tế/sai khác: Chưa có.
-- Nhận xét: Chưa có.
-- Bằng chứng: Chưa có; thêm request.json, response.json, logs.txt, before.json, after.json hoặc ảnh thực tế khi chạy.
+Chạy lại bằng python tests/run_p2p_baseline.py --phase extension vào thư mục mới. Baseline trước giữ nguyên; M03 đã chốt riêng; lượt này không thay nghiệm thu toàn bộ M04/M05.
 
-Không sao chép payload minh họa hoặc số liệu mô phỏng lịch làm bằng chứng demo.
+## Lượt rà soát mới
+
+[Kết quả mới](../../evidence/tv1_final_review/20261201/extension/TC-03/case.json) và [nguồn chạy](../../evidence/tv1_final_review/20261201/extension/run.json). Các kết quả trước ở trên giữ nguyên lịch sử. Bản mới đã xác minh nguồn không đổi trong lúc chạy và teardown hoàn tất; kết quả đã được chốt kỹ thuật trong hồ sơ hiện hành.

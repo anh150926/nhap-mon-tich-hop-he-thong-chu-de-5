@@ -1,0 +1,37 @@
+{
+  "task": "DUP01 / TC-08",
+  "timestamp_utc": "2026-12-02T11:20:55.776244+00:00",
+  "method": "FastAPI TestClient over destination HTTP routes; isolated temporary SQLite DBs",
+  "services": [
+    {
+      "service": "lms",
+      "before_count": 0,
+      "after_replay_count": 1,
+      "after_conflicts_count": 1,
+      "create_status": 201,
+      "replay_status": 200,
+      "event_conflict_status": 409,
+      "registration_conflict_status": 409
+    },
+    {
+      "service": "finance",
+      "before_count": 0,
+      "after_replay_count": 1,
+      "after_conflicts_count": 1,
+      "create_status": 201,
+      "replay_status": 200,
+      "event_conflict_status": 409,
+      "registration_conflict_status": 409
+    },
+    {
+      "service": "notification",
+      "before_count": 0,
+      "after_replay_count": 1,
+      "after_conflicts_count": 1,
+      "create_status": 201,
+      "replay_status": 200,
+      "event_conflict_status": 409,
+      "registration_conflict_status": 409
+    }
+  ]
+}

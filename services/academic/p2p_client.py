@@ -1,4 +1,4 @@
-"""Direct baseline adapters: LMS + Finance only (P2P01). EXTP comes later."""
+"""TV1 P2P adapters; Notification extension follows the frozen E2EP source snapshot."""
 from common.config import load_settings
 from common.http_client import post_json
 from common.logger import get_logger
@@ -7,8 +7,6 @@ from services.academic.schemas import CourseRegisteredEvent
 
 def dispatch_registration(event: dict[str, object], settings: dict[str, object] | None = None) -> dict[str, object]:
     config = load_settings() if settings is None else settings
-    if config["enable_notification"]:
-        raise ValueError("P2P Notification is not implemented before the E2EP baseline (EXTP)")
     CourseRegisteredEvent.model_validate(event)
     payload = event["payload"]
     ids = {key: event[key] for key in ("event_id", "registration_id")}
@@ -19,13 +17,21 @@ def dispatch_registration(event: dict[str, object], settings: dict[str, object] 
         ("finance", "/invoices", dict(**ids, payer_id=payload["student_id"],
              course_ref=payload["course_code"], credits=payload["credits"], semester=payload["semester"])),
     ]
+    if config["enable_notification"]:
+        destinations.append(("notification", "/notify", dict(
+            **ids, recipient=payload["notification_recipient"], channel="mock",
+            content=f"Đã ghi nhận yêu cầu đăng ký {payload['course_code']}, kỳ {payload['semester']}.")))
     deliveries = []
     logger = get_logger("academic.p2p")
     for target, endpoint, mapped in destinations:
         response = post_json(f"{config[target + '_url']}{endpoint}", mapped, config["target_timeout_seconds"])
         if response["status"] == "SUCCESS":
             body = response["body"]
-            record_id, expected_status = ("enrollment_id", "ENROLLED") if target == "lms" else ("invoice_id", "CREATED")
+            record_id, expected_status = {
+                "lms": ("enrollment_id", "ENROLLED"),
+                "finance": ("invoice_id", "CREATED"),
+                "notification": ("notification_id", "SIMULATED"),
+            }[target]
             if (not isinstance(body, dict) or any(body.get(key) != value for key, value in ids.items())
                     or body.get("status") != expected_status or not isinstance(body.get(record_id), str) or not body[record_id].strip()):
                 response = dict(response, status="FAILED", error="INVALID_RESPONSE")

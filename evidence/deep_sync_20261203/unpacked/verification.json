@@ -1,0 +1,41 @@
+{
+  "started_at": "2026-12-03T12:45:59.227220+00:00",
+  "status": "unpacked_checks_passed",
+  "archive": "D:\\Thực hành tích hợp hệ thống\\outputs\\deep_sync_20261203\\chu_de_05_DRAFT.zip",
+  "checks_requested": true,
+  "final_acceptance": false,
+  "submitted": false,
+  "group_m05_accepted": false,
+  "hub4_accepted": false,
+  "hub_4app_tested": true,
+  "stage": "reconciling_evidence",
+  "artifact": {
+    "kind": "draft",
+    "files": 1015,
+    "blockers": [
+      "FINAL01 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "REP02 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "REP03 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "CMP01 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "FAILH chưa được xác nhận Hoàn thành trong kế hoạch",
+      "M05 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "GUIDE01 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "ENV01 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "Thiếu báo cáo PDF cuối"
+    ],
+    "sha256": "afa987243615f7df162fe6d41e12ae8802faaeae33cb4addf0f410efe7893527",
+    "final_acceptance": false
+  },
+  "extraction_hashes_match": true,
+  "fresh_venv": true,
+  "independent_evidence_validation": true,
+  "pytest": {
+    "passed": 235,
+    "failed": 0,
+    "skipped": 0,
+    "required_cases_present": true
+  },
+  "http_cases": 7,
+  "source_unchanged_during_checks": true,
+  "finished_at": "2026-12-03T12:50:46.311558+00:00"
+}

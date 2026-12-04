@@ -1,0 +1,34 @@
+=== academic.log ===
+INFO:     Started server process [10068]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:56420 (Press CTRL+C to quit)
+INFO:     127.0.0.1:56439 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56439 - "GET /registrations HTTP/1.1" 200 OK
+{"timestamp": "2026-12-01T15:35:49.972900+00:00", "level": "INFO", "logger": "academic.p2p", "event_id": "d94f635f-8b6e-4007-ae1c-dfe28510f05b", "message": "delivery={'target': 'lms', 'status': 'SUCCESS', 'http_status': 201, 'error': None, 'duration_ms': 16}"}
+{"timestamp": "2026-12-01T15:35:49.995876+00:00", "level": "INFO", "logger": "academic.p2p", "event_id": "d94f635f-8b6e-4007-ae1c-dfe28510f05b", "message": "delivery={'target': 'finance', 'status': 'SUCCESS', 'http_status': 201, 'error': None, 'duration_ms': 24}"}
+INFO:     127.0.0.1:56439 - "POST /registrations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:56439 - "GET /registrations?event_id=d94f635f-8b6e-4007-ae1c-dfe28510f05b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56439 - "GET /registrations?registration_id=213e53fb-3658-4ea1-ae27-08a409bb1239 HTTP/1.1" 200 OK
+
+=== finance.log ===
+INFO:     Started server process [19376]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:56422 (Press CTRL+C to quit)
+INFO:     127.0.0.1:56434 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56434 - "GET /invoices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56442 - "POST /invoices HTTP/1.1" 201 Created
+INFO:     127.0.0.1:56434 - "GET /invoices?event_id=d94f635f-8b6e-4007-ae1c-dfe28510f05b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56434 - "GET /invoices?registration_id=213e53fb-3658-4ea1-ae27-08a409bb1239 HTTP/1.1" 200 OK
+
+=== lms.log ===
+INFO:     Started server process [17420]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:56421 (Press CTRL+C to quit)
+INFO:     127.0.0.1:56429 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56429 - "GET /enrollments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56441 - "POST /enrollments HTTP/1.1" 201 Created
+INFO:     127.0.0.1:56429 - "GET /enrollments?event_id=d94f635f-8b6e-4007-ae1c-dfe28510f05b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56429 - "GET /enrollments?registration_id=213e53fb-3658-4ea1-ae27-08a409bb1239 HTTP/1.1" 200 OK

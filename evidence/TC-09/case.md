@@ -1,18 +1,8 @@
-# TC-09 — khung ghi kết quả
+# TC-09 — dữ liệu sai và đăng ký trùng
 
-Chủ trì: TV1/TV2. Mã việc: E2EP/E2EH. Cấu hình/tình huống: Input sai/đăng ký trùng.
+E2EP/E2EH đã có kết quả đạt và chốt kỹ thuật; xem từng nhánh để đọc đúng nguồn, thời điểm và cấu hình:
 
-**Trạng thái: Chưa chạy.** Tham chiếu docs/TEST_MATRIX.md và API_CONTRACT.md.
+- [P2P](p2p/case.md): input sai trả 422, đăng ký trùng trả 409; không phát lại sự kiện hoặc tăng dữ liệu đích.
+- [Hub](hub/case.md): cùng quy tắc tại Academic và validation canonical tại Hub; không phát sinh dữ liệu đích khi đầu vào sai.
 
-- Phiên bản/snapshot: Chưa ghi.
-- Môi trường/Python/dependencies: Chưa ghi.
-- Người chạy/reviewer/thời điểm: Chưa ghi.
-- Input, event_id/registration_id: Chưa ghi.
-- Điều kiện trước và dữ liệu before: Chưa ghi.
-- Bước thực hiện: Điền theo ca trong ma trận.
-- Kỳ vọng: Đối chiếu ma trận, không điền vào kết quả thật.
-- Kết quả thực tế/sai khác: Chưa có.
-- Nhận xét: Chưa có.
-- Bằng chứng: Chưa có; thêm request.json, response.json, logs.txt, before.json, after.json hoặc ảnh thực tế khi chạy.
-
-Không sao chép payload minh họa hoặc số liệu mô phỏng lịch làm bằng chứng demo.
+Các bộ request/response/before/after/log gốc được liên kết tại hai trang trên. [Ma trận test](../../docs/TEST_MATRIX.md) và [quyết định chốt](../../docs/CHOT_KY_THUAT_TV1.md) là trạng thái hiện hành. Kết quả baseline không thay kiểm thử Hub 4-app chưa có.

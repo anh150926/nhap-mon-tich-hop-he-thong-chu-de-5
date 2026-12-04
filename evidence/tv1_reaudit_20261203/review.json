@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-03",
+  "scope": "TV1 full reaudit through 08/12; deferred TV2/TV3 deliverables unchanged",
+  "fixes": [
+    "Reject child success without matching JUnit, six HTTP receipts, cleanup and actual source hashes",
+    "Filter case-insensitive local environment names; reject malformed plan rows",
+    "Verify immutable ZIP snapshot and detect input archive replacement",
+    "Persist stage/start/timeout/manifest errors; share one evidence contract"
+  ],
+  "findings_before": "findings_before.json",
+  "findings_after": "findings_after.json",
+  "targeted_tests": 52,
+  "verification": {
+    "path": "unpacked/verification.json",
+    "pytest_passed": 228,
+    "http_cases": 6,
+    "fresh_venv": true,
+    "independent_evidence_validation": true,
+    "newman_rerun": false,
+    "group_m05_accepted": false,
+    "hub4_accepted": false
+  },
+  "draft": {
+    "path": "D:\\Thực hành tích hợp hệ thống\\outputs\\tv1_reaudit_20261203\\chu_de_05_TV1_REVIEW_DRAFT.zip",
+    "sha256": "2c3fa53c8c0beff31ea8ee439daa16a8811724b3365eac132d5a04b86a2a1bf9",
+    "files": 864,
+    "post_run_metadata_outside_snapshot": true,
+    "runtime_source_files_match_workspace": 88
+  },
+  "prior_protected_files": 761,
+  "prior_evidence_and_future_team_files_unchanged": true,
+  "owned_completed": 10,
+  "owned_total": 12,
+  "reviews_completed": 5,
+  "reviews_total": 9,
+  "owned_waiting": [
+    "PACK01",
+    "SUB01"
+  ],
+  "reviews_waiting": [
+    "EXTH",
+    "CMP01",
+    "FINAL01",
+    "QA01"
+  ],
+  "final_acceptance": false,
+  "submitted": false,
+  "staged": false,
+  "committed": false,
+  "pushed": false,
+  "final_checks": {
+    "protected_prior_files_unchanged": 761,
+    "current_workspace_source_matches_verified_zip": true,
+    "local_markdown_links_valid": true,
+    "final_package_blockers": [
+      "FINAL01 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "REP02 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "EXTH chưa được xác nhận Hoàn thành trong kế hoạch",
+      "REP03 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "CMP01 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "FAILH chưa được xác nhận Hoàn thành trong kế hoạch",
+      "M05 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "GUIDE01 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "ENV01 chưa được xác nhận Hoàn thành trong kế hoạch",
+      "Thiếu báo cáo PDF cuối"
+    ],
+    "plan": {
+      "tasks_updated": [
+        "PACK01"
+      ],
+      "status_dates_owners_dependencies_unchanged": true,
+      "formulas_styles_native_features_preserved": true,
+      "csv_markdown_xlsx_match": true,
+      "completed_tasks": 25
+    }
+  }
+}

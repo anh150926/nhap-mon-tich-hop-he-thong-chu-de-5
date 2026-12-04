@@ -1,190 +1,189 @@
-# Tách nhánh và commit TV1 theo mã việc trong kế hoạch
+# GitFlow TV1 — sáu nhánh và hướng dẫn thao tác chi tiết
 
-Áp dụng cho trạng thái hiện tại: feature/tv1-foundation chưa có commit riêng, HEAD và develop cùng e6dbcbd, index trống. Đây là hướng dẫn thao tác; chưa tạo commit, push hoặc merge. Nhánh foundation hiện giữ toàn bộ bản nháp đang sửa, không phải nhánh để gộp tất cả vào một PR nữa.
+Hướng dẫn cập nhật sau yêu cầu chia rõ từng phần, thay cho bản bốn nhánh trước. Kiểm tra thực tế: develop ở bccd04e, origin/develop ở a690e7e, local ahead 2; index rỗng, chưa có stash hoặc các nhánh hướng dẫn này. Code đã kiểm chứng 235 test/bảy ca HTTP trong venv mới; lần này chỉ viết lại quy trình và mô phỏng trên bản sao, không commit/push/merge trong repo thật.
 
-Mỗi mã việc có một nhánh/topic và một commit rõ phạm vi. Các nhánh bắt đầu từ develop sau khi PR đầu vào đã merge, rồi tạo PR trở lại develop theo [GitFlow](https://nvie.com/posts/a-successful-git-branching-model/). Scope Conventional Commit dùng mã việc, ví dụ feat(aca01): ...; không viết “hoàn thành nghiệm thu” khi còn chờ reviewer/dịch vụ thật.
+Sáu PR làm lần lượt: M03 đã có commit → code kiểm chứng/đóng gói → kế hoạch → báo cáo/hướng dẫn → bằng chứng → dọn tệp. Chỉ báo nhóm kéo phiên bản bàn giao sau khi đủ sáu PR đã merge. Mỗi phần còn lại có một commit riêng, không stage chồng tệp; JSON phạm vi ở [COMMIT_TV1_SAU_DONG_BO_0312.json](COMMIT_TV1_SAU_DONG_BO_0312.json).
 
-Tên nhánh dùng tiếng Việt không dấu, ngăn cách bằng dấu gạch nối; giữ mã việc để tra kế hoạch. Nội dung commit dùng tiếng Việt có dấu, giữ tiền tố docs/feat/test và mã việc để biết loại thay đổi.
+## Quy tắc dùng cho mọi bước
 
-## 1. Quy tắc thao tác trong thư mục hiện tại
+- Chạy từng lệnh. Có lỗi thì dừng tại lệnh đó; không dán chạy phần tiếp theo.
+- Sau mỗi push, mở GitHub tạo PR với base develop, compare đúng nhánh vừa push. Chờ Merged rồi mới chạy nhánh tiếp theo.
+- Chọn Create a merge commit / Merge pull request. PR M03 cần giữ lịch sử local để pull --ff-only tiếp theo chạy được; không chọn Squash hoặc Rebase trong chuỗi này.
+- Giữ một Terminal PowerShell để biến $tv1Wip không mất. Chỉ stash apply một lần ở bước 2; stash được giữ làm dự phòng.
+- Các tệp M/D/?? chưa tới lượt vẫn ở working tree là bình thường. Danh sách stage của các nhánh tách rời nhau.
 
-Các nhóm tệp dưới đây tách rời nhau, đã đối chiếu với toàn bộ thay đổi hiện có. Trong lúc làm từng nhánh, git status vẫn còn M/?? của những nhóm chưa tới lượt là bình thường; chỉ stage đúng danh sách của nhánh đang làm. Không dùng git add . hoặc git add docs/ cho bước đầu vì sẽ kéo cả những việc khác vào commit.
-
-Sau MỖI git push: tạo PR base=develop, compare=nhánh vừa push, nhận review/merge trên GitHub rồi mới chạy khối nhánh tiếp theo. Các khối không phải một script để dán chạy nối tiếp trước khi PR trước merge. git switch develop và pull ở đầu khối tiếp theo sẽ nhận các prerequisite đã merge.
-
-Nếu switch/pull báo xung đột do thay đổi cục bộ/remote, dừng để xử lý đúng tệp; không reset/clean hoặc force push để bỏ qua. Hướng dẫn dùng đúng trạng thái hiện tại; nếu đã commit vào foundation, cần đối chiếu lại trước khi dùng các khối.
+## 1. Nhánh hồ sơ M03 đã có commit
 
 ```powershell
 Set-Location -LiteralPath 'D:\Thực hành tích hợp hệ thống\Bài tập lơn nhập môn tích hợp hệ thống'
 git status --short --branch
 git diff --cached --name-only
-git diff --check
 ```
 
-Danh sách máy đọc được và phạm vi chính xác: COMMIT_GROUPS_TV1.json. Test P2P và Hub đã tách thành test_p2p_client.py/test_hub_client.py để mỗi feature mang test riêng.
+Đúng trạng thái là develop ahead 2 và lệnh cached diff rỗng. Lưu tạm phần chưa commit, tạo nhánh cho lịch sử đã có:
 
-| Thứ tự | Mã việc | Nhánh |
-|---:|---|---|
-| 1 | API01 | `feature/api01-hop-dong-api` |
-| 2 | CFG01 | `feature/cfg01-cau-hinh-dung-chung` |
-| 3 | ACA01 | `feature/aca01-dang-ky-hoc-phan` |
-| 4 | P2P01 | `feature/p2p01-ket-noi-lms-finance` |
-| 5 | CLI01 | `feature/cli01-gui-su-kien-qua-hub` |
-| 6 | REP01 | `feature/rep01-bao-cao-va-so-do-p2p` |
-| 7 | E2EP — chuẩn bị | `feature/e2ep-chuan-bi-kiem-thu-p2p` |
-| 8 | Bàn giao/tiến độ chung | `docs/cap-nhat-ke-hoach-va-ban-giao` |
+```powershell
+git stash push -u -m "TV1: lưu toàn bộ phần chưa commit trước khi chia nhánh"
+$tv1Wip = (git rev-parse 'stash@{0}').Trim()
+git switch -c docs/tv1-chot-baseline-m03
+git push -u origin docs/tv1-chot-baseline-m03
+```
 
-## 2. API01 — feature/api01-hop-dong-api
+Nhánh này đã có commit M03 nên không chạy git commit thêm. File tạm biến mất khỏi Changes vì nằm trong stash, không bị xóa mất; bước 2 sẽ khôi phục.
 
-Contract/mẫu JSON là bản chờ review; TV3 review chính, TV2 xác nhận phía Hub/LMS.
+PR #1 của chuỗi này: base=develop, compare=docs/tv1-chot-baseline-m03. Tiêu đề `docs(m03): hoàn thiện hồ sơ baseline và tiến độ`. Merge xong mới làm bước 2.
+
+## 2. Công cụ kiểm chứng và đóng gói
+
+Nhánh `fix/tv1-kiem-chung-va-dong-goi`.
 
 ```powershell
 git switch develop
 git pull --ff-only origin develop
-git switch -c feature/api01-hop-dong-api
-git add -- docs/API_CONTRACT.md data/examples
-git diff --cached --stat
-git commit -m "docs(api01): bổ sung đặc tả API và dữ liệu mẫu"
-git push -u origin feature/api01-hop-dong-api
+git switch -c fix/tv1-kiem-chung-va-dong-goi
+git status
+git stash apply $tv1Wip
 ```
 
-Tạo PR về develop từ `feature/api01-hop-dong-api`. Chờ PR này merge trước khi chuyển sang khối tiếp theo; các tệp chưa tới lượt vẫn để nguyên trong working tree.
+Stage đúng phần này và xem danh sách trước khi commit:
 
-## 3. CFG01 — feature/cfg01-cau-hinh-dung-chung
+```powershell
+git add -A -- tools/delivery_contract.py tools/verify_tv1_delivery.py tools/verify_package.py tools/package_submission.py tests/test_tv1_delivery.py tests/test_verify_package.py tests/test_package_submission.py tests/p2p_support.py tests/test_e2e_hub_exth.py
+git --no-pager diff --cached --stat
+```
 
-Sau khi API01 merge. Bao gồm logger cục bộ và helper env, không thay runner TV3.
+Kiểm tra xong, commit và đẩy nhánh:
+
+```powershell
+git commit -m "fix(pack01): kiểm chứng Hub4 và đối chiếu đầy đủ bằng chứng trong gói"
+git push -u origin fix/tv1-kiem-chung-va-dong-goi
+```
+
+Tạo PR: **base=develop**, **compare=fix/tv1-kiem-chung-va-dong-goi**. Tiêu đề dùng nội dung commit ở trên. Chờ PR hiện **Merged** rồi mới chuyển sang bước 3.
+
+## 3. Kế hoạch và tiến độ
+
+Nhánh `docs/tv1-cap-nhat-ke-hoach-tien-do`.
 
 ```powershell
 git switch develop
 git pull --ff-only origin develop
-git switch -c feature/cfg01-cau-hinh-dung-chung
-./.venv/Scripts/python.exe -m pytest tests/test_common.py -q
-git add -- .env.example common tests/test_common.py
-git diff --cached --stat
-git commit -m "feat(cfg01): bổ sung cấu hình môi trường, ghi log và gửi HTTP"
-git push -u origin feature/cfg01-cau-hinh-dung-chung
+git switch -c docs/tv1-cap-nhat-ke-hoach-tien-do
 ```
 
-Tạo PR về develop từ `feature/cfg01-cau-hinh-dung-chung`. Chờ PR này merge trước khi chuyển sang khối tiếp theo; các tệp chưa tới lượt vẫn để nguyên trong working tree.
+Stage đúng phần này và xem danh sách trước khi commit:
 
-## 4. ACA01 — feature/aca01-dang-ky-hoc-phan
+```powershell
+git add -A -- plan scripts/analyze_plan.py
+git --no-pager diff --cached --stat
+```
 
-Sau CFG01. Chưa yêu cầu baseline SUCCESS; test nghiệp vụ dùng dispatcher riêng, integration client đến ở các PR sau.
+Kiểm tra xong, commit và đẩy nhánh:
+
+```powershell
+git commit -m "refactor(plan): đồng bộ tiến độ và theo dõi nhiệm vụ sau tích hợp"
+git push -u origin docs/tv1-cap-nhat-ke-hoach-tien-do
+```
+
+Tạo PR: **base=develop**, **compare=docs/tv1-cap-nhat-ke-hoach-tien-do**. Tiêu đề dùng nội dung commit ở trên. Chờ PR hiện **Merged** rồi mới chuyển sang bước 4.
+
+## 4. Báo cáo, API contract và hướng dẫn
+
+Nhánh `docs/tv1-cap-nhat-bao-cao-huong-dan`.
 
 ```powershell
 git switch develop
 git pull --ff-only origin develop
-git switch -c feature/aca01-dang-ky-hoc-phan
-./.venv/Scripts/python.exe -m pytest tests/test_academic.py -q
-git add -- services/academic/__init__.py services/academic/app.py services/academic/repository.py services/academic/schemas.py services/academic/README.md tests/test_academic.py
-git diff --cached --stat
-git commit -m "feat(aca01): xử lý đăng ký học phần và lưu trạng thái tích hợp"
-git push -u origin feature/aca01-dang-ky-hoc-phan
+git switch -c docs/tv1-cap-nhat-bao-cao-huong-dan
 ```
 
-Tạo PR về develop từ `feature/aca01-dang-ky-hoc-phan`. Chờ PR này merge trước khi chuyển sang khối tiếp theo; các tệp chưa tới lượt vẫn để nguyên trong working tree.
+Stage đúng phần này và xem danh sách trước khi commit:
 
-## 5. P2P01 — feature/p2p01-ket-noi-lms-finance
+```powershell
+git add -A -- README.md docs report common/README.md hub/README.md runtime/README.md services/academic/README.md services/finance/README.md services/notification/README.md scripts/README.md tests/README.md ':(exclude,glob)**/.gitkeep'
+git --no-pager diff --cached --stat
+```
 
-Sau ACA01 vì client dùng canonical-event schema tại Academic. Code/unit có sẵn; nghiệm thu P2P01 còn chờ Finance thật.
+Kiểm tra xong, commit và đẩy nhánh:
+
+```powershell
+git commit -m "docs(tv1): thống nhất contract, báo cáo và hướng dẫn bàn giao"
+git push -u origin docs/tv1-cap-nhat-bao-cao-huong-dan
+```
+
+Tạo PR: **base=develop**, **compare=docs/tv1-cap-nhat-bao-cao-huong-dan**. Tiêu đề dùng nội dung commit ở trên. Chờ PR hiện **Merged** rồi mới chuyển sang bước 5.
+
+## 5. Bằng chứng kiểm thử và kiểm tra gói
+
+Nhánh `test/tv1-bang-chung-kiem-thu`.
 
 ```powershell
 git switch develop
 git pull --ff-only origin develop
-git switch -c feature/p2p01-ket-noi-lms-finance
-./.venv/Scripts/python.exe -m pytest tests/test_p2p_client.py -q
-git add -- services/academic/p2p_client.py tests/test_p2p_client.py
-git diff --cached --stat
-git commit -m "feat(p2p01): kết nối trực tiếp Academic với LMS và Finance"
-git push -u origin feature/p2p01-ket-noi-lms-finance
+git switch -c test/tv1-bang-chung-kiem-thu
 ```
 
-Tạo PR về develop từ `feature/p2p01-ket-noi-lms-finance`. Chờ PR này merge trước khi chuyển sang khối tiếp theo; các tệp chưa tới lượt vẫn để nguyên trong working tree.
+Stage đúng phần này và xem danh sách trước khi commit:
 
-## 6. CLI01 — feature/cli01-gui-su-kien-qua-hub
+```powershell
+git add -A -- evidence ':(exclude,glob)**/.gitkeep'
+git --no-pager diff --cached --stat
+```
 
-Sau ACA01/CFG01. Có thể song song P2P01 khi các PR đầu vào đã merge; hướng dẫn này đi tuần tự cho dễ thao tác.
+Kiểm tra xong, commit và đẩy nhánh:
+
+```powershell
+git commit -m "test(tv1): lưu bằng chứng rà soát, Hub4 và kiểm tra gói giải nén"
+git push -u origin test/tv1-bang-chung-kiem-thu
+```
+
+Tạo PR: **base=develop**, **compare=test/tv1-bang-chung-kiem-thu**. Tiêu đề dùng nội dung commit ở trên. Chờ PR hiện **Merged** rồi mới chuyển sang bước 6.
+
+## 6. Dọn tệp giữ chỗ
+
+Nhánh `chore/don-tep-giu-cho`.
 
 ```powershell
 git switch develop
 git pull --ff-only origin develop
-git switch -c feature/cli01-gui-su-kien-qua-hub
-./.venv/Scripts/python.exe -m pytest tests/test_hub_client.py -q
-git add -- services/academic/hub_client.py tests/test_hub_client.py
-git diff --cached --stat
-git commit -m "feat(cli01): gửi sự kiện đăng ký học phần qua Hub"
-git push -u origin feature/cli01-gui-su-kien-qua-hub
+git switch -c chore/don-tep-giu-cho
 ```
 
-Tạo PR về develop từ `feature/cli01-gui-su-kien-qua-hub`. Chờ PR này merge trước khi chuyển sang khối tiếp theo; các tệp chưa tới lượt vẫn để nguyên trong working tree.
+Stage đúng phần này và xem danh sách trước khi commit:
 
-## 7. REP01 — feature/rep01-bao-cao-va-so-do-p2p
+```powershell
+git add -u -- common/.gitkeep data/.gitkeep docs/diagrams/.gitkeep evidence/.gitkeep hub/.gitkeep postman/.gitkeep report/.gitkeep scripts/.gitkeep services/academic/.gitkeep services/finance/.gitkeep services/lms/.gitkeep services/notification/.gitkeep tests/.gitkeep
+git --no-pager diff --cached --stat
+```
 
-Commit phần chuẩn bị 2,5/3 giờ dự kiến. Sơ đồ bốn app là thiết kế; chốt cuối sau EXTP/CMP01 và review.
+Kiểm tra xong, commit và đẩy nhánh:
+
+```powershell
+git commit -m "chore: xóa các tệp giữ chỗ trong thư mục đã có nội dung"
+git push -u origin chore/don-tep-giu-cho
+```
+
+Tạo PR: **base=develop**, **compare=chore/don-tep-giu-cho**. Tiêu đề dùng nội dung commit ở trên. Chờ PR hiện **Merged** rồi mới chuyển sang bước 7.
+
+## 7. Cách tạo và merge từng PR trên GitHub
+
+1. Mở repository của nhóm, chọn Pull requests → New pull request.
+2. Chọn ô base ở bên trái là develop. Chọn ô compare bên phải là nhánh vừa push; tên ghi ngay sau từng bước ở trên.
+3. Xem tab Files changed: chỉ có phạm vi nhánh đó. Nhánh đầu chứa commit M03 đã có; mỗi nhánh còn lại chỉ chứa một commit mới.
+4. Chọn Create pull request. Nhập tiêu đề theo commit, mô tả ngắn nội dung và kiểm tra đã thực hiện, rồi Create pull request.
+5. Chờ đủ điều kiện checks/review của repo nếu có. Kéo xuống khung merge, chọn Create a merge commit / Merge pull request, rồi Confirm merge.
+6. Chỉ khi PR hiển thị Merged mới quay về VS Code chạy khối nhánh tiếp theo. Không bắt buộc xóa nhánh sau merge.
+
+Nếu trỏ nhầm main khi PR chưa merge, mở phần sửa PR và đổi base sang develop, xem lại Files changed trước khi merge. Nếu báo conflict, dừng để xử lý đúng tệp; không reset/clean/force để bỏ qua.
+
+## 8. Đồng bộ sau sáu PR
 
 ```powershell
 git switch develop
 git pull --ff-only origin develop
-git switch -c feature/rep01-bao-cao-va-so-do-p2p
-git add -- report/chapters/01_bai_toan.md report/chapters/02_co_so_ly_thuyet.md report/contributions/p2p_implementation.md docs/diagrams
-git diff --cached --stat
-git commit -m "docs(rep01): bổ sung chương 1, chương 2 và sơ đồ tích hợp P2P"
-git push -u origin feature/rep01-bao-cao-va-so-do-p2p
+git status
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe scripts/check_structure.py
 ```
 
-Tạo PR về develop từ `feature/rep01-bao-cao-va-so-do-p2p`. Chờ PR này merge trước khi chuyển sang khối tiếp theo; các tệp chưa tới lượt vẫn để nguyên trong working tree.
-
-## 8. E2EP — chuẩn bị — feature/e2ep-chuan-bi-kiem-thu-p2p
-
-Sau P2P01/CLI01. HTTP smoke và contract tests là sản phẩm chuẩn bị, không đánh dấu E2EP/TC-01 đạt khi chưa có Finance/fixture đủ.
-
-```powershell
-git switch develop
-git pull --ff-only origin develop
-git switch -c feature/e2ep-chuan-bi-kiem-thu-p2p
-./.venv/Scripts/python.exe -m pytest tests/test_academic_http.py tests/test_handoff_contract.py -q
-git add -- tests/test_academic_http.py tests/test_handoff_contract.py postman/README.md postman/p2p.postman_collection.json
-git diff --cached --stat
-git commit -m "test(e2ep): bổ sung kiểm tra API và kịch bản chạy thử P2P"
-git push -u origin feature/e2ep-chuan-bi-kiem-thu-p2p
-```
-
-Tạo PR về develop từ `feature/e2ep-chuan-bi-kiem-thu-p2p`. Chờ PR này merge trước khi chuyển sang khối tiếp theo; các tệp chưa tới lượt vẫn để nguyên trong working tree.
-
-## 9. Bàn giao/tiến độ chung — docs/cap-nhat-ke-hoach-va-ban-giao
-
-Sau các nhánh trước. Bàn giao support chung, không tạo thêm mã việc hoặc tăng giờ. Dùng snapshot bằng chứng và trạng thái review đúng thực tế.
-
-```powershell
-git switch develop
-git pull --ff-only origin develop
-git switch -c docs/cap-nhat-ke-hoach-va-ban-giao
-./.venv/Scripts/python.exe -m pytest -q
-git add -- README.md tests/README.md docs/BAN_GIAO_TV1_20261201.md docs/BO_SUNG_TV2.md docs/BO_SUNG_TV3.md docs/GITFLOW_TV1.md docs/HUONG_DAN_GHEP_NOI.md docs/TIEN_DO_TV1_20261201.md docs/CAU_TRUC_DU_AN.md docs/HUONG_DAN_BAT_DAU.md docs/PROJECT_STRUCTURE.json docs/COMMIT_GROUPS_TV1.json docs/review plan/IMPLEMENTATION_PLAN.csv plan/IMPLEMENTATION_PLAN.md plan/IMPLEMENTATION_PLAN.xlsx evidence/academic_core_20261201 evidence/integration_review_20261201
-git diff --cached --stat
-git commit -m "docs(plan): cập nhật tiến độ, bằng chứng kiểm thử và hướng dẫn ghép nối"
-git push -u origin docs/cap-nhat-ke-hoach-va-ban-giao
-```
-
-Tạo PR về develop từ `docs/cap-nhat-ke-hoach-va-ban-giao`. Chờ PR này merge trước khi chuyển sang khối tiếp theo; các tệp chưa tới lượt vẫn để nguyên trong working tree.
-
-## 10. Các nhánh chỉ tạo khi đủ đầu vào
-
-| Mã | Nhánh dự kiến | Điều kiện |
-|---|---|---|
-| EXTP | feature/extp-mo-rong-thong-bao | E2EP đạt/snapshot đã lưu và NOT01 có service thật |
-| FAILP | test/failp-mat-ket-noi-finance | EXTP và fixture E2E đủ, có bốn ứng dụng |
-| PACK01 | chore/pack01-dong-goi-bai-nop | Báo cáo cuối và cài sạch M05 đủ |
-| SUB01 | Chỉ ghi xác nhận sau khi nộp thật | M06 và đúng hạn/kênh đã xác nhận |
-
-Không tạo commit giả cho các việc chưa làm, không tự xác nhận ADM01/M01/API01 đã được cả nhóm chốt. E2EP hiện chỉ có phần chuẩn bị; tên nhánh/test commit không thay điều kiện nghiệm thu.
-
-Mẫu tạo nhánh công việc sau khi đầu vào đã merge và working tree phù hợp:
-
-```powershell
-git switch develop
-git pull --ff-only origin develop
-git switch -c feature/ma-viec-noi-dung
-```
-
-Nhánh docs/cap-nhat-ke-hoach-va-ban-giao dùng quy ước docs/ của nhóm cho phần bàn giao chung; vẫn từ develop và PR trở lại develop. Không cần release/hotfix hoặc đưa feature trực tiếp vào main ở giai đoạn này.
+Dự kiến up to date và working tree clean nếu không có chỉnh sửa mới. Stash dự phòng vẫn được giữ. Nếu đổi Terminal giữa chừng, dùng git stash list để tìm đúng stash TV1 và gán lại $tv1Wip bằng SHA của stash đó; không tự apply thêm sau bước 2.

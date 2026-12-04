@@ -1,0 +1,25 @@
+[
+  {
+    "case": "p2p_3app",
+    "profile": "p2p_3app",
+    "status": "passed",
+    "cleanup": {
+      "processes_exited": true,
+      "errors": []
+    },
+    "error": null
+  },
+  {
+    "case": "hub_3app",
+    "profile": "hub_3app",
+    "status": "failed",
+    "cleanup": {
+      "processes_exited": true,
+      "errors": []
+    },
+    "error": {
+      "type": "RuntimeError",
+      "message": "Service still listening after teardown: http://127.0.0.1:57590"
+    }
+  }
+]

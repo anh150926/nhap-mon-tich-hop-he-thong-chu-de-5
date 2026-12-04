@@ -1,6 +1,8 @@
 # Chương 2. EAI, hai kiến trúc và tiêu chí so sánh
 
-Chủ trì: TV1 / REP01. Bản thảo lý thuyết ngày 01/12/2026, chờ review. Công thức dưới đây là suy luận từ mô hình được định nghĩa; không phải số liệu thực nghiệm sau mở rộng.
+> Phần TV1 đã chốt kỹ thuật ngày 02/12; không cần ký hình thức. Hub4/EXTH đã kiểm chứng sau PR #22; CMP01 đã được review qua bốn cấu hình ngày 03/12. Xem [quyết định](../../docs/CHOT_KY_THUAT_TV1.md).
+
+Chủ trì: TV1 / REP01. Nội dung TV1 được đối chiếu lại ngày 02/12/2026; đã chốt kỹ thuật phần REP01 theo ủy quyền TV1 ngày 02/12. Công thức dưới đây là suy luận từ mô hình được định nghĩa; không phải số liệu thực nghiệm sau mở rộng.
 
 ## 2.1. EAI và sự độc lập của ứng dụng
 
@@ -65,14 +67,20 @@ Timeout mặc định của P2P và Hub–đích là 2 giây; Academic chờ Hub
 | Lỗi một phần/SPOF | Health, response, log, dữ liệu trước/sau | Hub ngừng không đồng nghĩa mọi ứng dụng sập |
 | Khả năng tái lập | Cài sạch, lệnh thật, DB/cổng riêng từng ca | Số test pass không xác nhận test TODO hoặc ca chưa chạy |
 
-Chương 5 sẽ điền quan sát từ các ca nghiệm thu. Ở bản thảo này, phần HTTP đã chạy chỉ chứng minh các hành vi mô tả tại [bàn giao TV1](../../docs/BAN_GIAO_TV1_20261201.md), không công bố kết luận kiến trúc thắng/thua.
+Chương 5 nhận dữ liệu từ các ca thực tế. [Bàn giao TV1 đến 06/12](../../docs/TV1_DEN_0612.md) và [đối chiếu hai baseline](../../evidence/tv1_until_0612_20261202/baseline_compare.json) ghi kết quả đã có; EXTH/CMP01 bốn app đã có bằng chứng tại [bảng đối soát](../connection_counts.md); báo cáo cuối còn chờ REP02/REP03/FINAL01. Không dùng số mũi tên để kết luận kiến trúc nhanh/chậm.
 
 ## Tài liệu tham khảo
 
-[1] IBM, *What is enterprise application integration?*, truy cập 01/12/2026: https://www.ibm.com/think/topics/enterprise-application-integration.
+[1] IBM, *What is enterprise application integration?*, đối chiếu lại 02/12/2026: https://www.ibm.com/think/topics/enterprise-application-integration.
 
-[2] Gregor Hohpe và Bobby Woolf, *Message Translator*, Enterprise Integration Patterns, truy cập 01/12/2026: https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageTranslator.html.
+[2] Gregor Hohpe và Bobby Woolf, *Message Translator*, Enterprise Integration Patterns, đối chiếu lại 02/12/2026: https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageTranslator.html.
 
-[3] Gregor Hohpe và Bobby Woolf, *Message Router*, Enterprise Integration Patterns, truy cập 01/12/2026: https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageRouter.html.
+[3] Gregor Hohpe và Bobby Woolf, *Message Router*, Enterprise Integration Patterns, đối chiếu lại 02/12/2026: https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageRouter.html.
 
-[4] Gregor Hohpe và Bobby Woolf, *Message Broker*, Enterprise Integration Patterns, truy cập 01/12/2026: https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageBroker.html.
+[4] Gregor Hohpe và Bobby Woolf, *Message Broker*, Enterprise Integration Patterns, đối chiếu lại 02/12/2026: https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageBroker.html.
+
+## Liên kết bằng chứng P2P đã thực hiện
+
+Ngày 01/12/2026, TV1 đã lưu baseline ba app trước và bản mở rộng bốn app sau. TC-03 có ba kết quả thành công, thông báo mock đúng người nhận; TC-06 có Finance lỗi, LMS/Notification vẫn thành công và hóa đơn không tự xuất hiện sau khôi phục. Đây là dữ liệu P2P, chưa thay đối chiếu Hub/CMP01 hoặc review. [Nguồn trước](../../evidence/baseline_3app/p2p/20261201_tv1/run.json), [nguồn sau](../../evidence/p2p_extension/20261201_tv1/run.json), [bảng thay đổi](../../docs/P2P_VS_HUB_CHANGE_DIFF.md).
+
+Hai quan hệ P2P trước mở rộng và ba quan hệ sau khớp mô hình một nguồn N−1. Không dùng số này làm kết quả thực nghiệm của mạng đủ cặp hoặc chứng minh Hub nhanh/chậm. Các giới hạn không rollback, không tự gửi bù và chưa kiểm chứng ba máy vẫn giữ nguyên.

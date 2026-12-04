@@ -1,0 +1,29 @@
+[
+  {
+    "event_id": "c1bbd6bb-8608-4ff7-9ecf-98a1e69f1f8d",
+    "target": "lms",
+    "status": "SUCCESS",
+    "http_status": 201,
+    "error": null,
+    "duration_ms": 29,
+    "timestamp": "2026-12-03T15:22:46.700959+00:00"
+  },
+  {
+    "event_id": "c1bbd6bb-8608-4ff7-9ecf-98a1e69f1f8d",
+    "target": "finance",
+    "status": "FAILED",
+    "http_status": null,
+    "error": "TIMEOUT",
+    "duration_ms": 2005,
+    "timestamp": "2026-12-03T15:22:48.715331+00:00"
+  },
+  {
+    "event_id": "c1bbd6bb-8608-4ff7-9ecf-98a1e69f1f8d",
+    "target": "notification",
+    "status": "SUCCESS",
+    "http_status": 201,
+    "error": null,
+    "duration_ms": 28,
+    "timestamp": "2026-12-03T15:22:48.759820+00:00"
+  }
+]

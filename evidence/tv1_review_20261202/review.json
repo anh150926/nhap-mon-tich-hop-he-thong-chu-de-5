@@ -1,0 +1,16 @@
+{
+  "status": "technical_checks_passed",
+  "pytest_passed": 193,
+  "controller_regressions": 13,
+  "real_http_cases": 6,
+  "all_ports_closed": true,
+  "source_unchanged_during_run": true,
+  "newman_rerun": false,
+  "source_scope": "unchanged business backend; verification tool and regression tests updated",
+  "historical_failed_run": "diagnostics/port_check_attempt1/run.json",
+  "future_missing_products": [
+    "EXTH",
+    "CMP01",
+    "Hub4/FAILH"
+  ]
+}

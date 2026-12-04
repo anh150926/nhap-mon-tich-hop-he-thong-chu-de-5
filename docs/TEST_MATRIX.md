@@ -1,7 +1,6 @@
 # Ma trận kiểm thử và bằng chứng — Chủ đề 05
 
-**Phiên bản rà soát:** TV3 / DOC01 — 30/11/2026.
-Chưa có kết quả chạy thực tế. Mọi kết quả dưới đây là **kỳ vọng**, không phải ca đã đạt.
+**Cập nhật hiện hành: 04/12/2026.** Các ca đã có sản phẩm được chốt kỹ thuật theo [quyết định](CHOT_KY_THUAT_TV1.md); không ghi người khác đã ký hoặc đã tự chạy. Lượt kiểm chứng source sau sửa ngày 04/12 đạt 280 test và bảy ca HTTP, gồm Hub4; kết quả đúng ZIP/venv mới nằm ngoài source trong thư mục bàn giao; [hồ sơ kiểm chứng](../evidence/deep_source_review_20261204/README.md). Các số 193/180/162 và sáu ca HTTP trong hồ sơ có ngày là kết quả lịch sử. TC-05/07 bốn app và M05 toàn nhóm vẫn chờ đúng phần việc.
 Mỗi người viết test phần mình; TV3 cung cấp fixture/khung chạy và tổng hợp, không làm thay toàn bộ kiểm thử.
 
 ---
@@ -75,28 +74,30 @@ Mỗi thư mục `evidence/TC-NN/` nên có:
 
 ---
 
-## 5. Bảng ghi kết quả thực nghiệm (điền sau khi chạy)
+## 5. Kết quả đã có và phần đang chờ
 
-| Mã ca | Phiên bản / Cấu hình | Kết quả thật | Nhận xét sai khác | Người chạy / Review | Link bằng chứng |
+| Mã ca | Phiên bản / Cấu hình | Kết quả thật | Giới hạn | Chủ trì / Reviewer theo phân công | Bằng chứng |
 |---|---|---|---|---|---|
-| TC-01 | — | Chưa chạy | — | TV1 / TV3 | — |
-| TC-02 | — | Chưa chạy | — | TV2 / TV3 | — |
-| TC-03 | — | Chưa chạy | — | TV1 / TV3 | — |
-| TC-04 | — | Chưa chạy | — | TV2 / TV3 | — |
+| TC-01 | Baseline P2P và bản ghép | Đạt; E2EP đã chốt | Ba app thật, học phí/ID đúng | TV1 / TV3 | [Case](../evidence/TC-01/case.md) |
+| TC-02 | Baseline Hub và bản ghép | Đạt; E2EH đã chốt | Ca này kiểm tra baseline ba app; Hub4 được ghi riêng tại TC-04 | TV2 / TV3 | [Case](../evidence/TC-02/case.md) |
+| TC-03 | P2P 4-app sau baseline đóng băng | Đạt; EXTP đã chốt | Notification SIMULATED; có diff/snapshot | TV1 / TV3 | [Case](../evidence/TC-03/case.md) |
+| TC-04 | Hub 4-app, PR #22 | Đạt kỹ thuật; EXTH đã chốt sau TV1 review | Ba đích SUCCESS, thông báo SIMULATED; không thay FAILH/ba máy | TV2 / TV1 (EXTH theo kế hoạch) | [Case](../evidence/TC-04/case.md), [review](../evidence/github_sync_20261203/run.json) |
 | TC-05 | — | Chưa chạy | — | TV2 / TV3 | — |
-| TC-06 | — | Chưa chạy | — | TV1 / TV3 | — |
+| TC-06 | P2P 4-app, Finance dừng | Đạt; FAILP đã chốt | PARTIAL; không tự gửi bù sau khôi phục | TV1 / TV3 | [Case](../evidence/TC-06/case.md) |
 | TC-07 | — | Chưa chạy | — | TV2 / TV3 | — |
-| TC-08 | — | Chưa chạy | — | TV3 / TV1 | — |
-| TC-09 (P2P) | — | Chưa chạy | — | TV1 / TV2 | — |
-| TC-09 (Hub) | — | Chưa chạy | — | TV2 / TV1 | — |
-| TC-10 | — | Chưa chạy | — | ALL / TV3 | — |
+| TC-08 | Ba dịch vụ đích | Đạt; DUP01 đã chốt | TestClient trong tiến trình, không phải E2E qua cổng mạng | TV3 / TV2 | [Run](../evidence/TC-08/run.json) |
+| TC-09 (P2P) | P2P 3-app | Đạt; thuộc E2EP | Sai/trùng không tăng dữ liệu đích | TV1 / TV3 | [Case](../evidence/TC-09/p2p/case.md) |
+| TC-09 (Hub) | Hub 3-app | Đạt; thuộc E2EH | Sai/trùng không tăng dữ liệu đích | TV2 / TV3 | [Case](../evidence/TC-09/hub/case.md) |
+| TC-10 | Một môi trường của phần TV1 | TV1 đã kiểm tra; toàn nhóm chưa xong | Hub4 đã chạy trong venv mới của TV1; còn thiếu lượt chạy ba thành viên độc lập | ALL / TV3 tổng hợp | [Phần TV1](../evidence/TC-10/TV1/case.md) |
+
+Người chủ trì/reviewer trong bảng là phân công; lượt agent kiểm tra theo ủy quyền TV1 không được ghi thành chữ ký hay lượt chạy của TV2/TV3. [Rà soát hiện hành 04/12](../evidence/deep_source_review_20261204/README.md); kết quả cũ giữ theo ngày tạo.
 
 ---
 
 ## 6. Điều kiện nghiệm thu cuối
 
 - Các ca **bắt buộc** TC-01–05 và TC-09 phải có bằng chứng đầy đủ.
-- TC-06–08 và TC-10: có bằng chứng hoặc ghi rõ điều chỉnh phạm vi được nhóm đồng thuận.
+- Các ca TC-06–08 và TC-10 đã phân công phải có bằng chứng tương ứng trước khi chốt công việc; phần TV1 của TC-10 không thay nghiệm thu toàn bộ M05.
 - Không còn lỗi chặn luồng chính hay cài đặt lại từ đầu.
 - Sơ đồ, code, README, báo cáo và số liệu (quan hệ gọi, học phí, event_id) **khớp nhau** xuyên suốt.
 - OPT01 (đo latency) là tùy chọn — không chặn nghiệm thu, không thay thế bất kỳ ca bắt buộc nào.
@@ -113,11 +114,8 @@ Mỗi thư mục `evidence/TC-NN/` nên có:
 
 ---
 
-## 8. Trạng thái tệp khung hiện tại
+## 8. Lịch sử ghép nối 02/12/2026
 
-- `tests/conftest.py`: khung fixture chưa có logic khởi/dừng cụm (TV3/E2E00 chủ trì).
-- `tests/test_e2e_p2p.py`, `test_e2e_hub.py`: khung chưa có assertion (TV1/TV2 chủ trì từng file).
-- `tests/test_idempotency.py`: khung TC-08 chưa có assertion (TV3/DUP01 chủ trì).
-- `tests/test_plan_schedule.py`: 7 ca kiểm tra mô hình lịch — không phải bằng chứng TC-01–10.
-- `evidence/TC-*/case.md`: tất cả đang ghi "Chưa chạy".
-- `scripts/check_structure.py`: xác minh tồn tại/cú pháp, không xác nhận TC đã đạt.
+- Shared E2E00 now starts/stops/resets isolated runtimes and verifies teardown. Hub baseline has six real HTTP cases. DUP01 has three destination API tests.
+- Whole suite: 180 passed. Separate scenarios for P2P 3-app, Hub 3-app, and P2P 4-app passed; this does not certify TC-10 clean installs or pending Hub extension/failure work.
+- Current findings, decisions and evidence: [MERGE_REVIEW_20261202.md](MERGE_REVIEW_20261202.md). Historical 01/12 counts and findings are retained in their dated reports.

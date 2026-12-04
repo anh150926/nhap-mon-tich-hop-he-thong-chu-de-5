@@ -42,9 +42,43 @@ def test_p2p_rejects_wrong_acknowledgment(monkeypatch, event):
     assert all(item["error"] == "INVALID_RESPONSE" for item in result["deliveries"])
 
 
-def test_notification_is_not_prebuilt_before_baseline(event):
-    with pytest.raises(ValueError, match="EXTP"):
-        p2p_client.dispatch_registration(event, load_settings({"ENABLE_NOTIFICATION": "1"}))
+@pytest.mark.parametrize("failed", [None, "lms", "finance", "notification", "all"])
+def test_notification_extension_maps_mock_and_continues(monkeypatch, event, failed):
+    calls = []
+    def post(url, payload, timeout):
+        target = url.rsplit("/", 1)[1]
+        name = {"enrollments": "lms", "invoices": "finance", "notify": "notification"}[target]
+        calls.append((name, payload))
+        if failed in (name, "all"):
+            return reply("FAILED", None, "CONNECTION_ERROR")
+        key, status = {"lms": ("enrollment_id", "ENROLLED"), "finance": ("invoice_id", "CREATED"), "notification": ("notification_id", "SIMULATED")}[name]
+        return reply(body=dict(event_id=event["event_id"], registration_id=event["registration_id"], status=status, **{key: "receipt"}))
+    monkeypatch.setattr(p2p_client, "post_json", post)
+    result = p2p_client.dispatch_registration(event, load_settings({"ENABLE_NOTIFICATION": "1"}))
+    assert [name for name, _ in calls] == ["lms", "finance", "notification"]
+    assert result["integration_status"] == ("SUCCESS" if failed is None else "FAILED" if failed == "all" else "PARTIAL")
+    notification = calls[-1][1]
+    assert notification == dict(event_id=event["event_id"], registration_id=event["registration_id"],
+        recipient=event["payload"]["notification_recipient"], channel="mock",
+        content=f"Đã ghi nhận yêu cầu đăng ký {event['payload']['course_code']}, kỳ {event['payload']['semester']}.")
+    assert "amount" not in notification and "unit_price" not in notification
+
+
+@pytest.mark.parametrize("bad_ack", [{"ok": True}, {"notification_id": " ", "status": "SIMULATED"},
+                                    {"notification_id": "id", "status": "SENT"},
+                                    {"notification_id": "id", "status": "SIMULATED", "event_id": "wrong-event"},
+                                    {"notification_id": "id", "status": "SIMULATED", "registration_id": "wrong-registration"}])
+def test_notification_invalid_ack_is_failed(monkeypatch, event, bad_ack):
+    def post(url, payload, timeout):
+        ids = dict(event_id=event["event_id"], registration_id=event["registration_id"])
+        if url.endswith("/notify"):
+            return reply(body={**ids, **bad_ack})
+        key, status = ("enrollment_id", "ENROLLED") if url.endswith("/enrollments") else ("invoice_id", "CREATED")
+        return reply(body={**ids, key: "receipt", "status": status})
+    monkeypatch.setattr(p2p_client, "post_json", post)
+    result = p2p_client.dispatch_registration(event, load_settings({"ENABLE_NOTIFICATION": "1"}))
+    assert result["integration_status"] == "PARTIAL"
+    assert result["deliveries"][-1]["error"] == "INVALID_RESPONSE"
 
 
 def test_p2p_rejects_blank_record_id_even_with_correct_event_ids(monkeypatch, event):

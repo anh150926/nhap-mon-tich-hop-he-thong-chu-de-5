@@ -1,0 +1,8 @@
+flowchart LR
+    C["Caller"] --> A["Academic :8001<br/>DB riêng; adapter P2P"]
+    L["LMS · :8002<br/>Ghi danh ENROLLED<br/>DB riêng"]
+    A -->|"POST /enrollments"| L
+    F["Finance · :8003<br/>Finance tự tính học phí<br/>DB riêng"]
+    A -->|"POST /invoices"| F
+    N["Notification · :8004<br/>Mock · SIMULATED<br/>DB riêng"]
+    A -->|"POST /notify"| N

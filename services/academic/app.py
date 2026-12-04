@@ -23,9 +23,6 @@ def create_app(
     config = load_settings() if settings is None else dict(settings)
     database = db_path if db_path is not None else config["academic_db_path"]
     seed = seed_file if seed_file is not None else config["seed_file"]
-    if config["arch"] == "P2P" and config["enable_notification"]:
-        raise ValueError("P2P Notification must be implemented after the E2EP baseline (EXTP)")
-
     @asynccontextmanager
     async def lifespan(_: FastAPI):
         repository.initialize_database(database)

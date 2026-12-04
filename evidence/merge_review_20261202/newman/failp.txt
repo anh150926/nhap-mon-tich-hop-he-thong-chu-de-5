@@ -1,0 +1,56 @@
+newman
+
+Chủ đề 05 — P2P — baseline ba ứng dụng và smoke
+
+□ FAILP — TC-06 Finance dừng
+└ 01 academic health
+  GET http://127.0.0.1:52382/health [200 OK, 174B, 25ms]
+  √  academic ready
+
+└ 02 lms health
+  GET http://127.0.0.1:52383/health [200 OK, 156B, 9ms]
+  √  lms ready
+
+└ 03 notification health
+  GET http://127.0.0.1:52386/health [200 OK, 165B, 7ms]
+  √  notification ready
+
+└ 04 TC-06 create registration
+  POST http://127.0.0.1:52382/registrations [200 OK, 552B, 2s]
+  √  Three deliveries and correct aggregate
+
+└ 05 Reconcile academic
+  GET http://127.0.0.1:52382/registrations?event_id=2e36f21d-ea76-4dbe-a593-68c7ee924972 [200 OK, 1.05kB, 24ms]
+  √  Correct receipt and linked IDs
+
+└ 06 Reconcile lms
+  GET http://127.0.0.1:52383/enrollments?event_id=2e36f21d-ea76-4dbe-a593-68c7ee924972 [200 OK, 424B, 20ms]
+  √  Correct receipt and linked IDs
+
+└ 07 Reconcile notification
+  GET http://127.0.0.1:52386/notifications?event_id=2e36f21d-ea76-4dbe-a593-68c7ee924972 [200 OK, 492B, 17ms]
+  √  Correct receipt and linked IDs
+
+└ 08 Duplicate remains 409
+  POST http://127.0.0.1:52382/registrations [409 Conflict, 358B, 9ms]
+  √  Duplicate must not dispatch again
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │                8 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │                8 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                0 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │                8 │                0 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 2.7s                                      │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 2.36kB (approx)                          │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 274ms [min: 7ms, max: 2s, s.d.: 683ms] │
+└───────────────────────────────────────────────────────────────┘

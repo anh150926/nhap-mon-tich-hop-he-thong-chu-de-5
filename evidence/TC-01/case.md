@@ -1,18 +1,13 @@
-# TC-01 — khung ghi kết quả
+# TC-01 — P2P ba ứng dụng
 
-Chủ trì: TV1. Mã việc: E2EP. Cấu hình/tình huống: P2P, Notification=0.
+Chủ trì TV1/E2EP. **Đạt kiểm tra kỹ thuật 01/12; đã chốt E2EP ngày 02/12 theo [quyết định](../../docs/CHOT_KY_THUAT_TV1.md).** Kết quả: 201/SUCCESS; một ghi danh và hóa đơn 1500000 VND; hai ID khớp.
 
-**Trạng thái: Chưa chạy.** Tham chiếu docs/TEST_MATRIX.md và API_CONTRACT.md.
+Nguồn nền 506876d và snapshot thay đổi chưa commit được ghi trong [run.json](../../evidence/baseline_3app/p2p/20261201_tv1/run.json). Môi trường/phiên bản/thời gian và SHA-256 có trong gói đó. Test dùng ba tiến trình thật, cổng/DB riêng, khởi tạo trên thư mục mới; teardown được kiểm tra.
 
-- Phiên bản/snapshot: Chưa ghi.
-- Môi trường/Python/dependencies: Chưa ghi.
-- Người chạy/reviewer/thời điểm: Chưa ghi.
-- Input, event_id/registration_id: Chưa ghi.
-- Điều kiện trước và dữ liệu before: Chưa ghi.
-- Bước thực hiện: Điền theo ca trong ma trận.
-- Kỳ vọng: Đối chiếu ma trận, không điền vào kết quả thật.
-- Kết quả thực tế/sai khác: Chưa có.
-- Nhận xét: Chưa có.
-- Bằng chứng: Chưa có; thêm request.json, response.json, logs.txt, before.json, after.json hoặc ảnh thực tế khi chạy.
+Bằng chứng thật: [case.json](../../evidence/baseline_3app/p2p/20261201_tv1/TC-01/TC-VALID-01/case.json), [request](../../evidence/baseline_3app/p2p/20261201_tv1/TC-01/TC-VALID-01/request.json), [response](../../evidence/baseline_3app/p2p/20261201_tv1/TC-01/TC-VALID-01/response.json), [before](../../evidence/baseline_3app/p2p/20261201_tv1/TC-01/TC-VALID-01/before.json), [after](../../evidence/baseline_3app/p2p/20261201_tv1/TC-01/TC-VALID-01/after.json), [logs](../../evidence/baseline_3app/p2p/20261201_tv1/TC-01/TC-VALID-01/logs.txt).
 
-Không sao chép payload minh họa hoặc số liệu mô phỏng lịch làm bằng chứng demo.
+Lượt gốc do công cụ hỗ trợ thực hiện cho TV1; không ghi TV3 đã tự chạy/ký. RUN01/E2E00 và M03 đã được chốt trong hồ sơ hiện hành. Chạy lại bằng python tests/run_p2p_baseline.py và lưu thư mục mới.
+
+## Lượt rà soát mới
+
+[Kết quả mới](../../evidence/tv1_final_review/20261201/baseline/TC-01/TC-VALID-01/case.json) và [nguồn chạy](../../evidence/tv1_final_review/20261201/baseline/run.json). Các kết quả trước ở trên giữ nguyên lịch sử. Bản mới đã xác minh nguồn không đổi trong lúc chạy và teardown hoàn tất; kết quả đã được chốt kỹ thuật trong hồ sơ hiện hành.

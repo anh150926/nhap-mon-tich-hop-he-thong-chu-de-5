@@ -1,121 +1,215 @@
 # Bài tập lớn — Nhập môn Tích hợp Hệ thống (RIPT1305)
 
-## Chủ đề 05: So sánh Point-to-Point và Hub-and-Spoke trong EAI
+> Đồng bộ Git 04/12: đã nhận FAILH, ENV01, GUIDE01 và phần REP02, đồng thời chia phần TV1 thành năm commit. Bản ghép đạt **282 test** trong venv mới và pip check đạt. [Chi tiết hợp nhất và kết quả kiểm tra](docs/GIT_SYNC_20261204.md). Các số liệu tiến độ bên dưới giữ theo kế hoạch đã cung cấp; nhận sản phẩm không thay xác nhận review/nghiệm thu của nhóm.
 
-Nhóm 3 người xây dựng mô hình đăng ký học phần với Academic, LMS và Finance; chạy cùng một nghiệp vụ qua hai kiến trúc, sau đó bổ sung Notification và kiểm tra lỗi Hub.
+**Chủ đề 05:** So sánh Point-to-Point và Hub-and-Spoke trong EAI, qua nghiệp vụ đăng ký học phần. Giảng viên chỉ định đề tài; nhóm tự chốt phạm vi và phân công, không có bước đăng ký Form.
 
-**Tình trạng 01/12/2026:** đã có Academic/config/client baseline của TV1, LMS/Hub/mapper của TV2 và dữ liệu/tài liệu của TV3. Finance, Notification, logger bền vững và runner/E2E chung còn chờ triển khai. Có test API/client và HTTP smoke thật với Finance chưa chạy; chưa nghiệm thu đủ ba ứng dụng. Xem [bàn giao TV1](docs/BAN_GIAO_TV1_20261201.md) và [checkbox tiến độ độc lập](docs/TIEN_DO_TV1_20261201.md). REP01 đã có bản thảo chương 1–2, sơ đồ P2P và nội dung chương 4; bản cuối vẫn chờ mở rộng/đối soát.
+Trạng thái đồng bộ ngày **04/12/2026**. Hạn hoàn thiện **08/12/2026** theo thông báo TV1; TV1 tự nộp. [Phân tích chi tiết TV1](docs/TV1_DEN_0812.md), [đầu vào chờ TV2/TV3](docs/BAN_GIAO_CHO_TV2_TV3.md), [hồ sơ kiểm tra](evidence/deep_source_review_20261204/README.md).
 
-**Bắt đầu tại:** [bản đồ cấu trúc](docs/CAU_TRUC_DU_AN.md) và [hướng dẫn TV1/TV2/TV3](docs/HUONG_DAN_BAT_DAU.md).
+Thư mục bàn giao nằm ngay trong dự án: [NOP_BAI](NOP_BAI/). Đọc [DOC_TRUOC_KHI_NOP.md](NOP_BAI/DOC_TRUOC_KHI_NOP.md) để phân biệt phần đã sẵn và gói cuối còn chờ.
 
-**Ghép nối sau rà soát 01/12:** dùng [cấu hình, payload và lệnh chạy chung](docs/HUONG_DAN_GHEP_NOI.md). Checklist bổ sung có bằng chứng cho [TV2](docs/BO_SUNG_TV2.md) và [TV3](docs/BO_SUNG_TV3.md); Hub/LMS còn finding chưa xử lý, Finance/logger/runner còn khung. Collection P2P đã có 7 request smoke chạy Newman thật; chưa thay baseline đầy đủ.
+Trạng thái hiện tại:
 
-- Lịch ban đầu: 28/11–08/12/2026; kế hoạch điều chỉnh ngày 29/11/2026.
-- 08/12 là mốc nội bộ kế thừa từ kế hoạch trước. Hai ảnh đề chưa xác nhận hạn nộp chính thức; TV1 xác minh ở M01 và điều chỉnh lịch nếu cần.
-- TV1 là nhóm trưởng; TV2 và TV3 là ký hiệu chờ thay tên thật của thành viên. TV1 chủ trì thêm API contract; tổng công sức dự kiến 31,25 giờ, nhỉnh khoảng 5,04% so với TV2 và TV3 (cùng 29,75 giờ). Xem [phân công chi tiết](docs/PHAN_CONG_CONG_BANG.md).
-- Form đăng ký được giữ để nhóm tự kiểm tra: https://forms.gle/dAgbeoGXz3dBVdDK7. Tài liệu này không xác nhận Form đã được gửi.
+Rà soát và đồng bộ bổ sung theo yêu cầu TV1: [các điểm đã sửa và phạm vi kiểm tra](docs/RA_SOAT_DONG_BO_TV1_20261204.md). Bản Word và trạng thái phân công được giữ nguyên; các ghi chú tiến độ cũ đã được đối chiếu lại.
 
-## 1. Phạm vi và lựa chọn của nhóm
+| Phạm vi | Trạng thái hiện tại |
+|---|---|
+| Việc TV1 chủ trì đến 08/12 | Hoàn thành 10/12; PACK01/SUB01 đã chuẩn bị độc lập, chờ đầu vào và nộp thực tế |
+| Review chéo của TV1 đến 08/12 | Đã làm 7/9; FINAL01/QA01 còn chờ sản phẩm tương ứng |
+| Toàn kế hoạch | 27/40 dòng Hoàn thành; chưa hoàn thành toàn bộ dự án |
+| Cấu hình đã kiểm chứng | P2P 3-app, Hub 3-app, P2P 4-app, Hub 4-app; kèm các ca lỗi đã ghi nhận |
+| Phần để TV2/TV3 tiếp tục | Review các đầu vào mới; REP03/FINAL01, QA01 và các mốc nhóm còn thiếu |
 
-Các yêu cầu từ đề: trao đổi dữ liệu thật giữa ứng dụng độc lập; hai kiến trúc chạy cùng luồng nghiệp vụ; thêm Notification và chỉ ra thay đổi; hai sơ đồ; bảng số kết nối thực tế và quy luật tăng; kiểm tra Hub tạm ngừng; báo cáo, mã/config/dữ liệu giả lập, hướng dẫn chạy và bằng chứng kiểm thử. Mọi thành viên phải hiểu toàn bộ demo.
+Rà soát 04/12: **280 test và bảy ca HTTP đạt**, source hash khớp và các cổng kiểm thử đã đóng; [kết quả](evidence/deep_source_review_20261204/verification/run.json). Suite và bảy ca HTTP có log riêng trong cùng lượt xác minh. Kiểm tra bổ sung toàn bộ fixture trên bốn cấu hình đạt 20 đăng ký hợp lệ, 24 đầu vào lỗi và 4 yêu cầu trùng; không cộng chúng vào số test pytest. Xem [phát hiện và sửa lỗi](docs/RA_SOAT_SAU_TOAN_BO_20261204.md). Kiểm tra gói giải nén/venv mới được lưu trong thư mục bàn giao ngoài source. Newman 50/50 thuộc lượt ghép 02/12; các kết quả cũ giữ nguyên trong [hồ sơ bằng chứng](evidence/README.md).
 
-Lựa chọn triển khai của nhóm: Python 3.12, FastAPI, HTTP/JSON đồng bộ, SQLite riêng cho từng service, Postman và pytest. Đây không phải bộ công nghệ bắt buộc của đề. Phiên bản dependencies cụ thể sẽ được chốt sau khi chạy thật ở ENV01.
+## 1. Phạm vi và nguyên tắc
 
-Notification chỉ ghi nhận gửi giả lập, không gửi email/SMS thật. Không triển khai giao diện lớn, xác thực, Docker, RabbitMQ, HA hoặc giao dịch phân tán trong phạm vi cốt lõi. Đo latency là OPT01, có thể bỏ khi thiếu thời gian.
+Nhóm dùng Python, FastAPI, HTTP/JSON đồng bộ, SQLite riêng từng ứng dụng, pytest và Postman. requirements.txt đã khóa phiên bản theo ENV01; từng phiên bản Python đã chạy được ghi riêng trong bằng chứng ENV01, GUIDE01 và lượt tích hợp mới.
 
-## 2. Luồng nghiệp vụ và nguyên tắc chung
+1. Academic nhận `student_id`, `course_code`, `semester`, kiểm tra dữ liệu, sinh `registration_id`/`event_id` và lưu yêu cầu.
+2. P2P: Academic ánh xạ và gọi LMS/Finance trực tiếp; bật Notification thì gọi thêm dịch vụ thông báo giả lập.
+3. Hub: Academic gửi sự kiện chuẩn đến Hub; Hub ánh xạ, định tuyến và ghi log. Hub gửi LMS/Finance ở baseline; khi ENABLE_NOTIFICATION=1, Hub thêm mapping, route và kiểm tra ACK Notification.
+4. Finance tự tra đơn giá và tính `amount = credits × unit_price`; Academic/Hub không sở hữu công thức học phí.
+5. Một đích lỗi không ngăn thử các đích khác; kết quả là `SUCCESS`, `PARTIAL` hoặc `FAILED`. Không tự retry POST, replay hay rollback liên ứng dụng.
+6. Notification chỉ ghi nhận gửi giả lập `SIMULATED`, không gửi email/SMS thật.
 
-1. Academic nhận `student_id`, `course_code`, `semester`, kiểm tra dữ liệu và lưu đăng ký với mã định danh.
-2. Academic tạo sự kiện có sẵn tên người học, số tín chỉ và người nhận thông báo giả lập.
-3. P2P: Academic ánh xạ payload rồi gọi LMS và Finance trực tiếp. Hub: Academic chỉ gửi sự kiện đến Hub; Hub ánh xạ và định tuyến.
-4. Finance tự tra đơn giá và tính `amount = credits × unit_price`. Hub và Academic không sở hữu công thức/đơn giá học phí.
-5. Khi mở rộng, thêm Notification để thông báo **đã ghi nhận yêu cầu đăng ký**, không khẳng định học phí đã xử lý thành công.
-6. Lưu kết quả riêng từng đích: `SUCCESS`, `PARTIAL` hoặc `FAILED`. Một đích lỗi không ngăn việc thử gửi đến các đích khác. Không có tự động retry POST, replay hay rollback liên ứng dụng trong bản tối thiểu.
+Contract hiện hành: [API_CONTRACT.md](docs/API_CONTRACT.md). Payload minh họa ở [data/examples](data/examples/README.md); số liệu thực nghiệm ở [evidence](evidence/README.md).
 
-Contract và quy tắc HTTP chi tiết: [docs/API_CONTRACT.md](docs/API_CONTRACT.md). Đây là bản dự thảo chờ nhóm review ở API01, không phải biên bản đã chốt.
+## 2. Thành phần và phân công
 
-## 3. Thành phần và quyền sở hữu tệp
-
-| Thành phần | Cổng | Dữ liệu riêng | Chủ trì |
+| Thành phần | Cổng | DB riêng | Chủ trì |
 |---|---|---|---|
-| Academic | 8001 | `academic.db` | TV1; gồm `p2p_client.py` và `hub_client.py` |
-| LMS | 8002 | `lms.db` | TV2 |
-| Finance | 8003 | `finance.db` | TV3 |
-| Notification | 8004 | `notification.db` | TV3 |
-| Hub Router/Transformers/API | 8000 | Đọc/ghi qua module logger | TV2: `hub/app.py`, `router.py`, `routes.json`, `transformers.py` |
-| Hub Logger | Dùng trong Hub | `hub_logs.db` | TV3: `hub/logger.py`; interface chốt với TV2 |
-| Config/HTTP client cơ bản | — | — | TV1 |
-| Script chạy/reset và khung E2E | — | — | TV3; mỗi người viết test của phần mình |
+| Academic, P2P/Hub client | 8001 | academic.db | TV1 |
+| LMS | 8002 | lms.db | TV2 |
+| Finance | 8003 | finance.db | TV3 |
+| Notification mock | 8004 | notification.db | TV3 |
+| Hub API/router/mapper | 8000 | Ghi qua logger | TV2 |
+| Hub logger | Dùng trong Hub | hub_logs.db | TV3 |
+| Config/HTTP client/log chung | — | — | TV1 |
+| Runner/reset/fixture | — | Runtime riêng từng lượt | TV3 |
 
-Chế độ cấu hình dự kiến thống nhất: `ARCH=P2P` hoặc `ARCH=HUB`; `ENABLE_NOTIFICATION=0` hoặc `1`. Trong kiến trúc Hub, cờ Notification chỉ điều khiển Hub; không đổi Academic để thêm đích. Không tiếp tục dùng lẫn `MODE=P2P_3APP`, `MODE=HUB`, `MODE=HUB_4APP`.
+Cấu hình dùng `ARCH=P2P|HUB` và `ENABLE_NOTIFICATION=0|1`. `common/Set-DemoProfile.ps1` nạp biến môi trường cho từng terminal; runner tự cấu hình cụm/cổng/runtime riêng. `.env` không tự được nạp. Xem [ghép nối](docs/HUONG_DAN_GHEP_NOI.md).
 
-## 4. Kế hoạch và cách theo dõi
+## 3. Kế hoạch và tài liệu
 
-- [Excel theo dõi chính](plan/IMPLEMENTATION_PLAN.xlsx): ba sheet `KeHoachChiTiet`, `TongHopPhanCong`, `DieuPhoiTienDo`; có ưu tiên từng việc, giờ chủ trì/review/chuẩn bị, đầu vào bắt đầu/nghiệm thu, công việc song song, cách xử lý trễ và ngày thực tế.
-- [CSV UTF-8 BOM](plan/IMPLEMENTATION_PLAN.csv): cùng các dòng công việc, dùng để nhập Sheets/Excel.
-- [Markdown](plan/IMPLEMENTATION_PLAN.md): cùng dữ liệu công việc, thêm mốc và hướng dẫn đọc.
-- [Phân tích yêu cầu](docs/PHAN_TICH_YEU_CAU_CHU_DE_5.md), [phân công](docs/PHAN_CONG_CONG_BANG.md), [ma trận test](docs/TEST_MATRIX.md), [đề cương báo cáo](report/DE_CUONG_BAO_CAO.md).
+- [Excel](plan/IMPLEMENTATION_PLAN.xlsx), [CSV](plan/IMPLEMENTATION_PLAN.csv), [Markdown](plan/IMPLEMENTATION_PLAN.md): cùng 40 nhiệm vụ, người chủ trì/review, ưu tiên, ngày mục tiêu/thực tế, phụ thuộc, sản phẩm và bằng chứng; không theo dõi giờ làm.
+- [Phụ thuộc và tiến độ](plan/SCHEDULE_ANALYSIS.md): tổng hợp từ CSV bằng `python scripts/analyze_plan.py`; không sửa trạng thái kế hoạch.
+- [Phân công](docs/PHAN_CONG_CONG_BANG.md), [điều phối](docs/DIEU_PHOI_CONG_VIEC.md), [ma trận test](docs/TEST_MATRIX.md), [checklist đến 03/12](docs/NGHIEM_THU_DEN_0312.md).
+- [Bản đồ dự án](docs/CAU_TRUC_DU_AN.md), [hướng dẫn theo thành viên](docs/HUONG_DAN_BAT_DAU.md), [báo cáo tổng hợp đang hoàn thiện](report/BAO_CAO_CHU_DE_5.md).
 
-P0 là đầu việc mở đường hoặc bảo vệ mốc đang cần; P1 vẫn cần hoàn thành nhưng có thể xếp lại theo đầu vào/khả dụng; P2 là tùy chọn. P0/P1 đều thuộc cơ sở. Ưu tiên không phân loại độ khó hay yêu cầu đề. P1 đang chặn mốc có thể tạm nâng P0 kèm lý do; từng việc có giải thích riêng.
+P0/P1 là việc cơ sở; P2/OPT01 là tùy chọn. Mỗi người tự phối hợp cách làm để hoàn thành nhiệm vụ và bàn giao đúng hạn. Giữ ngày mục tiêu để đối chiếu, chỉ điền ngày thực tế theo việc đã xảy ra. Hạn hoàn thiện/nộp là 08/12/2026 theo thông báo TV1 ngày 04/12; kênh và giờ nộp cụ thể chưa được cung cấp.
 
-Công sức gồm giờ chủ trì, review chéo và việc chung. Giờ chuẩn bị nằm trong giờ chủ trì, không cộng thêm; giờ review tính cho reviewer. Dòng ALL tính giờ cho mỗi thành viên, tổng nhóm tính đủ ba người. Rà tải mỗi ngày và ở M03; không chỉ so số dòng công việc. OPT01 nếu làm chia 0,5 giờ/người, tách khỏi cơ sở.
+M01/M02/M03 đã chốt kỹ thuật. M04 đã đủ đầu vào mở rộng/đối soát, còn cần checklist chốt mốc. M05 còn chờ phần nhóm; một máy/venv mới không thay cho ba thành viên tự chạy. Hub 4-app đã được kiểm chứng riêng.
 
-Excel là bản theo dõi chính; khi đổi chủ trì, lịch, trạng thái hoặc nội dung, cập nhật CSV/Markdown trong cùng lần bàn giao. Không sửa tay các công thức tổng hợp. Ô ngày rà soát ở `TongHopPhanCong!B2` điều khiển số việc quá hạn; cập nhật khi họp tiến độ. Chỉ đánh dấu hoàn thành khi có bằng chứng và người review xác nhận; điền ngày thực tế, giữ ngày mục tiêu để đối chiếu. Cột giai đoạn không phải rào chắn tuần tự. Chi tiết [điều phối](docs/DIEU_PHOI_CONG_VIEC.md) và [sáu kịch bản giả định](plan/SCHEDULE_ANALYSIS.md).
+## 4. GUIDE01 — cài đặt và chạy demo trên Windows
 
-## 5. Mốc nghiệm thu nội bộ
+Hướng dẫn này dành cho PowerShell, Python 3.12 và chạy từ thư mục gốc của repo. Runner tạo cụm dịch vụ cùng cấu hình cổng và cơ sở dữ liệu riêng cho từng profile. `.env` không tự nạp; khi chạy thủ công bằng các terminal Uvicorn, phải nạp `common/Set-DemoProfile.ps1` trong từng terminal dịch vụ.
 
-| Mốc | Ngày dự kiến | Bàn giao |
-|---|---|---|
-| M01 | 29/11 | Chốt phạm vi, contract dự thảo, interface và xác minh hạn nộp |
-| M02 | 01/12 | Mục tiêu tổng hợp bốn app độc lập; không chặn viết Hub/client theo contract |
-| M03 | 03/12 | Mục tiêu tổng hợp hai baseline; mỗi nhánh đã nghiệm thu/lưu snapshot được mở rộng độc lập |
-| M04 | 04/12 | Tổng hợp mở rộng/diff/đối soát; ca lỗi mỗi nhánh không cần đợi mốc chung |
-| — | 05/12 | Kiểm thử lỗi, môi trường cài đặt và README dùng được |
-| M05 | 06/12 | Cài sạch, chạy chéo và ghi nhận lỗi thực tế |
-| M06 | 07/12 | Báo cáo/gói nộp đã kiểm tra và tập bảo vệ |
-| — | 08/12 | Dự phòng và nộp theo hạn/kênh đã xác nhận |
+Nếu đường dẫn repo có dấu tiếng Việt, đặt encoding UTF-8 trong PowerShell trước khi chạy các lệnh Python để các lệnh in đường dẫn (đặc biệt reset xem trước) không lỗi encoding:
 
-## 6. Cấu trúc thư mục đã dựng
-
-```text
-plan/         # Excel, CSV và Markdown của cùng một kế hoạch
-docs/         # Yêu cầu, phân công, API contract, ma trận test, sơ đồ và diff
-common/       # Config, logger và HTTP client tối thiểu
-data/         # Seed giả lập và dữ liệu test
-services/     # academic/, lms/, finance/, notification/
-hub/          # App, router, transformers, routes và logger
-scripts/      # Chạy/dừng/reset, E2E và đối soát
-tests/        # Test service, mapper, logger và E2E theo kiến trúc
-postman/      # Collection P2P/Hub và environment
-evidence/     # Request/response, log, snapshot và bằng chứng theo TC
-report/       # Đề cương, chapter riêng, phần bàn giao và bản tổng khung
-runtime/      # README; dữ liệu chạy được sinh và ignore khi triển khai
+```powershell
+$env:PYTHONIOENCODING = 'utf-8'
 ```
 
-## 7. Hướng dẫn chạy sẽ hoàn thiện ở GUIDE01
+### 4.1. Cài môi trường
 
-README phải có lệnh đã thử thực tế cho: tạo venv/cài dependencies; nạp/reset dữ liệu; khởi chạy cả bốn cấu hình; gửi đăng ký mẫu; xem dữ liệu/log; dừng riêng Hub/Finance; chạy pytest; dừng cụm và xử lý cổng bận. Mỗi lệnh kèm kết quả kỳ vọng và môi trường đã kiểm tra.
+Kiểm tra Python trước:
 
-Academic/LMS/Hub đã có backend và lệnh chạy riêng ở bàn giao TV1; bộ chạy toàn demo vẫn chờ RUN01/Finance. `scripts/analyze_plan.py` chỉ mô phỏng lịch; `scripts/check_structure.py` chỉ kiểm tra cấu trúc/cú pháp. Khung runner chung hiện chỉ dùng được `--help`; chưa thay các lệnh uvicorn riêng đã chạy trong kiểm thử. Không dùng tài liệu kế hoạch thay cho hướng dẫn demo đã chạy được. GUIDE01 hoàn thành ngày 05/12, trước buổi cài sạch M05.
+```powershell
+python --version
+```
 
-## 8. Làm việc nhóm
+Kết quả cần là Python 3.12.x. Tạo môi trường ảo và cài đúng dependencies trong repo:
 
-Mỗi module có một người chủ trì sửa tệp. Review chéo bằng diff và chạy thử; đổi API phải cập nhật contract, test và các bên gọi. Mỗi người viết unit/E2E cho phần mình, TV3 chỉ ghép khung chạy. TV3 tổng hợp báo cáo từ nội dung từng người để tránh cùng sửa một tệp.
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+```
 
-Có thể dùng nhánh `feature/` hoặc `feat/`, `test/`, `docs/` theo quy ước nhóm; bản nháp TV1 hiện ở `feature/tv1-foundation`, sẽ bàn giao thành các nhánh theo mã việc từ develop theo [GitFlow TV1](docs/GITFLOW_TV1.md); việc tạo commit, tag, push hoặc nộp được thực hiện khi người dùng/nhóm chủ động yêu cầu. **Lần chỉnh sửa kế hoạch này chỉ thay đổi tệp cục bộ, không tự commit hoặc push.**
+`pip check` thành công khi báo `No broken requirements found.` Các lệnh sau dùng trực tiếp Python trong `.venv`, không cần kích hoạt môi trường. Nếu `python` không trỏ tới Python 3.12, cài Python 3.12 rồi gọi đúng executable của bản đó để tạo `.venv`.
 
-## 9. Điều phối khi xong sớm hoặc bị chậm
+### 4.2. Bốn cấu hình demo
 
-Ngày mục tiêu không cấm làm sớm. FS đủ thì kéo việc lên khi người nhận rảnh; với đầu vào nghiệm thu chưa đủ, chỉ làm phần Giờ chuẩn bị đã ghi. Client/mapper có thể dùng stub để phát triển, E2E vẫn phải chạy thật. EXTP chỉ chờ baseline E2EP và Notification; EXTH chỉ chờ baseline E2EH và Notification. M03/M04 không khóa các nhánh độc lập.
+| Profile | Kiến trúc | Dịch vụ | Cổng mặc định |
+|---|---|---|---|
+| `p2p_3app` | P2P | Academic, LMS, Finance | 8001–8003 |
+| `hub_3app` | Hub | Hub, Academic, LMS, Finance | 8000–8003 |
+| `p2p_4app` | P2P | Academic, LMS, Finance, Notification mock | 8001–8004 |
+| `hub_4app` | Hub | Hub, Academic, LMS, Finance, Notification mock | 8000–8004 |
 
-Mô phỏng dùng giả định 4 giờ/người/ngày, gồm review/họp và tính cả cuối tuần; cần chốt theo lịch học. Readiness trong Excel cập nhật theo trạng thái, nhưng ngày dự báo/kịch bản là snapshot, không tự xếp lại khi sửa ô. Đồng bộ CSV rồi chạy `python scripts/analyze_plan.py` để có báo cáo mới; script không sửa Excel/target/trạng thái hay Git. Khi có nguy cơ chậm, cập nhật dự báo/phần còn lại, tiếp tục việc độc lập, nâng ưu tiên phần đang chặn và bỏ OPT01 trước. Không tự dời hạn giảng viên.
+Notification chỉ ghi nhận `SIMULATED`, không gửi email/SMS. Lệnh `--profile both` bên dưới chỉ chạy `p2p_3app` và `hub_3app`, không bao gồm hai cấu hình 4-app.
 
-## 10. Kiểm tra cấu trúc hiện tại
+### 4.3. Chạy smoke trên cả bốn cấu hình
+
+Mỗi lệnh chạy test với dịch vụ thật, dữ liệu và cổng cô lập; script tự dọn cụm sau lượt chạy và lưu log/bằng chứng dưới `evidence/e2e00_smoke_<thời-điểm>/<profile>/`.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_scenarios.py --profile p2p_3app
+.\.venv\Scripts\python.exe scripts/run_scenarios.py --profile hub_3app
+.\.venv\Scripts\python.exe scripts/run_scenarios.py --profile p2p_4app
+.\.venv\Scripts\python.exe scripts/run_scenarios.py --profile hub_4app
+```
+
+Mỗi profile đạt khi pytest kết thúc với `1 passed`. Chỉ ghi nhận profile/lệnh có kết quả thực tế; không xem `both` là bằng chứng cho 4-app.
+
+### 4.4. Chạy bộ kiểm thử và ca lỗi
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe scripts/run_dup01.py
+.\.venv\Scripts\python.exe -m pytest -q tests/test_e2e_hub_failh.py
+```
+
+Dòng đầu chạy suite hiện có. `run_dup01.py` kiểm tra nhận lặp và xung đột ở LMS, Finance, Notification qua TestClient trong tiến trình, không phải request qua mạng. `test_e2e_hub_failh.py` chạy cụm Hub 4-app thật: TC-05 dừng Hub phải cho Academic trả `503/FAILED`, không phát sinh bản ghi mới ở đích; TC-07 dừng Finance phải cho kết quả `200/PARTIAL`, LMS và Notification thành công, Finance lỗi và Hub ghi log ba đích. Hai ca kiểm tra riêng việc bật lại dịch vụ không tự gửi bù hoặc rollback. Đây là hành vi kỳ vọng từ code/test; chỉ báo đã đạt khi lệnh chạy thành công.
+
+### 4.5. Chạy thủ công, gửi đăng ký và đọc kết quả
+
+Khởi động một profile (ví dụ Hub 4-app), xem trạng thái health và gửi dữ liệu mẫu:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_cluster.py start --profile hub_4app
+.\.venv\Scripts\python.exe scripts/run_cluster.py status --profile hub_4app
+$registration = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8001/registrations -ContentType 'application/json' -Body '{"student_id":"SV001","course_code":"THHT01","semester":"2026-1"}'
+$registration | ConvertTo-Json -Depth 8
+```
+
+Health cần là `true` cho Hub, Academic, LMS, Finance và Notification. Đăng ký hợp lệ, mọi đích thành công: HTTP `201`, `integration_status=SUCCESS`. Lưu hai ID từ response rồi dùng chúng để đối soát cùng một yêu cầu giữa các ứng dụng:
+
+```powershell
+$eventId = $registration.event_id
+$registrationId = $registration.registration_id
+$filter = "event_id=$eventId"
+Invoke-RestMethod "http://127.0.0.1:8001/registrations?$filter" | ConvertTo-Json -Depth 8
+Invoke-RestMethod "http://127.0.0.1:8002/enrollments?$filter" | ConvertTo-Json -Depth 8
+Invoke-RestMethod "http://127.0.0.1:8003/invoices?$filter" | ConvertTo-Json -Depth 8
+Invoke-RestMethod "http://127.0.0.1:8004/notifications?$filter" | ConvertTo-Json -Depth 8
+Invoke-RestMethod "http://127.0.0.1:8000/logs?$filter" | ConvertTo-Json -Depth 8
+```
+
+Đối chiếu cả `event_id` và `registration_id` trong Academic, LMS, Finance và Notification. Hub log chỉ lưu `event_id`, `target`, `status` cùng thông tin phản hồi/thời gian; lọc log theo `event_id` rồi xác nhận các đích và trạng thái, không đòi `registration_id` ở log. Hub/P2P 3-app không có Notification nên bỏ truy vấn cổng 8004; P2P không có Hub nên không truy vấn cổng 8000. Đổi `--profile` và cổng truy vấn tương ứng nếu dùng cấu hình khác. Khi tất cả đích hoạt động, dự kiến Academic là `201/SUCCESS`; lỗi một phần có đích thành công và đích lỗi thì `200/PARTIAL`; Hub không truy cập được thì `503/FAILED`; lặp lại khóa SV/môn/kỳ thì `409 REGISTRATION_EXISTS`. Response HTTP và `integration_status` đều cần đọc.
+
+### 4.6. Dừng cụm, reset dữ liệu và xử lý cổng bận
+
+Dừng profile sau khi chạy thủ công; kiểm tra trạng thái trước khi reset. Reset mặc định chỉ xem trước, thêm `--yes` mới xóa DB demo của profile đã chọn:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_cluster.py stop --profile hub_4app
+.\.venv\Scripts\python.exe scripts/run_cluster.py status --profile hub_4app
+.\.venv\Scripts\python.exe scripts/reset_demo.py --profile hub_4app
+.\.venv\Scripts\python.exe scripts/reset_demo.py --profile hub_4app --yes
+```
+
+Reset chỉ chạy sau khi cụm đã dừng và sẽ xóa dữ liệu demo của profile đó. Không reset thư mục `evidence/`. Runner `stop` dừng toàn bộ cụm do runner quản lý; nó không có tùy chọn dừng riêng Hub/Finance. Dùng bài test FAILH để kiểm tra việc dừng một dịch vụ riêng.
+
+Nếu báo `Port <n> is busy; no processes started.`, thử dải cổng khác, ví dụ:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_cluster.py start --profile hub_4app --base-port 8100
+.\.venv\Scripts\python.exe scripts/run_cluster.py status --profile hub_4app --base-port 8100
+.\.venv\Scripts\python.exe scripts/run_cluster.py stop --profile hub_4app --base-port 8100
+```
+
+Runner kiểm tra các cổng trước khi khởi động. Dùng cùng `--base-port` cho `status`/`stop`; nếu có runner record cũ, dừng đúng profile/runtime trước khi chạy lại. Không dừng tiến trình khác chỉ vì nó đang dùng cổng.
+
+### 4.7. Chạy thủ công từng dịch vụ (khi cần)
+
+Mở một PowerShell terminal cho mỗi dịch vụ. Trong từng terminal, nạp cùng profile và base port trước khi chạy lệnh Uvicorn tương ứng. Ví dụ Hub 4-app, cổng mặc định:
+
+```powershell
+. .\common\Set-DemoProfile.ps1 -Profile hub_4app
+.\.venv\Scripts\python.exe -m uvicorn hub.app:app --host 127.0.0.1 --port 8000
+```
+
+Các terminal còn lại cũng dot-source script này, rồi chạy `services.academic.app:app` ở 8001, `services.lms.app:app` ở 8002, `services.finance.app:create_app --factory` ở 8003 và `services.notification.app:app` ở 8004. Dừng từng terminal bằng `Ctrl+C`. Không dùng cách này đồng thời với runner trên cùng dải cổng/runtime.
+
+## 5. Kiểm thử, bằng chứng và đóng gói
+
+Test service/client và E2E nhánh nào do chủ trì nhánh đó cung cấp; TV3 duy trì fixture chung. Kết quả và bằng chứng theo [ma trận test](docs/TEST_MATRIX.md). Các bộ chạy có ngày khác nhau giữ nguyên số test, hash, request/response và snapshot của chính lượt đó.
+
+Postman phải chọn đúng folder và profile sạch; xem [hướng dẫn Postman](postman/README.md). Không chạy toàn collection để thay các bước start/stop giữa ca baseline, mở rộng và lỗi.
 
 ```powershell
 python scripts/check_structure.py
-python -m unittest discover -s tests -p test_plan_schedule.py -v
-python scripts/run_cluster.py --help
+python scripts/analyze_plan.py --as-of 2026-12-04
 ```
 
-Các lệnh trên chỉ kiểm tra cấu trúc/lịch/trợ giúp runner. API và client đã có test riêng, seed/collection đã được cập nhật; xem bàn giao TV1 và evidence/academic_core_20261201 cho phần đã chạy. Các case E2E chung còn Chưa chạy, không tự ghi đạt theo số test unit/smoke. Danh mục file theo chủ trì/mã việc ở docs/PROJECT_STRUCTURE.json.
+Hai lệnh này kiểm tra cấu trúc/cú pháp và tổng hợp kế hoạch, không thay kiểm thử nghiệp vụ. [Công cụ đóng gói](docs/CHUAN_BI_DONG_GOI_TV1.md) mới là chuẩn bị PACK01; bản cuối vẫn chờ FINAL01/M05 và bước chạy bản giải nén.
+
+### 5.1. Kiểm thử, bằng chứng và checklist GUIDE01
+
+- [x] Python 3.12.6; tạo môi trường sạch, cài dependencies và `pip check` thành công. [Cài sạch](evidence/GUIDE01_validation_20261204_1918/clean-install.txt), [kiểm tra môi trường](evidence/GUIDE01_validation_20261204_1918/environment.txt).
+- [x] Smoke riêng cho cả bốn profile đều đạt `1 passed`: [p2p_3app](evidence/e2e00_smoke_20261204_1918/p2p_3app/pytest.txt), [hub_3app](evidence/e2e00_smoke_20261204_1918/hub_3app/pytest.txt), [p2p_4app](evidence/e2e00_smoke_20261204_1918/p2p_4app/pytest.txt), [hub_4app](evidence/e2e00_smoke_20261204_1918/hub_4app/pytest.txt).
+- [x] Suite đầy đủ: `237 passed` (một cảnh báo deprecation của Starlette/httpx); DUP01 đạt cho LMS, Finance, Notification; FAILH `2 passed`. [Pytest](evidence/GUIDE01_validation_20261204_1918/pytest-full.txt), [JUnit](evidence/GUIDE01_validation_20261204_1918/pytest-junit.xml), [DUP01](evidence/dup01_runs/guide01_20261204_1918/run.json), [FAILH](evidence/GUIDE01_validation_20261204_1918/failh.txt).
+- [x] Demo Hub 4-app: gửi đăng ký thành công; hai ID khớp trong Academic, LMS, Finance, Notification. Hub log được đối chiếu theo `event_id` với ba đích thành công. [Bằng chứng API](evidence/GUIDE01_validation_20261204_1918/manual-demo.json).
+- [x] Health, dừng cụm, status sau dừng, reset xem trước và xác nhận reset dữ liệu demo đều đạt. [Reset](evidence/GUIDE01_validation_20261204_1918/manual-reset-recovery.txt).
+- [x] Dải cổng thay thế `8100–8104` chạy start/status/stop thành công. Không gặp cổng bận trong lượt kiểm chứng nên chưa cố ý chiếm cổng để tạo lỗi. [Kết quả](evidence/GUIDE01_validation_20261204_1918/port-override.txt).
+
+Liên kết hướng dẫn Postman: [Postman README](postman/README.md); contract API: [API_CONTRACT.md](docs/API_CONTRACT.md); profile và biến môi trường: [Set-DemoProfile.ps1](common/Set-DemoProfile.ps1); runner: [run_cluster.py](scripts/run_cluster.py), [run_scenarios.py](scripts/run_scenarios.py), [reset_demo.py](scripts/reset_demo.py); test lỗi Hub: [test_e2e_hub_failh.py](tests/test_e2e_hub_failh.py). Kết quả này là kiểm chứng một máy trên Windows, không phải cross-check trên ba máy/người.
+
+## 6. Làm việc nhóm và lịch sử
+
+Mỗi tệp có người phụ trách; đổi API phải cập nhật contract, client, mapper và test liên quan. Phần TV2/TV3 chưa triển khai giữ theo nhiệm vụ hiện tại. [GitFlow](docs/GITFLOW_TV1.md) hướng dẫn tự rà soát và commit; không cần tạo lại các nhánh đã merge.
+
+Bản ghép 02/12 ở `78716ca`; hồ sơ M03 đã được người dùng commit local tại `6c90967`. Các chỉnh sửa TV1 ngày 04/12 đã được chia commit và ghép theo [biên bản đồng bộ Git](docs/GIT_SYNC_20261204.md). Hồ sơ có ngày 01/12 và [biên bản merge 02/12](docs/MERGE_REVIEW_20261202.md) là lịch sử, không thay trạng thái hiện hành trong kế hoạch và quyết định chốt.

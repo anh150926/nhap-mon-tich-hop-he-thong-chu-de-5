@@ -1,0 +1,5 @@
+academic: healthy on 18001
+lms: healthy on 18002
+finance: healthy on 18003
+notification: healthy on 18004
+Started p2p_4app at C:\Users\ADMIN\AppData\Local\Temp\pytest-of-ADMIN\pytest-33\test_demo_profile_health_smoke0\runtime\p2p_4app

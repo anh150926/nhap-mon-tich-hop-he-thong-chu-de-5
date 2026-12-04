@@ -1,0 +1,38 @@
+=== academic.log ===
+INFO:     Started server process [25536]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:50329 (Press CTRL+C to quit)
+INFO:     127.0.0.1:50352 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50352 - "GET /registrations HTTP/1.1" 200 OK
+{"timestamp": "2026-12-02T17:45:32.195464+00:00", "level": "INFO", "logger": "academic.hub", "event_id": "f7292f43-f84d-4dc7-a4f4-b4649e70cee5", "message": "hub_status=PARTIAL"}
+INFO:     127.0.0.1:50352 - "POST /registrations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50352 - "GET /registrations?event_id=f7292f43-f84d-4dc7-a4f4-b4649e70cee5 HTTP/1.1" 200 OK
+
+=== finance.log ===
+INFO:     Started server process [8848]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:50327 (Press CTRL+C to quit)
+INFO:     127.0.0.1:50342 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50342 - "GET /invoices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50356 - "POST /invoices HTTP/1.1" 201 Created
+INFO:     127.0.0.1:50342 - "GET /invoices?event_id=f7292f43-f84d-4dc7-a4f4-b4649e70cee5 HTTP/1.1" 200 OK
+
+=== hub.log ===
+INFO:     Started server process [28032]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:50328 (Press CTRL+C to quit)
+INFO:     127.0.0.1:50347 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50347 - "GET /logs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50354 - "POST /events/register HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50347 - "GET /logs?event_id=f7292f43-f84d-4dc7-a4f4-b4649e70cee5 HTTP/1.1" 200 OK
+
+=== lms.log ===
+INFO:     Started server process [18216]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:50326 (Press CTRL+C to quit)
+INFO:     127.0.0.1:50337 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50337 - "GET /enrollments HTTP/1.1" 200 OK

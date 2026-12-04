@@ -1,0 +1,19 @@
+{
+  "profile": "p2p_3app",
+  "event_id": "d17513df-7abb-47ce-b0ca-93ef7698254e",
+  "registration_id": "ae1b42d8-c7f5-463a-bfea-68872e0b8dfb",
+  "health": {
+    "academic": {
+      "status_code": 200,
+      "body": "{\"status\":\"ok\",\"service\":\"academic\",\"arch\":\"P2P\"}"
+    },
+    "lms": {
+      "status_code": 200,
+      "body": "{\"status\":\"ok\",\"service\":\"lms\"}"
+    },
+    "finance": {
+      "status_code": 200,
+      "body": "{\"status\":\"ok\",\"service\":\"finance\"}"
+    }
+  }
+}

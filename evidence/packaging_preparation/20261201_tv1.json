@@ -1,0 +1,21 @@
+{
+  "path": "D:\\Thực hành tích hợp hệ thống\\outputs\\tv1_parallel_20261201\\chu_de_05_DRAFT.zip",
+  "kind": "draft",
+  "files": 239,
+  "blockers": [
+    "FINAL01 chưa được xác nhận Hoàn thành trong kế hoạch",
+    "M05 chưa được xác nhận Hoàn thành trong kế hoạch",
+    "Thiếu báo cáo PDF cuối"
+  ],
+  "sha256": "02c64d91828e67d085e4a71fa3ae2092e66ab98c140ff6ede68f861303af447d",
+  "final_acceptance": false,
+  "extracted_packaging_tests": {
+    "exit_code": 0,
+    "stdout": "...                                                                      [100%]\n3 passed in 0.17s\n"
+  },
+  "final_package_blocked": {
+    "exit_code": 1,
+    "message": "Chưa đủ điều kiện đóng gói cuối: FINAL01 chưa được xác nhận Hoàn thành trong kế hoạch; M05 chưa được xác nhận Hoàn thành trong kế hoạch; Thiếu báo cáo PDF cuối. Dùng --draft để chuẩn bị bản nháp."
+  },
+  "scope_note": "Draft ZIP integrity and 3 packaging tests in extracted directory only; not a fresh-venv/cross-machine M05 or final submission."
+}
