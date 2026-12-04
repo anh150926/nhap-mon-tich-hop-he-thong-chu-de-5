@@ -1,6 +1,6 @@
 # Ma trận kiểm thử và bằng chứng — Chủ đề 05
 
-**Cập nhật hiện hành: 03/12/2026.** Các ca đã có sản phẩm được chốt kỹ thuật theo [quyết định](CHOT_KY_THUAT_TV1.md); không ghi người khác đã ký hoặc đã tự chạy. Kết quả gần nhất trước lượt đồng bộ là 193 test và sáu ca HTTP; các số liệu 180/162 trong hồ sơ có ngày là kết quả lịch sử của chính lượt đó.
+**Cập nhật evidence: 04/12/2026.** Lượt GUIDE01 Windows/Python 3.12.6 ghi nhận 237 test đạt, bốn profile smoke và hai ca FAILH đạt; xem evidence/GUIDE01_validation_20261204_1918/. Các case cũ giữ metadata riêng; lượt này không đồng nghĩa ba thành viên đã cross-check trên ba máy.
 Mỗi người viết test phần mình; TV3 cung cấp fixture/khung chạy và tổng hợp, không làm thay toàn bộ kiểm thử.
 
 ---
@@ -81,14 +81,14 @@ Mỗi thư mục `evidence/TC-NN/` nên có:
 | TC-01 | Baseline P2P và bản ghép | Đạt; E2EP đã chốt | Ba app thật, học phí/ID đúng | TV1 / TV3 | [Case](../evidence/TC-01/case.md) |
 | TC-02 | Baseline Hub và bản ghép | Đạt; E2EH đã chốt | Ca này kiểm tra baseline ba app; Hub4 được ghi riêng tại TC-04 | TV2 / TV3 | [Case](../evidence/TC-02/case.md) |
 | TC-03 | P2P 4-app sau baseline đóng băng | Đạt; EXTP đã chốt | Notification SIMULATED; có diff/snapshot | TV1 / TV3 | [Case](../evidence/TC-03/case.md) |
-| TC-04 | Hub 4-app, PR #22 | Đạt kỹ thuật; EXTH đã chốt sau TV1 review | Ba đích SUCCESS, thông báo SIMULATED; không thay FAILH/ba máy | TV2 / TV1 (EXTH theo kế hoạch) | [Case](../evidence/TC-04/case.md), [review](../evidence/github_sync_20261203/run.json) |
-| TC-05 | — | Chưa chạy | — | TV2 / TV3 | — |
+| TC-04 | Hub 4-app, PR #22 và smoke GUIDE01 | Đạt kỹ thuật; smoke lại 04/12 | Ba đích SUCCESS, thông báo SIMULATED; không thay cross-check ba máy | TV2 / TV1 (EXTH theo kế hoạch) | [Case](../evidence/TC-04/case.md), [smoke](../evidence/e2e00_smoke_20261204_1918/hub_4app/) |
+| TC-05 | Hub 4-app, dừng Hub | Đạt kỹ thuật; 2/2 FAILH tests đạt trong validation 04/12 | 503/FAILED; đích còn health, không có ghi mới/replay; case giữ metadata lượt gốc | TV2 / TV3 | [Case](../evidence/TC-05/case.md), [FAILH run](../evidence/GUIDE01_validation_20261204_1918/failh.txt) |
 | TC-06 | P2P 4-app, Finance dừng | Đạt; FAILP đã chốt | PARTIAL; không tự gửi bù sau khôi phục | TV1 / TV3 | [Case](../evidence/TC-06/case.md) |
-| TC-07 | — | Chưa chạy | — | TV2 / TV3 | — |
+| TC-07 | Hub 4-app, dừng Finance | Đạt kỹ thuật; 2/2 FAILH tests đạt trong validation 04/12 | 200/PARTIAL; LMS/Notification SUCCESS, Finance FAILED, 3 logs; không rollback/replay | TV2 / TV3 | [Case](../evidence/TC-07/case.md), [FAILH run](../evidence/GUIDE01_validation_20261204_1918/failh.txt) |
 | TC-08 | Ba dịch vụ đích | Đạt; DUP01 đã chốt | TestClient trong tiến trình, không phải E2E qua cổng mạng | TV3 / TV2 | [Run](../evidence/TC-08/run.json) |
 | TC-09 (P2P) | P2P 3-app | Đạt; thuộc E2EP | Sai/trùng không tăng dữ liệu đích | TV1 / TV3 | [Case](../evidence/TC-09/p2p/case.md) |
 | TC-09 (Hub) | Hub 3-app | Đạt; thuộc E2EH | Sai/trùng không tăng dữ liệu đích | TV2 / TV3 | [Case](../evidence/TC-09/hub/case.md) |
-| TC-10 | Một môi trường của phần TV1 | TV1 đã kiểm tra; toàn nhóm chưa xong | Hub4 đã chạy trong venv mới của TV1; còn thiếu lượt chạy ba thành viên độc lập | ALL / TV3 tổng hợp | [Phần TV1](../evidence/TC-10/TV1/case.md) |
+| TC-10 | Một môi trường Windows/Python 3.12.6, GUIDE01 04/12 | Cài sạch, 237 test và bốn smoke profile; cross-check ba thành viên chưa xác nhận | Một môi trường không đại diện ba máy/người | ALL / TV3 tổng hợp | [Environment](../evidence/GUIDE01_validation_20261204_1918/environment.txt), [suite](../evidence/GUIDE01_validation_20261204_1918/pytest-full.txt), [smoke](../evidence/GUIDE01_validation_20261204_1918/smoke-runner.txt) |
 
 Người chủ trì/reviewer trong bảng là phân công; lượt agent kiểm tra theo ủy quyền TV1 không được ghi thành chữ ký hay lượt chạy của TV2/TV3. [Rà soát hiện hành](RA_SOAT_BO_SUNG_TV1_20261202.md).
 

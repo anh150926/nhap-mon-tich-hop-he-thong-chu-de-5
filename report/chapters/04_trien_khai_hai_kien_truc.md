@@ -69,17 +69,9 @@ Trong chế độ Hub-and-Spoke (`ARCH=HUB`, `ENABLE_NOTIFICATION=0`), **Integra
 
 ---
 
-## 4.5. Sequence Diagram — TV3 cung cấp
+## 4.5. Sequence diagram — TV3/REP03
 
-*(Chờ TV3 hoàn thiện ở `REP03` và nhúng hình từ `docs/sequence/` hoặc `docs/diagrams/` sau khi đối chiếu với luồng chạy thật.)*
-
-Danh sách 4 biểu đồ tuần tự cần đưa vào mục này:
-1. Luồng đăng ký thành công P2P (baseline 3 app) — `TC-01`.
-2. Luồng đăng ký thành công Hub-and-Spoke (baseline 3 app) — `TC-02`.
-3. Luồng lỗi một phần P2P khi `Finance` dừng (`PARTIAL`) — `TC-06`.
-4. Luồng điểm lỗi đơn (SPOF) khi `Integration Hub` dừng (`503 FAILED`) — `TC-05`.
-
----
+Nguồn Mermaid: [sequence_p2p_vs_hub.mmd](../../docs/diagrams/sequence_p2p_vs_hub.mmd). Sơ đồ thể hiện luồng thành công P2P/Hub 3-app và 4-app, P2P Finance dừng (TC-06), Hub dừng (TC-05), Hub Finance dừng (TC-07). Các nhánh bám theo case/evidence; sơ đồ trình tự nghiệp vụ không phải benchmark.
 
 ## 4.6. So sánh phạm vi thay đổi khi mở rộng
 
