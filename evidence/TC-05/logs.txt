@@ -1,0 +1,13 @@
+{
+  "hub_logs_while_down": {
+    "status_code": null,
+    "error": "ConnectTimeout",
+    "detail": "timed out"
+  },
+  "hub_logs_after_restart": {
+    "status_code": 200,
+    "body": {
+      "items": []
+    }
+  }
+}

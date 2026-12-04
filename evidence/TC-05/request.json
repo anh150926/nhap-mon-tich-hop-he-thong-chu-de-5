@@ -1,0 +1,9 @@
+{
+  "method": "POST",
+  "url": "http://127.0.0.1:19001/registrations",
+  "body": {
+    "student_id": "SV003",
+    "course_code": "THHT03",
+    "semester": "2026-1"
+  }
+}
