@@ -168,4 +168,11 @@ Hub và P2P đều kiểm tra ACK HTTP 2xx: JSON object, hai ID khớp, ID bản
 
 `data/examples` là mẫu contract. Delivery luôn có target/status/http_status/error/duration_ms, kể cả error=null hoặc http_status=null. Không có HTTP response dùng TIMEOUT/CONNECTION_ERROR/REQUEST_ERROR; response 2xx sai contract dùng INVALID_RESPONSE và giữ mã HTTP thật. Envelope Hub sai dùng INVALID_HUB_RESPONSE; HTTP lỗi không có error.code dùng HTTP_<status>.
 
-Phân biệt Academic từ chối kỳ ngoài catalog (422 trước dispatch) với Finance thiếu đơn giá (422/PRICE_NOT_FOUND tại đích, Academic vẫn tổng hợp kết quả các đích). Các bộ bằng chứng gốc giữ nguyên hash và metadata; EXTH đã ghép và kiểm chứng ngày 03/12; CMP01/FAILH và các công việc TV2/TV3 còn thiếu tiếp tục theo kế hoạch.
+Phân biệt Academic từ chối kỳ ngoài catalog (422 trước dispatch) với Finance thiếu đơn giá (422/PRICE_NOT_FOUND tại đích, Academic vẫn tổng hợp kết quả các đích). Các bộ bằng chứng gốc giữ nguyên hash và metadata; EXTH đã ghép và kiểm chứng ngày 03/12; CMP01 đã review đạt; FAILH và các công việc TV2/TV3 còn thiếu tiếp tục theo kế hoạch.
+
+
+### Bổ sung kiểm tra cấu hình và đối soát ngày 04/12
+
+URL/BASE_URL phải trùng nhau sau khi bỏ dấu / cuối; URL phải là HTTP(S) hợp lệ. Hub dùng cùng bộ phân giải URL với config chung và công cụ đối soát. `HUB_TARGET_TIMEOUT` phải hữu hạn và dương; `ENABLE_NOTIFICATION` chỉ nhận 0/1. Khi bật Notification, cấu hình phải có route Notification đang hoạt động. Hub kiểm tra cấu trúc tất cả route và URL đích trước lời gọi đầu tiên; cấu hình sai trả `HUB_CONFIG_ERROR`, không gửi một phần trước khi phát hiện URL/route sai. Mapper/ACK lỗi của từng đích vẫn được báo qua delivery tương ứng.
+
+Đối soát không chỉ kiểm hai ID: cần ID bản ghi đích, họ tên/trạng thái ENROLLED của LMS, trạng thái CREATED/currency VND/số tiền của Finance và ID thông báo. Dữ liệu API phải có `items` là danh sách object; event_id hoặc registration_id lặp ở Academic/đích là lỗi đối soát. Notification khởi tạo DB trong lifespan khởi động ứng dụng, không tạo DB chỉ vì import module. Chi tiết và bằng chứng ở [rà soát sâu](RA_SOAT_SAU_TOAN_BO_20261204.md). Schema HTTP nghiệp vụ không thay đổi.

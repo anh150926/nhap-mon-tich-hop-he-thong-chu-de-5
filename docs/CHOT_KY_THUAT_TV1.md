@@ -1,5 +1,9 @@
 # Chốt kỹ thuật TV1 — 02/12/2026
 
+> Hồ sơ của lượt trước; giữ số liệu và kết luận theo thời điểm ghi nhận. Source đã có sửa lỗi tiếp sau, kết quả hiện hành là 280 test/bảy ca HTTP và bộ fixture bốn cấu hình. Xem [rà soát sâu mới nhất](RA_SOAT_SAU_TOAN_BO_20261204.md) và [trạng thái TV1 đến 08/12](TV1_DEN_0812.md); không dùng số test, hash hoặc danh sách chờ cũ bên dưới làm trạng thái hiện tại.
+
+> Hồ sơ lịch sử đến 03/12. Trạng thái hiện hành ngày 04/12: CMP01 đã review đạt; 10/12 việc TV1 và 7/9 review đã xong. Hạn 08/12 theo thông báo TV1; TV1 tự nộp. Xem [TV1 hiện tại](TV1_DEN_0812.md) và [đầu vào còn chờ](BAN_GIAO_CHO_TV2_TV3.md). Các số liệu/quyết định bên dưới giữ theo thời điểm ghi nhận.
+
 > Rà soát sâu sau EXTH ngày 03/12: bản ZIP giải nén trong venv mới đạt **235 test và bảy ca HTTP**, gồm Hub4; đối chiếu độc lập JUnit, dữ liệu, cleanup, cổng và hash nguồn. [Kết quả](../evidence/deep_sync_20261203/unpacked/verification.json). Các lượt cũ bên dưới giữ đúng số liệu lịch sử; chưa chốt PACK01/SUB01 hoặc nghiệm thu toàn nhóm.
 
 > Cập nhật đồng bộ 03/12: [PR #22](https://github.com/anh150926/nhap-mon-tich-hop-he-thong-chu-de-5/pull/22) đã đưa EXTH/Notification qua Hub vào develop. TV1 review kỹ thuật đạt: 184 test trên nhánh, smoke Hub4 1/1 và 232 test trên bản ghép với phần TV1. Các đoạn có ngày/lượt chạy trước bên dưới được giữ làm lịch sử; EXTH không còn là đầu vào thiếu. CMP01, FAILH, báo cáo cuối và kiểm tra toàn nhóm vẫn cần hoàn thiện. [Bằng chứng](../evidence/github_sync_20261203/run.json).

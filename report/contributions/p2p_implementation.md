@@ -2,13 +2,13 @@
 
 > Lượt rà soát công cụ mới: 193 test/sáu ca HTTP thật đạt; xem [biên bản](../../docs/RA_SOAT_BO_SUNG_TV1_20261202.md). Số 180/162 trước đó thuộc các lượt lịch sử, không sửa bằng chứng cũ.
 
-> Phần TV1 đã chốt kỹ thuật ngày 02/12; không cần ký hình thức. Hub4/EXTH đã có bằng chứng riêng sau PR #22; so sánh/CMP01 cuối vẫn chờ TV3 hoàn thiện. Xem [quyết định](../../docs/CHOT_KY_THUAT_TV1.md).
+> Phần TV1 đã chốt kỹ thuật ngày 02/12; không cần ký hình thức. Hub4/EXTH đã có bằng chứng riêng sau PR #22; CMP01 đã review đạt qua bốn cấu hình ngày 03/12. Xem [quyết định](../../docs/CHOT_KY_THUAT_TV1.md).
 
 **Bàn giao TV1 đến 06/12, cập nhật thực tế 02/12/2026.** Code nền hiện tại đã merge; hồ sơ M03 đã được người dùng commit ở 6c90967. Nội dung gói TV1 mới để chưa commit/push.
 
 Hai baseline và P2P mở rộng đã kiểm tra. Suite merge 180 test/50 Newman đạt; lượt venv mới 180 test và sáu ca HTTP đạt. [Lượt sạch](../../evidence/tv1_until_0612_20261202/clean_run/run.json). Gói 162 test ngày 01/12 giữ làm lịch sử; không thay số liệu của lượt cũ thành số mới.
 
-Nguồn P2P trước EXTP giữ [snapshot gốc](../../evidence/baseline_3app/p2p/20261201_tv1/run.json). Hub trước EXTH ở [78716ca](../../evidence/baseline_3app/hub/20261202_merged/baseline.json). TV2 ghép chương 4 từ phần P2P này; CMP01 còn chờ; EXTH đã ghép qua PR #22, không suy diff Hub từ P2P.
+Nguồn P2P trước EXTP giữ [snapshot gốc](../../evidence/baseline_3app/p2p/20261201_tv1/run.json). Hub trước EXTH ở [78716ca](../../evidence/baseline_3app/hub/20261202_merged/baseline.json). TV2 ghép chương 4 từ phần P2P này; CMP01 đã review bốn cấu hình; EXTH đã ghép qua PR #22, không suy diff Hub từ P2P.
 
 ## Trình tự và quyền dữ liệu
 

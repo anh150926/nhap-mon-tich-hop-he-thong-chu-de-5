@@ -117,7 +117,7 @@ def render_verified(expanded=False):
     """New figures for executed TV1 cases; preserve original proposal figures."""
     canvas = Canvas()
     canvas.text(64, 35, 'P2P · Bốn ứng dụng — EXTP' if expanded else 'P2P · Ba ứng dụng — E2EP', 32, BLUE, True)
-    canvas.text(64, 85, 'Đã chạy kiểm tra kỹ thuật; chờ reviewer xác nhận. Mỗi ứng dụng có DB riêng.', 20, GRAY)
+    canvas.text(64, 85, 'Đã kiểm chứng qua HTTP thật. Mỗi ứng dụng có DB và nghiệp vụ riêng.', 20, GRAY)
     canvas.node((65, 170, 350, 88), ['Caller kiểm thử', 'POST /registrations'], GRAY, '#F7F9FB')
     canvas.arrow([(240, 258), (240, 325)], GRAY)
     canvas.node((65, 325, 350, 190), ['Academic · :8001', 'Validate → UUID → PENDING', 'p2p_client ánh xạ từng đích', 'SQLite Academic riêng'])

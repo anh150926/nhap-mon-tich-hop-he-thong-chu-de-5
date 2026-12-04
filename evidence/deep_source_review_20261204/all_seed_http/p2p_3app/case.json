@@ -1,0 +1,166 @@
+{
+  "profile": "p2p_3app",
+  "status": "passed",
+  "valid_registrations": 5,
+  "invalid_inputs": 6,
+  "duplicate_http_status": 409,
+  "ids": [
+    {
+      "case": "TC-VALID-01",
+      "event_id": "fe2edf25-376b-4c54-bd1e-484d52ad71ba",
+      "registration_id": "5ef9cc68-6672-4b97-8bc0-5f72064cb0fe"
+    },
+    {
+      "case": "TC-VALID-02",
+      "event_id": "770e8bfe-09e8-4fda-93fe-fcaa543b2cfb",
+      "registration_id": "befd9d1a-5c68-4d52-aad5-c99093446820"
+    },
+    {
+      "case": "TC-VALID-03",
+      "event_id": "3073a62f-8e6c-4482-a5ef-d87e4b5d79e0",
+      "registration_id": "7f05190b-7543-4e65-9d22-ef80cbc3d3e0"
+    },
+    {
+      "case": "TC-VALID-04",
+      "event_id": "c000e741-fd5a-4a82-9e98-5192e4e903af",
+      "registration_id": "bbd9410b-4805-4255-846c-963cbe6c71bd"
+    },
+    {
+      "case": "TC-VALID-05",
+      "event_id": "b2b1a33c-d89e-4b57-bb3e-e5d823e4eb25",
+      "registration_id": "b60b9c16-8d79-42d5-8ce2-500d2719dbcd"
+    }
+  ],
+  "reconciliation": {
+    "profile": "p2p_3app",
+    "summary": {
+      "validation_errors": [],
+      "total_registrations": 5,
+      "matched_registrations": 5,
+      "mismatched_registrations": 0,
+      "orphan_event_ids": {
+        "lms": [],
+        "finance": [],
+        "notification": []
+      }
+    },
+    "connection_analysis": {
+      "architecture": "P2P",
+      "notification_enabled": false,
+      "business_apps_n": 3,
+      "integration_relationships_count": 2,
+      "integration_relationships": [
+        "Academic -> LMS",
+        "Academic -> Finance"
+      ],
+      "business_http_requests_per_registration": 2,
+      "excluded_from_business_count": [
+        "Postman/client -> Academic",
+        "GET /health",
+        "GET reconciliation queries (/registrations, /enrollments, /invoices, /notifications, /logs)",
+        "HTTP responses"
+      ],
+      "theoretical_models": {
+        "demo_single_source_p2p_formula": "N - 1",
+        "demo_single_source_p2p_value": 2,
+        "full_mesh_p2p_undirected_formula": "N * (N - 1) / 2",
+        "full_mesh_p2p_undirected_value": 3,
+        "hub_channels_formula": "N",
+        "hub_channels_value": 3,
+        "assumption": "N là số ứng dụng nghiệp vụ (không tính Hub). Demo một nguồn (Academic) tăng tuyến tính N-1, khác mô hình lý thuyết đủ mọi cặp N(N-1)/2."
+      }
+    },
+    "comparisons": [
+      {
+        "registration_id": "5ef9cc68-6672-4b97-8bc0-5f72064cb0fe",
+        "event_id": "fe2edf25-376b-4c54-bd1e-484d52ad71ba",
+        "student_id": "SV001",
+        "course_code": "THHT01",
+        "semester": "2026-1",
+        "integration_status": "SUCCESS",
+        "matched": true,
+        "discrepancies": [],
+        "targets_present": {
+          "lms": true,
+          "finance": true,
+          "notification": null,
+          "hub_logs_count": null
+        }
+      },
+      {
+        "registration_id": "befd9d1a-5c68-4d52-aad5-c99093446820",
+        "event_id": "770e8bfe-09e8-4fda-93fe-fcaa543b2cfb",
+        "student_id": "SV002",
+        "course_code": "THHT02",
+        "semester": "2026-1",
+        "integration_status": "SUCCESS",
+        "matched": true,
+        "discrepancies": [],
+        "targets_present": {
+          "lms": true,
+          "finance": true,
+          "notification": null,
+          "hub_logs_count": null
+        }
+      },
+      {
+        "registration_id": "7f05190b-7543-4e65-9d22-ef80cbc3d3e0",
+        "event_id": "3073a62f-8e6c-4482-a5ef-d87e4b5d79e0",
+        "student_id": "SV003",
+        "course_code": "THHT03",
+        "semester": "2026-1",
+        "integration_status": "SUCCESS",
+        "matched": true,
+        "discrepancies": [],
+        "targets_present": {
+          "lms": true,
+          "finance": true,
+          "notification": null,
+          "hub_logs_count": null
+        }
+      },
+      {
+        "registration_id": "bbd9410b-4805-4255-846c-963cbe6c71bd",
+        "event_id": "c000e741-fd5a-4a82-9e98-5192e4e903af",
+        "student_id": "SV004",
+        "course_code": "THHT01",
+        "semester": "2026-1",
+        "integration_status": "SUCCESS",
+        "matched": true,
+        "discrepancies": [],
+        "targets_present": {
+          "lms": true,
+          "finance": true,
+          "notification": null,
+          "hub_logs_count": null
+        }
+      },
+      {
+        "registration_id": "b60b9c16-8d79-42d5-8ce2-500d2719dbcd",
+        "event_id": "b2b1a33c-d89e-4b57-bb3e-e5d823e4eb25",
+        "student_id": "SV005",
+        "course_code": "THHT02",
+        "semester": "2026-1",
+        "integration_status": "SUCCESS",
+        "matched": true,
+        "discrepancies": [],
+        "targets_present": {
+          "lms": true,
+          "finance": true,
+          "notification": null,
+          "hub_logs_count": null
+        }
+      }
+    ],
+    "source_urls": {
+      "academic": "http://127.0.0.1:61107",
+      "lms": "http://127.0.0.1:61108",
+      "finance": "http://127.0.0.1:61109"
+    }
+  },
+  "cleanup": {
+    "processes_exited": true,
+    "errors": []
+  },
+  "ports_closed": true
+}

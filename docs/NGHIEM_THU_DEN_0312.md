@@ -1,5 +1,7 @@
 # Kết quả kỹ thuật đến hết 03/12/2026
 
+> Hồ sơ của lượt trước; giữ số liệu và kết luận theo thời điểm ghi nhận. Source đã có sửa lỗi tiếp sau, kết quả hiện hành là 280 test/bảy ca HTTP và bộ fixture bốn cấu hình. Xem [rà soát sâu mới nhất](RA_SOAT_SAU_TOAN_BO_20261204.md) và [trạng thái TV1 đến 08/12](TV1_DEN_0812.md); không dùng số test, hash hoặc danh sách chờ cũ bên dưới làm trạng thái hiện tại.
+
 > Kiểm tra sau đồng bộ 03/12: **193 test và sáu ca HTTP đạt** trên venv hiện có; [kết quả](../evidence/project_sync_20261203/verification/run.json). Không đổi ngày chốt nhiệm vụ hoặc bằng chứng cài sạch gốc; phần TV2/TV3 chưa hoàn thành giữ nguyên.
 
 Ngày chốt thực tế 02/12/2026 theo ủy quyền TV1 và chỉ đạo không yêu cầu thủ tục/chữ ký của người dùng. [Quyết định chốt](CHOT_KY_THUAT_TV1.md). Không còn dùng bảng xin xác nhận Form/ba chữ ký làm cổng chặn.

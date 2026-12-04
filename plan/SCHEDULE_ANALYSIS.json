@@ -1,8 +1,8 @@
 {
-  "as_of": "2026-12-03",
+  "as_of": "2026-12-04",
   "tracking": "tasks_deliverables_status_and_target_dates",
   "total_tasks": 40,
-  "completed": 26,
+  "completed": 27,
   "members": [
     {
       "member": "TV1",
@@ -19,7 +19,7 @@
     {
       "member": "TV3",
       "owned": 12,
-      "completed": 8,
+      "completed": 9,
       "overdue": 0
     }
   ],
@@ -597,7 +597,7 @@
       "owner": "TV3",
       "reviewer": "TV1",
       "priority": "P1",
-      "status": "Chưa bắt đầu",
+      "status": "Hoàn thành",
       "start": "2026-12-03",
       "due": "2026-12-04",
       "start_deps": [
@@ -636,14 +636,10 @@
       "parallel_with": "FAILP, FAILH",
       "priority_reason": "Chốt đủ hai phần mở rộng và bằng chứng; mốc tổng hợp, không phải khóa mọi ca kiểm thử.",
       "on_delay": "Chỉ đánh dấu phần thiếu; cho phép nhánh đã đạt tiếp tục lỗi/README/báo cáo.",
-      "waiting_to_start": [
-        "CMP01"
-      ],
-      "waiting_to_accept": [
-        "CMP01"
-      ],
-      "start_ready": false,
-      "acceptance_ready": false,
+      "waiting_to_start": [],
+      "waiting_to_accept": [],
+      "start_ready": true,
+      "acceptance_ready": true,
       "overdue": false
     },
     {
@@ -846,7 +842,6 @@
       "on_delay": "Giữ cấu trúc chờ số liệu; nhận evidence từng nhánh độc lập, không bịa kết quả cho kịp lịch.",
       "waiting_to_start": [],
       "waiting_to_accept": [
-        "CMP01",
         "FAILH"
       ],
       "start_ready": true,

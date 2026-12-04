@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="25" skipped="0" tests="26" time="1.538" timestamp="2026-12-04T11:16:29.934421+07:00" hostname="LAPTOP-EE4VCOEJ"><testcase classname="tests.test_deep_review" name="test_reconciliation_rejects_corrupt_business_fields[enrollments-full_name-T\xean ng\u01b0\u1eddi h\u1ecdc kh\xe1c]" time="0.002"><failure message="assert 0 == 1">target = 'enrollments', field = 'full_name', value = 'Tên người học khác'
+
+    @pytest.mark.parametrize('target,field,value',[
+        ('enrollments','full_name','Tên người học khác'),('enrollments','status','FAILED'),
+        ('enrollments','enrollment_id',''),('invoices','currency','USD'),
+        ('invoices','status','CANCELLED'),('invoices','invoice_id',None)])
+    def test_reconciliation_rejects_corrupt_business_fields(target,field,value):
+        data=good_records()
+        assert compare.reconcile_records(**data)['summary']['matched_registrations']==1
+        data[target][0][field]=value
+        report=compare.reconcile_records(**data)
+&gt;       assert report['summary']['mismatched_registrations']==1
+E       assert 0 == 1
+
+tests\test_deep_review.py:40: AssertionError</failure></testcase><testcase classname="tests.test_deep_review" name="test_reconciliation_rejects_corrupt_business_fields[enrollments-status-FAILED]" time="0.002"><failure message="assert 0 == 1">target = 'enrollments', field = 'status', value = 'FAILED'
+
+    @pytest.mark.parametrize('target,field,value',[
+        ('enrollments','full_name','Tên người học khác'),('enrollments','status','FAILED'),
+        ('enrollments','enrollment_id',''),('invoices','currency','USD'),
+        ('invoices','status','CANCELLED'),('invoices','invoice_id',None)])
+    def test_reconciliation_rejects_corrupt_business_fields(target,field,value):
+        data=good_records()
+        assert compare.reconcile_records(**data)['summary']['matched_registrations']==1
+        data[target][0][field]=value
+        report=compare.reconcile_records(**data)
+&gt;       assert report['summary']['mismatched_registrations']==1
+E       assert 0 == 1
+
+tests\test_deep_review.py:40: AssertionError</failure></testcase><testcase classname="tests.test_deep_review" name="test_reconciliation_rejects_corrupt_business_fields[enrollments-enrollment_id-]" time="0.001"><failure message="assert 0 == 1">target = 'enrollments', field = 'enrollment_id', value = ''
+
+    @pytest.mark.parametrize('target,field,value',[
+        ('enrollments','full_name','Tên người học khác'),('enrollments','status','FAILED'),
+        ('enrollments','enrollment_id',''),('invoices','currency','USD'),
+        ('invoices','status','CANCELLED'),('invoices','invoice_id',None)])
+    def test_reconciliation_rejects_corrupt_business_fields(target,field,value):
+        data=good_records()
+        assert compare.reconcile_records(**data)['summary']['matched_registrations']==1
+        data[target][0][field]=value
+        report=compare.reconcile_records(**data)
+&gt;       assert report['summary']['mismatched_registrations']==1
+E       assert 0 == 1
+
+tests\test_deep_review.py:40: AssertionError</failure></testcase><testcase classname="tests.test_deep_review" name="test_reconciliation_rejects_corrupt_business_fields[invoices-currency-USD]" time="0.001"><failure message="assert 0 == 1">target = 'invoices', field = 'currency', value = 'USD'
+
+    @pytest.mark.parametrize('target,field,value',[
+        ('enrollments','full_name','Tên người học khác'),('enrollments','status','FAILED'),
+        ('enrollments','enrollment_id',''),('invoices','currency','USD'),
+        ('invoices','status','CANCELLED'),('invoices','invoice_id',None)])
+    def test_reconciliation_rejects_corrupt_business_fields(target,field,value):
+        data=good_records()
+        assert compare.reconcile_records(**data)['summary']['matched_registrations']==1
+        data[target][0][field]=value
+        report=compare.reconcile_records(**data)
+&gt;       assert report['summary']['mismatched_registrations']==1
+E       assert 0 == 1
+
+tests\test_deep_review.py:40: AssertionError</failure></testcase><testcase classname="tests.test_deep_review" name="test_reconciliation_rejects_corrupt_business_fields[invoices-status-CANCELLED]" time="0.001"><failure message="assert 0 == 1">target = 'invoices', field = 'status', value = 'CANCELLED'
+
+    @pytest.mark.parametrize('target,field,value',[
+        ('enrollments','full_name','Tên người học khác'),('enrollments','status','FAILED'),
+        ('enrollments','enrollment_id',''),('invoices','currency','USD'),
+        ('invoices','status','CANCELLED'),('invoices','invoice_id',None)])
+    def test_reconciliation_rejects_corrupt_business_fields(target,field,value):
+        data=good_records()
+        assert compare.reconcile_records(**data)['summary']['matched_registrations']==1
+        data[target][0][field]=value
+        report=compare.reconcile_records(**data)
+&gt;       assert report['summary']['mismatched_registrations']==1
+E       assert 0 == 1
+
+tests\test_deep_review.py:40: AssertionError</failure></testcase><testcase classname="tests.test_deep_review" name="test_reconciliation_rejects_corrupt_business_fields[invoices-invoice_id-None]" time="0.001"><failure message="assert 0 == 1">target = 'invoices', field = 'invoice_id', value = None
+
+    @pytest.mark.parametrize('target,field,value',[
+        ('enrollments','full_name','Tên người học khác'),('enrollments','status','FAILED'),
+        ('enrollments','enrollment_id',''),('invoices','currency','USD'),
+        ('invoices','status','CANCELLED'),('invoices','invoice_id',None)])
+    def test_reconciliation_rejects_corrupt_business_fields(target,field,value):
+        data=good_records()
+        assert compare.reconcile_records(**data)['summary']['matched_registrations']==1
+        data[target][0][field]=value
+        report=compare.reconcile_records(**data)
+&gt;       assert report['summary']['mismatched_registrations']==1
+E       assert 0 == 1
+
+tests\test_deep_review.py:40: AssertionError</failure></testcase><testcase classname="tests.test_deep_review" name="test_reconciliation_rejects_duplicate_academic_identity[event]" time="0.001"><failure message="assert []">duplicate = 'event'
+
+    @pytest.mark.parametrize('duplicate',['event','registration'])
+    def test_reconciliation_rejects_duplicate_academic_identity(duplicate):
+        data=good_records()
+        clone=deepcopy(data['registrations'][0])
+        if duplicate=='registration':
+            clone['event_id']='e2'
+            for service in ('enrollments','invoices'):
+                other=deepcopy(data[service][0]);other['event_id']='e2'
+                data[service].append(other)
+        data['registrations'].append(clone)
+&gt;       assert compare.reconcile_records(**data)['summary']['validation_errors']
+E       assert []
+
+tests\test_deep_review.py:53: AssertionError</failure></testcase><testcase classname="tests.test_deep_review" name="test_reconciliation_rejects_duplicate_academic_identity[registration]" time="0.001"><failure message="assert []">duplicate = 'registration'
+
+    @pytest.mark.parametrize('duplicate',['event','registration'])
+    def test_reconciliation_rejects_duplicate_academic_identity(duplicate):
+        data=good_records()
+        clone=deepcopy(data['registrations'][0])
+        if duplicate=='registration':
+            clone['event_id']='e2'
+            for service in ('enrollments','invoices'):
+                other=deepcopy(data[service][0]);other['event_id']='e2'
+                data[service].append(other)
+        data['registrations'].append(clone)
+&gt;       assert compare.reconcile_records(**data)['summary']['validation_errors']
+E       assert []
+
+tests\test_deep_review.py:53: AssertionError</failure></testcase><testcase classname="tests.test_deep_review" name="test_hub_rejects_nonfinite_timeout[nan]" time="0.001"><failure message="Failed: DID NOT RAISE ValueError">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001F8299A4230&gt;
+value = 'nan'
+
+    @pytest.mark.parametrize('value',['nan','inf','-inf'])
+    def test_hub_rejects_nonfinite_timeout(monkeypatch,value):
+        monkeypatch.setenv('HUB_TARGET_TIMEOUT',value)
+&gt;       with pytest.raises(ValueError):router._get_timeout_seconds()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_deep_review.py:59: Failed</failure></testcase><testcase classname="tests.test_deep_review" name="test_hub_rejects_nonfinite_timeout[inf]" time="0.001"><failure message="Failed: DID NOT RAISE ValueError">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001F82A43DFD0&gt;
+value = 'inf'
+
+    @pytest.mark.parametrize('value',['nan','inf','-inf'])
+    def test_hub_rejects_nonfinite_timeout(monkeypatch,value):
+        monkeypatch.setenv('HUB_TARGET_TIMEOUT',value)
+&gt;       with pytest.raises(ValueError):router._get_timeout_seconds()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_deep_review.py:59: Failed</failure></testcase><testcase classname="tests.test_deep_review" name="test_hub_rejects_nonfinite_timeout[-inf]" time="0.000" /><testcase classname="tests.test_deep_review" name="test_all_routes_are_checked_before_any_http_call[malformed0]" time="0.008"><failure message="KeyError: 'endpoint'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001F82A46C080&gt;
+malformed = {'target': 'finance', 'mapper': 'map_finance_payload'}
+
+    @pytest.mark.parametrize('malformed',[{'target':'finance','mapper':'map_finance_payload'},'invalid-row'])
+    def test_all_routes_are_checked_before_any_http_call(monkeypatch,malformed):
+        monkeypatch.setenv('HUB_TARGET_TIMEOUT','2')
+        called=[]
+        routes=[dict(target='lms',endpoint='/enrollments',mapper='map_lms_payload'),malformed]
+        def transport(request):
+            called.append(str(request.url))
+            return httpx.Response(201,json=dict(event_id=EVENT['event_id'],registration_id=EVENT['registration_id'],enrollment_id='l',status='ENROLLED'))
+        with httpx.Client(transport=httpx.MockTransport(transport)) as client:
+&gt;           with pytest.raises(ValueError):router.route_registration_event(EVENT,routes=routes,http_client=client)
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_deep_review.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+event = {'event_id': 'b8d781a7-1000-4000-8000-000000000001', 'event_type': 'COURSE_REGISTERED', 'registration_id': 'b8d781a7-2000-4000-8000-000000000001', 'occurred_at': '2026-12-03T09:00:00+07:00', ...}
+routes = [{'target': 'lms', 'endpoint': '/enrollments', 'mapper': 'map_lms_payload'}, {'target': 'finance', 'mapper': 'map_finance_payload'}]
+http_client = &lt;httpx.Client object at 0x000001F82A46C0E0&gt;, base_urls = None
+
+    def route_registration_event(
+        event: dict[str, object],
+        routes: Optional[list[dict[str, Any]]] = None,
+        http_client: Optional[httpx.Client] = None,
+        base_urls: Optional[dict[str, str]] = None,
+    ) -&gt; dict[str, object]:
+        """Định tuyến và tổng hợp SUCCESS/PARTIAL/FAILED."""
+        event_id = str(event["event_id"])
+        registration_id = str(event["registration_id"])
+        event_type = str(event.get("event_type", "COURSE_REGISTERED"))
+    
+        if routes is not None:
+            active_routes = _validate_routes(routes, require_baseline=False)
+        else:
+            active_routes = load_routes(event_type)
+    
+        timeout_sec = _get_timeout_seconds()
+        deliveries: list[dict[str, Any]] = []
+        owns_client = http_client is None
+        client = http_client or httpx.Client(timeout=timeout_sec)
+    
+        try:
+            for route in active_routes:
+                target = str(route["target"]).strip()
+&gt;               endpoint = str(route["endpoint"])
+                               ^^^^^^^^^^^^^^^^^
+E               KeyError: 'endpoint'
+
+hub\router.py:225: KeyError</failure></testcase><testcase classname="tests.test_deep_review" name="test_all_routes_are_checked_before_any_http_call[invalid-row]" time="0.001"><failure message="AttributeError: 'str' object has no attribute 'get'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001F82A43EF90&gt;
+malformed = 'invalid-row'
+
+    @pytest.mark.parametrize('malformed',[{'target':'finance','mapper':'map_finance_payload'},'invalid-row'])
+    def test_all_routes_are_checked_before_any_http_call(monkeypatch,malformed):
+        monkeypatch.setenv('HUB_TARGET_TIMEOUT','2')
+        called=[]
+        routes=[dict(target='lms',endpoint='/enrollments',mapper='map_lms_payload'),malformed]
+        def transport(request):
+            called.append(str(request.url))
+            return httpx.Response(201,json=dict(event_id=EVENT['event_id'],registration_id=EVENT['registration_id'],enrollment_id='l',status='ENROLLED'))
+        with httpx.Client(transport=httpx.MockTransport(transport)) as client:
+&gt;           with pytest.raises(ValueError):router.route_registration_event(EVENT,routes=routes,http_client=client)
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_deep_review.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+hub\router.py:213: in route_registration_event
+    active_routes = _validate_routes(routes, require_baseline=False)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+active_routes = [{'target': 'lms', 'endpoint': '/enrollments', 'mapper': 'map_lms_payload'}, 'invalid-row']
+require_baseline = False
+
+    def _validate_routes(
+        active_routes: list[dict[str, Any]], require_baseline: bool = True
+    ) -&gt; list[dict[str, Any]]:
+        if not active_routes:
+            raise ValueError("Cấu hình route không hợp lệ: không có đích nào đang bật.")
+    
+        seen_targets: set[str] = set()
+        for route in active_routes:
+&gt;           target = route.get("target")
+                     ^^^^^^^^^
+E           AttributeError: 'str' object has no attribute 'get'
+
+hub\router.py:70: AttributeError</failure></testcase><testcase classname="tests.test_deep_review" name="test_hub_four_app_flag_cannot_silently_omit_notification" time="0.017"><failure message="Failed: DID NOT RAISE ValueError">tmp_path = WindowsPath('C:/Users/NGUYEN LE ANH/AppData/Local/Temp/pytest-of-NGUYEN LE ANH/pytest-68/test_hub_four_app_flag_cannot_0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001F82A43E660&gt;
+
+    def test_hub_four_app_flag_cannot_silently_omit_notification(tmp_path,monkeypatch):
+        monkeypatch.setenv('ENABLE_NOTIFICATION','1')
+        path=tmp_path/'routes.json'
+        config=json.loads((ROOT/'hub/routes.json').read_text(encoding='utf-8'))
+        config['routes']['COURSE_REGISTERED']=[r for r in config['routes']['COURSE_REGISTERED'] if r['target']!='notification']
+        path.write_text(json.dumps(config),encoding='utf-8')
+&gt;       with pytest.raises(ValueError,match='notification'):router.load_routes('COURSE_REGISTERED',path)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_deep_review.py:81: Failed</failure></testcase><testcase classname="tests.test_deep_review" name="test_hub_rejects_flag_outside_shared_zero_one_contract" time="0.001"><failure message="Failed: DID NOT RAISE ValueError">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001F82A43E900&gt;
+
+    def test_hub_rejects_flag_outside_shared_zero_one_contract(monkeypatch):
+        monkeypatch.setenv('ENABLE_NOTIFICATION','yes')
+&gt;       with pytest.raises(ValueError):router.load_routes('COURSE_REGISTERED')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_deep_review.py:86: Failed</failure></testcase><testcase classname="tests.test_deep_review" name="test_url_alias_conflict_is_rejected_in_every_consumer[hub]" time="0.001"><failure message="Failed: DID NOT RAISE ValueError">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001F82A3C71D0&gt;
+consumer = 'hub'
+
+    @pytest.mark.parametrize('consumer',['hub','comparison'])
+    def test_url_alias_conflict_is_rejected_in_every_consumer(monkeypatch,consumer):
+        monkeypatch.setenv('LMS_URL','http://localhost:8002')
+        monkeypatch.setenv('LMS_BASE_URL','http://localhost:9002')
+        if consumer=='hub':
+&gt;           with pytest.raises(ValueError):router._get_target_base_url('lms')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE ValueError
+
+tests\test_deep_review.py:94: Failed</failure></testcase><testcase classname="tests.test_deep_review" name="test_url_alias_conflict_is_rejected_in_every_consumer[comparison]" time="0.001"><failure message="Failed: DID NOT RAISE ValueError">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001F82A3C7C80&gt;
+consumer = 'comparison'
+
+    @pytest.mark.parametrize('consumer',['hub','comparison'])
+    def test_url_alias_conflict_is_rejected_in_every_consumer(monkeypatch,consumer):
+        monkeypatch.setenv('LMS_URL','http://localhost:8002')
+        monkeypatch.setenv('LMS_BASE_URL','http://localhost:9002')
+        if consumer=='hub':
+            with pytest.raises(ValueError):router._get_target_base_url('lms')
+        else:
+&gt;           with pytest.raises(ValueError):compare.build_service_urls()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE ValueError
+
+tests\test_deep_review.py:96: Failed</failure></testcase><testcase classname="tests.test_deep_review" name="test_hub_logger_closes_each_connection[write]" time="0.015"><failure message="Failed: DID NOT RAISE ProgrammingError">tmp_path = WindowsPath('C:/Users/NGUYEN LE ANH/AppData/Local/Temp/pytest-of-NGUYEN LE ANH/pytest-68/test_hub_logger_closes_each_co0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001F82A46E360&gt;
+operation = 'write'
+
+    @pytest.mark.parametrize('operation',['write','read'])
+    def test_hub_logger_closes_each_connection(tmp_path,monkeypatch,operation):
+        monkeypatch.setenv('HUB_LOG_DB_PATH',str(tmp_path/'logs.db'))
+        original=logger._connect;opened=[]
+        def connect():
+            conn=original();opened.append(conn);return conn
+        monkeypatch.setattr(logger,'_connect',connect)
+        if operation=='write':logger.record_delivery('e','lms','SUCCESS',201,None,1)
+        else:logger.list_deliveries()
+        try:
+            for conn in opened:
+&gt;               with pytest.raises(sqlite3.ProgrammingError,match='closed'):conn.execute('SELECT 1')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               Failed: DID NOT RAISE ProgrammingError
+
+tests\test_deep_review.py:110: Failed</failure></testcase><testcase classname="tests.test_deep_review" name="test_hub_logger_closes_each_connection[read]" time="0.012"><failure message="Failed: DID NOT RAISE ProgrammingError">tmp_path = WindowsPath('C:/Users/NGUYEN LE ANH/AppData/Local/Temp/pytest-of-NGUYEN LE ANH/pytest-68/test_hub_logger_closes_each_co1')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001F82A46EAE0&gt;
+operation = 'read'
+
+    @pytest.mark.parametrize('operation',['write','read'])
+    def test_hub_logger_closes_each_connection(tmp_path,monkeypatch,operation):
+        monkeypatch.setenv('HUB_LOG_DB_PATH',str(tmp_path/'logs.db'))
+        original=logger._connect;opened=[]
+        def connect():
+            conn=original();opened.append(conn);return conn
+        monkeypatch.setattr(logger,'_connect',connect)
+        if operation=='write':logger.record_delivery('e','lms','SUCCESS',201,None,1)
+        else:logger.list_deliveries()
+        try:
+            for conn in opened:
+&gt;               with pytest.raises(sqlite3.ProgrammingError,match='closed'):conn.execute('SELECT 1')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               Failed: DID NOT RAISE ProgrammingError
+
+tests\test_deep_review.py:110: Failed</failure></testcase><testcase classname="tests.test_deep_review" name="test_importing_notification_does_not_create_database" time="0.575"><failure message="AssertionError: assert not True&#10; +  where True = exists()&#10; +    where exists = WindowsPath('C:/Users/NGUYEN LE ANH/AppData/Local/Temp/pytest-of-NGUYEN LE ANH/pytest-68/test_importing_notification_do0/notification.db').exists">tmp_path = WindowsPath('C:/Users/NGUYEN LE ANH/AppData/Local/Temp/pytest-of-NGUYEN LE ANH/pytest-68/test_importing_notification_do0')
+
+    def test_importing_notification_does_not_create_database(tmp_path):
+        db=tmp_path/'notification.db'
+        env=dict(os.environ,NOTIFICATION_DB_PATH=str(db),PYTHONUTF8='1')
+        result=subprocess.run([sys.executable,'-c','import services.notification.app'],cwd=ROOT,env=env,capture_output=True,timeout=20)
+        assert result.returncode==0,result.stderr
+&gt;       assert not db.exists()
+E       AssertionError: assert not True
+E        +  where True = exists()
+E        +    where exists = WindowsPath('C:/Users/NGUYEN LE ANH/AppData/Local/Temp/pytest-of-NGUYEN LE ANH/pytest-68/test_importing_notification_do0/notification.db').exists
+
+tests\test_deep_review.py:120: AssertionError</failure></testcase><testcase classname="tests.test_deep_review" name="test_seeded_invalid_case_messages_match_actual_academic_api[0]" time="0.039"><failure message="AssertionError: assert 'Mã sinh viên...mục Academic.' == 'Sinh viên kh...ong hệ thống.'&#10;  &#10;  - Sinh viên không tồn tại trong hệ thống.&#10;  + Mã sinh viên, học phần hoặc kỳ học không có trong danh mục Academic.">tmp_path = WindowsPath('C:/Users/NGUYEN LE ANH/AppData/Local/Temp/pytest-of-NGUYEN LE ANH/pytest-68/test_seeded_invalid_case_messa0')
+index = 0
+
+    @pytest.mark.parametrize('index',range(6))
+    def test_seeded_invalid_case_messages_match_actual_academic_api(tmp_path,index):
+        case=CASES['invalid_registrations'][index]
+        app=create_app(db_path=tmp_path/'academic.db',settings=load_settings({}))
+        with TestClient(app) as client:
+            response=client.post('/registrations',json=case['request'])
+            assert response.status_code==case['expected']['http_status']
+&gt;           assert response.json()['error']['message']==case['expected']['error_message']
+E           AssertionError: assert 'Mã sinh viên...mục Academic.' == 'Sinh viên kh...ong hệ thống.'
+E             
+E             - Sinh viên không tồn tại trong hệ thống.
+E             + Mã sinh viên, học phần hoặc kỳ học không có trong danh mục Academic.
+
+tests\test_deep_review.py:130: AssertionError</failure></testcase><testcase classname="tests.test_deep_review" name="test_seeded_invalid_case_messages_match_actual_academic_api[1]" time="0.034"><failure message="AssertionError: assert 'Mã sinh viên...mục Academic.' == 'Học phần khô...ong hệ thống.'&#10;  &#10;  - Học phần không tồn tại trong hệ thống.&#10;  + Mã sinh viên, học phần hoặc kỳ học không có trong danh mục Academic.">tmp_path = WindowsPath('C:/Users/NGUYEN LE ANH/AppData/Local/Temp/pytest-of-NGUYEN LE ANH/pytest-68/test_seeded_invalid_case_messa1')
+index = 1
+
+    @pytest.mark.parametrize('index',range(6))
+    def test_seeded_invalid_case_messages_match_actual_academic_api(tmp_path,index):
+        case=CASES['invalid_registrations'][index]
+        app=create_app(db_path=tmp_path/'academic.db',settings=load_settings({}))
+        with TestClient(app) as client:
+            response=client.post('/registrations',json=case['request'])
+            assert response.status_code==case['expected']['http_status']
+&gt;           assert response.json()['error']['message']==case['expected']['error_message']
+E           AssertionError: assert 'Mã sinh viên...mục Academic.' == 'Học phần khô...ong hệ thống.'
+E             
+E             - Học phần không tồn tại trong hệ thống.
+E             + Mã sinh viên, học phần hoặc kỳ học không có trong danh mục Academic.
+
+tests\test_deep_review.py:130: AssertionError</failure></testcase><testcase classname="tests.test_deep_review" name="test_seeded_invalid_case_messages_match_actual_academic_api[2]" time="0.034"><failure message="AssertionError: assert 'Mã sinh viên...mục Academic.' == 'Học kỳ không...a mở đăng ký.'&#10;  &#10;  - Học kỳ không hợp lệ hoặc chưa mở đăng ký.&#10;  + Mã sinh viên, học phần hoặc kỳ học không có trong danh mục Academic.">tmp_path = WindowsPath('C:/Users/NGUYEN LE ANH/AppData/Local/Temp/pytest-of-NGUYEN LE ANH/pytest-68/test_seeded_invalid_case_messa2')
+index = 2
+
+    @pytest.mark.parametrize('index',range(6))
+    def test_seeded_invalid_case_messages_match_actual_academic_api(tmp_path,index):
+        case=CASES['invalid_registrations'][index]
+        app=create_app(db_path=tmp_path/'academic.db',settings=load_settings({}))
+        with TestClient(app) as client:
+            response=client.post('/registrations',json=case['request'])
+            assert response.status_code==case['expected']['http_status']
+&gt;           assert response.json()['error']['message']==case['expected']['error_message']
+E           AssertionError: assert 'Mã sinh viên...mục Academic.' == 'Học kỳ không...a mở đăng ký.'
+E             
+E             - Học kỳ không hợp lệ hoặc chưa mở đăng ký.
+E             + Mã sinh viên, học phần hoặc kỳ học không có trong danh mục Academic.
+
+tests\test_deep_review.py:130: AssertionError</failure></testcase><testcase classname="tests.test_deep_review" name="test_seeded_invalid_case_messages_match_actual_academic_api[3]" time="0.033"><failure message="AssertionError: assert 'Cần student_...iá từ client.' == 'Thiếu thông ...: student_id.'&#10;  &#10;  - Thiếu thông tin bắt buộc: student_id.&#10;  + Cần student_id, course_code, semester hợp lệ; không nhận tín chỉ/giá từ client.">tmp_path = WindowsPath('C:/Users/NGUYEN LE ANH/AppData/Local/Temp/pytest-of-NGUYEN LE ANH/pytest-68/test_seeded_invalid_case_messa3')
+index = 3
+
+    @pytest.mark.parametrize('index',range(6))
+    def test_seeded_invalid_case_messages_match_actual_academic_api(tmp_path,index):
+        case=CASES['invalid_registrations'][index]
+        app=create_app(db_path=tmp_path/'academic.db',settings=load_settings({}))
+        with TestClient(app) as client:
+            response=client.post('/registrations',json=case['request'])
+            assert response.status_code==case['expected']['http_status']
+&gt;           assert response.json()['error']['message']==case['expected']['error_message']
+E           AssertionError: assert 'Cần student_...iá từ client.' == 'Thiếu thông ...: student_id.'
+E             
+E             - Thiếu thông tin bắt buộc: student_id.
+E             + Cần student_id, course_code, semester hợp lệ; không nhận tín chỉ/giá từ client.
+
+tests\test_deep_review.py:130: AssertionError</failure></testcase><testcase classname="tests.test_deep_review" name="test_seeded_invalid_case_messages_match_actual_academic_api[4]" time="0.040"><failure message="AssertionError: assert 'Cần student_...iá từ client.' == 'Thiếu thông ... course_code.'&#10;  &#10;  - Thiếu thông tin bắt buộc: course_code.&#10;  + Cần student_id, course_code, semester hợp lệ; không nhận tín chỉ/giá từ client.">tmp_path = WindowsPath('C:/Users/NGUYEN LE ANH/AppData/Local/Temp/pytest-of-NGUYEN LE ANH/pytest-68/test_seeded_invalid_case_messa4')
+index = 4
+
+    @pytest.mark.parametrize('index',range(6))
+    def test_seeded_invalid_case_messages_match_actual_academic_api(tmp_path,index):
+        case=CASES['invalid_registrations'][index]
+        app=create_app(db_path=tmp_path/'academic.db',settings=load_settings({}))
+        with TestClient(app) as client:
+            response=client.post('/registrations',json=case['request'])
+            assert response.status_code==case['expected']['http_status']
+&gt;           assert response.json()['error']['message']==case['expected']['error_message']
+E           AssertionError: assert 'Cần student_...iá từ client.' == 'Thiếu thông ... course_code.'
+E             
+E             - Thiếu thông tin bắt buộc: course_code.
+E             + Cần student_id, course_code, semester hợp lệ; không nhận tín chỉ/giá từ client.
+
+tests\test_deep_review.py:130: AssertionError</failure></testcase><testcase classname="tests.test_deep_review" name="test_seeded_invalid_case_messages_match_actual_academic_api[5]" time="0.033"><failure message="AssertionError: assert 'Cần student_...iá từ client.' == 'Dữ liệu yêu ...không hợp lệ.'&#10;  &#10;  - Dữ liệu yêu cầu không hợp lệ.&#10;  + Cần student_id, course_code, semester hợp lệ; không nhận tín chỉ/giá từ client.">tmp_path = WindowsPath('C:/Users/NGUYEN LE ANH/AppData/Local/Temp/pytest-of-NGUYEN LE ANH/pytest-68/test_seeded_invalid_case_messa5')
+index = 5
+
+    @pytest.mark.parametrize('index',range(6))
+    def test_seeded_invalid_case_messages_match_actual_academic_api(tmp_path,index):
+        case=CASES['invalid_registrations'][index]
+        app=create_app(db_path=tmp_path/'academic.db',settings=load_settings({}))
+        with TestClient(app) as client:
+            response=client.post('/registrations',json=case['request'])
+            assert response.status_code==case['expected']['http_status']
+&gt;           assert response.json()['error']['message']==case['expected']['error_message']
+E           AssertionError: assert 'Cần student_...iá từ client.' == 'Dữ liệu yêu ...không hợp lệ.'
+E             
+E             - Dữ liệu yêu cầu không hợp lệ.
+E             + Cần student_id, course_code, semester hợp lệ; không nhận tín chỉ/giá từ client.
+
+tests\test_deep_review.py:130: AssertionError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,24 @@
+===== p2p_3app =====
+[p2p_3app]
+.                                                                        [100%]
+1 passed in 8.26s
+Evidence: C:\Users\ADMIN\OneDrive\Documents\btl nhập môn tích hợp hệ thống\nhap-mon-tich-hop-he-thong-chu-de-5\evidence\e2e00_smoke_20261204_1918
+exit_code=0
+===== hub_3app =====
+[hub_3app]
+.                                                                        [100%]
+1 passed in 10.94s
+Evidence: C:\Users\ADMIN\OneDrive\Documents\btl nhập môn tích hợp hệ thống\nhap-mon-tich-hop-he-thong-chu-de-5\evidence\e2e00_smoke_20261204_1918
+exit_code=0
+===== p2p_4app =====
+[p2p_4app]
+.                                                                        [100%]
+1 passed in 9.93s
+Evidence: C:\Users\ADMIN\OneDrive\Documents\btl nhập môn tích hợp hệ thống\nhap-mon-tich-hop-he-thong-chu-de-5\evidence\e2e00_smoke_20261204_1918
+exit_code=0
+===== hub_4app =====
+[hub_4app]
+.                                                                        [100%]
+1 passed in 14.07s
+Evidence: C:\Users\ADMIN\OneDrive\Documents\btl nhập môn tích hợp hệ thống\nhap-mon-tich-hop-he-thong-chu-de-5\evidence\e2e00_smoke_20261204_1918
+exit_code=0

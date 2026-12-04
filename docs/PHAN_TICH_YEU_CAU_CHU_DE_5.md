@@ -19,6 +19,8 @@
 
 Hai ảnh không xác nhận hạn nộp 08/12/2026, không bắt buộc FastAPI/SQLite/pytest, số sinh viên giả lập, GitHub PR hay benchmark latency. Các nội dung này phải tách khỏi yêu cầu gốc.
 
+Cập nhật lịch ngày 04/12: TV1 thông báo giảng viên đẩy lịch thi sớm, hạn hoàn thiện/nộp là **08/12/2026**. Đây là thông tin bổ sung từ TV1, không suy ra từ hai ảnh; giờ và kênh nộp cụ thể chưa được cung cấp. TV1 tự nộp từ thư mục đã chuẩn bị.
+
 ## 2. Nhóm lựa chọn
 
 - Python 3.12 + FastAPI, HTTP/JSON đồng bộ, SQLite riêng cho từng tiến trình, Postman/pytest. Việc tách tiến trình/cổng/DB giúp chứng minh độc lập; không phải bộ công nghệ duy nhất được đề cho phép.

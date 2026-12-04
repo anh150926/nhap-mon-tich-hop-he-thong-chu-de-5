@@ -1,0 +1,44 @@
+{
+  "status": "source_review_passed",
+  "review_date": "2026-12-04",
+  "plan": {
+    "rows": 40,
+    "completed": 27,
+    "tv1_owned_completed": 10,
+    "tv1_reviews_completed": 7,
+    "excel_csv_markdown_equal": true,
+    "formulas_preserved": 101,
+    "workbook_features_preserved": true,
+    "formula_error_cells": 0
+  },
+  "links": {
+    "files": 59,
+    "local_links": 343,
+    "missing": []
+  },
+  "report": {
+    "docx_sha256": "902e52a820ceb38c9381fdceb5d05ce675c84cb3ca651780a4fa7cd3be2138a9",
+    "unchanged_from_visual_review": true,
+    "pages": 17,
+    "white_table_cells": 138,
+    "body_font": "Times New Roman",
+    "body_size": 13,
+    "ai_references": false
+  },
+  "current_runtime_matches_previous_full_checks": true,
+  "previous_runtime_checks": {
+    "pytest": {
+      "passed": 250,
+      "failed": 0,
+      "skipped": 0,
+      "required_cases_present": true
+    },
+    "http_cases": 7,
+    "hub_4app_tested": true,
+    "source_unchanged_during_checks": true
+  },
+  "previous_archive_sha256": "59ba4be7e37c289cb574fe3baf9b3035dcfdded364a674bc49cee4398f6050d7",
+  "pending_tasks_unchanged": true,
+  "final_acceptance": false,
+  "submitted": false
+}

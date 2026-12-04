@@ -4,6 +4,7 @@ Chủ trì: TV2. Mã việc: HUB01.
 """
 
 import json
+import math
 import os
 import sys
 import time
@@ -14,6 +15,7 @@ from typing import Any, Optional
 import httpx
 
 from hub import transformers
+from common.config import resolve_service_url
 
 ROUTES_FILE = Path(__file__).resolve().parent / "routes.json"
 DEFAULT_TIMEOUT_SECONDS = 2.0
@@ -38,15 +40,8 @@ _fallback_logs: list[dict[str, Any]] = []
 
 def _get_target_base_url(target: str, override_urls: Optional[dict[str, str]] = None) -> str:
     if override_urls and target in override_urls:
-        return override_urls[target].rstrip("/")
-
-    prefix = target.upper()
-    url = (
-        os.getenv(f"{prefix}_BASE_URL")
-        or os.getenv(f"{prefix}_URL")
-        or DEFAULT_BASE_URLS.get(target, "")
-    )
-    return url.rstrip("/")
+        return resolve_service_url(target, {f"{target.upper()}_URL": override_urls[target]})
+    return resolve_service_url(target, default_url=DEFAULT_BASE_URLS.get(target))
 
 
 def _get_timeout_seconds() -> float:
@@ -54,19 +49,22 @@ def _get_timeout_seconds() -> float:
     if not raw:
         return DEFAULT_TIMEOUT_SECONDS
     value = float(raw)
-    if value <= 0:
-        raise ValueError("Timeout phải lớn hơn 0")
+    if not math.isfinite(value) or value <= 0:
+        raise ValueError("Timeout phải hữu hạn và lớn hơn 0")
     return value
 
 
 def _validate_routes(
     active_routes: list[dict[str, Any]], require_baseline: bool = True
 ) -> list[dict[str, Any]]:
-    if not active_routes:
+    if not isinstance(active_routes, list) or not active_routes:
         raise ValueError("Cấu hình route không hợp lệ: không có đích nào đang bật.")
 
     seen_targets: set[str] = set()
+    normalized_routes = []
     for route in active_routes:
+        if not isinstance(route, dict):
+            raise ValueError("Mỗi route phải là một JSON object.")
         target = route.get("target")
         if not isinstance(target, str) or not target.strip():
             raise ValueError("Cấu hình route thiếu tên target hợp lệ.")
@@ -74,6 +72,13 @@ def _validate_routes(
         if normalized in seen_targets:
             raise ValueError(f"Cấu hình route bị trùng target: {normalized}")
         seen_targets.add(normalized)
+        endpoint, mapper = route.get("endpoint"), route.get("mapper")
+        if (not isinstance(endpoint, str) or not endpoint.startswith("/")
+                or endpoint.startswith("//") or any(char.isspace() for char in endpoint)):
+            raise ValueError(f"Route {normalized} thiếu endpoint bắt đầu bằng / hợp lệ.")
+        if not isinstance(mapper, str) or not mapper.strip():
+            raise ValueError(f"Route {normalized} thiếu mapper hợp lệ.")
+        normalized_routes.append(dict(route, target=normalized, endpoint=endpoint, mapper=mapper.strip()))
 
     if require_baseline:
         missing = sorted(REQUIRED_BASELINE_TARGETS - seen_targets)
@@ -82,19 +87,29 @@ def _validate_routes(
                 f"Cấu hình route thiếu đích baseline bắt buộc: {', '.join(missing)}"
             )
 
-    return active_routes
+    return normalized_routes
 
 
 def _is_notification_enabled() -> bool:
-    raw = os.getenv("ENABLE_NOTIFICATION", "0").strip().lower()
-    return raw in {"1", "true", "yes", "on"}
+    raw = os.getenv("ENABLE_NOTIFICATION", "0").strip()
+    if raw not in {"0", "1"}:
+        raise ValueError("ENABLE_NOTIFICATION must be 0/1")
+    return raw == "1"
 
 
 def load_routes(event_type: str, routes_path: Path = ROUTES_FILE) -> list[dict[str, Any]]:
-    with open(routes_path, "r", encoding="utf-8") as f:
-        data = json.load(f)
+    try:
+        with open(routes_path, "r", encoding="utf-8-sig") as f:
+            data = json.load(f)
+    except (OSError, ValueError) as exc:
+        raise ValueError(f"Không đọc được cấu hình route: {exc}") from exc
+    if not isinstance(data, dict) or not isinstance(data.get("routes"), dict):
+        raise ValueError("Cấu hình routes phải là một JSON object.")
     routes_by_event = data.get("routes", {})
     raw_routes = routes_by_event.get(event_type, []) if isinstance(routes_by_event, dict) else []
+    if (not isinstance(raw_routes, list)
+            or any(not isinstance(r, dict) or type(r.get("enabled")) is not bool for r in raw_routes)):
+        raise ValueError("Danh sách route không hợp lệ; enabled phải là boolean.")
     notification_enabled = _is_notification_enabled()
     active = [
         r
@@ -102,7 +117,10 @@ def load_routes(event_type: str, routes_path: Path = ROUTES_FILE) -> list[dict[s
         if r.get("enabled", False)
         and (str(r.get("target", "")).strip() != "notification" or notification_enabled)
     ]
-    return _validate_routes(active, require_baseline=(event_type == "COURSE_REGISTERED"))
+    active = _validate_routes(active, require_baseline=(event_type == "COURSE_REGISTERED"))
+    if notification_enabled and event_type == "COURSE_REGISTERED" and not any(r["target"] == "notification" for r in active):
+        raise ValueError("ENABLE_NOTIFICATION=1 nhưng thiếu route notification đang bật.")
+    return active
 
 def _validate_target_ack(
     target: str,
@@ -215,16 +233,17 @@ def route_registration_event(
         active_routes = load_routes(event_type)
 
     timeout_sec = _get_timeout_seconds()
+    # Resolve all configuration before the first side effect at any destination.
+    destinations = [(route, f"{_get_target_base_url(route['target'], base_urls)}{route['endpoint']}")
+                    for route in active_routes]
     deliveries: list[dict[str, Any]] = []
     owns_client = http_client is None
     client = http_client or httpx.Client(timeout=timeout_sec)
 
     try:
-        for route in active_routes:
+        for route, target_url in destinations:
             target = str(route["target"]).strip()
-            endpoint = str(route["endpoint"])
             mapper_name = str(route["mapper"])
-            target_url = f"{_get_target_base_url(target, base_urls)}{endpoint}"
 
             start = time.perf_counter()
             status = "FAILED"

@@ -38,79 +38,79 @@ def _finance_payload(**changes: object) -> dict[str, object]:
 
 
 def test_lms_replay_returns_existing_enrollment_and_conflicts_do_not_insert(tmp_path):
-    client = TestClient(create_lms_app(db_path=str(tmp_path / "lms.db")))
-    payload = _lms_payload()
+    with TestClient(create_lms_app(db_path=str(tmp_path / "lms.db"))) as client:
+        payload = _lms_payload()
 
-    created = client.post("/enrollments", json=payload)
-    replay = client.post("/enrollments", json=payload)
-    assert created.status_code == 201
-    assert replay.status_code == 200
-    assert replay.json() == created.json()
-    assert len(client.get("/enrollments").json()["items"]) == 1
+        created = client.post("/enrollments", json=payload)
+        replay = client.post("/enrollments", json=payload)
+        assert created.status_code == 201
+        assert replay.status_code == 200
+        assert replay.json() == created.json()
+        assert len(client.get("/enrollments").json()["items"]) == 1
 
-    changed_event = client.post(
-        "/enrollments", json=_lms_payload(class_id="THHT02")
-    )
-    reused_registration = client.post(
-        "/enrollments",
-        json=_lms_payload(event_id="another-event"),
-    )
-    assert changed_event.status_code == reused_registration.status_code == 409
-    assert changed_event.json()["error"]["code"] == "EVENT_CONFLICT"
-    assert reused_registration.json()["error"]["code"] == "EVENT_CONFLICT"
-    assert len(client.get("/enrollments").json()["items"]) == 1
+        changed_event = client.post(
+            "/enrollments", json=_lms_payload(class_id="THHT02")
+        )
+        reused_registration = client.post(
+            "/enrollments",
+            json=_lms_payload(event_id="another-event"),
+        )
+        assert changed_event.status_code == reused_registration.status_code == 409
+        assert changed_event.json()["error"]["code"] == "EVENT_CONFLICT"
+        assert reused_registration.json()["error"]["code"] == "EVENT_CONFLICT"
+        assert len(client.get("/enrollments").json()["items"]) == 1
 
 
 def test_finance_replay_returns_existing_invoice_and_conflicts_do_not_insert(tmp_path):
     db_path = str(tmp_path / "finance.db")
-    client = TestClient(create_finance_app(db_path=db_path))
-    payload = _finance_payload()
+    with TestClient(create_finance_app(db_path=db_path)) as client:
+        payload = _finance_payload()
 
-    created = client.post("/invoices", json=payload)
-    replay = client.post("/invoices", json=payload)
-    assert created.status_code == 201
-    assert replay.status_code == 200
-    assert replay.json() == created.json()
-    assert len(list_invoices(db_path)) == 1
+        created = client.post("/invoices", json=payload)
+        replay = client.post("/invoices", json=payload)
+        assert created.status_code == 201
+        assert replay.status_code == 200
+        assert replay.json() == created.json()
+        assert len(list_invoices(db_path)) == 1
 
-    changed_event = client.post(
-        "/invoices", json=_finance_payload(credits=4)
-    )
-    reused_registration = client.post(
-        "/invoices",
-        json=_finance_payload(event_id="another-event"),
-    )
-    assert changed_event.status_code == reused_registration.status_code == 409
-    assert changed_event.json()["error"]["code"] == "EVENT_CONFLICT"
-    assert reused_registration.json()["error"]["code"] == "EVENT_CONFLICT"
-    assert len(list_invoices(db_path)) == 1
+        changed_event = client.post(
+            "/invoices", json=_finance_payload(credits=4)
+        )
+        reused_registration = client.post(
+            "/invoices",
+            json=_finance_payload(event_id="another-event"),
+        )
+        assert changed_event.status_code == reused_registration.status_code == 409
+        assert changed_event.json()["error"]["code"] == "EVENT_CONFLICT"
+        assert reused_registration.json()["error"]["code"] == "EVENT_CONFLICT"
+        assert len(list_invoices(db_path)) == 1
 
 
 def test_notification_replay_and_conflict_contract(tmp_path):
     """TC-08 idempotency behavior for the Notification destination API."""
     app = create_notification_app(db_path=str(tmp_path / "notification.db"))
-    client = TestClient(app)
-    payload = {
-        "event_id": "dup-notification-event",
-        "registration_id": "dup-notification-registration",
-        "recipient": "sv01@demo.example",
-        "channel": "mock",
-        "content": "Da ghi nhan yeu cau dang ky",
-    }
-    created = client.post("/notify", json=payload)
-    replay = client.post("/notify", json=payload)
-    assert created.status_code == 201
-    assert replay.status_code == 200
-    assert replay.json() == created.json()
-    assert len(client.get("/notifications").json()["items"]) == 1
+    with TestClient(app) as client:
+        payload = {
+            "event_id": "dup-notification-event",
+            "registration_id": "dup-notification-registration",
+            "recipient": "sv01@demo.example",
+            "channel": "mock",
+            "content": "Da ghi nhan yeu cau dang ky",
+        }
+        created = client.post("/notify", json=payload)
+        replay = client.post("/notify", json=payload)
+        assert created.status_code == 201
+        assert replay.status_code == 200
+        assert replay.json() == created.json()
+        assert len(client.get("/notifications").json()["items"]) == 1
 
-    conflict = client.post("/notify", json={**payload, "content": "Changed"})
-    assert conflict.status_code == 409
-    assert conflict.json()["error"]["code"] == "EVENT_CONFLICT"
+        conflict = client.post("/notify", json={**payload, "content": "Changed"})
+        assert conflict.status_code == 409
+        assert conflict.json()["error"]["code"] == "EVENT_CONFLICT"
 
-    registration_conflict = client.post(
-        "/notify", json={**payload, "event_id": "another-event"}
-    )
-    assert registration_conflict.status_code == 409
-    assert registration_conflict.json()["error"]["code"] == "EVENT_CONFLICT"
-    assert len(client.get("/notifications").json()["items"]) == 1
+        registration_conflict = client.post(
+            "/notify", json={**payload, "event_id": "another-event"}
+        )
+        assert registration_conflict.status_code == 409
+        assert registration_conflict.json()["error"]["code"] == "EVENT_CONFLICT"
+        assert len(client.get("/notifications").json()["items"]) == 1

@@ -15,7 +15,7 @@
 7. Bật Finance lại có đủ hóa đơn không? Không. Test khôi phục xác nhận invoices vẫn rỗng; POST đăng ký trùng trả 409, không phát lại. Gửi bù tự động không thuộc phạm vi hiện tại.
 8. Vì sao chưa gọi exactly-once? Khóa cục bộ và chống lặp không tạo giao dịch phân tán; lỗi giữa lưu và gửi hoặc ghi kết quả có thể để PENDING/partial. DUP01 đã có kiểm tra cả ba đích, reviewer theo kế hoạch là TV2; không suy ra exactly-once.
 9. Thêm Notification sửa gì ở P2P? Hai tệp backend Academic, không đổi event schema hoặc nghiệp vụ đích; xem [patch](../../evidence/tv1_final_review/20261201/extension/integration_changes.patch). EXTH phải do TV2 đưa diff riêng, không đoán thay.
-10. Đâu là điều chưa chốt? CMP01 và FAILH bốn app, tích hợp đủ bốn cấu hình/M05, báo cáo và nộp cuối còn thiếu sản phẩm tương ứng. Phần TV1 đã được chốt kỹ thuật theo ủy quyền ngày 02/12; thủ tục Form/chữ ký không phải cổng chặn. Venv mới trên một máy không chứng minh đã chạy Hub4 hoặc ba máy.
+10. Đâu là điều chưa chốt? FAILH bốn app, M05 toàn nhóm, báo cáo và gói cuối còn chờ. CMP01 đã đối soát bốn cấu hình và TV1 review đạt. Phần TV1 đã được chốt kỹ thuật theo ủy quyền ngày 02/12; thủ tục Form/chữ ký không phải cổng chặn. Hub4 có bằng chứng riêng; venv mới trên một máy không chứng minh ba thành viên đã tự chạy.
 
 
 ## Chuẩn bị cá nhân đến 08/12

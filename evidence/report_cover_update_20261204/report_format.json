@@ -1,0 +1,72 @@
+{
+  "all_pages_visually_reviewed": true,
+  "reviewed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "status": "report_format_checked",
+  "docx_sha256": "99a74a532e04a3e39421799332c24aedf279ca117f65af5df8a8f12e5904f767",
+  "pages": 17,
+  "body_font": "Times New Roman",
+  "body_size": 13,
+  "table_text_size": 13,
+  "table_cells_white": 138,
+  "table_runs_black_and_tnr13": 138,
+  "title_size": 24,
+  "heading_sizes": [
+    16,
+    14,
+    13
+  ],
+  "toc_field_present": true,
+  "preface": true,
+  "references": 4,
+  "ai_as_reference": false,
+  "appendices": true,
+  "pdf_fonts": [
+    "/BCDEEE+TimesNewRomanPSMT",
+    "/BCDFEE+TimesNewRomanPS-BoldMT",
+    "/BCDGEE+TimesNewRomanPS-BoldMT",
+    "/BCDHEE+TimesNewRomanPSMT",
+    "/BCDIEE+TimesNewRomanPS-BoldItalicMT"
+  ],
+  "renderer": "Microsoft Word COM with Poppler; bundled LibreOffice unavailable",
+  "report_is_tv1_draft": true,
+  "final01_accepted": false,
+  "cover_instructor": "TS. Nguyễn Huy Trung",
+  "cover_class": "RIPT1305-20261-02",
+  "group": 16,
+  "topic": 5,
+  "frame_matches_supplied_floral_reference": true,
+  "frame_only_first_page": true,
+  "body_text_unchanged": true,
+  "body_pages_pixel_identical_to_reviewed_render": true,
+  "logo_originals_embedded": true,
+  "backend_sources_unchanged": true,
+  "backend_checks_reused_not_rerun": {
+    "pytest": {
+      "passed": 280,
+      "failed": 0,
+      "skipped": 0,
+      "required_cases_present": true
+    },
+    "http_cases": 7,
+    "hub_4app_tested": true,
+    "source_unchanged_during_checks": true
+  }
+}

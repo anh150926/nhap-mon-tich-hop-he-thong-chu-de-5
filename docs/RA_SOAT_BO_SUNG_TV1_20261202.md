@@ -1,5 +1,7 @@
 # Rà soát và bổ sung TV1 — 02/12/2026
 
+> Hồ sơ lịch sử theo ngày ghi trong tài liệu. Trạng thái hiện hành ngày 04/12: EXTH và CMP01 đã review đạt; TV1 xong 10/12 việc chủ trì và 7/9 review. Xem [TV1 đến 08/12](TV1_DEN_0812.md) và [đầu vào còn chờ](BAN_GIAO_CHO_TV2_TV3.md); không dùng ghi chú chờ cũ bên dưới làm trạng thái hiện tại.
+
 Phạm vi: phần TV1 đã bàn giao đến 06/12, công cụ kiểm chứng, tài liệu và khả năng truy vết bằng chứng. Thay đổi để chưa commit/push, không thay owner/giờ/mốc mục tiêu hoặc thực thi phần EXTH/CMP01 của các thành viên khác.
 
 ## Các thiếu sót đã sửa

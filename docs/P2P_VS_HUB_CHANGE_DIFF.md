@@ -1,6 +1,6 @@
 # Thay đổi khi thêm Notification — đối chiếu thực tế
 
-TV1/EXTP đã có baseline kỹ thuật trước và source snapshot sau; TV3 review còn chờ. TV2/EXTH đã bàn giao ae987f5 và được ghép qua PR #22 ngày 03/12. Kết quả Hub được kiểm tra riêng bằng TC-04 và smoke Hub4, không suy ra từ P2P.
+EXTP đã chốt kỹ thuật theo hồ sơ hiện hành; baseline trước và source snapshot sau được giữ nguyên. Reviewer được phân công là TV3, không ghi thay người đó đã chạy hoặc ký. TV2/EXTH đã bàn giao ae987f5 và được ghép qua PR #22 ngày 03/12. Kết quả Hub được kiểm tra riêng bằng TC-04 và smoke Hub4, không suy ra từ P2P. CMP01 đã đối soát bốn cấu hình; xem [trạng thái hiện hành 04/12](TV1_DEN_0812.md).
 
 | Phần | Trước | Sau | Nguồn đối chiếu |
 |---|---|---|---|

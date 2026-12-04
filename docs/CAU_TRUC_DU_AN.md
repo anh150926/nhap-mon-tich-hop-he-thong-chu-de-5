@@ -1,6 +1,6 @@
 # Cấu trúc dự án và bản đồ trách nhiệm
 
-Cập nhật 03/12/2026. [README](../README.md), [kế hoạch](../plan/IMPLEMENTATION_PLAN.md) và [quyết định chốt](CHOT_KY_THUAT_TV1.md) là nơi đọc trạng thái hiện hành. Các hồ sơ có ngày 01/12 là lịch sử, không phải danh sách việc còn thiếu.
+Cập nhật 04/12/2026. [README](../README.md), [kế hoạch](../plan/IMPLEMENTATION_PLAN.md) và [TV1 đến 08/12](TV1_DEN_0812.md) là nơi đọc trạng thái hiện hành. Các hồ sơ có ngày 01–03/12 là lịch sử theo thời điểm ghi nhận, không thay danh sách việc còn chờ hiện tại.
 
 ```text
 common/       Config, HTTP client, JSON logger và helper profile — TV1
@@ -26,7 +26,7 @@ Academic/common/client, LMS, Finance, Notification và Hub/logger có code/test.
 
 ## Phần chưa hoàn thiện
 
-EXTH đã chốt kỹ thuật. CMP01, FAILH và các sản phẩm ENV01/GUIDE01/REP02/REP03/FINAL01/QA01 còn lại tiếp tục theo người phụ trách. Không xóa file khung của các nhiệm vụ này. M04/M05 và các mốc sau chưa tự chuyển Hoàn thành.
+EXTH/CMP01 đã chốt kỹ thuật. FAILH và các sản phẩm ENV01/GUIDE01/REP02/REP03/FINAL01/QA01 còn lại tiếp tục theo người phụ trách. Không xóa file khung của các nhiệm vụ này. M04/M05 và các mốc sau chưa tự chuyển Hoàn thành.
 
 Chương 1–2 và contribution P2P của TV1 đã chốt; báo cáo tổng/PDF cuối chưa hoàn thành. Sơ đồ nguồn và ảnh xuất giữ cùng nhau; [hướng dẫn diagrams](diagrams/README.md) phân biệt hình verified với thiết kế lịch sử.
 

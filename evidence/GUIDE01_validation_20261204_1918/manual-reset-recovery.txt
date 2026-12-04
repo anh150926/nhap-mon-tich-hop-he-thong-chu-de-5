@@ -1,0 +1,5 @@
+GUIDE01 demo reset verification (Windows, 2026-12-04)
+Preview: listed only the five SQLite files in runtime/hub_4app (academic, lms, finance, notification, hub_logs).
+Confirmed reset: Reset 5 database(s) in runtime/hub_4app.
+Verification: no .db files remained; service logs were retained until final cleanup.
+UTF-8 output was enabled with PYTHONIOENCODING=utf-8 for paths containing Vietnamese characters.

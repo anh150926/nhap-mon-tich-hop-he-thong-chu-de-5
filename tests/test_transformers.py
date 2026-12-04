@@ -22,6 +22,17 @@ from hub.transformers import (
 client = TestClient(create_app())
 
 
+@pytest.fixture(autouse=True)
+def isolated_router_environment(tmp_path, monkeypatch):
+    """Mock-transport unit tests must not write into a user's demo profile."""
+    monkeypatch.setenv("HUB_LOG_DB_PATH", str(tmp_path / "hub_logs.db"))
+    monkeypatch.setenv("ENABLE_NOTIFICATION", "0")
+    monkeypatch.setenv("HUB_TARGET_TIMEOUT", "2")
+    for name, port in (("LMS", 8002), ("FINANCE", 8003), ("NOTIFICATION", 8004)):
+        monkeypatch.setenv(f"{name}_URL", f"http://127.0.0.1:{port}")
+        monkeypatch.setenv(f"{name}_BASE_URL", f"http://127.0.0.1:{port}")
+
+
 def sample_event() -> dict:
     return {
         "event_id": "b8d781a7-1000-4000-8000-000000000001",

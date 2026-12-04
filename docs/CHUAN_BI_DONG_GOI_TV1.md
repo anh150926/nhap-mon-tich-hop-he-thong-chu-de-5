@@ -1,5 +1,9 @@
 # TV1/PACK01 và SUB01 — chuẩn bị đến 08/12
 
+> Hồ sơ của lượt trước; giữ số liệu và kết luận theo thời điểm ghi nhận. Source đã có sửa lỗi tiếp sau, kết quả hiện hành là 280 test/bảy ca HTTP và bộ fixture bốn cấu hình. Xem [rà soát sâu mới nhất](RA_SOAT_SAU_TOAN_BO_20261204.md) và [trạng thái TV1 đến 08/12](TV1_DEN_0812.md); không dùng số test, hash hoặc danh sách chờ cũ bên dưới làm trạng thái hiện tại.
+
+> Hiện hành 04/12: TV1 yêu cầu chuẩn bị thư mục để tự nộp, hạn 08/12 theo thông báo lịch thi sớm. Xem [phần việc và thư mục bàn giao](TV1_DEN_0812.md), [kiểm tra 04/12](../evidence/tv1_ready_20261204/README.md). Các kết quả ghi ngày 03/12 dưới đây là lịch sử, không phải kết quả mới nhất. PACK01/SUB01 vẫn chờ đúng đầu vào.
+
 > Rà soát sâu sau EXTH ngày 03/12: bản ZIP giải nén trong venv mới đạt **235 test và bảy ca HTTP**, gồm Hub4; đối chiếu độc lập JUnit, dữ liệu, cleanup, cổng và hash nguồn. [Kết quả](../evidence/deep_sync_20261203/unpacked/verification.json). Các lượt cũ bên dưới giữ đúng số liệu lịch sử; chưa chốt PACK01/SUB01 hoặc nghiệm thu toàn nhóm.
 
 > Rà soát TV1 mới nhất: **228 test và sáu ca HTTP đạt từ ZIP trong venv mới**, có đối chiếu độc lập JUnit/HTTP/cleanup/hash. [Chi tiết](../evidence/tv1_reaudit_20261203/review.json). Các số 209/193 dưới đây thuộc lượt lịch sử; chưa nghiệm thu gói cuối hoặc nộp bài.

@@ -1,0 +1,13 @@
+{
+  "blockers": [
+    "FINAL01 chưa được xác nhận Hoàn thành trong kế hoạch",
+    "REP02 chưa được xác nhận Hoàn thành trong kế hoạch",
+    "REP03 chưa được xác nhận Hoàn thành trong kế hoạch",
+    "FAILH chưa được xác nhận Hoàn thành trong kế hoạch",
+    "M05 chưa được xác nhận Hoàn thành trong kế hoạch",
+    "GUIDE01 chưa được xác nhận Hoàn thành trong kế hoạch",
+    "ENV01 chưa được xác nhận Hoàn thành trong kế hoạch",
+    "Thiếu báo cáo PDF cuối"
+  ],
+  "final_acceptance": false
+}

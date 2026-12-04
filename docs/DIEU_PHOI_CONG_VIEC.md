@@ -2,7 +2,7 @@
 
 > Cập nhật ưu tiên ngày 02/12 theo chỉ đạo người dùng: chốt kỹ thuật bằng sản phẩm/test/bằng chứng, không dùng Form/chữ ký hình thức làm cổng chặn. [CHOT_KY_THUAT_TV1.md](CHOT_KY_THUAT_TV1.md) thay các yêu cầu xin xác nhận trước đây; owner/reviewer giữ để phân công, không ghi người khác đã ký.
 
-Áp dụng cho Chủ đề 05, nhóm TV1/TV2/TV3. Đây là quy tắc kế hoạch; không xác nhận việc đã hoàn thành. Mốc 08/12/2026 là nội bộ, cần xác minh hạn giảng viên. Nguồn theo dõi chính: `plan/IMPLEMENTATION_PLAN.xlsx`.
+Áp dụng cho Chủ đề 05, nhóm TV1/TV2/TV3. Đây là quy tắc kế hoạch; không xác nhận việc đã hoàn thành. Hạn hoàn thiện/nộp 08/12/2026 theo thông báo TV1 ngày 04/12 về lịch thi sớm; chưa có giờ/kênh nộp cụ thể. TV1 tự nộp. Nguồn theo dõi chính: `plan/IMPLEMENTATION_PLAN.xlsx`.
 
 ## 1. Đọc đúng mức ưu tiên
 

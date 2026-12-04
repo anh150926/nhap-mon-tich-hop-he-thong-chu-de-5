@@ -30,7 +30,7 @@ $env:ACADEMIC_DB_PATH = Join-Path $demoRuntimePath 'academic.db'
 $env:LMS_DB_PATH = Join-Path $demoRuntimePath 'lms.db'
 $env:FINANCE_DB_PATH = Join-Path $demoRuntimePath 'finance.db'
 $env:NOTIFICATION_DB_PATH = Join-Path $demoRuntimePath 'notification.db'
-# TV3 LOG01 should support this named path when implementing persistent logging.
+# TV3 LOG01 uses this profile-specific path for persistent delivery logs.
 $env:HUB_LOG_DB_PATH = Join-Path $demoRuntimePath 'hub_logs.db'
 if (-not $Quiet) {
     Write-Host "Profile=$Profile ARCH=$env:ARCH ENABLE_NOTIFICATION=$env:ENABLE_NOTIFICATION"

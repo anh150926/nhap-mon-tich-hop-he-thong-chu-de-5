@@ -8,6 +8,7 @@ from __future__ import annotations
 import os
 import sqlite3
 import sys
+from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -78,7 +79,7 @@ def record_delivery(
 
     timestamp = datetime.now(timezone.utc).isoformat()
     try:
-        with _connect() as conn:
+        with closing(_connect()) as conn, conn:
             _initialize(conn)
             conn.execute(
                 """
@@ -95,7 +96,7 @@ def record_delivery(
 
 def list_deliveries(event_id: str | None = None) -> list[dict[str, Any]]:
     """Return all recorded attempts in insertion order, optionally by event."""
-    with _connect() as conn:
+    with closing(_connect()) as conn, conn:
         _initialize(conn)
         if event_id is None:
             rows = conn.execute("SELECT * FROM delivery_logs ORDER BY log_id").fetchall()
