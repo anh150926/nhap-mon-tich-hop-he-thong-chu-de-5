@@ -1,6 +1,6 @@
 # Bài tập lớn — Nhập môn Tích hợp Hệ thống (RIPT1305)
 
-> Đồng bộ Git 04/12: đã nhận FAILH, ENV01, GUIDE01 và phần REP02, đồng thời chia phần TV1 thành năm commit. [Chi tiết hợp nhất và kết quả kiểm tra](docs/GIT_SYNC_20261204.md). Các số liệu tiến độ bên dưới giữ theo kế hoạch đã cung cấp; nhận sản phẩm không thay xác nhận review/nghiệm thu của nhóm.
+> Đồng bộ Git 04/12: đã nhận FAILH, ENV01, GUIDE01 và phần REP02, đồng thời chia phần TV1 thành năm commit. Bản ghép đạt **282 test** trong venv mới và pip check đạt. [Chi tiết hợp nhất và kết quả kiểm tra](docs/GIT_SYNC_20261204.md). Các số liệu tiến độ bên dưới giữ theo kế hoạch đã cung cấp; nhận sản phẩm không thay xác nhận review/nghiệm thu của nhóm.
 
 **Chủ đề 05:** So sánh Point-to-Point và Hub-and-Spoke trong EAI, qua nghiệp vụ đăng ký học phần. Giảng viên chỉ định đề tài; nhóm tự chốt phạm vi và phân công, không có bước đăng ký Form.
 
