@@ -1,0 +1,23 @@
+{
+  "profile": "p2p_4app",
+  "event_id": "1a2c74d1-dbe7-45a6-b9df-b22dd7663f33",
+  "registration_id": "c7845c07-383c-468e-a926-19c4acdf5431",
+  "health": {
+    "academic": {
+      "status_code": 200,
+      "body": "{\"status\":\"ok\",\"service\":\"academic\",\"arch\":\"P2P\"}"
+    },
+    "lms": {
+      "status_code": 200,
+      "body": "{\"status\":\"ok\",\"service\":\"lms\"}"
+    },
+    "finance": {
+      "status_code": 200,
+      "body": "{\"status\":\"ok\",\"service\":\"finance\"}"
+    },
+    "notification": {
+      "status_code": 200,
+      "body": "{\"status\":\"ok\",\"service\":\"notification\"}"
+    }
+  }
+}
