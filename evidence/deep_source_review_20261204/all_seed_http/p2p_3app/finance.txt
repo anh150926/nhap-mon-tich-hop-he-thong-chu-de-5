@@ -1,0 +1,24 @@
+INFO:     Started server process [18656]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:61109 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49986 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49999 - "POST /invoices HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49986 - "GET /invoices?event_id=fe2edf25-376b-4c54-bd1e-484d52ad71ba HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50061 - "POST /invoices HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49986 - "GET /invoices?event_id=770e8bfe-09e8-4fda-93fe-fcaa543b2cfb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50063 - "POST /invoices HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49986 - "GET /invoices?event_id=3073a62f-8e6c-4482-a5ef-d87e4b5d79e0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50067 - "POST /invoices HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49986 - "GET /invoices?event_id=c000e741-fd5a-4a82-9e98-5192e4e903af HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50069 - "POST /invoices HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49986 - "GET /invoices?event_id=b2b1a33c-d89e-4b57-bb3e-e5d823e4eb25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49986 - "GET /invoices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49986 - "GET /invoices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49986 - "GET /invoices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49986 - "GET /invoices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49986 - "GET /invoices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49986 - "GET /invoices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49986 - "GET /invoices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49986 - "GET /invoices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64369 - "GET /invoices HTTP/1.1" 200 OK

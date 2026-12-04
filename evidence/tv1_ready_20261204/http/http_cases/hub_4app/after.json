@@ -1,0 +1,119 @@
+{
+  "academic": [
+    {
+      "registration_id": "18645ead-e0b2-4d8f-90f5-375a971f381e",
+      "event_id": "164dfb98-962c-4ff0-9cbd-5e10b5976934",
+      "student_id": "SV001",
+      "course_code": "THHT01",
+      "semester": "2026-1",
+      "occurred_at": "2026-12-04T03:27:11.611467+00:00",
+      "integration_status": "SUCCESS",
+      "deliveries": [
+        {
+          "target": "lms",
+          "status": "SUCCESS",
+          "http_status": 201,
+          "error": null,
+          "duration_ms": 15
+        },
+        {
+          "target": "finance",
+          "status": "SUCCESS",
+          "http_status": 201,
+          "error": null,
+          "duration_ms": 64
+        },
+        {
+          "target": "notification",
+          "status": "SUCCESS",
+          "http_status": 201,
+          "error": null,
+          "duration_ms": 45
+        }
+      ],
+      "event": {
+        "event_id": "164dfb98-962c-4ff0-9cbd-5e10b5976934",
+        "registration_id": "18645ead-e0b2-4d8f-90f5-375a971f381e",
+        "occurred_at": "2026-12-04T03:27:11.611467+00:00",
+        "event_type": "COURSE_REGISTERED",
+        "payload": {
+          "student_id": "SV001",
+          "course_code": "THHT01",
+          "semester": "2026-1",
+          "student_name": "Sinh viên giả lập 01",
+          "credits": 3,
+          "notification_recipient": "sv01@demo.example"
+        }
+      }
+    }
+  ],
+  "lms": [
+    {
+      "enrollment_id": "9db4df7a-4f8d-4dd7-8c29-f559e4cc0070",
+      "event_id": "164dfb98-962c-4ff0-9cbd-5e10b5976934",
+      "registration_id": "18645ead-e0b2-4d8f-90f5-375a971f381e",
+      "learner_code": "SV001",
+      "class_id": "THHT01",
+      "full_name": "Sinh viên giả lập 01",
+      "semester": "2026-1",
+      "status": "ENROLLED"
+    }
+  ],
+  "finance": [
+    {
+      "invoice_id": "a6979646-c329-4663-8cf7-5b1a10da30b7",
+      "event_id": "164dfb98-962c-4ff0-9cbd-5e10b5976934",
+      "registration_id": "18645ead-e0b2-4d8f-90f5-375a971f381e",
+      "payer_id": "SV001",
+      "course_ref": "THHT01",
+      "credits": 3,
+      "semester": "2026-1",
+      "unit_price": 500000,
+      "amount": 1500000,
+      "currency": "VND",
+      "status": "CREATED",
+      "created_at": "2026-12-04T03:27:11.960526+00:00"
+    }
+  ],
+  "notification": [
+    {
+      "notification_id": "15609a39-ce02-4cea-8221-601d32751792",
+      "event_id": "164dfb98-962c-4ff0-9cbd-5e10b5976934",
+      "registration_id": "18645ead-e0b2-4d8f-90f5-375a971f381e",
+      "recipient": "sv01@demo.example",
+      "channel": "mock",
+      "content": "Sinh viên Sinh viên giả lập 01 (SV001) đã đăng ký môn THHT01 học kỳ 2026-1.",
+      "status": "SIMULATED",
+      "created_at": "2026-12-04T03:27:12.023695+00:00"
+    }
+  ],
+  "hub": [
+    {
+      "event_id": "164dfb98-962c-4ff0-9cbd-5e10b5976934",
+      "target": "lms",
+      "status": "SUCCESS",
+      "http_status": 201,
+      "error": null,
+      "duration_ms": 15,
+      "timestamp": "2026-12-04T03:27:11.908777+00:00"
+    },
+    {
+      "event_id": "164dfb98-962c-4ff0-9cbd-5e10b5976934",
+      "target": "finance",
+      "status": "SUCCESS",
+      "http_status": 201,
+      "error": null,
+      "duration_ms": 64,
+      "timestamp": "2026-12-04T03:27:11.981106+00:00"
+    },
+    {
+      "event_id": "164dfb98-962c-4ff0-9cbd-5e10b5976934",
+      "target": "notification",
+      "status": "SUCCESS",
+      "http_status": 201,
+      "error": null,
+      "duration_ms": 45,
+      "timestamp": "2026-12-04T03:27:12.039183+00:00"
+    }
+  ]
+}

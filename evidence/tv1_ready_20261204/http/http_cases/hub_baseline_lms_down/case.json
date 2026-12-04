@@ -1,0 +1,317 @@
+{
+  "status": "passed",
+  "profile": "hub_3app",
+  "cleanup": {
+    "processes_exited": true,
+    "errors": []
+  },
+  "error": null,
+  "ports_closed": true,
+  "exchanges": [
+    {
+      "method": "GET",
+      "service": "academic",
+      "path": "/registrations",
+      "params": null,
+      "request": null,
+      "http_status": 200,
+      "response": {
+        "items": []
+      }
+    },
+    {
+      "method": "GET",
+      "service": "lms",
+      "path": "/enrollments",
+      "params": null,
+      "request": null,
+      "http_status": 200,
+      "response": {
+        "items": []
+      }
+    },
+    {
+      "method": "GET",
+      "service": "finance",
+      "path": "/invoices",
+      "params": null,
+      "request": null,
+      "http_status": 200,
+      "response": {
+        "items": []
+      }
+    },
+    {
+      "method": "GET",
+      "service": "hub",
+      "path": "/logs",
+      "params": null,
+      "request": null,
+      "http_status": 200,
+      "response": {
+        "items": []
+      }
+    },
+    {
+      "method": "POST",
+      "service": "academic",
+      "path": "/registrations",
+      "params": null,
+      "request": {
+        "student_id": "SV003",
+        "course_code": "THHT03",
+        "semester": "2026-1"
+      },
+      "http_status": 200,
+      "response": {
+        "event_id": "ef7a2162-c780-4502-81a5-4cb26fc3db63",
+        "registration_id": "442a6f22-61e2-411e-9f2f-51083e8de59c",
+        "integration_status": "PARTIAL",
+        "deliveries": [
+          {
+            "target": "lms",
+            "status": "FAILED",
+            "http_status": null,
+            "error": "TIMEOUT",
+            "duration_ms": 2014
+          },
+          {
+            "target": "finance",
+            "status": "SUCCESS",
+            "http_status": 201,
+            "error": null,
+            "duration_ms": 24
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "service": "academic",
+      "path": "/registrations",
+      "params": {
+        "event_id": "ef7a2162-c780-4502-81a5-4cb26fc3db63"
+      },
+      "request": null,
+      "http_status": 200,
+      "response": {
+        "items": [
+          {
+            "registration_id": "442a6f22-61e2-411e-9f2f-51083e8de59c",
+            "event_id": "ef7a2162-c780-4502-81a5-4cb26fc3db63",
+            "student_id": "SV003",
+            "course_code": "THHT03",
+            "semester": "2026-1",
+            "occurred_at": "2026-12-04T03:27:39.956291+00:00",
+            "integration_status": "PARTIAL",
+            "deliveries": [
+              {
+                "target": "lms",
+                "status": "FAILED",
+                "http_status": null,
+                "error": "TIMEOUT",
+                "duration_ms": 2014
+              },
+              {
+                "target": "finance",
+                "status": "SUCCESS",
+                "http_status": 201,
+                "error": null,
+                "duration_ms": 24
+              }
+            ],
+            "event": {
+              "event_id": "ef7a2162-c780-4502-81a5-4cb26fc3db63",
+              "registration_id": "442a6f22-61e2-411e-9f2f-51083e8de59c",
+              "occurred_at": "2026-12-04T03:27:39.956291+00:00",
+              "event_type": "COURSE_REGISTERED",
+              "payload": {
+                "student_id": "SV003",
+                "course_code": "THHT03",
+                "semester": "2026-1",
+                "student_name": "Sinh viên giả lập 03",
+                "credits": 4,
+                "notification_recipient": "sv03@demo.example"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "service": "finance",
+      "path": "/invoices",
+      "params": {
+        "event_id": "ef7a2162-c780-4502-81a5-4cb26fc3db63"
+      },
+      "request": null,
+      "http_status": 200,
+      "response": {
+        "items": [
+          {
+            "invoice_id": "8337121b-308f-4d41-8742-ec080dc25e6f",
+            "event_id": "ef7a2162-c780-4502-81a5-4cb26fc3db63",
+            "registration_id": "442a6f22-61e2-411e-9f2f-51083e8de59c",
+            "payer_id": "SV003",
+            "course_ref": "THHT03",
+            "credits": 4,
+            "semester": "2026-1",
+            "unit_price": 550000,
+            "amount": 2200000,
+            "currency": "VND",
+            "status": "CREATED",
+            "created_at": "2026-12-04T03:27:42.325055+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "service": "hub",
+      "path": "/logs",
+      "params": {
+        "event_id": "ef7a2162-c780-4502-81a5-4cb26fc3db63"
+      },
+      "request": null,
+      "http_status": 200,
+      "response": {
+        "items": [
+          {
+            "event_id": "ef7a2162-c780-4502-81a5-4cb26fc3db63",
+            "target": "lms",
+            "status": "FAILED",
+            "http_status": null,
+            "error": "TIMEOUT",
+            "duration_ms": 2014,
+            "timestamp": "2026-12-04T03:27:42.293167+00:00"
+          },
+          {
+            "event_id": "ef7a2162-c780-4502-81a5-4cb26fc3db63",
+            "target": "finance",
+            "status": "SUCCESS",
+            "http_status": 201,
+            "error": null,
+            "duration_ms": 24,
+            "timestamp": "2026-12-04T03:27:42.335518+00:00"
+          }
+        ]
+      }
+    }
+  ],
+  "request": {
+    "student_id": "SV003",
+    "course_code": "THHT03",
+    "semester": "2026-1"
+  },
+  "response": {
+    "http_status": 200,
+    "body": {
+      "event_id": "ef7a2162-c780-4502-81a5-4cb26fc3db63",
+      "registration_id": "442a6f22-61e2-411e-9f2f-51083e8de59c",
+      "integration_status": "PARTIAL",
+      "deliveries": [
+        {
+          "target": "lms",
+          "status": "FAILED",
+          "http_status": null,
+          "error": "TIMEOUT",
+          "duration_ms": 2014
+        },
+        {
+          "target": "finance",
+          "status": "SUCCESS",
+          "http_status": 201,
+          "error": null,
+          "duration_ms": 24
+        }
+      ]
+    }
+  },
+  "before": {
+    "academic": [],
+    "lms": [],
+    "finance": [],
+    "hub": []
+  },
+  "after": {
+    "academic": [
+      {
+        "registration_id": "442a6f22-61e2-411e-9f2f-51083e8de59c",
+        "event_id": "ef7a2162-c780-4502-81a5-4cb26fc3db63",
+        "student_id": "SV003",
+        "course_code": "THHT03",
+        "semester": "2026-1",
+        "occurred_at": "2026-12-04T03:27:39.956291+00:00",
+        "integration_status": "PARTIAL",
+        "deliveries": [
+          {
+            "target": "lms",
+            "status": "FAILED",
+            "http_status": null,
+            "error": "TIMEOUT",
+            "duration_ms": 2014
+          },
+          {
+            "target": "finance",
+            "status": "SUCCESS",
+            "http_status": 201,
+            "error": null,
+            "duration_ms": 24
+          }
+        ],
+        "event": {
+          "event_id": "ef7a2162-c780-4502-81a5-4cb26fc3db63",
+          "registration_id": "442a6f22-61e2-411e-9f2f-51083e8de59c",
+          "occurred_at": "2026-12-04T03:27:39.956291+00:00",
+          "event_type": "COURSE_REGISTERED",
+          "payload": {
+            "student_id": "SV003",
+            "course_code": "THHT03",
+            "semester": "2026-1",
+            "student_name": "Sinh viên giả lập 03",
+            "credits": 4,
+            "notification_recipient": "sv03@demo.example"
+          }
+        }
+      }
+    ],
+    "finance": [
+      {
+        "invoice_id": "8337121b-308f-4d41-8742-ec080dc25e6f",
+        "event_id": "ef7a2162-c780-4502-81a5-4cb26fc3db63",
+        "registration_id": "442a6f22-61e2-411e-9f2f-51083e8de59c",
+        "payer_id": "SV003",
+        "course_ref": "THHT03",
+        "credits": 4,
+        "semester": "2026-1",
+        "unit_price": 550000,
+        "amount": 2200000,
+        "currency": "VND",
+        "status": "CREATED",
+        "created_at": "2026-12-04T03:27:42.325055+00:00"
+      }
+    ],
+    "hub": [
+      {
+        "event_id": "ef7a2162-c780-4502-81a5-4cb26fc3db63",
+        "target": "lms",
+        "status": "FAILED",
+        "http_status": null,
+        "error": "TIMEOUT",
+        "duration_ms": 2014,
+        "timestamp": "2026-12-04T03:27:42.293167+00:00"
+      },
+      {
+        "event_id": "ef7a2162-c780-4502-81a5-4cb26fc3db63",
+        "target": "finance",
+        "status": "SUCCESS",
+        "http_status": 201,
+        "error": null,
+        "duration_ms": 24,
+        "timestamp": "2026-12-04T03:27:42.335518+00:00"
+      }
+    ]
+  },
+  "scope": "HUB01 keeps dispatching after first target fails"
+}

@@ -1,0 +1,24 @@
+INFO:     Started server process [2716]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:52563 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52598 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52617 - "POST /notify HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52598 - "GET /notifications?event_id=4fe08a55-fbb0-4ee1-8d72-2a5de1d157b7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52620 - "POST /notify HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52598 - "GET /notifications?event_id=95e594ea-e0bf-4712-a36c-5cc193d0211a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52625 - "POST /notify HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52598 - "GET /notifications?event_id=5c9c7fcb-699a-40df-be24-ca0961ed8225 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52628 - "POST /notify HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52598 - "GET /notifications?event_id=eb4d2ef7-c0ef-4cd6-bc65-9a2064c5aa27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52631 - "POST /notify HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52598 - "GET /notifications?event_id=d7fab0fa-7dac-406a-942d-945e33cbdbc3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52598 - "GET /notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52598 - "GET /notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52598 - "GET /notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52598 - "GET /notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52598 - "GET /notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52598 - "GET /notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52598 - "GET /notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52598 - "GET /notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52635 - "GET /notifications HTTP/1.1" 200 OK
