@@ -1,0 +1,4 @@
+[hub_3app]
+.                                                                        [100%]
+1 passed in 9.60s
+Evidence: D:\Thực hành tích hợp hệ thống\tmp\qa01_tv1_review_20261204\evidence\qa01_review_tv1_20261204\smoke\hub_3app
