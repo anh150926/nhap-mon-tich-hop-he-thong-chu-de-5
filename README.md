@@ -1,5 +1,7 @@
 # Bài tập lớn — Nhập môn Tích hợp Hệ thống (RIPT1305)
 
+> Đồng bộ Git 04/12: đã nhận FAILH, ENV01, GUIDE01 và phần REP02, đồng thời chia phần TV1 thành năm commit. [Chi tiết hợp nhất và kết quả kiểm tra](docs/GIT_SYNC_20261204.md). Các số liệu tiến độ bên dưới giữ theo kế hoạch đã cung cấp; nhận sản phẩm không thay xác nhận review/nghiệm thu của nhóm.
+
 **Chủ đề 05:** So sánh Point-to-Point và Hub-and-Spoke trong EAI, qua nghiệp vụ đăng ký học phần. Giảng viên chỉ định đề tài; nhóm tự chốt phạm vi và phân công, không có bước đăng ký Form.
 
 Trạng thái đồng bộ ngày **04/12/2026**. Hạn hoàn thiện **08/12/2026** theo thông báo TV1; TV1 tự nộp. [Phân tích chi tiết TV1](docs/TV1_DEN_0812.md), [đầu vào chờ TV2/TV3](docs/BAN_GIAO_CHO_TV2_TV3.md), [hồ sơ kiểm tra](evidence/deep_source_review_20261204/README.md).
@@ -16,13 +18,13 @@ Rà soát và đồng bộ bổ sung theo yêu cầu TV1: [các điểm đã s�
 | Review chéo của TV1 đến 08/12 | Đã làm 7/9; FINAL01/QA01 còn chờ sản phẩm tương ứng |
 | Toàn kế hoạch | 27/40 dòng Hoàn thành; chưa hoàn thành toàn bộ dự án |
 | Cấu hình đã kiểm chứng | P2P 3-app, Hub 3-app, P2P 4-app, Hub 4-app; kèm các ca lỗi đã ghi nhận |
-| Phần để TV2/TV3 tiếp tục | FAILH, ENV01/GUIDE01, nội dung báo cáo và các mốc chung còn thiếu |
+| Phần để TV2/TV3 tiếp tục | Review các đầu vào mới; REP03/FINAL01, QA01 và các mốc nhóm còn thiếu |
 
 Rà soát 04/12: **280 test và bảy ca HTTP đạt**, source hash khớp và các cổng kiểm thử đã đóng; [kết quả](evidence/deep_source_review_20261204/verification/run.json). Suite và bảy ca HTTP có log riêng trong cùng lượt xác minh. Kiểm tra bổ sung toàn bộ fixture trên bốn cấu hình đạt 20 đăng ký hợp lệ, 24 đầu vào lỗi và 4 yêu cầu trùng; không cộng chúng vào số test pytest. Xem [phát hiện và sửa lỗi](docs/RA_SOAT_SAU_TOAN_BO_20261204.md). Kiểm tra gói giải nén/venv mới được lưu trong thư mục bàn giao ngoài source. Newman 50/50 thuộc lượt ghép 02/12; các kết quả cũ giữ nguyên trong [hồ sơ bằng chứng](evidence/README.md).
 
 ## 1. Phạm vi và nguyên tắc
 
-Nhóm dùng Python 3.12, FastAPI, HTTP/JSON đồng bộ, SQLite riêng từng ứng dụng, pytest và Postman. Các phiên bản đã chạy được ghi trong bằng chứng; ENV01 chốt môi trường bàn giao cuối vẫn thuộc TV2.
+Nhóm dùng Python, FastAPI, HTTP/JSON đồng bộ, SQLite riêng từng ứng dụng, pytest và Postman. requirements.txt đã khóa phiên bản theo ENV01; từng phiên bản Python đã chạy được ghi riêng trong bằng chứng ENV01, GUIDE01 và lượt tích hợp mới.
 
 1. Academic nhận `student_id`, `course_code`, `semester`, kiểm tra dữ liệu, sinh `registration_id`/`event_id` và lưu yêu cầu.
 2. P2P: Academic ánh xạ và gọi LMS/Finance trực tiếp; bật Notification thì gọi thêm dịch vụ thông báo giả lập.
@@ -210,4 +212,4 @@ Liên kết hướng dẫn Postman: [Postman README](postman/README.md); contrac
 
 Mỗi tệp có người phụ trách; đổi API phải cập nhật contract, client, mapper và test liên quan. Phần TV2/TV3 chưa triển khai giữ theo nhiệm vụ hiện tại. [GitFlow](docs/GITFLOW_TV1.md) hướng dẫn tự rà soát và commit; không cần tạo lại các nhánh đã merge.
 
-Bản ghép 02/12 ở `78716ca`; hồ sơ M03 đã được người dùng commit local tại `6c90967`. Các chỉnh sửa hiện tại để người dùng tự commit/push. Hồ sơ có ngày 01/12 và [biên bản merge 02/12](docs/MERGE_REVIEW_20261202.md) là lịch sử, không thay trạng thái hiện hành trong kế hoạch và quyết định chốt.
+Bản ghép 02/12 ở `78716ca`; hồ sơ M03 đã được người dùng commit local tại `6c90967`. Các chỉnh sửa TV1 ngày 04/12 đã được chia commit và ghép theo [biên bản đồng bộ Git](docs/GIT_SYNC_20261204.md). Hồ sơ có ngày 01/12 và [biên bản merge 02/12](docs/MERGE_REVIEW_20261202.md) là lịch sử, không thay trạng thái hiện hành trong kế hoạch và quyết định chốt.

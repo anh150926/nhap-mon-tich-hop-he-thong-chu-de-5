@@ -1678,6 +1678,70 @@
         "REP01"
       ],
       "kind": "report cover asset"
+    },
+    {
+      "path": "docs/GIT_SYNC_20261204.md",
+      "owner": "TV1",
+      "tasks": [
+        "PACK01"
+      ],
+      "kind": "Git integration review"
+    },
+    {
+      "path": "tests/test_e2e_hub_failh.py",
+      "owner": "TV2",
+      "tasks": [
+        "FAILH"
+      ],
+      "kind": "Hub4 failure tests"
+    },
+    {
+      "path": "docs/diagrams/arch_hub_3app_verified.mmd",
+      "owner": "TV2",
+      "tasks": [
+        "REP02"
+      ],
+      "kind": "Hub architecture diagram"
+    },
+    {
+      "path": "docs/diagrams/arch_hub_3app_verified.svg",
+      "owner": "TV2",
+      "tasks": [
+        "REP02"
+      ],
+      "kind": "Hub architecture diagram"
+    },
+    {
+      "path": "docs/diagrams/arch_hub_3app_verified.png",
+      "owner": "TV2",
+      "tasks": [
+        "REP02"
+      ],
+      "kind": "Hub architecture diagram"
+    },
+    {
+      "path": "docs/diagrams/arch_hub_4app_verified.mmd",
+      "owner": "TV2",
+      "tasks": [
+        "REP02"
+      ],
+      "kind": "Hub architecture diagram"
+    },
+    {
+      "path": "docs/diagrams/arch_hub_4app_verified.svg",
+      "owner": "TV2",
+      "tasks": [
+        "REP02"
+      ],
+      "kind": "Hub architecture diagram"
+    },
+    {
+      "path": "docs/diagrams/arch_hub_4app_verified.png",
+      "owner": "TV2",
+      "tasks": [
+        "REP02"
+      ],
+      "kind": "Hub architecture diagram"
     }
   ]
 }

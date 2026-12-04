@@ -1,5 +1,7 @@
 # Rà soát sâu bài tập lớn ngày 04/12/2026
 
+> Cập nhật sau đồng bộ Git 04/12: FAILH, ENV01, GUIDE01 và phần REP02 đã có sản phẩm được ghép. Xem [biên bản đồng bộ](GIT_SYNC_20261204.md) để đối chiếu; các danh sách chờ và kết quả trước lượt ghép bên dưới được giữ theo thời điểm ghi nhận.
+
 Lượt này đọc đối chiếu yêu cầu, phân công, hợp đồng API, code dịch vụ/Hub/client/repository, runner/reset/đối soát, fixture/Postman, kiểm thử và báo cáo. Đã sửa các lỗi thực tế bên dưới; không chỉ cập nhật trạng thái. Hạn bàn giao là **08/12/2026**, TV1 tự nộp. Đây vẫn là bản DRAFT để nhận tiếp phần TV2/TV3.
 
 ## 1. Phát hiện và cách sửa
