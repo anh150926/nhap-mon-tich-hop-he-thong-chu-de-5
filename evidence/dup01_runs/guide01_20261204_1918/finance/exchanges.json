@@ -1,0 +1,180 @@
+{
+  "before": {
+    "request": {
+      "method": "GET",
+      "path": "/invoices"
+    },
+    "response": {
+      "status_code": 200,
+      "body": {
+        "items": []
+      }
+    }
+  },
+  "created": {
+    "request": {
+      "method": "POST",
+      "path": "/invoices",
+      "json": {
+        "event_id": "dup01-finance-event",
+        "registration_id": "dup01-finance-registration",
+        "payer_id": "SV001",
+        "course_ref": "THHT01",
+        "credits": 3,
+        "semester": "2026-1"
+      }
+    },
+    "response": {
+      "status_code": 201,
+      "body": {
+        "invoice_id": "e7dd1c97-4225-437c-a547-28fd712ce912",
+        "event_id": "dup01-finance-event",
+        "registration_id": "dup01-finance-registration",
+        "payer_id": "SV001",
+        "course_ref": "THHT01",
+        "credits": 3,
+        "semester": "2026-1",
+        "unit_price": 500000,
+        "amount": 1500000,
+        "currency": "VND",
+        "status": "CREATED",
+        "created_at": "2026-12-04T12:25:00.859481+00:00"
+      }
+    }
+  },
+  "replay": {
+    "request": {
+      "method": "POST",
+      "path": "/invoices",
+      "json": {
+        "event_id": "dup01-finance-event",
+        "registration_id": "dup01-finance-registration",
+        "payer_id": "SV001",
+        "course_ref": "THHT01",
+        "credits": 3,
+        "semester": "2026-1"
+      }
+    },
+    "response": {
+      "status_code": 200,
+      "body": {
+        "invoice_id": "e7dd1c97-4225-437c-a547-28fd712ce912",
+        "event_id": "dup01-finance-event",
+        "registration_id": "dup01-finance-registration",
+        "payer_id": "SV001",
+        "course_ref": "THHT01",
+        "credits": 3,
+        "semester": "2026-1",
+        "unit_price": 500000,
+        "amount": 1500000,
+        "currency": "VND",
+        "status": "CREATED",
+        "created_at": "2026-12-04T12:25:00.859481+00:00"
+      }
+    }
+  },
+  "after_replay": {
+    "request": {
+      "method": "GET",
+      "path": "/invoices"
+    },
+    "response": {
+      "status_code": 200,
+      "body": {
+        "items": [
+          {
+            "invoice_id": "e7dd1c97-4225-437c-a547-28fd712ce912",
+            "event_id": "dup01-finance-event",
+            "registration_id": "dup01-finance-registration",
+            "payer_id": "SV001",
+            "course_ref": "THHT01",
+            "credits": 3,
+            "semester": "2026-1",
+            "unit_price": 500000,
+            "amount": 1500000,
+            "currency": "VND",
+            "status": "CREATED",
+            "created_at": "2026-12-04T12:25:00.859481+00:00"
+          }
+        ]
+      }
+    }
+  },
+  "event_payload_conflict": {
+    "request": {
+      "method": "POST",
+      "path": "/invoices",
+      "json": {
+        "event_id": "dup01-finance-event",
+        "registration_id": "dup01-finance-registration",
+        "payer_id": "changed-content",
+        "course_ref": "THHT01",
+        "credits": 3,
+        "semester": "2026-1"
+      }
+    },
+    "response": {
+      "status_code": 409,
+      "body": {
+        "error": {
+          "code": "EVENT_CONFLICT",
+          "message": "event_id 'dup01-finance-event' đã tồn tại với nội dung nghiệp vụ khác.",
+          "event_id": "dup01-finance-event",
+          "registration_id": "dup01-finance-registration"
+        }
+      }
+    }
+  },
+  "registration_id_conflict": {
+    "request": {
+      "method": "POST",
+      "path": "/invoices",
+      "json": {
+        "event_id": "dup01-finance-event-other",
+        "registration_id": "dup01-finance-registration",
+        "payer_id": "SV001",
+        "course_ref": "THHT01",
+        "credits": 3,
+        "semester": "2026-1"
+      }
+    },
+    "response": {
+      "status_code": 409,
+      "body": {
+        "error": {
+          "code": "EVENT_CONFLICT",
+          "message": "registration_id 'dup01-finance-registration' đã thuộc về event_id 'dup01-finance-event'.",
+          "event_id": "dup01-finance-event-other",
+          "registration_id": "dup01-finance-registration"
+        }
+      }
+    }
+  },
+  "after_conflicts": {
+    "request": {
+      "method": "GET",
+      "path": "/invoices"
+    },
+    "response": {
+      "status_code": 200,
+      "body": {
+        "items": [
+          {
+            "invoice_id": "e7dd1c97-4225-437c-a547-28fd712ce912",
+            "event_id": "dup01-finance-event",
+            "registration_id": "dup01-finance-registration",
+            "payer_id": "SV001",
+            "course_ref": "THHT01",
+            "credits": 3,
+            "semester": "2026-1",
+            "unit_price": 500000,
+            "amount": 1500000,
+            "currency": "VND",
+            "status": "CREATED",
+            "created_at": "2026-12-04T12:25:00.859481+00:00"
+          }
+        ]
+      }
+    }
+  }
+}

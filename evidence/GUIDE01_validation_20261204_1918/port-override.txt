@@ -1,0 +1,8 @@
+GUIDE01 alternate base-port verification (Windows, 2026-12-04)
+Command: run_cluster.py start --profile hub_4app --base-port 8100
+Health: hub 8100, academic 8101, lms 8102, finance 8103, notification 8104 all healthy.
+Status with --base-port 8100: all five services true.
+Stop with --base-port 8100: Stopped hub_4app.
+Status after stop: all five services false.
+Reset preview listed only the four demo databases created by this run; confirmed reset removed all four.
+No port-busy error was encountered; no external process was stopped.

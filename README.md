@@ -59,30 +59,128 @@ P0/P1 là việc cơ sở; P2/OPT01 là tùy chọn. Mỗi người tự phối 
 
 M01/M02/M03 đã chốt kỹ thuật. M04 đã đủ đầu vào mở rộng/đối soát, còn cần checklist chốt mốc. M05 còn chờ phần nhóm; một máy/venv mới không thay cho ba thành viên tự chạy. Hub 4-app đã được kiểm chứng riêng.
 
-## 4. Chạy bản ghép hiện tại trên PowerShell
+## 4. GUIDE01 — cài đặt và chạy demo trên Windows
 
-Các lệnh dưới chạy từ thư mục dự án có dependencies trong `.venv`:
+Hướng dẫn này dành cho PowerShell, Python 3.12 và chạy từ thư mục gốc của repo. Runner tạo cụm dịch vụ cùng cấu hình cổng và cơ sở dữ liệu riêng cho từng profile. `.env` không tự nạp; khi chạy thủ công bằng các terminal Uvicorn, phải nạp `common/Set-DemoProfile.ps1` trong từng terminal dịch vụ.
 
-```powershell
-./.venv/Scripts/python.exe -m pytest -q
-./.venv/Scripts/python.exe scripts/run_scenarios.py --profile both
-./.venv/Scripts/python.exe scripts/run_scenarios.py --profile p2p_4app
-./.venv/Scripts/python.exe scripts/run_dup01.py
-```
-
-`both` chạy P2P 3-app và Hub 3-app tuần tự. Scenarios dùng DB/cổng tạm, tự dừng/reset và ghi bằng chứng. DUP01 dùng TestClient trong tiến trình, không thay kiểm thử qua cổng mạng. Runner đã hỗ trợ hub_4app sau PR #22; có thể chạy riêng bằng `python scripts/run_scenarios.py --profile hub_4app`.
-
-Chạy thủ công baseline Hub; có thể đổi profile thành `p2p_3app` hoặc `p2p_4app`:
+Nếu đường dẫn repo có dấu tiếng Việt, đặt encoding UTF-8 trong PowerShell trước khi chạy các lệnh Python để các lệnh in đường dẫn (đặc biệt reset xem trước) không lỗi encoding:
 
 ```powershell
-./.venv/Scripts/python.exe scripts/run_cluster.py start --profile hub_3app
-./.venv/Scripts/python.exe scripts/run_cluster.py status --profile hub_3app
-Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8001/registrations -ContentType application/json -Body '{"student_id":"SV001","course_code":"THHT01","semester":"2026-1"}'
-./.venv/Scripts/python.exe scripts/run_cluster.py stop --profile hub_3app
-./.venv/Scripts/python.exe scripts/reset_demo.py --profile hub_3app --yes
+$env:PYTHONIOENCODING = 'utf-8'
 ```
 
-Đăng ký mới kỳ vọng 201/SUCCESS; cùng SV/môn/kỳ trả 409. Nếu cổng bận, chọn `--base-port` khác theo trợ giúp runner. Reset chỉ dùng sau stop và khi muốn bỏ dữ liệu demo; bỏ `--yes` để xem trước. Hướng dẫn cài sạch/bàn giao đủ bốn cấu hình còn chờ ENV01/GUIDE01.
+### 4.1. Cài môi trường
+
+Kiểm tra Python trước:
+
+```powershell
+python --version
+```
+
+Kết quả cần là Python 3.12.x. Tạo môi trường ảo và cài đúng dependencies trong repo:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+```
+
+`pip check` thành công khi báo `No broken requirements found.` Các lệnh sau dùng trực tiếp Python trong `.venv`, không cần kích hoạt môi trường. Nếu `python` không trỏ tới Python 3.12, cài Python 3.12 rồi gọi đúng executable của bản đó để tạo `.venv`.
+
+### 4.2. Bốn cấu hình demo
+
+| Profile | Kiến trúc | Dịch vụ | Cổng mặc định |
+|---|---|---|---|
+| `p2p_3app` | P2P | Academic, LMS, Finance | 8001–8003 |
+| `hub_3app` | Hub | Hub, Academic, LMS, Finance | 8000–8003 |
+| `p2p_4app` | P2P | Academic, LMS, Finance, Notification mock | 8001–8004 |
+| `hub_4app` | Hub | Hub, Academic, LMS, Finance, Notification mock | 8000–8004 |
+
+Notification chỉ ghi nhận `SIMULATED`, không gửi email/SMS. Lệnh `--profile both` bên dưới chỉ chạy `p2p_3app` và `hub_3app`, không bao gồm hai cấu hình 4-app.
+
+### 4.3. Chạy smoke trên cả bốn cấu hình
+
+Mỗi lệnh chạy test với dịch vụ thật, dữ liệu và cổng cô lập; script tự dọn cụm sau lượt chạy và lưu log/bằng chứng dưới `evidence/e2e00_smoke_<thời-điểm>/<profile>/`.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_scenarios.py --profile p2p_3app
+.\.venv\Scripts\python.exe scripts/run_scenarios.py --profile hub_3app
+.\.venv\Scripts\python.exe scripts/run_scenarios.py --profile p2p_4app
+.\.venv\Scripts\python.exe scripts/run_scenarios.py --profile hub_4app
+```
+
+Mỗi profile đạt khi pytest kết thúc với `1 passed`. Chỉ ghi nhận profile/lệnh có kết quả thực tế; không xem `both` là bằng chứng cho 4-app.
+
+### 4.4. Chạy bộ kiểm thử và ca lỗi
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe scripts/run_dup01.py
+.\.venv\Scripts\python.exe -m pytest -q tests/test_e2e_hub_failh.py
+```
+
+Dòng đầu chạy suite hiện có. `run_dup01.py` kiểm tra nhận lặp và xung đột ở LMS, Finance, Notification qua TestClient trong tiến trình, không phải request qua mạng. `test_e2e_hub_failh.py` chạy cụm Hub 4-app thật: TC-05 dừng Hub phải cho Academic trả `503/FAILED`, không phát sinh bản ghi mới ở đích; TC-07 dừng Finance phải cho kết quả `200/PARTIAL`, LMS và Notification thành công, Finance lỗi và Hub ghi log ba đích. Hai ca kiểm tra riêng việc bật lại dịch vụ không tự gửi bù hoặc rollback. Đây là hành vi kỳ vọng từ code/test; chỉ báo đã đạt khi lệnh chạy thành công.
+
+### 4.5. Chạy thủ công, gửi đăng ký và đọc kết quả
+
+Khởi động một profile (ví dụ Hub 4-app), xem trạng thái health và gửi dữ liệu mẫu:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_cluster.py start --profile hub_4app
+.\.venv\Scripts\python.exe scripts/run_cluster.py status --profile hub_4app
+$registration = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8001/registrations -ContentType 'application/json' -Body '{"student_id":"SV001","course_code":"THHT01","semester":"2026-1"}'
+$registration | ConvertTo-Json -Depth 8
+```
+
+Health cần là `true` cho Hub, Academic, LMS, Finance và Notification. Đăng ký hợp lệ, mọi đích thành công: HTTP `201`, `integration_status=SUCCESS`. Lưu hai ID từ response rồi dùng chúng để đối soát cùng một yêu cầu giữa các ứng dụng:
+
+```powershell
+$eventId = $registration.event_id
+$registrationId = $registration.registration_id
+$filter = "event_id=$eventId"
+Invoke-RestMethod "http://127.0.0.1:8001/registrations?$filter" | ConvertTo-Json -Depth 8
+Invoke-RestMethod "http://127.0.0.1:8002/enrollments?$filter" | ConvertTo-Json -Depth 8
+Invoke-RestMethod "http://127.0.0.1:8003/invoices?$filter" | ConvertTo-Json -Depth 8
+Invoke-RestMethod "http://127.0.0.1:8004/notifications?$filter" | ConvertTo-Json -Depth 8
+Invoke-RestMethod "http://127.0.0.1:8000/logs?$filter" | ConvertTo-Json -Depth 8
+```
+
+Đối chiếu cả `event_id` và `registration_id` trong Academic, LMS, Finance và Notification. Hub log chỉ lưu `event_id`, `target`, `status` cùng thông tin phản hồi/thời gian; lọc log theo `event_id` rồi xác nhận các đích và trạng thái, không đòi `registration_id` ở log. Hub/P2P 3-app không có Notification nên bỏ truy vấn cổng 8004; P2P không có Hub nên không truy vấn cổng 8000. Đổi `--profile` và cổng truy vấn tương ứng nếu dùng cấu hình khác. Khi tất cả đích hoạt động, dự kiến Academic là `201/SUCCESS`; lỗi một phần có đích thành công và đích lỗi thì `200/PARTIAL`; Hub không truy cập được thì `503/FAILED`; lặp lại khóa SV/môn/kỳ thì `409 REGISTRATION_EXISTS`. Response HTTP và `integration_status` đều cần đọc.
+
+### 4.6. Dừng cụm, reset dữ liệu và xử lý cổng bận
+
+Dừng profile sau khi chạy thủ công; kiểm tra trạng thái trước khi reset. Reset mặc định chỉ xem trước, thêm `--yes` mới xóa DB demo của profile đã chọn:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_cluster.py stop --profile hub_4app
+.\.venv\Scripts\python.exe scripts/run_cluster.py status --profile hub_4app
+.\.venv\Scripts\python.exe scripts/reset_demo.py --profile hub_4app
+.\.venv\Scripts\python.exe scripts/reset_demo.py --profile hub_4app --yes
+```
+
+Reset chỉ chạy sau khi cụm đã dừng và sẽ xóa dữ liệu demo của profile đó. Không reset thư mục `evidence/`. Runner `stop` dừng toàn bộ cụm do runner quản lý; nó không có tùy chọn dừng riêng Hub/Finance. Dùng bài test FAILH để kiểm tra việc dừng một dịch vụ riêng.
+
+Nếu báo `Port <n> is busy; no processes started.`, thử dải cổng khác, ví dụ:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_cluster.py start --profile hub_4app --base-port 8100
+.\.venv\Scripts\python.exe scripts/run_cluster.py status --profile hub_4app --base-port 8100
+.\.venv\Scripts\python.exe scripts/run_cluster.py stop --profile hub_4app --base-port 8100
+```
+
+Runner kiểm tra các cổng trước khi khởi động. Dùng cùng `--base-port` cho `status`/`stop`; nếu có runner record cũ, dừng đúng profile/runtime trước khi chạy lại. Không dừng tiến trình khác chỉ vì nó đang dùng cổng.
+
+### 4.7. Chạy thủ công từng dịch vụ (khi cần)
+
+Mở một PowerShell terminal cho mỗi dịch vụ. Trong từng terminal, nạp cùng profile và base port trước khi chạy lệnh Uvicorn tương ứng. Ví dụ Hub 4-app, cổng mặc định:
+
+```powershell
+. .\common\Set-DemoProfile.ps1 -Profile hub_4app
+.\.venv\Scripts\python.exe -m uvicorn hub.app:app --host 127.0.0.1 --port 8000
+```
+
+Các terminal còn lại cũng dot-source script này, rồi chạy `services.academic.app:app` ở 8001, `services.lms.app:app` ở 8002, `services.finance.app:create_app --factory` ở 8003 và `services.notification.app:app` ở 8004. Dừng từng terminal bằng `Ctrl+C`. Không dùng cách này đồng thời với runner trên cùng dải cổng/runtime.
 
 ## 5. Kiểm thử, bằng chứng và đóng gói
 
@@ -96,6 +194,17 @@ python scripts/analyze_plan.py --as-of 2026-12-04
 ```
 
 Hai lệnh này kiểm tra cấu trúc/cú pháp và tổng hợp kế hoạch, không thay kiểm thử nghiệp vụ. [Công cụ đóng gói](docs/CHUAN_BI_DONG_GOI_TV1.md) mới là chuẩn bị PACK01; bản cuối vẫn chờ FINAL01/M05 và bước chạy bản giải nén.
+
+### 5.1. Kiểm thử, bằng chứng và checklist GUIDE01
+
+- [x] Python 3.12.6; tạo môi trường sạch, cài dependencies và `pip check` thành công. [Cài sạch](evidence/GUIDE01_validation_20261204_1918/clean-install.txt), [kiểm tra môi trường](evidence/GUIDE01_validation_20261204_1918/environment.txt).
+- [x] Smoke riêng cho cả bốn profile đều đạt `1 passed`: [p2p_3app](evidence/e2e00_smoke_20261204_1918/p2p_3app/pytest.txt), [hub_3app](evidence/e2e00_smoke_20261204_1918/hub_3app/pytest.txt), [p2p_4app](evidence/e2e00_smoke_20261204_1918/p2p_4app/pytest.txt), [hub_4app](evidence/e2e00_smoke_20261204_1918/hub_4app/pytest.txt).
+- [x] Suite đầy đủ: `237 passed` (một cảnh báo deprecation của Starlette/httpx); DUP01 đạt cho LMS, Finance, Notification; FAILH `2 passed`. [Pytest](evidence/GUIDE01_validation_20261204_1918/pytest-full.txt), [JUnit](evidence/GUIDE01_validation_20261204_1918/pytest-junit.xml), [DUP01](evidence/dup01_runs/guide01_20261204_1918/run.json), [FAILH](evidence/GUIDE01_validation_20261204_1918/failh.txt).
+- [x] Demo Hub 4-app: gửi đăng ký thành công; hai ID khớp trong Academic, LMS, Finance, Notification. Hub log được đối chiếu theo `event_id` với ba đích thành công. [Bằng chứng API](evidence/GUIDE01_validation_20261204_1918/manual-demo.json).
+- [x] Health, dừng cụm, status sau dừng, reset xem trước và xác nhận reset dữ liệu demo đều đạt. [Reset](evidence/GUIDE01_validation_20261204_1918/manual-reset-recovery.txt).
+- [x] Dải cổng thay thế `8100–8104` chạy start/status/stop thành công. Không gặp cổng bận trong lượt kiểm chứng nên chưa cố ý chiếm cổng để tạo lỗi. [Kết quả](evidence/GUIDE01_validation_20261204_1918/port-override.txt).
+
+Liên kết hướng dẫn Postman: [Postman README](postman/README.md); contract API: [API_CONTRACT.md](docs/API_CONTRACT.md); profile và biến môi trường: [Set-DemoProfile.ps1](common/Set-DemoProfile.ps1); runner: [run_cluster.py](scripts/run_cluster.py), [run_scenarios.py](scripts/run_scenarios.py), [reset_demo.py](scripts/reset_demo.py); test lỗi Hub: [test_e2e_hub_failh.py](tests/test_e2e_hub_failh.py). Kết quả này là kiểm chứng một máy trên Windows, không phải cross-check trên ba máy/người.
 
 ## 6. Làm việc nhóm và lịch sử
 
