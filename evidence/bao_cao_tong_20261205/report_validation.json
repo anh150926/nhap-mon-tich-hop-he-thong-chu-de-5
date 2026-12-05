@@ -1,0 +1,424 @@
+{
+  "review_date": "2026-12-05",
+  "deadline": "2026-12-07T20:00:00+07:00",
+  "pages": 48,
+  "chapters": 6,
+  "references": 22,
+  "tables": 23,
+  "figures": 7,
+  "fonts": {
+    "TimesNewRomanPS-BoldMT": 3222,
+    "TimesNewRomanPSMT": 65166
+  },
+  "text_bounds_violations": [],
+  "toc_fields": 3,
+  "word_export": {
+    "renderer": "Microsoft Word native PDF export",
+    "word_version": "16.0",
+    "pages": 48,
+    "sections": 3,
+    "toc_fields": 3,
+    "tables": 23,
+    "headings": [
+      {
+        "text": "Chương 1 Tổng quan bài toán và mục tiêu thực hiện",
+        "physical_page": 7,
+        "printed_page": 1
+      },
+      {
+        "text": "Chương 2 Cơ sở lý thuyết phục vụ thiết kế",
+        "physical_page": 10,
+        "printed_page": 4
+      },
+      {
+        "text": "Chương 3 Thiết kế mô hình và hợp đồng giao tiếp",
+        "physical_page": 17,
+        "printed_page": 11
+      },
+      {
+        "text": "Chương 4 Triển khai sản phẩm và quá trình thực nghiệm",
+        "physical_page": 23,
+        "printed_page": 17
+      },
+      {
+        "text": "Chương 5 Kết quả thực nghiệm và thảo luận",
+        "physical_page": 34,
+        "printed_page": 28
+      },
+      {
+        "text": "Chương 6 Kết luận và hướng phát triển",
+        "physical_page": 42,
+        "printed_page": 36
+      },
+      {
+        "text": "Tài liệu tham khảo",
+        "physical_page": 44,
+        "printed_page": 38
+      },
+      {
+        "text": "Phụ lục A Dữ liệu và thông điệp minh họa",
+        "physical_page": 46,
+        "printed_page": 40
+      },
+      {
+        "text": "Phụ lục B Hướng dẫn tái lập",
+        "physical_page": 47,
+        "printed_page": 41
+      },
+      {
+        "text": "Phụ lục C Chỉ mục bằng chứng và đóng góp nhóm",
+        "physical_page": 48,
+        "printed_page": 42
+      }
+    ]
+  },
+  "sha256": {
+    ".md": "ce82a2fdd088a5ce94d97821e4187a648aee093d30af29f86870d56ceba3b848",
+    ".docx": "17acb988ed12a044a2c5d33fa4b345844e53e142644ff5b54193b6a4dc328503",
+    ".pdf": "7d3222975761f650dcd5f26670d7cf2e9a0a7837f4b0892ffb6457135007618b"
+  },
+  "evidence_crosscheck": {
+    "worked_event_matches_saved_case": true,
+    "four_profile_observations": [
+      {
+        "profile": "p2p_3app",
+        "records": {
+          "academic": 1,
+          "lms": 1,
+          "finance": 1
+        },
+        "amount_vnd": 1500000
+      },
+      {
+        "profile": "hub_3app",
+        "records": {
+          "academic": 1,
+          "lms": 1,
+          "finance": 1,
+          "hub": 2
+        },
+        "amount_vnd": 1500000
+      },
+      {
+        "profile": "p2p_4app",
+        "records": {
+          "academic": 1,
+          "lms": 1,
+          "finance": 1,
+          "notification": 1
+        },
+        "amount_vnd": 1500000
+      },
+      {
+        "profile": "hub_4app",
+        "records": {
+          "academic": 1,
+          "lms": 1,
+          "finance": 1,
+          "notification": 1,
+          "hub": 3
+        },
+        "amount_vnd": 1500000
+      }
+    ],
+    "junit_tests": 282
+  },
+  "backend_tests_rerun_for_editorial_changes": false,
+  "page_stats": [
+    {
+      "page": 1,
+      "characters": 301,
+      "text_bottom": 519.83
+    },
+    {
+      "page": 2,
+      "characters": 1354,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 3,
+      "characters": 4874,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 4,
+      "characters": 2573,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 5,
+      "characters": 815,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 6,
+      "characters": 3054,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 7,
+      "characters": 1835,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 8,
+      "characters": 1627,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 9,
+      "characters": 787,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 10,
+      "characters": 1895,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 11,
+      "characters": 1698,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 12,
+      "characters": 1812,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 13,
+      "characters": 1560,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 14,
+      "characters": 1455,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 15,
+      "characters": 1660,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 16,
+      "characters": 530,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 17,
+      "characters": 1204,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 18,
+      "characters": 1668,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 19,
+      "characters": 1433,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 20,
+      "characters": 1497,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 21,
+      "characters": 1907,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 22,
+      "characters": 579,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 23,
+      "characters": 1268,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 24,
+      "characters": 939,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 25,
+      "characters": 935,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 26,
+      "characters": 898,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 27,
+      "characters": 836,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 28,
+      "characters": 890,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 29,
+      "characters": 842,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 30,
+      "characters": 653,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 31,
+      "characters": 1118,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 32,
+      "characters": 1675,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 33,
+      "characters": 1536,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 34,
+      "characters": 1402,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 35,
+      "characters": 1406,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 36,
+      "characters": 1065,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 37,
+      "characters": 1363,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 38,
+      "characters": 1816,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 39,
+      "characters": 1694,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 40,
+      "characters": 1378,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 41,
+      "characters": 465,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 42,
+      "characters": 1770,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 43,
+      "characters": 806,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 44,
+      "characters": 1940,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 45,
+      "characters": 2092,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 46,
+      "characters": 1155,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 47,
+      "characters": 1206,
+      "text_bottom": 813.74
+    },
+    {
+      "page": 48,
+      "characters": 1122,
+      "text_bottom": 813.74
+    }
+  ],
+  "visual_review": {
+    "all_pages_inspected": true,
+    "renderer": "Packaged render_docx.py rasterizer with exact native Word PDF after missing bundled LibreOffice diagnosis",
+    "dpi": 120,
+    "page_sha256": {
+      "page-1.png": "31a8366d239d82b15215e164b7fc9c6698ebbf808d333919998c380b21707ca6",
+      "page-2.png": "0efd5a0d484979b58c5e33ea9a227a5faa7b6a82f2380a296da926820a8ee4c5",
+      "page-3.png": "19dc12f93cbff3b7704ceef977f9a0ba18dd139907da35cb0f1e7a4f30ef2a49",
+      "page-4.png": "63cb5ec2a2d62b7fe4a2c588aa26d36fca08d86b459bbf0afabe4e0e1cb38236",
+      "page-5.png": "97e04444c56c309596ce02f63a8a645e004f8c4ba40fc20cde8147955a2af597",
+      "page-6.png": "d349f12ea0b61254032e634fd51c2bd3b17be6b2fe455c267a43b05c70def265",
+      "page-7.png": "13a723770779139b284e257f50a4191a1ae6b2102dbba049ec03664a2b964ebf",
+      "page-8.png": "4e1da233360c98bfdd5a3be33dcf8c159bf3545e84cd9223a30cad668edca758",
+      "page-9.png": "642ae7aa82d3440b93831c95b49dc45b18902b1547f51ba9e6e6d71628736324",
+      "page-10.png": "d4a4ba15eef1215e4cc2dc5a44b9ded50b6c157639ec1c69b78f79a77a6cee43",
+      "page-11.png": "a73e43ea04dde36884473bcbe35c8e7d140f9a07feecff76dbbe747d39b815b1",
+      "page-12.png": "4ebd05868e75deebfff10e9550ed7e21457935c4e897519fe47e225919a4b025",
+      "page-13.png": "5a44cff04e5ab50651ac50664685e69ab191efad18c73bf1ef8d422ad5949339",
+      "page-14.png": "0dbcc5e867430f213b3f054efb66f968a2617896ed81139683e155664d37ae52",
+      "page-15.png": "60178e2d0a02b42f2c2cd58104214a8702fc52b6e828fc0d8a763ccd6ee198e9",
+      "page-16.png": "3214a742a1788e454334f8a9a1fa3576f0a40961abb01a0c90e738980f7b57a0",
+      "page-17.png": "6be791ac2a3f6721fab7e818d9dcf0fe292afadb9e2e39e4e5e26e8f07c84934",
+      "page-18.png": "98683e08d964851c45a36248438692e53882ca69b7af5a8c774f8e3c086ae00f",
+      "page-19.png": "a778465854c693bc1192cfa334bdbea5d0ab773676b7109fc698824739fd1ff6",
+      "page-20.png": "92ceadf03020995491d8a7495c6864a8eb597dbe2bb23b335e1f41c7d291810a",
+      "page-21.png": "1f402089788485469919fbd3def4943c198dcf16d9d9a8e5c708345ca7408d01",
+      "page-22.png": "abb2ffc6207ab7db3c6d718344fb8015a2f1f03c561c3fc5027b38ce06b43a1e",
+      "page-23.png": "dfe79434e7582c41efc2149e0eca3a80970a85f9b90ef3bcbf348131c9ef9397",
+      "page-24.png": "ed2a2ee2e64dd10661c70e596e71b0678b60710c3509bcfb077b3dadedf3b652",
+      "page-25.png": "a96d13186e651b8e4ff4e218dd58196c734d034a4ea25fc1aaa09c45b2471c84",
+      "page-26.png": "00ac85a566e752126a5af48d14c393f90b45f5d2a7c33aeead3247e824fc865d",
+      "page-27.png": "04576ffe121fa55ac1ccc51ea004b3e35239e36e7efce199d8d6820c5baca3b1",
+      "page-28.png": "7ea981e5e4a41f0c43c393f91454168c9f5978526029477b84d38cac8c3ac54c",
+      "page-29.png": "87ab854c649902e203a9cf9d7fcdaca05b3506c3934e45aea6131b69e0ed45b5",
+      "page-30.png": "3946171cbe38c23b1af04c674624e11007a95e3a9388a42fa5a65819ec3520c0",
+      "page-31.png": "75123e93f750272c99ace5c81e8ca9a781d2fa110660c5e8055c3137a8eef678",
+      "page-32.png": "3e1929e89a106e54c3afcfb3bfa5a7ba170842e66089a07fa3312fd9b8886ce7",
+      "page-33.png": "485e76613600ee7e834a3342af1483879abb2a96a48d44d36ad355eaffce083b",
+      "page-34.png": "ab12fab47a572e1538600fd5fdfaa3ecfb9f04af12a0cf2c9c5ce5a38f19ae9f",
+      "page-35.png": "a03bce21e9e0e681912bec08b14a5477cd6ad7bfe57017614c4bae0a4ed14039",
+      "page-36.png": "7385e57e8e5d1ad15f648ebe5b3f4f0abefc9bc13b4aead563d78f6b6cb83ab2",
+      "page-37.png": "a6b1d1aebf525b8c2ddaf67e79ebe2794ee118c6c66a9a835392aa197b57aefa",
+      "page-38.png": "548555cff792c6fc93c4ff82fdb8c6a1916be74ddd94fbbf8c59b2f38812ba2f",
+      "page-39.png": "fde3532c4db73de9de6ec52b8e83f2bd0f7df5a8acb3af35c6990f3ce9508c25",
+      "page-40.png": "2e53fcbe19f6744b7196123bc032df8c8ec14144fe04ac74b4635f055b9c65cb",
+      "page-41.png": "28a25b65be8ef06ece21b5a137d484a3c35fc964725172c4bddb5decd634d08e",
+      "page-42.png": "f856fb0be22537f668aee1b59dcec27aebf8b92d7e0efb0b5b755c43e2b16b76",
+      "page-43.png": "a95090494118c6b146706e79d735f110fe2bdcb6036d278b0782e233e96782b7",
+      "page-44.png": "e6e7575dd70ac3823dce0114b3507594a051dd8b38d61ed8c31e964eabc9b52a",
+      "page-45.png": "a1cf4692825afe8865c4359f8f8634675c9d9f28bb782521f7530865c0203d49",
+      "page-46.png": "1e6e0d5b6c732e99eda24d5d23dbca37efc22e433bac7533879d8c251c3b2025",
+      "page-47.png": "7ff4b111eea8eb1ba4e0517f101dca1ca08c3f0523838e66f33d1dbe612ace3a",
+      "page-48.png": "42ba525583cf859314be4f37817f225586f9ffc1987a0bc22b9262c949d00356"
+    }
+  }
+}

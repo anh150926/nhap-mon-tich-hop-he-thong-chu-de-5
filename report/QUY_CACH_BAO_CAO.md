@@ -1,6 +1,6 @@
 # Quy cách báo cáo theo yêu cầu TV1 ngày 04/12/2026
 
-Áp dụng thống nhất khi ghép FINAL01, gồm cả phần TV2/TV3 bàn giao sau.
+Áp dụng thống nhất cho báo cáo tổng nhóm 16 và các phần ghép từ FINAL01. Bản hiện hành là BAO_CAO_TONG_NHOM16_CHUDE05.docx/PDF; cập nhật danh sách thành viên ngày 05/12/2026 theo thông tin TV1 cung cấp.
 
 | Thành phần | Quy cách |
 |---|---|
@@ -23,4 +23,4 @@ Sau tái dựng: cập nhật Fields/TOC trong Word, xuất PDF kiểm tra tất
 
 Khi nhận đủ phần nhóm, TV3 dùng cùng style để ghép bản cuối, cập nhật tên thành viên theo thông tin thật, số trang/mục lục/nguồn và phụ lục. Việc không dùng AI làm tài liệu tham khảo không thay yêu cầu mô tả trung thực công cụ hỗ trợ nếu giảng viên yêu cầu.
 
-Bìa cập nhật theo mẫu ngày 04/12: Học viện Công nghệ Bưu chính Viễn thông – Viện Khoa học Kỹ thuật Bưu điện; hai logo PTIT/RIPT, logo RIPT xanh đậm có chữ RIPT bên dưới; khung đôi và hoa văn góc chỉ ở bìa. Giảng viên: **TS. Nguyễn Huy Trung**; lớp **RIPT1305-20261-02**; **nhóm 16, chủ đề 5**. Chưa có danh sách họ tên/mã sinh viên đủ ba người nên bìa ghi nhóm thực hiện; không sao chép tên, mã sinh viên hoặc lớp từ báo cáo mẫu khác. Các logo giữ nguyên ảnh gốc và tỷ lệ; nguồn ở assets/SOURCES.md.
+Bìa theo mẫu ngày 04/12: Học viện Công nghệ Bưu chính Viễn thông – Viện Khoa học Kỹ thuật Bưu điện; hai logo PTIT/RIPT, logo RIPT xanh đậm có chữ RIPT bên dưới; khung đôi và hoa văn góc chỉ ở bìa. Giảng viên: **TS. Nguyễn Huy Trung**; lớp **RIPT1305-20261-02**; **nhóm 16, chủ đề 5**. Danh sách xác nhận ngày 05/12: Nguyễn Lê Anh — B24DCCC020; Nguyễn Quang Hoàng — B24DCCC127; Nguyễn Khánh Toàn — B24DCCC261. Các logo giữ nguyên ảnh gốc và tỷ lệ; nguồn ở assets/SOURCES.md.
