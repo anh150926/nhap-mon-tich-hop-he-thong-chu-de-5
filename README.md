@@ -1,26 +1,28 @@
 # Bài tập lớn — Nhập môn Tích hợp Hệ thống (RIPT1305)
 
+> **Báo cáo tổng nhóm ngày 05/12/2026:** [bản Word](report/BAO_CAO_TONG_NHOM16_CHUDE05.docx) và [PDF](report/BAO_CAO_TONG_NHOM16_CHUDE05.pdf) đã được biên soạn lại theo slide học phần, có đủ ba thành viên nhóm 16. Đây là báo cáo chung mới; các bản có tên TV1_DRAFT hoặc FINAL_DRAFT là bản nguồn trước đó. [Phân tích slide và bố cục](docs/PHAN_TICH_SLIDE_BAO_CAO_TONG_20261205.md). Trạng thái kế hoạch và bằng chứng từng lượt chạy bên dưới được giữ theo nguồn gốc, không tự xác nhận thay việc review hoặc nộp bài của nhóm.
+
 > Đồng bộ Git 04/12: đã nhận FAILH, ENV01, GUIDE01 và phần REP02, đồng thời chia phần TV1 thành năm commit. Bản ghép đạt **282 test** trong venv mới và pip check đạt. [Chi tiết hợp nhất và kết quả kiểm tra](docs/GIT_SYNC_20261204.md). Các số liệu tiến độ bên dưới giữ theo kế hoạch đã cung cấp; nhận sản phẩm không thay xác nhận review/nghiệm thu của nhóm.
 
 > Sau bàn giao QA01 của TV2: TV1 đã review tài liệu, chỉnh lệnh/diễn giải và kiểm chứng bằng 6 test tập trung cùng 4 smoke profile đạt; xem [biên bản QA01](docs/REVIEW_QA01_TV1_20261204.md). REP03 cũng đã ghép. Kết quả review không thay M05/M06 hoặc lượt tự luyện của từng người.
 
-**Chủ đề 05:** So sánh Point-to-Point và Hub-and-Spoke trong EAI, qua nghiệp vụ đăng ký học phần. Giảng viên chỉ định đề tài; nhóm tự chốt phạm vi và phân công, không có bước đăng ký Form.
+**Chủ đề 05:** So sánh Point-to-Point và Hub-and-Spoke trong EAI, qua nghiệp vụ đăng ký học phần. Giảng viên chỉ định đề tài; nhóm tự chốt phạm vi và phân công. Báo cáo tổng được nộp qua Google Form theo ảnh thông báo ngày 05/12.
 
-Trạng thái đồng bộ ngày **04/12/2026**. Hạn hoàn thiện **08/12/2026** theo thông báo TV1; TV1 tự nộp. [Phân tích chi tiết TV1](docs/TV1_DEN_0812.md), [đầu vào chờ TV2/TV3](docs/BAN_GIAO_CHO_TV2_TV3.md), [hồ sơ kiểm tra](evidence/deep_source_review_20261204/README.md).
+Hạn nộp hiện hành: **20h00 ngày 07/12/2026, giờ Việt Nam (UTC+07:00)**, theo thông tin và ảnh Google Form TV1 cung cấp ngày 05/12. Hạn này thay lịch 08/12 đã ghi trước đó. [Hướng dẫn nộp báo cáo tổng](docs/HUONG_DAN_NOP_BAO_CAO_TONG.md). Các tài liệu kế hoạch ngày 04/12 bên dưới được giữ để đối chiếu lịch sử. [Phân tích chi tiết TV1](docs/TV1_DEN_0812.md), [đầu vào chờ TV2/TV3](docs/BAN_GIAO_CHO_TV2_TV3.md), [hồ sơ kiểm tra](evidence/deep_source_review_20261204/README.md).
 
-Thư mục bàn giao nằm ngay trong dự án: [NOP_BAI](NOP_BAI/). Đọc [DOC_TRUOC_KHI_NOP.md](NOP_BAI/DOC_TRUOC_KHI_NOP.md) để phân biệt phần đã sẵn và gói cuối còn chờ.
+Thư mục bàn giao nằm ngay trong dự án: [NOP_BAI](NOP_BAI/). Đọc [DOC_TRUOC_KHI_NOP.md](NOP_BAI/DOC_TRUOC_KHI_NOP.md) để chọn đúng báo cáo tổng Word/PDF và phân biệt các gói nguồn cũ.
 
-Trạng thái hiện tại:
+Tiến độ theo hồ sơ kế hoạch ngày 04/12 (không phải biên nhận nộp bài):
 
 Rà soát và đồng bộ bổ sung theo yêu cầu TV1: [các điểm đã sửa và phạm vi kiểm tra](docs/RA_SOAT_DONG_BO_TV1_20261204.md). Bản Word và trạng thái phân công được giữ nguyên; các ghi chú tiến độ cũ đã được đối chiếu lại.
 
-| Phạm vi | Trạng thái hiện tại |
+| Phạm vi | Trạng thái theo hồ sơ và cập nhật báo cáo |
 |---|---|
-| Việc TV1 chủ trì đến 08/12 | Hoàn thành 10/12; PACK01/SUB01 đã chuẩn bị độc lập, chờ đầu vào và nộp thực tế |
-| Review chéo của TV1 đến 08/12 | Đã review kỹ thuật 8/9 sản phẩm, gồm tài liệu QA01; FINAL01 còn chờ báo cáo cuối. QA01/M05/M06 vẫn cần nghiệm thu phần tự chạy/giải thích của nhóm |
+| Việc TV1 theo kế hoạch ngày 04/12 | Hoàn thành 10/12; PACK01/SUB01 đã chuẩn bị độc lập, chờ đầu vào và nộp thực tế |
+| Review chéo của TV1 theo kế hoạch | Đã review kỹ thuật 8/9 sản phẩm, gồm tài liệu QA01; bản báo cáo tổng Word/PDF mới đã được biên soạn và rà soát ngày 05/12. QA01/M05/M06 vẫn cần nghiệm thu phần tự chạy/giải thích của nhóm |
 | Toàn kế hoạch | 27/40 dòng Hoàn thành; chưa hoàn thành toàn bộ dự án |
 | Cấu hình đã kiểm chứng | P2P 3-app, Hub 3-app, P2P 4-app, Hub 4-app; kèm các ca lỗi đã ghi nhận |
-| Phần để TV2/TV3 tiếp tục | TV2 review chéo REP03 đã ghép; FINAL01/PDF cuối và phần tự chạy/luyện bảo vệ của nhóm còn chờ |
+| Phần nhóm tiếp tục | Đọc lại báo cáo tổng mới, tự chạy và luyện giải thích sản phẩm; đại diện nhóm nộp và lưu biên nhận thực tế |
 
 Rà soát 04/12: **280 test và bảy ca HTTP đạt**, source hash khớp và các cổng kiểm thử đã đóng; [kết quả](evidence/deep_source_review_20261204/verification/run.json). Suite và bảy ca HTTP có log riêng trong cùng lượt xác minh. Kiểm tra bổ sung toàn bộ fixture trên bốn cấu hình đạt 20 đăng ký hợp lệ, 24 đầu vào lỗi và 4 yêu cầu trùng; không cộng chúng vào số test pytest. Xem [phát hiện và sửa lỗi](docs/RA_SOAT_SAU_TOAN_BO_20261204.md). Kiểm tra gói giải nén/venv mới được lưu trong thư mục bàn giao ngoài source. Newman 50/50 thuộc lượt ghép 02/12; các kết quả cũ giữ nguyên trong [hồ sơ bằng chứng](evidence/README.md).
 
@@ -57,9 +59,9 @@ Cấu hình dùng `ARCH=P2P|HUB` và `ENABLE_NOTIFICATION=0|1`. `common/Set-Demo
 - [Excel](plan/IMPLEMENTATION_PLAN.xlsx), [CSV](plan/IMPLEMENTATION_PLAN.csv), [Markdown](plan/IMPLEMENTATION_PLAN.md): cùng 40 nhiệm vụ, người chủ trì/review, ưu tiên, ngày mục tiêu/thực tế, phụ thuộc, sản phẩm và bằng chứng; không theo dõi giờ làm.
 - [Phụ thuộc và tiến độ](plan/SCHEDULE_ANALYSIS.md): tổng hợp từ CSV bằng `python scripts/analyze_plan.py`; không sửa trạng thái kế hoạch.
 - [Phân công](docs/PHAN_CONG_CONG_BANG.md), [điều phối](docs/DIEU_PHOI_CONG_VIEC.md), [ma trận test](docs/TEST_MATRIX.md), [checklist đến 03/12](docs/NGHIEM_THU_DEN_0312.md).
-- [Bản đồ dự án](docs/CAU_TRUC_DU_AN.md), [hướng dẫn theo thành viên](docs/HUONG_DAN_BAT_DAU.md), [báo cáo tổng hợp đang hoàn thiện](report/BAO_CAO_CHU_DE_5.md).
+- [Bản đồ dự án](docs/CAU_TRUC_DU_AN.md), [hướng dẫn theo thành viên](docs/HUONG_DAN_BAT_DAU.md), [báo cáo tổng nhóm 16](report/BAO_CAO_TONG_NHOM16_CHUDE05.pdf).
 
-P0/P1 là việc cơ sở; P2/OPT01 là tùy chọn. Mỗi người tự phối hợp cách làm để hoàn thành nhiệm vụ và bàn giao đúng hạn. Giữ ngày mục tiêu để đối chiếu, chỉ điền ngày thực tế theo việc đã xảy ra. Hạn hoàn thiện/nộp là 08/12/2026 theo thông báo TV1 ngày 04/12; kênh và giờ nộp cụ thể chưa được cung cấp.
+P0/P1 là việc cơ sở; P2/OPT01 là tùy chọn. Mỗi người tự phối hợp cách làm để hoàn thành nhiệm vụ và bàn giao đúng hạn. Giữ ngày mục tiêu để đối chiếu, chỉ điền ngày thực tế theo việc đã xảy ra. Hạn nộp hiện hành là **20h00 ngày 07/12/2026** qua Google Form. Xem [hướng dẫn nộp](docs/HUONG_DAN_NOP_BAO_CAO_TONG.md); lịch mục tiêu cũ trong kế hoạch chỉ dùng đối chiếu.
 
 M01/M02/M03 đã chốt kỹ thuật. M04 đã đủ đầu vào mở rộng/đối soát, còn cần checklist chốt mốc. M05 còn chờ phần nhóm; một máy/venv mới không thay cho ba thành viên tự chạy. Hub 4-app đã được kiểm chứng riêng.
 

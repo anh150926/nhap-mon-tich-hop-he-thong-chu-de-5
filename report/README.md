@@ -1,16 +1,18 @@
-# Báo cáo và nội dung bàn giao
+# Báo cáo tổng nhóm 16
 
-TV1/TV2/TV3 chủ trì theo chương; TV3 đã ghép bản dự thảo FINAL01 ở [bản Word](BAO_CAO_CHU_DE_5_FINAL_DRAFT.docx) và [bản Markdown](BAO_CAO_CHU_DE_5_FINAL_DRAFT.md). Không ghi đè bản TV1 hay gắn nhãn nghiệm thu khi M05/review còn thiếu.
+Bản nộp chung được rà soát ngày 05/12/2026: [Word](BAO_CAO_TONG_NHOM16_CHUDE05.docx), [PDF](BAO_CAO_TONG_NHOM16_CHUDE05.pdf), [nguồn nội dung](BAO_CAO_TONG_NHOM16_CHUDE05.md). Bìa ghi đúng ba thành viên Nguyễn Lê Anh, Nguyễn Quang Hoàng, Nguyễn Khánh Toàn và mã sinh viên do TV1 cung cấp. Hạn nộp **20h00 ngày 07/12/2026** qua Google Form; xem [hướng dẫn nộp](../docs/HUONG_DAN_NOP_BAO_CAO_TONG.md).
 
-Bìa cập nhật theo ảnh mẫu TV1: khung hoa lá ở bốn góc, logo PTIT và logo RIPT có chữ RIPT; **TS. Nguyễn Huy Trung**, lớp **RIPT1305-20261-02**, **nhóm 16, chủ đề 5**. [Kiểm tra bản Word sau đổi bìa](../evidence/report_cover_update_20261204/report_format.json). Bản mở nhanh nằm trong NOP_BAI/03_BAO_CAO_TV1; các phần TV2/TV3 vẫn chờ theo phân công.
+Báo cáo gồm sáu chương. Lý thuyết tập trung vào những khái niệm cần để giải thích thiết kế; phần sản phẩm mô tả thành phần mã, bốn cấu hình, mở rộng Notification, một giao dịch thực tế và các vấn đề đã xử lý. Kết quả có đối soát dữ liệu bốn cấu hình, ca lỗi và phạm vi áp dụng nhận xét. Văn phong khách quan, hạn chế đại từ ngôi thứ nhất, thống nhất thuật ngữ. Không tạo báo cáo cá nhân trong lượt này.
 
-- [Bản Word TV1](BAO_CAO_CHU_DE_5_TV1_DRAFT.docx) là bản nền, không bị ghi đè. [Bản FINAL01 dự thảo](BAO_CAO_CHU_DE_5_FINAL_DRAFT.docx) dùng builder [build_final_draft.py](build_final_draft.py); chạy `python report\build_final_draft.py`, rồi `powershell -ExecutionPolicy Bypass -File report\finalize_final_draft.ps1` để áp khung bìa, cập nhật TOC và xuất PDF dự thảo. Kiểm tra PDF trước khi phát hành. [Quy cách bắt buộc khi ghép](QUY_CACH_BAO_CAO.md).
-- TV1/REP01: chương 1–2, hình P2P đã kiểm chứng và phần P2P gửi chương 4 đã chốt kỹ thuật; xem [contribution](contributions/p2p_implementation.md).
-- TV2/REP02 và TV3/REP03: nội dung đã được ghép vào bản dự thảo; chưa thay cho review nhóm/M05.
-- [connection_counts.md](connection_counts.md) đã được review CMP01, có đối soát đủ bốn cấu hình ngày 03/12. Phần đối chiếu baseline TV1 ở [tv1_baseline_comparison.md](contributions/tv1_baseline_comparison.md) không thay CMP01.
-- [Đề cương](DE_CUONG_BAO_CAO.md) quy định cấu trúc; PDF nghiệm thu và FINAL01 bản cuối vẫn chờ đủ review/M05 và kiểm tra trình bày.
+[Phân tích slide và biên tập](../docs/PHAN_TICH_SLIDE_BAO_CAO_TONG_20261205.md), [kết quả hồi quy 282 ca kiểm thử](../evidence/bao_cao_tong_20261205/run.json), [kiểm tra bản báo cáo](../evidence/bao_cao_tong_20261205/report_validation.json). Bản Word và PDF được xuất từ cùng nguồn, cập nhật số trang mục lục/danh mục trước khi kiểm tra hình thức.
 
-Không tạo PDF/DOCX rỗng hoặc ghi số liệu Hub 4-app trước khi có bằng chứng. Các bộ PNG/SVG/Mermaid là nguồn và định dạng xuất của cùng sơ đồ, không phải file rác.
+Tái dựng bằng build_group_report.py với môi trường tài liệu có python-docx/Pillow. build_group_diagrams.cjs dùng Node và Sharp để dựng các SVG/PNG. finalize_group_report.ps1 cập nhật trường trong Microsoft Word, áp khung bìa và xuất PDF. Các thư viện soạn tài liệu không thêm vào requirements ứng dụng. Giữ [quy cách trình bày](QUY_CACH_BAO_CAO.md), tài sản khung bìa, logo PTIT/RIPT có sẵn.
 
+## Các bản nguồn trước đây
 
-Rà soát sâu bổ sung 04/12: [lỗi đã sửa, bằng chứng mới và phần còn chờ](../docs/RA_SOAT_SAU_TOAN_BO_20261204.md). Giữ nguyên phân công và trạng thái các việc chưa bàn giao.
+Các tệp TV1_DRAFT, FINAL_DRAFT, báo cáo ghép cũ và thư mục contributions được giữ để đối chiếu quá trình biên soạn; không chọn thay bản BAO_CAO_TONG_NHOM16_CHUDE05 khi nộp. Các ghi nhận review/M05/M06 trong hồ sơ lịch sử giữ theo thời điểm thực tế; việc có báo cáo tổng mới chưa tự xác nhận thao tác gửi bài hoặc buổi tự chạy của thành viên.
+
+- [Bản nền TV1](BAO_CAO_CHU_DE_5_TV1_DRAFT.docx).
+- [Bản ghép FINAL01 trước đây](BAO_CAO_CHU_DE_5_FINAL_DRAFT.docx).
+- [Đề cương nguồn](DE_CUONG_BAO_CAO.md), [bảng kết nối đã đối soát](connection_counts.md).
+- [Rà soát kỹ thuật ngày 04/12](../docs/RA_SOAT_SAU_TOAN_BO_20261204.md).
