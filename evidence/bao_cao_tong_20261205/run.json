@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-05",
+  "tested_source_commit": "798cc5ea82d5a6f0c3ed9a15a6a06acedb2ce361",
+  "tests": {
+    "tests": 282,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "duration_seconds": 178.933,
+  "python": "3.12.6",
+  "platform": "Windows 11",
+  "pip_check": "No broken requirements found.",
+  "scope": "Regression suite run after merging FINAL01; includes unit, API and HTTP integration tests. Not a benchmark or proof of three-member independent validation."
+}

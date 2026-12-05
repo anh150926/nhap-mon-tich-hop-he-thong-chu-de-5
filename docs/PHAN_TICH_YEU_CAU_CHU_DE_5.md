@@ -19,7 +19,7 @@
 
 Hai ảnh không xác nhận hạn nộp 08/12/2026, không bắt buộc FastAPI/SQLite/pytest, số sinh viên giả lập, GitHub PR hay benchmark latency. Các nội dung này phải tách khỏi yêu cầu gốc.
 
-Cập nhật lịch ngày 04/12: TV1 thông báo giảng viên đẩy lịch thi sớm, hạn hoàn thiện/nộp là **08/12/2026**. Đây là thông tin bổ sung từ TV1, không suy ra từ hai ảnh; giờ và kênh nộp cụ thể chưa được cung cấp. TV1 tự nộp từ thư mục đã chuẩn bị.
+Cập nhật ngày 05/12: TV1 cung cấp ảnh Google Form và xác nhận hạn **20h00 ngày 07/12/2026 (giờ Việt Nam)**, thay lịch 08/12 thông báo trước đó. Biểu mẫu yêu cầu lớp, nhóm theo phân công, đại diện nhóm trưởng và báo cáo điện tử gồm Word/PDF, trình bày theo tiêu chuẩn khoa học. Phần tải lên ghi tối đa một tệp, 100 MB; mô tả cho phép nén Word/PDF nhưng bộ lọc hiển thị PDF hoặc document, nên cần chọn định dạng thực tế được biểu mẫu chấp nhận. Không suy ra yêu cầu báo cáo cá nhân hoặc giới hạn trang. Xem [hướng dẫn nộp báo cáo tổng](HUONG_DAN_NOP_BAO_CAO_TONG.md).
 
 ## 2. Nhóm lựa chọn
 
