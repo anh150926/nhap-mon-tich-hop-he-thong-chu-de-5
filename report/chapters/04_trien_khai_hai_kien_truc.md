@@ -97,4 +97,4 @@ Bảng được đối chiếu theo patch EXTP và EXTH tại [bảng thay đổ
   - Hình 4.2 — Sơ đồ kiến trúc Hub-and-Spoke mở rộng 4 ứng dụng (`docs/diagrams/arch_hub_4app_verified.png`, nguồn `.svg`/`.mmd`, mục 4.4).
   - Bảng 4.1 — So sánh phạm vi thay đổi khi mở rộng từ 3 lên 4 ứng dụng giữa P2P và Hub (mục 4.6).
 - **Nguồn nội bộ và bằng chứng đã đối chiếu:** `report/DE_CUONG_BAO_CAO.md`, `docs/API_CONTRACT.md`, `docs/P2P_VS_HUB_CHANGE_DIFF.md`, `common/config.py`, `services/academic/app.py`, `services/academic/hub_client.py`, `hub/app.py`, `hub/router.py`, `hub/transformers.py`, `services/lms/repository.py`, `evidence/TC-05`, `evidence/TC-07`.
-- **Nguồn sequence diagram REP03:** [sequence_p2p_vs_hub.mmd](../../docs/diagrams/sequence_p2p_vs_hub.mmd), mục 4.5; cần đưa hình vào bản báo cáo cuối khi dựng FINAL01.
+- **Nguồn sequence diagram REP03:** [sequence_p2p_vs_hub.mmd](../../docs/diagrams/sequence_p2p_vs_hub.mmd), mục 4.5; bảy hình TC-01–07 được đưa vào sau chương này trong bản dự thảo FINAL01.
